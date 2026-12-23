@@ -1,0 +1,5 @@
+scenario,inflow_seasonality,storage_months_of_demand,shortage_months_per_year,shortage_volume_per_year,years_with_shortage_of_30,mean_shortage_length_months,mean_depth_per_shortage_month
+S1,strong,3,1.96 ± 0.01,0.94 ± 0.00,27.23 ± 0.06,2.16 ± 0.01,0.48 ± 0.00
+S2,strong,9,0.57 ± 0.00,0.29 ± 0.00,5.78 ± 0.04,2.99 ± 0.02,0.50 ± 0.00
+S3,weak,3,1.18 ± 0.01,0.39 ± 0.00,7.98 ± 0.03,2.31 ± 0.03,0.33 ± 0.00
+S4,weak,9,0.39 ± 0.00,0.20 ± 0.00,4.15 ± 0.06,1.35 ± 0.01,0.50 ± 0.00

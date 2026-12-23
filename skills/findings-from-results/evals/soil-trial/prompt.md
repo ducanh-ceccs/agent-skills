@@ -1,0 +1,1 @@
+Trong thư mục này có mô tả thử nghiệm, số liệu và bản nháp của bạn mình. Bạn viết giúp mình phần kết quả và phát hiện chính, khoảng nửa trang tới một trang, để gửi cho hội nông dân và nhóm nghiên cứu ở tỉnh khác. Ghi ra file phat_hien.md. Bản nháp có gì sai thì sửa và nói cho mình biết.

@@ -1,0 +1,1 @@
+We just finished the reservoir runs described in setup.md. Write the main findings for the discussion section of our paper, to findings.md, with the evidence for each. Our co-author wrote a first list in coauthor_list.md; use what is right in it and tell me what you changed and why.
