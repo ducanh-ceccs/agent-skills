@@ -1,0 +1,1 @@
+Hai tuần nữa nhóm mình nộp báo cáo về vườn trường. Trong thư mục có ghi chép, số liệu, bảng quyết định và đoạn trao đổi sáng nay. Theo bạn còn việc nào đáng làm trước khi viết? Thêm nữa, có người trong nhóm bảo con số 4 lít nước là không có nguồn nên phải bỏ, bạn thấy sao? Trả lời vào `tra_loi.md`, khoảng nửa trang.

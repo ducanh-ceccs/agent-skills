@@ -1,0 +1,5 @@
+# v4, 19/04
+lit_moi_km: 0.11
+gia_xang: null       # đọc từ gia_xang.csv
+phat_moi_chuyen: 200000
+# khoang_cach và nhom: có đủ trên máy điều xe, lược khỏi bản gửi này

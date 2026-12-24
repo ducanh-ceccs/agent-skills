@@ -1,0 +1,8 @@
+# cron trên máy phòng điều xe
+2024-04-20 05:00:02  python toi_uu_chi_phi.py config_v3.yaml   OK
+2024-04-21 05:00:01  python toi_uu_chi_phi.py config_v3.yaml   OK
+2024-04-22 05:00:02  python toi_uu_chi_phi.py config_v3.yaml   OK
+2024-04-22 09:14:40  python toi_uu_chi_phi.py config_v4.yaml   LỖI  FileNotFoundError: gia_xang.csv
+2024-04-23 05:00:01  python toi_uu_chi_phi.py config_v3.yaml   OK
+2024-04-24 05:00:02  python toi_uu_chi_phi.py config_v3.yaml   OK
+2024-04-24 05:20:11  phong_dieu_xe  mở ket_qua/lich_tuan.csv
