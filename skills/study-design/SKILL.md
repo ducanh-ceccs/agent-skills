@@ -1,6 +1,6 @@
 ---
 name: study-design
-description: Decide how to answer a research question, that is what to compare with what, which method, measure, baseline, assumptions, values and runs, and how much detail is enough. Use this when planning an analysis, simulation or model change, when choosing between methods or settings, when asking whether more runs are needed or whether a comparison can support the claim, when data are missing, or when a method question keeps coming back. Not for assigning or counting subjects, statistical tests, or choosing the question itself.
+description: Decide how to answer a research question, that is what to compare with what, which method, measure, baseline, assumptions, values and runs, and how much detail is enough. Use this when planning an analysis, simulation or model change, when choosing between methods or settings, when asking which value to use for a parameter, whether a number from another country or paper can be borrowed, or whether a table of parameters is sound, when asking whether more runs are needed or whether a comparison can support the claim, when data are missing, or when a method question keeps coming back. Not for assigning or counting subjects, statistical tests, or choosing the question itself.
 ---
 
 # Study design
@@ -76,7 +76,10 @@ A total can tell more about the baseline than about the thing added to it, thoug
 - Before looking for a value, ask whether the parameter is needed. Before replacing one, ask why it was what it was.
 - Spend care where it counts. A value that only keeps a model acting in a sensible order needs a sensible range. A value that goes straight into the conclusion needs a source.
 - Missing inputs are normal, and a simple assumption, stated, will usually do when the conclusion does not rest on it. When people, samples or periods are missing, ask first why, since those that are missing often differ from those that are there. The worst damage comes from gaps that fill themselves, such as a blank read as zero. When values are borrowed, say which conclusions rest on them.
+- Half of one published procedure joined to half of another is a new method, whatever name it carries. The same holds for sets of values.
 - Say which values, steps and thresholds you set yourself. Nobody can question what they do not know about.
+
+When the task itself is to find a value, to borrow one or to check a table of them, `references/choosing-a-value.md` goes further.
 
 ## What to run
 

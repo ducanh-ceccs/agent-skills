@@ -18,11 +18,12 @@ The same work makes different decks, because people leave with different things.
 | Occasion | They should leave able to | What tends to spoil it |
 |---|---|---|
 | Regular check-in with a lead | see what is new and decide what is open | starting from the beginning again, old slides redrawn |
+| Meeting that decides | choose, knowing the gain, the price and what is not known yet | the request appearing only at the end, a condition said once and forgotten by the time they vote |
 | Results talk | believe a few findings and see why they come out so | run status, internal names, every result at equal volume |
 | Conference | remember one idea and how far it holds | abbreviations, several messages, no word on limits |
 | Class | do something they could not do before | cards, definitions and sources, and nothing to try |
 
-These are examples, and a real occasion often mixes them. If you do not know who is coming, how long there is, or whether the deck will be read later without a speaker, ask, or choose and say what you chose. An internal deck may show work in progress, choices with their reasons, and doubts, with a date on them. In the other rooms these are noise.
+These are examples, and a real occasion often mixes them. If you do not know who is coming, how long there is, or whether the deck will be read later without a speaker, ask, or choose and say what you chose. People who are there to decide should hear in the first minutes what they are asked, and see the condition again beside the request. An internal deck may show work in progress, choices with their reasons, and doubts, with a date on them. In the other rooms these are noise.
 
 ## Find the line of thought first
 
@@ -91,7 +92,7 @@ A script that sounds natural from one slide to the next is the best sign that th
 
 ## For a class
 
-Decide what they should be able to do at the end, and work back. One example that runs through the whole session, gaining one step on each slide, teaches more than many small ones. Give them something to do at the point where people usually go wrong: a guess before the answer, a minute to break the method. Definitions come when they are needed. A link to another lesson is worth making only if this one leans on it.
+Decide what they should be able to do at the end, and work back. One example that runs through the whole session, gaining one step on each slide, teaches more than many small ones. Give them something to do at the point where people usually go wrong: a guess before the answer, a minute to break the method. Use quantities they can picture, spoonfuls and not grams per litre, and stay with them. Every new kind of step, such as a ratio, a curve to read or a second example of another size, costs as much as a new idea, and these tend to pile up in the second half. Definitions come when they are needed. A link to another lesson is worth making only if this one leans on it.
 
 ## Changing a deck that is alive
 
