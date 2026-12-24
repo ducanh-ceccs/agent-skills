@@ -36,7 +36,7 @@ An analogy helps when it breaks in the same way as the real thing. Drop it when 
 Say first what it is for, then what goes in, what happens to it and what comes out. Stay with the thing itself. Which files you opened, which function calls which and how you found out belong in the answer only when they asked for that.
 
 - **A figure.** What one mark stands for and how it was computed, what the axes mean, then where to look and what can be seen there. End with what it does not show. Someone who asks "what is the faint line?" gets the faint line first.
-- **A setting or a parameter.** What it stands for in the real world, what it makes the model do, and what would change if it were larger. A definition alone leaves out the part they need.
+- **A setting or a parameter.** What it stands for in the real world, what it makes the model do, and what would change if it were larger. A definition alone leaves out the part they need. When there are many settings, begin with the one that moves the result most.
 - **A rule or an algorithm.** One case walked through step by step, with the moment at which the rule changes what happens. Then the general form.
 - **"Why is it done this way?"** The reason, if there is one, and what the other ways would have cost. If it is only habit, or you do not know, say that. A reason made up afterwards sounds just like a real one.
 

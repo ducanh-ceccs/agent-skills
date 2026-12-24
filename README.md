@@ -25,6 +25,23 @@ Skills for research judgement and for recurring team documents. They work in Cla
 
 `meeting-minutes/references/team-profile.md` holds one team's conventions. Replace it when using the skill elsewhere.
 
+## What to take from others instead
+
+These skills are about judgement: what to ask, compare, show and say. For the technical side good skills already exist, and this repository does not repeat them. Use them alongside.
+
+| For | Use | Together with |
+|---|---|---|
+| Plot code, colours, axes, export | [K-Dense](https://github.com/K-Dense-AI/scientific-agent-skills) `scientific-visualization`, or `nature-figure` from [nature-skills](https://github.com/Yuan1z0825/nature-skills) | `scientific-figures` |
+| Slide, document, spreadsheet and PDF files | [Anthropic](https://github.com/anthropics/skills) `pptx`, `docx`, `xlsx`, `pdf` | `research-slides`, `research-report` |
+| Finding papers, checking references, systematic reviews | K-Dense `paper-lookup`, `citation-management`, `literature-review` | `learn-from-literature` |
+| Assigning units, sample size, statistical tests | K-Dense `experimental-design`, `statistical-power`, `statistical-analysis` | `study-design`, `findings-from-results` |
+| Units and measurement uncertainty | K-Dense `uncertainty-and-units` | `check-a-model` |
+| Journal formats, replies to reviewers | `nature-shared` and `nature-response` from nature-skills | `research-manuscript` |
+
+Some K-Dense skills tell the assistant to add the publisher's own paper to your references. Cite it only if you want to.
+
+For five skills there are close alternatives, worth a look if you prefer their way of working: `light-design` and `light-analysis` from [Light-Science](https://github.com/Light0305/Light-Science) (in Chinese, built around a project folder with fixed files) for `study-design` and `findings-from-results`; `nature-writing` from nature-skills for `research-manuscript`; [Karthik's collection](https://github.com/skthewimp/karthik-data-visualization-skill) and [viz](https://github.com/SNL-UCSB/data-visualization-skill) for `scientific-figures`; [academic-pptx](https://github.com/Gabberflast/academic-pptx-skill) for `research-slides`.
+
 ## Install
 
 Link the skill folders you want into the skills folder of the tool:
@@ -54,7 +71,7 @@ The skills are written from the team's own experience. These published skills co
 |---|---|---|
 | [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills), `meeting-minutes-taker` | Recognising decisions by their elements, labelling speakers at the source, testing whether the notes answer later questions | `meeting-minutes` |
 | [riekelt/technical-writer](https://github.com/riekelt/technical-writer), `writing-issues` | Stating the outcome of a task and who owns its open parts | `meeting-minutes` |
-| [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-analysis` | What an interval allows one to say, rival explanations, limits of repeated simulation | `findings-from-results` |
+| [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-analysis` | What an interval allows one to say, rival explanations, limits of repeated simulation; numerical error before a small difference; "not assessed yet" as a state of its own | `findings-from-results`, `study-design` |
 | [nimrodfisher/data-analytics-skills](https://github.com/nimrodfisher/data-analytics-skills), `metric-movement-explainer` | Taking a total apart before cutting it by every column at hand | `findings-from-results` |
 | [claesbackman/AI-research-feedback](https://github.com/claesbackman/AI-research-feedback), `review-paper` | Choosing the main contribution, hedging errors in both directions | `findings-from-results` |
 | [Galaxy-Dawn/claude-scholar](https://github.com/Galaxy-Dawn/claude-scholar), `results-analysis` | Matching the wording of a claim to its evidence | `findings-from-results` |
@@ -88,3 +105,21 @@ The skills are written from the team's own experience. These published skills co
 | [Gabberflast/academic-pptx-skill](https://github.com/Gabberflast/academic-pptx-skill) (idea only, licence unclear) | Reading the titles alone, in order, as the argument | `research-slides` |
 | [claesbackman/AI-research-feedback](https://github.com/claesbackman/AI-research-feedback), `explorable-deck` | Letting the idea choose the layout; linking the appendix from the place where a question comes up | `research-slides` |
 | [pedrohcgs/claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow), `pedagogy-reviewer` | Going through a lecture as someone who has only what was shown before | `research-slides` |
+
+| [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-design` | Looking for the comparison in which rival explanations part | `study-design` |
+| [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-idea` | A question whose every outcome counts as success is not ready; searching again after the idea has changed | `research-direction` |
+| [skthewimp/karthik-data-visualization-skill](https://github.com/skthewimp/karthik-data-visualization-skill), `exploratory-notebook`, `model-diagnosis`, `dataviz-precision` | Letting each plot choose the next; saying beforehand which errors should shrink; digits set by the spread of the values | `scientific-figures`, `check-a-model` |
+| [SNL-UCSB/data-visualization-skill](https://github.com/SNL-UCSB/data-visualization-skill), presentation gate | Checking the figure and its fonts in the file the reader gets | `scientific-figures` |
+| [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills), `data-visualization-discipline` | Unknown cases in the denominator; a last period that is not over | `scientific-figures` |
+| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills), `simpy` | A separate random stream for each source of chance | `check-a-model` |
+| [Gabberflast/academic-pptx-skill](https://github.com/Gabberflast/academic-pptx-skill) | Covering the title, then the figure; marking slides to skip | `research-slides` |
+| [claesbackman/AI-research-feedback](https://github.com/claesbackman/AI-research-feedback), `explorable-beamer` | Asking the room for a guess before the answer | `research-slides` |
+| [tristanmanchester/agent-skills](https://github.com/tristanmanchester/agent-skills), `giving-presentations` (no licence found, idea only) | The worry behind a likely question | `research-slides` |
+| [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills), `nature-shared` (Apache-2.0) | Placing a check by what it does to the reading; looking for what can go before adding a sentence | `research-manuscript` |
+| [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills), `nature-paper-xray` (Apache-2.0) | Reading the appendix for what the text leaves out | `learn-from-literature` |
+| [Galaxy-Dawn/claude-scholar](https://github.com/Galaxy-Dawn/claude-scholar), `doc-coauthoring` | Trying the text on a fresh reader who has only the document | `research-report` |
+| [riekelt/technical-writer](https://github.com/riekelt/technical-writer), `writing-design-docs` | Giving each rejected option its best argument | `research-report` |
+| [wshobson/agents](https://github.com/wshobson/agents), `forecast-audit` | Comparing only the cases both sides have | `trace-a-difference` |
+| [mattpocock/skills](https://github.com/mattpocock/skills), `retro`, `diagnosing-bugs` | A check that exists and was never connected; shrinking a run to the smallest one that still differs | `learn-from-feedback`, `trace-a-difference` |
+| [obra/superpowers](https://github.com/obra/superpowers), `writing-skills` | Watching the fault happen without the new rule first | `learn-from-feedback` |
+| [nimrodfisher/data-analytics-skills](https://github.com/nimrodfisher/data-analytics-skills), `explain-methodology` | Beginning with the choice that moves the result most | `explain-clearly` |

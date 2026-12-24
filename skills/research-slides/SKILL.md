@@ -41,7 +41,7 @@ You know how it ends, so you will not notice what is missing. Go through the dec
 
 You may open with a question, a guess or even the conclusion, as long as it can be understood from what is there. What does not work is leaning on a result that has not been shown. "As we will see later" does not repair that. Move the slide, or give people what they need on the spot. And do not teach again what the last slide taught.
 
-People who are new to the subject usually need the system first, then what happens, then why. A finding surprises only those who had an expectation, so let them form one: how things are, what one would guess, what was found. When the interesting part is a difference, show both sides before the difference.
+People who are new to the subject usually need the system first, then what happens, then why. A finding surprises only those who had an expectation, so let them form one: how things are, what one would guess, what was found. In a talk you can ask the room for the guess before you show the answer. When the interesting part is a difference, show both sides before the difference.
 
 ## Give a result its surroundings
 
@@ -61,7 +61,7 @@ While you are choosing a figure, several versions side by side are useful. That 
 
 ## Titles
 
-A title says what can be understood, and in which direction: "Evening trains recover their delay, morning trains pass it on". A topic, "Delay analysis", leaves the work to the listener. So does a bare number, "Delay 4 to 11 minutes on 23 lines". The number belongs there when it makes the claim easier to believe or is itself the surprise. Take the number out and see whether an idea is left.
+A title says what can be understood, and in which direction: "Evening trains recover their delay, morning trains pass it on". A topic, "Delay analysis", leaves the work to the listener. So does a bare number, "Delay 4 to 11 minutes on 23 lines". The number belongs there when it makes the claim easier to believe or is itself the surprise. Take the number out and see whether an idea is left. Then cover the title: does the figure still show it? Cover the figure: if nothing is missed, the figure is not doing its work.
 
 Keep it short. In a long deck people also need to know where they are, and a small label or a phrase that recurs will do. Let the marks follow the argument. Bending the argument to fit three research questions or a fixed frame shows.
 
@@ -88,6 +88,8 @@ General modesty, such as "preliminary" or "to be interpreted with care", can go.
 
 Write speech. One main point for each slide, what the picture does not say by itself, one number and the rest rounded. It should not reread the slide, answer objections nobody raised, or mention who asked for what. If the presenter also has to learn how a figure was made, put that under the spoken text as a separate part. When a slide changes, its text changes with it.
 
+Mark beforehand which slides go first if time runs out, so that the main result and its limits are not what gets rushed. Write down the questions most likely to come and, for each, the worry behind it. "Why that year?" often means "would another year turn it round?". Prepare the answer to the worry.
+
 A script that sounds natural from one slide to the next is the best sign that the story holds. Polishing the sentences does not make it hold.
 
 ## For a class
@@ -113,4 +115,4 @@ A comment shows where a listener stumbled. It does not say what to build. One sl
 - Does one quantity have one value and one name in the whole deck?
 - Would someone who never saw your conversation with the user understand every word?
 
-These are for you, not for the reply. In the reply, give the presenter one sentence on the intent of each new or changed slide, what you took out, and the slides they should prepare for questions. The person who stands in front has to own the story, and a deck they have to read in order to know what it says is not finished.
+These are for you, not for the reply. In the reply, give the presenter one sentence on the intent of each new or changed slide, what you took out, and the questions to prepare for. The person who stands in front has to own the story, and a deck they have to read in order to know what it says is not finished.

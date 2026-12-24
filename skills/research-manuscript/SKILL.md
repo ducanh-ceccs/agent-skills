@@ -70,14 +70,14 @@ Two names make the reader look for two things, and one name for two things hides
 
 The main text holds what the conclusion rests on and what speaks against it. The supplement holds what someone needs to check or repeat the work, and does not retell the paper. For a model that means what differs from the default, what varies between cases and what is held fixed, in words and not in variable names. Show the default beside your own value where the change matters for the conclusion. The rest stays in the project's own files.
 
-Sensitivity tests are the usual place where a paper grows. Lead with the ones that move something, and with the one a critic would ask about first. Say what moves, the ranking or the size, because that matters differently to someone choosing a region and to someone pricing one project. Give the rest one sentence and a pointer.
+Sensitivity tests are the usual place where a paper grows. Lead with the ones that move something, and with the one a critic would ask about first. Say what moves, the ranking or the size, because that matters differently to someone choosing a region and to someone pricing one project. Give the rest one sentence and a pointer. For any single check the question is what it does to the reading: if the reader would understand the conclusion the same way without it, it belongs in the supplement, and if it changes the direction, the size that matters or the reach, it stays in the main text, however minor it was meant to be.
 
 ## Working on it with others
 
 - A comment usually names one example of a fault, or shows what the text led someone to misunderstand. Look for the same fault in the whole section, and change no more than it requires.
 - When you drop an idea, say so and say why. Authors find out later that a point has gone, and then trust the whole revision less. That you found no support yet is a reason to word it as open, not to delete it.
 - Remove the obvious faults before a senior author reads. Their hour should go to the argument.
-- Read the whole section again from the top after a round of changes. Added sentences often repeat what was there, or answer a question the text no longer raises.
+- Read the whole section again from the top after a round of changes. Added sentences often repeat what was there, answer a question the text no longer raises, or only defend against one reviewer. Before adding one, see whether a sentence already there can carry the point.
 
 Do not fill a hole with an invented number, reason or reference. Leave a visible mark that says what is missing.
 

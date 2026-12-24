@@ -31,7 +31,7 @@ When a design feels tangled, name the one thing you are worried about and look f
 | the part is not what the question is about | the simple version behaves as the real thing never would, in the place you are looking |
 | the detail would need data nobody has, and guesses across its plausible range hardly move the answer | the property left out is the one being asked about |
 
-That a more realistic version exists is no reason to switch to it. "Good enough" is no reason either until you have said for what.
+That a more realistic version exists is no reason to switch to it, and "good enough" is none until you have said for what.
 
 ## Reasons that only sound like reasons
 
@@ -44,8 +44,10 @@ A precedent is different. It is evidence when its purpose and conditions are clo
 Most designs that fail could have been seen to fail before anything ran. Ask the questions that threaten this one:
 
 - **Put something else in its place.** If the same procedure would give the same result for any similar thing, it shows nothing particular about this one.
+- **Where would the rival explanation give the same result?** Runs in that place teach nothing, however clean they are. Look for the case, the quantity or the period in which the two part.
 - **What else moves?** If it moves because of what you changed, as when a model is solved again around a new tax, it is part of the effect, and only the route is unclear. Holding it still would remove part of what you want to measure. If it moves for another reason, the difference has several sources.
 - **Can the thing you vary come into play?** If a limit is never reached, "no difference" says nothing about the limit.
+- **How far does the result move when nothing is changed?** A simulation has its draws. An optimiser stops within a tolerance and may hold several plans that are equally good. A difference no larger than that may come from there, so find out its size before you plan to read small ones.
 - **Does a step take out, or put in, what you want to measure?** Grading each class on its own curve and then asking which class is better is an example.
 - **Do the criteria pick the winner in advance?** Scoring methods by how close they come to one method's own output is an example.
 

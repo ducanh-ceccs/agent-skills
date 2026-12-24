@@ -98,11 +98,12 @@ A public version is not a thinner one. Taking out the working history leaves the
 
 ## Read the finished text once more
 
+- For a text that much rests on: what does a fresh reader, given only the document, take to be its message, and what do they ask?
 - Does the opening answer what this reader asked, in their terms?
 - Do the headings alone carry the argument?
 - Is there a paragraph that belongs to one source and could be dropped without breaking the argument?
 - Where does the reader have to supply a step?
-- For a choice: was the result judged against the requirements stated at the start, also where it falls short?
+- For a choice: was the result judged against the requirements stated at the start, also where it falls short, and does each option that was passed over appear with its best argument?
 - Which sentences exist only because something was done, and not because the reader needs it?
 - Which conclusions in the sources are not in the text, and did you decide that for each?
 

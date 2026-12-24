@@ -36,7 +36,7 @@ For each claim that matters to you, ask what it would fall without. That differs
 | interprets texts, events or what people say | the material and the way it was read | what in the material fits badly, and whether another reading would account for it as well |
 | builds a model, a method or a tool | what earlier ones could not do, the choice that answers it, and the cases it was tried on | whether those cases exercise the new part, and what it was compared with |
 
-The authors' conclusion can be wider than what carries it. The part that carries it is what you can rely on and borrow. Do not hold a study to the standard of another kind: an exploratory paper that ends in a good question has done its job without a controlled comparison, and a description can be worth more than a weak explanation.
+Look in the figures, the tables and the appendix for what speaks against the text, because the abstract may leave it out. The authors' conclusion can be wider than what carries it. The part that carries it is what you can rely on and borrow. Do not hold a study to the standard of another kind: an exploratory paper that ends in a good question has done its job without a controlled comparison, and a description can be worth more than a weak explanation.
 
 Then ask why the design looks the way it does. Some parts carry the conclusion: take them away and the finding no longer follows. Others are there because of the authors' data, budget or habit. The paper seldom says which is which. The question it set out to answer usually does.
 
@@ -44,7 +44,7 @@ Look also at the move that turns the results into a claim a critic accepts: brin
 
 A pattern found by looking around is an observation about the cases that were looked at, and it can be worth reporting as that. Whether it holds beyond them is a separate question. It stays open until something that did not suggest the pattern agrees.
 
-When the paper is silent on a step, the code or the supplement often is not. Report what you found there and name the version you read. If a tool reads for you, ask it only what the source says, in the source's own terms. The inference stays with you, and a checked quotation is not a paper read.
+When the paper is silent on a step, the code or the supplement often is not. Report what you found there and name the version you read. What none of them settles goes down as not established, and not as your best guess. If a tool reads for you, ask it only what the source says, in the source's own terms. The inference stays with you, and a checked quotation is not a paper read.
 
 ## Bring it to your own problem
 

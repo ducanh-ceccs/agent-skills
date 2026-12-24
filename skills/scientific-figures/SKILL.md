@@ -15,7 +15,7 @@ Start from a question, even a loose one, and draw quickly. These pictures are fo
 
 - **A few pictures of the input come first.** Counts, ranges, gaps, a map of where the values lie. Seventy plots from a table with one slipped column are seventy plots to draw again.
 - **Say what you expect before you look.** Where should the centre of the storm be? Which line has to lie below the other? What should the parts add up to? Without this almost any picture seems reasonable.
-- **After each one, ask** what strikes you, what is odd, and what you would have to see next. When one strong pattern fills the picture, take it out, by subtracting the season or dividing by size, and look at what is left.
+- **Look at one before you choose the next.** Twenty plots planned in one go were all chosen before anything was learned. After each, ask what strikes you, what is odd, and what you would have to see next. When one strong pattern fills the picture, take it out, by subtracting the season or dividing by size, and look at what is left.
 - **Follow one case from beginning to end** when nobody can explain the summary. Put everything that happened to it on one time axis: what came in, which limit was reached, what changed in between, what came out. Then several cases in the same frame, then one that went the other way. Say how the case was chosen. One case explains; it does not prove.
 - **To compare two versions of a model or dataset,** draw both in the same frame, with the same scales and order, and the difference beside them. The part that did not change tells you as much as the part that did.
 
@@ -42,7 +42,7 @@ If you cannot read your own figure, write out two or three real cases in words. 
 - **The same thing twice.** Two clouds of points can overlap completely while nearly every site moved in the same direction. If each unit was seen under both conditions, show its own difference, with a line at zero.
 - **All else equal.** The same area, height, resolution, period and scale. Two maps that disagree may show two different quantities.
 - **A difference needs its origin.** It says how much changed. The viewer also needs to have seen, at least once, what it was before.
-- **Percent of what, and over which cases?** Put it where the viewer will look.
+- **Percent of what, and over which cases?** Put it where the viewer will look. Cases whose status is unknown do not belong among the "no", and a last month that is not over yet looks like a fall.
 - **Rank, relative and absolute** answer three questions: which is worse, by what share, and does it matter. When you change from one to another, the sentences written for the old one have to change too.
 - **A shared unit is not enough to share a frame.** Two lines belong together when one sentence can say what makes each of them high or low. If the question is whether two things coincide, in time, place or person, that is the axis they should share.
 - **Cases that differ in many ways at once** need a view of how they differ before the view of how their results differ. Otherwise the viewer gives the credit to whichever difference is in the title.
@@ -69,7 +69,7 @@ Say first what a viewer will notice: "in dry years the points gather in one corn
 
 **Give each panel a job.** Cover it. What does the viewer lose? If nothing, take it out. Panels that answer the same question usually belong in one frame. Those that answer different questions are clearer apart, with the same layout.
 
-**Full, and still readable.** "Too much in it" and "too plain" are both real complaints, and removing data is seldom the cure for the first. Rearranging usually is: another order, a shared axis, labels on the lines, a narrow panel beside a large one. To draw attention to a part, mark it and leave the rest visible. If a cut-off drops small items, say so.
+**Full, and still readable.** "Too much in it" and "too plain" are both real complaints, and removing data is seldom the cure for the first. Rearranging usually is: another order, a shared axis, labels on the lines, a narrow panel beside a large one. To draw attention to a part, mark it and leave the rest visible. Give numbers as many digits as it takes to tell the values apart, and no more. If a cut-off drops small items, say so.
 
 ## Learn from other people's figures
 
@@ -91,6 +91,6 @@ For a lead in a meeting, show the basic result first, graspable in seconds. In a
 
 ## Before you hand it over
 
-Look at the finished picture itself, at the size it will be used, as someone who has not seen the work. What do they notice first, and is that the point? What looks odd, and did you go to the records? What is one mark, and what is the band? Automatic checks for overlaps and fonts have passed many figures that nobody could understand.
+Look at the finished picture itself, in the file the reader will open and at the size it will be used, as someone who has not seen the work. A font that is missing gets replaced without a message, and accented letters often show it first. What do they notice first, and is that the point? What looks odd, and did you go to the records? What is one mark, and what is the band? Automatic checks for overlaps and fonts have passed many figures that nobody could understand.
 
 In the reply, say in one sentence what the figure shows, what you left out, and which version you recommend. For a picture drawn to find out, say what you saw and what you would look at next.

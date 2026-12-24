@@ -15,7 +15,7 @@ Match the depth to the request. A short question about one number deserves a dir
 
 A sentence written after one look at one table is usually the wrong one. If nobody has explored the results yet, do that first: where, when and for how long before how much, in the parts and not only in the total, and backwards from the moments when it happened. Let each answer suggest the next question, and move your cut-offs to see whether the pattern stays. `references/exploring.md` shows how, and is worth reading when the request is to have a look, or when many charts have brought no insight. Before you say that something never changes, go through everything that has been run, since the case that goes the other way is often the instructive one. The feature you can least explain comes before the sentence that rests on it.
 
-Looking needs no hypothesis. Say that it was seen while looking around, and what else you looked at.
+Looking needs no hypothesis. Say that it was seen while looking around, in how many other ways you cut the data, and what those showed.
 
 ## Is it a finding?
 
@@ -77,7 +77,9 @@ Failing to find a difference is not finding that there is none.
 | lies wholly inside a range too small to matter, set with a reason | no difference that matters |
 | excludes zero | a difference exists; whether it matters depends on where the whole interval lies |
 
-The table is for results with chance in them: samples, random draws, noisy measurements. When you have every case there is, or a model that gives the same answer each time, such an interval has little to say. Give the size of the difference, hold it against a size that matters, and say how far it moves under other settings one could defend. A sentence that compares two numbers does not need a test for that reason alone.
+The table is for results with chance in them: samples, random draws, noisy measurements. When you have every case there is, or a model that gives the same answer each time, such an interval has little to say. Give the size of the difference, hold it against a size that matters, and say how far it moves under other settings one could defend. Hold it also against what the calculation itself leaves open: a model that optimises stops within a tolerance, and two plans of equal cost can look very different on a map. A sentence that compares two numbers does not need a test for that reason alone.
+
+A run that failed, is still going or has not been looked at fits no row of the table. Call it not assessed, and do not count it among the cases without an effect.
 
 One effect being significant and another not does not show that they differ; compare them directly. Count independent units, not rows: repeated measurements, shared random draws and neighbouring cells do not add evidence the way new cases do. Say what the interval covers, since an interval over random draws says nothing about other years, sites or model structures. A sentence that only describes what was run needs no test.
 

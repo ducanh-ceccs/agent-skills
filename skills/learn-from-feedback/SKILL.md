@@ -69,11 +69,11 @@ Promising and adding a rule are the first impulses. Ask what happened instead, b
 | It was written down, and nobody had it open | bring it into the template, the tool or the step itself |
 | It was read and understood differently | rewrite it with its purpose and a case |
 | It was followed to the letter | put the purpose and the limit back in, perhaps with fewer words |
-| Nobody noticed that it had not been done | a check, by something or someone other than the maker |
+| Nobody noticed that it had not been done | a check, by something or someone other than the maker. See first whether one exists and was never connected |
 | Two rules pull in different directions | settle which one gives way, and when |
 | It was known, and the judgement was wrong | a case to think with, more than a rule |
 
-Try the smallest repair and look at the next piece of work. If added words did not help, take them out again before adding others. And that somebody repeats a thing often does not prove that it was broken often.
+If you can, let the same task run once without the new words. When the fault does not appear, they may not be needed. Then try the smallest repair and look at the next piece of work. If added words did not help, take them out again before adding others. And that somebody repeats a thing often does not prove that it was broken often.
 
 ## Write something down, or not
 

@@ -25,6 +25,7 @@ These are ways of looking, and running through all of them on everything makes c
 |---|---|
 | Why is this the same, flat, zero, or so different? | a fault in the data or the code, or a real feature that nobody has explained |
 | If that is the reason, why does this other thing look the way it does? | an explanation that clashes with something already known |
+| If this were true, what else would have to be there, and is it? | a trace that nobody looked for, or whose absence nobody mentioned |
 | Where does this number, this step, come from? | something the author set and did not mention, or a value that belongs to another setting |
 | Could these data have given this number? | a value for each part when only the total was observed, so that it rests on an assumed split |
 | Is that a reason? | convenience, habit or authority standing in for an argument |
@@ -87,7 +88,7 @@ Each point can be right, exaggerated, beside the matter or unclear, and people w
 
 ## Comment on someone else's work
 
-Begin with what they were trying to do and with the reading they asked for. If nobody told you what the work is for and who will use it, ask or say what you assume, since the order of the faults depends on it. When something looks odd, first look for the reason in the work itself; the question may disappear. If they asked only what you see, leave the repairs to them. For each comment say where it is, what you saw, why it matters for their purpose and what would settle it. Leave out what is trivial, and what everyone knows to be a limit of the tool. Say which parts you did not examine, and do not word a suspicion as a finding.
+Begin with what they were trying to do and with the reading they asked for. If nobody told you what the work is for and who will use it, ask or say what you assume, since the order of the faults depends on it. When something looks odd, first look for the reason in the work itself; the question may disappear. If they asked only what you see, leave the repairs to them. For each comment say where it is, what you saw, why it matters for their purpose and what would settle it. Leave out what is trivial, and what everyone knows to be a limit of the tool. Say which parts you did not examine, and do not word a suspicion as a finding. What a text does not mention is "not reported", which is different from "not done".
 
 ## See it with other eyes
 

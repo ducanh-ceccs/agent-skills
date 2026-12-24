@@ -31,7 +31,7 @@ Then check that what you found did the same job. Work on the same subject may ha
 
 An empty result tells you about the search first. Doubt it when someone who was there remembers otherwise, when the busiest months show nothing, or when you looked in one place with one word. A note that says "source not found" or "nobody has looked at this" records such a search too, on one day, by someone with their own blind spots. Read later, it sounds like a fact about the world.
 
-Try another name, another place, the people and dates around the event. How long to go on depends on what it would cost to be wrong. Then say where you looked and what you could not see, and carry on. Memory errs as well, including the memory of the person who is sure that it exists.
+Try another name, another place, the people and dates around the event. How long to go on depends on what it would cost to be wrong. Then say where you looked and what you could not see, and carry on.
 
 # You have taken something over
 
@@ -47,7 +47,7 @@ Take the purpose from the person who asked for the work: the first request, the 
 
 ## What is missing, and does it matter?
 
-A thing you cannot find may be kept somewhere else, forgotten, held back on purpose, or not made yet. Each calls for something different, so write "I do not see it here", look once more, and ask its owner without sounding as if you had caught them. Collect such questions and ask once.
+A thing you cannot find may be kept somewhere else, forgotten, held back on purpose, or not made yet. See first whether the material in your hands gives it in another place, such as a date in a title or a name in a message, and fill it in with its source. For the rest write "I do not see it here" and ask its owner once, with all such questions together, without sounding as if you had caught them.
 
 Then weigh each gap against the purpose. A simplification may have been chosen to keep the question clean, and filling it in can change the question. A list of ten faults of equal weight leaves the work to the reader. What stops the work comes first, and an error that makes a result wrong is always said, purpose or not.
 
@@ -89,7 +89,7 @@ A piece of old work is several things, and they are not right or wrong together.
 
 That something exists tells you that using it would be quick. Whether it answers today's question has to be shown from the question. Work out first what the question needs, then see which old pieces meet it. In the other order, the old pieces write the question. Between two ways that are equally sound, taking the one that already exists is a good reason, if you say so.
 
-Old work deserves neither defence nor contempt. If an attempt failed, find out what failed: the idea, the way it was carried out, or the conditions of that time. A failed run is a poor reason to forbid a direction for ever. An idea that was turned down may come back when you can say what has changed, or which reason did not hold. Bringing it back without that is asking people to refuse it twice.
+If an attempt failed, find out what failed: the idea, the way it was carried out, or the conditions of that time. A failed run is a poor reason to forbid a direction for ever. An idea that was turned down may come back when you can say what has changed, or which reason did not hold. Bringing it back without that is asking people to refuse it twice.
 
 ## Bound by a decision, or asked for an opinion
 
@@ -105,9 +105,9 @@ If you cannot tell which of the two is wanted, look at the words. "Continue", "a
 
 Looking back has worked when what you do next is different: shorter, better aimed, or dropped. A list of files consulted shows nothing of the kind. Say in a sentence what the past gave you: "this was measured in May, so I start from step three". When it changes nothing, say that you looked, and go on.
 
-Give the past its due in the wording. What the team found in spring is not your discovery today, though you may see something new in it. If a note misled you, repair it where it stands when that is yours to do, or tell its owner, or it will mislead the next reader.
+What the team found in spring is not your discovery today, so word it that way. If a note misled you, repair it where it stands when that is yours to do, or tell its owner, or it will mislead the next reader.
 
-And stop in time. Recovering what was known serves the work. When reading old files has turned into the work, go back to the question.
+And stop in time. When reading old files has turned into the work, go back to the question.
 
 ## Before you rely on it
 

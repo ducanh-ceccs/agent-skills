@@ -33,9 +33,9 @@ For an idea worth developing, say what is not known about it, why that is still 
 
 Findings, failures and the conditions they were found under carry over. The division into questions, the names, the order and the earlier decisions do not carry over by default. That something was approved tells you what was chosen at the time. It is no evidence that the choice was right, whoever approved it.
 
-A new framing has a different question at its centre. Three wordings of one question are one option. If the argument leads back to the old framing, go back to it and say why.
+A new framing has a different question at its centre. Three wordings of one question are one option, and so are two ideas with the same unknown, the same suspected reason and the same deciding observation, whatever their titles say. If the argument leads back to the old framing, go back to it and say why.
 
-An idea that failed did so under certain conditions. Say which, so that it can return when they change.
+An idea that failed or was dropped went under certain conditions. Say which, and what would bring it back.
 
 ## Ask about the thing itself
 
@@ -61,7 +61,7 @@ Three situations are often confused, and telling the first from the third takes 
 
 Each premise has to lead to the question. Test it by taking it away. If the question follows just as well without it, it was decoration, however true.
 
-A measure or a design that turned out unsuitable says nothing against the question it was meant to answer.
+When an idea changes in substance, search again, since the first search was for another question. A measure or a design that turned out unsuitable says nothing against the question it was meant to answer.
 
 ## Put each idea at its level
 
@@ -69,7 +69,7 @@ An aim for several years, a question for one study and a way of answering it are
 
 ## Imagine each answer
 
-For a serious candidate, write the sentence you could say under each likely outcome, the unwelcome ones included, and who would think or do something differently after hearing it. If they all lead to the same place, ask what the study would still add: confirmation of something others build on, a size, a limit, a check of a method. An expected answer can be well worth having for one of these. When the question is open and its answers cannot be listed, say what people would know afterwards and what they could do with it. If you find nothing either way, let the question go.
+For a serious candidate, write the sentence you could say under each likely outcome, the unwelcome ones included, and who would think or do something differently after hearing it. If they all lead to the same place, ask what the study would still add: confirmation of something others build on, a size, a limit, a check of a method. An expected answer can be well worth having for one of these. When the question is open and its answers cannot be listed, say what people would know afterwards and what they could do with it. If you find nothing either way, let the question go. If every outcome could be called a success, the question is not ready: say first what would speak against the idea.
 
 An implication should follow from this question. One that would follow from any study in the field shows that the question has not yet said what is particular about it.
 

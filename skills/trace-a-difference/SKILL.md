@@ -27,7 +27,8 @@ Neither side is the reference just because it is older, newer or published. A ne
 
 ## Take the gap apart
 
-- **Go to the smallest unit.** One hour, one household, one cell of the grid. An average tells you that there is a gap, the parts tell you where.
+- **Compare the cases both sides have,** and say how many that is. Part of a gap in the total is often only a gap in coverage.
+- **Go to the smallest unit.** One hour, one household, one cell of the grid. An average tells you that there is a gap, the parts tell you where. When a run is long, shrink it to the smallest one that still differs.
 - **Find a pair that differs in one thing.** Or walk from one side to the other, one change at a time, and note the gap at each step. When changes interact, the order affects the shares, so say which order you used.
 - **Follow the quantity.** Water, money, people and energy go somewhere. Where the flow changes, the cause is near.
 - **Take the cheapest check that could rule something out.** Saved output, the input file and the code path come before a new run.
