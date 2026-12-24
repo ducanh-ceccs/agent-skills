@@ -11,7 +11,7 @@ Conventions of one research team that meets its lead every few days. They are ch
 
 ## Before the meeting
 
-- Send the agenda three hours ahead, with minutes and presenter for each item. If it is not finished, send the outline and say what will be added.
+- Send the agenda three hours ahead, with minutes and presenter for each item. If it is not finished, send the outline on time and say what will be added.
 - Update items take two lines at best and never more than four, with the link to the deliverable or commit attached.
 - A discussion item for the lead is new since the last meeting and comes with evidence: a figure, a table or a source. A design choice waits until there is a result to show.
 - A discussion item moves from objective to facts, result, takeaway and, where there is one, proposal. This is an order of thought; it does not need five subheadings.
@@ -21,9 +21,8 @@ Conventions of one research team that meets its lead every few days. They are ch
 
 ## During and after
 
-- Points agreed in the room go under the item they belong to, in a different ink colour, and move to the tracker afterwards.
+- Points agreed in the room go under the item they belong to, in blue, and move to the tracker afterwards.
 - To-dos are checkboxes, ticked only when done. They carry no names and no steps; the tracker holds the owner. Everyone confirms the list right after the meeting.
-- Tracker, minutes and research journal agree with one another every Friday.
 
 ## Language
 
