@@ -1,6 +1,6 @@
 ---
 name: revise-existing-text
-description: Correct, revise or comment on an existing text that other people have a stake in, such as a submitted or accepted manuscript, proofs and author queries, a co-author's draft, a shared proposal or form, or a document your lead has commented on. Use this when someone asks to proofread, tighten, clean up or apply comments to such a text. It settles how far to change it, what to leave alone and how to show it. Not for a new text, judging the science, removing AI-sounding style, or a response letter to reviewers.
+description: Correct, tighten or comment on an existing text whose argument is meant to stand, such as a submitted or accepted manuscript, proofs and author queries, a co-author's draft, a shared proposal or form, or a document your lead has commented on. Use this when someone asks to proofread, tighten, clean up or apply comments to such a text. It settles how far to change it, what to leave alone and how to show it. Not for a new text, rebuilding an argument or structure from the ground up, judging the science, removing AI-sounding style, or a response letter to reviewers.
 ---
 
 # Revise an existing text
@@ -34,6 +34,8 @@ Two questions settle most doubtful cases. Does this need to change at all, and w
 A text that has been through many rounds carries traces of them: an answer to a comment no reader has seen, a label whose companions were cut, a count or a figure from an earlier version, a reference added in haste. Each sentence sounds fine, so look for one kind of trace at a time, through text, tables and figures.
 
 When the request is to polish or tighten a draft, the wording is what you were invited to change. Work freely within the meaning, give back the clean text first, and list only the changes that touch the meaning.
+
+When the owner asks for the argument or the structure to be rebuilt, you are writing and no longer correcting, even though the text exists. The smallest change is then the wrong aim. What still holds from this page is who decides, which parts belong to somebody else, and that the owner can see what was moved, added or dropped.
 
 ## Have a reason that can be opened
 
