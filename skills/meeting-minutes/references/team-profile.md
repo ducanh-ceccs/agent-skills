@@ -8,7 +8,6 @@ Conventions of one research team that meets its lead every few days. They are ch
 - The document is a living draft. It opens when one meeting ends, is updated as work gets done, and closes when the next meeting starts.
 - The meeting opens with to-dos still open and the order of priority.
 - Discussion holds mainly new research results for the team to discuss, analyse and explain together, and real obstacles that need talking to remove. Not every item needs a decision or options.
-- Each real obstacle is an item of its own in the discussion. Where there are ways out, it gives the workable ones, usually more than one, with what each gains and costs. The person responsible approves them before the text is shared.
 
 ## Before the meeting
 

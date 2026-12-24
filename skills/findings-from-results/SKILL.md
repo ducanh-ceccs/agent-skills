@@ -23,6 +23,8 @@ Reading out a value, or setting one value against another, is still reporting th
 
 This is about what the sentence says, not about whether it contains digits. "A is much higher than B" is usually the same comparison with the digits taken out. And when the question is how much or when, or when size decides whether the effect matters, the magnitude or the timing is itself the understanding. It then has to hold up under the choices that could move it.
 
+Not every result has to become a finding. A description or a comparison is worth reporting as what it is, as context for a finding or evidence for one. Inflating it weakens the real findings, and dropping it takes away their support.
+
 ## Know how the number was made
 
 Before interpreting a number, know its inputs, denominator, unit and version. Then ask what else the metric carries. A total or a percentage that depends on the baseline tells you about the baseline as much as about the thing you study. It can say how much there is in one case, but cannot by itself show where the thing works better.
@@ -107,7 +109,7 @@ An implication follows from the finding and says what changes, for whom and in w
 
 ## Read the finished text once more
 
-- Which sentences only read out or compare values, with or without the digits? What do those values say about how the thing behaves?
+- Which finding sentences only read out or compare values, with or without the digits? Say what the values show about how the thing behaves, or present the sentence as context or evidence.
 - For each reason given: what was done that could have shown it wrong? If nothing was, is it named as a hypothesis and kept out of the finding sentence?
 - Does any finding sentence clash with the limits written beside it?
 - Does every "no effect", "unchanged" and "similar" have an interval behind it?

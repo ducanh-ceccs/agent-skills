@@ -48,7 +48,7 @@ Do not add an option nobody would choose. If only one route is workable, say so 
 
 People act on these words, so each needs grounds.
 
-- **Obstacle or blocker.** Something more work by the same people would not remove: a choice nobody has made, two results that disagree, access or data someone else holds. Work not yet done is a to-do. Put obstacles where everyone will see them. Look for them actively, starting with results that contradict each other and steps that depend on an unmade choice. If you find none, say where you looked. Do not invent one to fill the section.
+- **Obstacle or blocker.** Something more work by the same people would not remove: a choice nobody has made, two results that disagree, access or data someone else holds. Work not yet done is a to-do. There is no fixed place for obstacles: put each in the discussion item it affects, give it an item of its own, or gather several in a short table, whichever makes them easiest to follow, discuss and solve. Tell each one once. Look for them actively, starting with results that contradict each other and steps that depend on an unmade choice. If you find none, say where you looked. Do not invent one to fill the section.
 - **Decision.** Record one only when the people entitled to make it have said so. A proposal, a default in the code or a colleague's remark is not a decision.
 
 ### Keep updates short, and show progress
