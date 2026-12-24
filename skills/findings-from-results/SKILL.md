@@ -1,49 +1,57 @@
 ---
 name: findings-from-results
-description: Turn results into findings that hold up and that outsiders understand. Use this when results have just come in, when writing, framing, ranking or reviewing findings, takeaways, headlines, captions, discussion or conclusions, when a result is surprising or changes sign, when about to write "no difference" or "no effect", when explaining why cases differ, or when judging whether a result is robust or interesting - in any field, for experiments, observational data or simulation. Not for debugging code that has produced no scientific result yet, or for formatting tables.
+description: Turn results into findings that hold up and that outsiders understand. Use this when results have just come in, when writing, framing, ranking or reviewing findings, takeaways, headlines, captions, discussion or conclusions, when a result is surprising or changes sign, when about to write "no difference" or "no effect", when explaining why cases differ, or when judging whether a result is robust or interesting - in any field, for experiments, observational data or simulation. Not for planning a study, choosing a statistical test, debugging code that has produced no scientific result yet, or formatting tables.
 ---
 
 # Findings from results
 
-A result is what came out of the run. A finding is what someone else can now know: what happens, under which conditions, and why. Most of the work lies between the two, and it fails in two directions. One is to report numbers, or tell a smooth story, as if that were a finding. The other is to hedge and test until nothing is said. Each section below names both.
+A result is what came out of the run. A finding is what someone else can now know: what happens, under which conditions, and why when there is support for a reason. Most of the work lies between the two, and it fails in two directions. One is to report numbers, or tell a smooth story, as if that were a finding. The other is to hedge and test until nothing is said.
+
+What follows is what usually helps, with the reason. Where a line would make this finding less true or less useful, set the line aside. Rules and required reviews in the user's own environment take precedence.
 
 Match the depth to the request. A short question about one number deserves a direct answer, not the whole path. `references/examples.md` has worked cases from several fields; read it when writing or rewriting findings.
 
 ## Is it a finding?
 
-Ask what a reader could believe or do differently after hearing this.
+Ask what a reader could understand, believe or do differently after hearing this.
 
-- **Built in.** If a model rule, a definition or the way the sample was drawn guarantees the pattern, it tests your code and tells nothing new about the world. Say so, then look at what remains once that part is accounted for.
-- **Already known.** Something every specialist knows can explain a finding but should not headline one. A known result in a new figure is still a known result.
+- **Built in.** If a model rule, a definition or the way the sample was drawn guarantees the pattern, seeing it checks your code and is no evidence about the world. Say so, then look at what remains once that part is accounted for.
+- **Already known.** What specialists take as settled can explain a finding but seldom headlines one, unless your setting gave a real reason to doubt it. A known result in a new figure is still a known result.
 - **Expected.** A result that matches expectations still counts when the expectation was in doubt.
 
-State the direction and the reason first. Numbers are evidence, and a finding survives when the numbers move but the sentence stays true. The exception is a question that asks how much or when. There the magnitude or the timing is the finding, and it has to hold up under the choices that could move it.
+Lead with the direction. Numbers are usually the evidence, and a finding survives when they move but the sentence stays true. When the question is how much or when, or when size decides whether the effect matters, the magnitude or the timing is the finding, and it has to hold up under the choices that could move it.
 
 ## Know how the number was made
 
-Before interpreting a number, know its inputs, denominator, unit and version. Then ask what else the metric carries. A total or a percentage that depends on the baseline tells you about the baseline as much as about the thing you study, so it cannot by itself rank cases with different baselines.
+Before interpreting a number, know its inputs, denominator, unit and version. Then ask what else the metric carries. A total or a percentage that depends on the baseline tells you about the baseline as much as about the thing you study. It can say how much there is in one case, but cannot by itself show where the thing works better.
 
 Every comparison holds something equal. Say what, because equal size, equal cost and equal outcome answer different questions.
 
-When a result is surprising, or conveniently pleasing, separate code error, data problem and real effect before you explain it. Repeating a simulation with new random draws does not reveal an error in its structure. Stop tracing once nothing further could change the conclusion.
+When a result is surprising, or conveniently pleasing, separate code error, data problem and real effect before you explain it. Repeating a simulation with new random draws does not reveal an error in its structure. Stop tracing once nothing further could change the conclusion. If you worked out a number or ran a check yourself, say so and how, so that the authors can repeat it or leave it out.
 
 ## Explain why cases differ
 
-Start from how the cases are built: what changed between them, and what that change should do. Following the transition from one case to the next often explains more than a list of separate cases. Tables side by side are not an argument.
+Start from how the cases are built: what changed between them, and what that change should do. Following the transition from one case to the next often explains more than a list of separate cases. Tables side by side are not an argument. Cases that differ in several things at once can show a pattern, but not which difference produced it.
 
 When a result needs an argument, set out the premises that lead to what you expected, in order, each one something a critic could point at and dispute. Mark which are established, which are assumed, and which you added yourself. If the author has already written the steps, keep their points and order, and check for missing links. If the expectation was written after seeing the result, say so. This exposes hidden assumptions; a finding that is already plain does not need it.
 
-Ask for another run or more data only when you can name a result that would change the sentence. When two explanations both fit, reasoning alone will not settle it, so say which test would.
+Ask for another run or more data when some outcome would change the finding or how far it reaches. If every outcome leaves it as it is, do not ask. When two explanations both fit, reasoning alone will not settle it, so say which test would.
 
-## Let the verb carry how far the reason was tested
+## Let the wording carry what was tested
 
-| What you have | How to write it |
-|---|---|
-| Something changed only that factor, and the outcome followed | "because", "reduces" |
-| The two appear together and the reason is plausible | "goes with", "probably because" |
-| A rival explanation fits as well | state what was observed; name both in the evidence |
+An effect and its mechanism are two claims. Changing one factor shows that it has an effect in that setting. It does not show by which route. In a simulation both are statements about the model until something outside the model agrees.
 
-Name the strongest rival explanation and what would tell the two apart. Put the test status in the evidence. Do not hang "but this has not been tested" on the end of the sentence. When a draft gives a reason nobody has tested, do not delete it, because that leaves a safe sentence that explains nothing. Let it into the finding sentence, with "probably", only if nothing you have points elsewhere. If your own evidence names a rival, or the source says the cause was not separated, keep the reason in the evidence, next to the test that would settle it. When the evidence is strong, say so without hedging. An observation with no known cause can still be worth reporting.
+| What you have | What it supports | Wording |
+|---|---|---|
+| Only this factor changed, by your hand, by lottery or by an event that changed nothing else, and the outcome moved | its effect, in the setting tried | "reduces", "lowers" |
+| The step in between was also shown: blocking it removes the effect, or a full account of the flows traces the outcome to it | the mechanism | "because" |
+| The explanation predicted something further that could have failed, it was checked and held, and the main rivals predict otherwise | a favoured explanation | "probably because" |
+| Two things appear together, or the cases differ in many ways | an association | "goes with", "is higher where" |
+| The explanation is plausible and nobody has tested it | a hypothesis | "one possible reason is", outside the finding sentence |
+
+The wordings are examples; what counts is that a reader can tell the levels apart. That nothing contradicts an explanation is not support for it. The result it was made to explain counts for little, because it fits that one by construction. Ask what else it predicts, and look there.
+
+Look for the reason, since readers will ask, but a finding does not need one. A clear pattern with its conditions is complete. Place an untested reason beside it, in the evidence or the discussion, named as a hypothesis, with the strongest rival and what would tell the two apart. Keep it out of the lines people quote, which are the finding sentence, the heading and the caption, and do not hang "but this has not been tested" on the end of the sentence. When a draft contains such a reason, move it there and do not delete it. Where the evidence is strong, say so without hedging.
 
 ## "No difference" needs its own evidence
 
@@ -65,25 +73,25 @@ A finding is robust when the sentence stays true under the other choices a reaso
 - Vary the choices most able to break it, include those that give an ugly answer, and leave out those nobody would defend.
 - Say what the weakness of each choice is.
 - A check the claim could not have failed adds nothing.
-- The sentence must hold for every measure and case listed under it. If one of three measures agrees, name that measure.
+- The sentence should hold for every measure and case listed under it. If one of three measures agrees, name that measure.
 - A few cases do not set a threshold. "Works in firms above 50 staff" is not shown by three firms with 60, 80 and 90 staff and one with 12; describe the firms.
-- If it holds only under some choices, put that condition in the sentence. Do not report a pass rate, least of all across checks that measure different things.
+- If it holds only under some choices, put that condition in the sentence. What it depends on may be the more useful finding. A pass rate hides which choice breaks it, and means little across checks that measure different things.
 
 ## Write it for someone outside the project
 
-Name a case by the trait that makes it behave the way it does, because a scenario label tells an outsider nothing. A new label for the old scenario is still a label: say why the trait produces the result. Define a coined term once, then use only the trait that matters to the sentence. Keep scenario names in tables where readers look things up.
+Name a case by a trait an outsider can recognise, because a scenario label tells them nothing. A new name for the old scenario is still a label. Choose the trait you think matters to the result and check that it really separates this case from the others. In the sentence it is a description; it becomes a reason only with the evidence above. Define a coined term once. Keep scenario names in tables where readers look things up.
 
 Call something a type when it has appeared in more than one place and you can say what would exclude a case. Until then it is a candidate.
 
-Write the finding as one plain sentence with a direction: what happens, under which conditions, and why. Allow one key number at most and move the rest to the evidence, with the limits. A limit the sentence would be false without belongs in the sentence as a condition.
+One plain sentence usually serves best: what happens, in which direction, under which conditions, and the reason if it is supported. Keep the numbers a reader needs to grasp the point, often one or none, and move the rest to the evidence, with the limits. A limit the sentence would be false without belongs in the sentence as a condition. A sentence that has grown to three clauses is often two findings, or carries its own evidence.
 
-Do not run every finding through one template; a set of identical sentences usually means the thinking was skipped. Leave the space blank for a result that was dropped or cannot yet be stated.
+Do not run every finding through one template; a set of identical sentences usually means the thinking was skipped. Where a table has a row for a result that was dropped or cannot yet be stated, leave the finding blank and say why beside it.
 
 ## Few findings, and the ones that matter
 
-Many analyses usually hold a few findings. Merge results that say the same thing, even when they come from different metrics or figures, and keep two apart when their reasons differ. Rank by what would change a reader's view or decision, not by how striking the figure is. Useful background goes to the evidence.
+Many analyses usually hold a few findings. Merge results that say the same thing, even when they come from different metrics or figures, and keep two apart when a reader would conclude or do something different from each. Rank by what would change a reader's understanding or decision, not by how striking the figure is. Useful background goes to the evidence.
 
-When you start from someone else's list or draft, account for every item: kept, merged, corrected or dropped, and why. If an item is wrong and readers may already have heard it, correct it in the text.
+When you start from someone else's list or draft, account for every item: kept, merged, corrected or dropped, and why. That includes comparisons, explanations and limits inside an item, which are easily lost in a rewrite. Give the account in your reply unless the text itself is meant to carry it. If readers may already have heard something wrong, correct it in the text.
 
 Work from the team's own list where there is one. When you see something new, offer it as a proposal with its basis, and do not slip it in as if it were already agreed.
 
@@ -91,18 +99,18 @@ Work from the team's own list where there is one. When you see something new, of
 
 Say how the finding relates to earlier work: same direction, different, or the same under new conditions, with the setting each source studied. Cite only what you have read far enough to describe, and do not call anything first or new before searching. Novelty is one kind of value; a careful replication, a boundary condition or a well-measured size is another.
 
-Ask whether the claim would hold for any similar thing. If so, it is not yet about yours, and the useful comparison is with what people would use instead.
+When a claim is meant to be about your case in particular, ask whether it would hold for any similar thing. If it would, present it as the general point it is, or compare your case with what people would use instead.
 
-An implication must follow from the finding and name the decision that would change, for whom and in which direction. If no decision changes, leave it out.
+An implication follows from the finding and says what changes, for whom and in which direction. That can be a decision, or how people understand, measure or model the thing. Do not attach a policy line to a finding that only adds understanding, and do not drop a finding because no decision waits for it.
 
 ## Read the finished text once more
 
 - Which sentences only read out a result?
-- Which reasons from the draft disappeared, and is each one at least in the evidence?
-- Does any reason in a finding sentence clash with the limits written beside it?
-- Does every "because", "drives" and "due to" have a test behind it?
+- For each reason given: what was done that could have shown it wrong? If nothing was, is it named as a hypothesis and kept out of the finding sentence?
+- Does any finding sentence clash with the limits written beside it?
 - Does every "no effect", "unchanged" and "similar" have an interval behind it?
 - Would someone outside the project understand each sentence without the scenario table?
-- Did hedges pile up where the evidence is strong?
+- What did the draft or the sources say that your text no longer says, and would a reader miss it?
+- Did hedges pile up where the evidence is strong? Can the text be shorter without losing a claim?
 
-Tell the user which claims you weakened or dropped and why, and which one check would change the most.
+Tell the user which claims you weakened or dropped and why, what you added yourself, and which one check would change the most.

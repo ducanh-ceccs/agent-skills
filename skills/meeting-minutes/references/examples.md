@@ -32,6 +32,8 @@ A reader cannot tell what the meeting should do with this.
 
 **Better, if there is none.** One line under updates: "Measured peak hours at all three branches ([table](link))."
 
+**Also fine, with no choice at all.** "Why did queues at the third branch grow after it got a second counter? We expected them to shrink. Two readings: the new counter drew people from the closed post office, or the staff now switch between counters and serve more slowly. The visitor counts fit the first, and nobody has timed the service. We would like to hear from those who work there what we are missing." The outcome is a better reading and one thing to check, not a decision.
+
 ## A result with no account of what was tried
 
 **Weak.** "The slower oven programme gives better bread."

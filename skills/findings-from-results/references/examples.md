@@ -10,11 +10,13 @@ All cases are invented. They show the reasoning, not a format to copy.
 
 **What the data show.** Six schools ran the same after-school class. Two gained clearly, and in both few pupils had private tutors. In one of them the class was given to half the pupils by lottery, and the gain appeared only in that half.
 
-**Finding.** "After-school classes help most where few pupils have private tutors, probably because there they are the only extra lesson."
+**Finding.** "Scores rose clearly after the class only in the schools where few pupils have private tutors."
 
-**Evidence.** Gains by school, the lottery result, the share of pupils with tutors. The lottery shows that the class works in that school. It does not test the tutor explanation, which rests on two schools; giving the class to pupils with and without tutors in one school would.
+**Evidence.** Gains by school, the lottery result, the share of pupils with tutors. In the school with the lottery, the class itself raised the scores. In the others the gain could also be the year.
 
-The verb is "probably because", not "because". The label "school A" is gone. The number is in the evidence.
+**Possible reason, not tested.** Where few pupils have tutors, the class may be the only extra lesson they get. The two schools may also differ in something else, such as class size. Offering the class to pupils with and without tutors in the same school would tell the two apart.
+
+It is tempting to end the finding with "probably because there it is the only extra lesson". Nothing in the data speaks against that, but nothing has tested it either, so it stays outside the sentence. The finding stands without it. The label "school A" is gone, and the number is in the evidence.
 
 ## The same pattern, built in or not (epidemiology)
 
@@ -22,7 +24,7 @@ The verb is "probably because", not "because". The label "school A" is gone. The
 
 The model sets transmission to fall with vaccination, so every run must show this. It checks the code.
 
-**What remains.** "Regions with crowded housing gain little until coverage passes about half, because infection there spreads mainly within households." The model contains no such threshold, so this is something it produced. It is still a statement about the model until household data agree. Here the question was "how much coverage is enough", so the one number belongs in the sentence.
+**What remains.** "In the model, regions with crowded housing gain little until coverage passes about half." No rule sets such a threshold, so this is something the model produced. Spread within households may be the reason. In a simulation that is cheap to test: switch off household transmission and see whether the threshold goes. If it does, "because" is earned, for the model. Whether real regions behave this way needs household data. Here the question was "how much coverage is enough", so the one number belongs in the sentence.
 
 ## No difference (medicine)
 
@@ -50,7 +52,7 @@ A congestion charge cut traffic in one city and hardly moved it in another.
 
 **Weak.** A table with both cities, twelve indicators, and "results differ by city".
 
-**Better.** Start from what differs: the first city has a metro along the charged roads, the second does not. A charge should then shift trips in the first and mostly collect money in the second. The data go that way: metro use rose in the first, and trip numbers stayed level in the second. "A charge cuts traffic where people have another way to travel, and mainly raises revenue where they do not." With two cities this is a candidate; a third one with a metro and no response would break it.
+**Better.** Start from what differs: the first city has a metro along the charged roads, the second does not. A charge should then shift trips in the first and mostly collect money in the second. This expectation could have failed, and the data go its way: metro use rose in the first on the charged days only, and trip numbers stayed level in the second. "Where a metro ran along the charged roads, drivers moved to it; where none did, they paid." The cities also differ in income, which would not explain the rise in metro use but could explain why drivers in the second city paid. That a charge cuts traffic wherever people have another way to travel is still a candidate; a third city with a metro and no response would break it.
 
 ## Robust to what? (economics)
 
@@ -60,6 +62,12 @@ One comparison group contained only pupils who had refused the scholarship. Nobo
 
 ## Merging (hospital operations)
 
-Twelve indicators worsened after a ward merger: waiting time, corridor beds, late discharges and nine others. All follow from discharges slipping to the afternoon. That is one finding with twelve pieces of evidence.
+Twelve indicators worsened after a ward merger: waiting time, corridor beds, late discharges and nine others. All twelve went back to normal on the days when discharges still left in the morning. That is one finding, about late discharges, with twelve pieces of evidence.
 
-Falls also rose, but at night, when discharges do not matter. That is a second finding with a different reason, and it calls for a different action.
+Falls also rose, but at night, when discharges do not matter. That is a second finding, even while its reason is unknown, because fixing discharges would not touch it.
+
+## A finding without a decision or a reason (ecology)
+
+**Result.** Two bird species that eat the same food arrived within three days of each other in each of nine springs. The date itself moved by up to three weeks between cold and warm springs.
+
+**Finding.** "The two species arrive together, in cold springs and in warm ones." No reserve will be managed differently because of this, and the reason is unknown: they may follow each other, or the same signal. It is still worth reporting. It gives any model that treats each species on its own something to be checked against, and that is its implication.

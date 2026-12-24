@@ -5,7 +5,9 @@ description: Prepare, merge and finish meeting documents - agendas, pre-meeting 
 
 # Meeting minutes
 
-Meeting time is the scarcest thing a team shares. A good document lets people read ahead, spend the hour on what they cannot settle alone, and find out a month later what was agreed. A list of everything that happened does none of this.
+A good meeting document lets people read ahead, spend the hour on what talking can move forward, and find out a month later what was agreed. A list of everything that happened does none of this.
+
+What follows is what usually helps, with the reason. A small or informal meeting needs less of it.
 
 ## Whose conventions apply
 
@@ -17,23 +19,28 @@ Meeting time is the scarcest thing a team shares. A good document lets people re
 
 ### Choose what earns meeting time
 
-An item belongs in the discussion when three things hold:
+Put an item in the discussion when talking will get further than reading. What you want from the room differs from item to item:
 
-- something has changed since the last meeting,
-- there is a choice to make or a contradiction to resolve,
-- there is evidence on the table.
+- a choice to make or a contradiction to resolve,
+- a result whose meaning or cause is unclear, or that people may read differently,
+- a plan, an assumption or a risk that others should challenge before work goes on,
+- a question on which someone else in the room knows more.
 
-Write in one line what the room is being asked to settle. If you cannot, the item is an update or is not ready. An old topic comes back only with new evidence; until then it stays in the list of open tasks. Do not trim a real question just to keep the list short.
+Write in one line what you want. It need not be a decision: a shared reading or a list of what to check can be the outcome. If you cannot write the line, the item is an update or is not ready.
 
-### Write each discussion item so that people can choose
+An item normally brings something new since the last meeting and something to look at. An early idea can come without results if it says what is known and why it deserves time now. An old topic comes back when there is new evidence or when something now depends on it; until then it stays in the list of open tasks. Do not trim a real question just to keep the list short.
 
-Give the question, what was tried, what came out, the likely cause, what earlier work says about it if that is known, and what it changes. Move derivations and full tables to a linked document. A figure must show the very thing under discussion, and you must be able to say what it shows.
+### Write each discussion item so that people can take part
 
-Length follows the decision. Two lines that skip what was tried are too little; a pasted report is too much. Do not force every item into the same set of subheadings.
+Give what the item needs out of these: the question, what was tried, what came out, how you read it, what earlier work says about it, and what it changes. Move derivations and full tables to a linked document. A figure must show the very thing under discussion, and you must be able to say what it shows.
+
+Length follows what the room has to do. Two lines that skip what was tried are too little; a pasted report is too much. A table of options helps when there are several trade-offs to compare; otherwise a sentence will do. Do not force every item into the same set of subheadings.
 
 ### Bring a position
 
-For every problem, give the options the team could really take, what each one gains and costs, which one you would take and why, and what depends on the choice. Write "the team leans to" only when the notes show the team said so; otherwise call it a proposal in the text itself, not only in your reply. Keep options inside the item they belong to. Asking the room to decide is fine. Handing over an open question with no view of your own is not, because the people who did the work know it best.
+Where there is a choice, give the options the team could really take, what each one gains and costs, which one you would take and why, and what depends on it. Keep options inside the item they belong to. Where the question is what a result means, give your present reading, what supports it and what else could explain it. If you have no view yet, say what you tried and what is missing. A bare question hands the work to people who know the material less well than you do.
+
+Write "the team leans to" only when the notes show the team said so; otherwise call it a proposal in the text itself, not only in your reply. Dates, conditions and explanations you added need the same mark.
 
 Do not add an option nobody would choose. If only one route is workable, say so and say what waiting would cost.
 
@@ -41,19 +48,18 @@ Do not add an option nobody would choose. If only one route is workable, say so 
 
 People act on these words, so each needs grounds.
 
-- **Obstacle or blocker.** Something more work by the same people would not remove: a choice nobody has made, two results that disagree, access or data someone else holds. Work not yet done is a to-do. Look for obstacles actively, starting with results that contradict each other and steps that depend on an unmade choice. If you find none, say where you looked. Do not invent one to fill the section.
-- **Decision.** Record one only when the person entitled to make it has said so. A proposal, a default in the code or a colleague's remark is not a decision.
-- **Placement.** Real obstacles get their own section, so that everyone sees them, unless the team does it differently. Their options need approval from the person responsible before the text is shared.
+- **Obstacle or blocker.** Something more work by the same people would not remove: a choice nobody has made, two results that disagree, access or data someone else holds. Work not yet done is a to-do. Put obstacles where everyone will see them. Look for them actively, starting with results that contradict each other and steps that depend on an unmade choice. If you find none, say where you looked. Do not invent one to fill the section.
+- **Decision.** Record one only when the people entitled to make it have said so. A proposal, a default in the code or a colleague's remark is not a decision.
 
 ### Keep updates short, and show progress
 
-The update list shows what is finished since the last meeting, one short item each, with a link to the thing produced. Compare it with the previous minutes and cut anything already reported. For long-running work, state only what moved. An update says what was done; its numbers and what they mean go to the discussion item or the task table. Leave out implementation detail and reasons.
+The update list shows what is finished since the last meeting, one short item each, with a link to the thing produced. Compare it with the previous minutes and cut anything already reported. For long-running work, state only what moved. When the result itself is the news, give it in a few words. Tables, reasoning and implementation detail go to the discussion item or the linked document.
 
-Then check the other direction: scan the period's outputs so that no new result is missing. If the most important result needs no choice from anyone, it is still an update, unless it overturns something the team has already reported.
+Then check the other direction: scan the period's outputs so that no new result is missing. An important result that nobody needs to discuss still belongs here, where people will notice it. One that overturns something already reported usually deserves discussion.
 
 ### Results and numbers
 
-Let the wording show which statements are measured and which are the team's reading of them. Open the source for every number you copy, and check what it is a share of and which version it came from. If two documents disagree on a number, find out why, and do not pick one quietly.
+Let the wording show which statements are measured, which are the team's reading of them, and which causes nobody has tested. Open the source for every number you copy, and check what it is a share of and which version it came from. If two documents disagree on a number, find out why, and do not pick one quietly.
 
 ## Merging several people's versions
 
@@ -74,7 +80,9 @@ Keep three things visibly separate:
 - what was floated as an idea,
 - what stayed open.
 
-Recognise a decision by its elements (who, what, under which condition), not by its phrasing. A firm instruction in casual speech counts; a passing "maybe we should try" does not. When unsure, list it as open. Before recording a decision, check whether it was changed or withdrawn later in the meeting, and record only the final state.
+Some items end in an explanation or a shared reading and no decision. Record what was understood, and do not turn it into a decision.
+
+Recognise a decision by its elements (who, what, under which condition), not by its phrasing. A firm instruction in casual speech counts; a passing "maybe we should try" does not. When unsure, list it as open. Before recording a decision, check whether it was changed or withdrawn later in the meeting, and record the final state. Mention the change only when its reason will matter later.
 
 If speakers are not labelled, ask whether they can be labelled at the source before you guess from the content. If a key phrase is garbled, keep it as uncertain and do not smooth it into a fact. Say which parts of the recording were missing.
 
@@ -84,7 +92,7 @@ A to-do gets done once and leaves something to show. State the result wanted and
 
 ## Wording
 
-Write for people who know the project. Keep out of the text the instructions you were given, your reasons for the layout and process notes. Replace internal codes for reports, runs, findings or regions with what they stand for, also in passages taken over from a colleague. A constraint that rules out an option belongs there as a plain fact about the project. Cut explanation of what everyone in the room already knows, but keep the reasons they need to choose.
+Write for people who know the project. Keep out of the text the instructions you were given, your reasons for the layout and process notes. Say what an internal code for a report, run, finding or region stands for, also in passages taken over from a colleague, and keep the code itself only where a reader needs it to look something up. A constraint that rules out an option belongs there as a plain fact about the project. Cut explanation of what everyone in the room already knows, but keep the reasons they need to choose.
 
 ## Approval
 
@@ -94,11 +102,13 @@ Before drafting, show the short list of items you plan to include and what each 
 
 Knowing these points while drafting does not guarantee the draft follows them. Go through the text itself:
 
-- For each discussion item, can you say in one sentence what the room must choose or resolve?
+- For each discussion item, can you say in one sentence what you want from the room?
 - For each "blocked", "decided" and "none", can you point to the grounds?
 - Which lines repeat the previous minutes?
-- Does any leaning, cause or option read as the team's when it is yours?
+- Does any leaning, cause, option or date read as the team's when it is yours?
 - Has every number been checked against its source in this session?
+- Does the text deliver everything its headings and agenda name? Which results in the sources did you leave out, and would someone miss them?
+- Can the room get through this in the time it has? What can move to a link?
 - After a meeting: list what someone may ask in a month ("did we agree to X, and until when?"), working from the notes or transcript and not from your draft. Do the headings, decisions and to-dos answer each question without reading the prose? Add what is missing, unless it was withdrawn later.
 
 In your reply, name what you could not check and what the person responsible still has to approve.
