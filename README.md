@@ -29,6 +29,15 @@ Link the skill folders you want into the skills folder of the tool:
 for s in skills/*/; do n=$(basename "$s"); ln -s "$PWD/skills/$n" ~/.claude/skills/$n; ln -s "$PWD/skills/$n" ~/.codex/skills/$n; done
 ```
 
+### Check that the tool can see the descriptions
+
+A skill is chosen by its description, and both tools may hide it.
+
+- **Codex** lists skills by name only since version 0.176. To show descriptions again, set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` and restart.
+- **Claude Code** gives the whole list about 1 % of the context. When many skills are installed, those used least keep only their name. Switch off skills you do not use, or raise `skillListingBudgetFraction` in `~/.claude/settings.json`. `/context` shows the size of the list after trimming, and a start with `--debug` logs a warning when something was cut.
+
+Naming the skill in the request works in either case.
+
 ## What stays out of this repository
 
 Project data, results, names, file IDs, paths and quotes from conversations. Test cases here are invented.
