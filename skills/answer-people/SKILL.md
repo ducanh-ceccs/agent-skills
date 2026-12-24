@@ -43,9 +43,9 @@ Much apparent disagreement is two people with two versions open. Find out what i
 
 Everything you know about the work pushes to get into the reply: what is not decided yet, a doubt about another part, the thing you are stuck on. They did not ask, and most of it they cannot use. Tell the user separately what the user should know.
 
-There is one test for leaving something in. Without this sentence, would they do their own work wrongly? If so it belongs there although nobody asked, such as a condition without which the answer is false, or an error of yours in the numbers they are using. Dropping those to keep the message short is the opposite mistake.
+There is one test for leaving something in. Without this sentence, would they do their own work wrongly? If so it belongs there although nobody asked, such as a condition without which the answer is false, how far your evidence reaches when they could read more into it, or an error of yours in the numbers they are using. Dropping those to keep the message short is the opposite mistake.
 
-What they do with your answer is theirs to decide. Give them the thing and say where it comes from.
+If they told you what they are about to decide, say what your answer means for it under the conditions they named: the cheaper paint needs two dry days, and their scaffolding goes on Thursday. Without that, the hardest step is left to them. It stays a recommendation, because the decision is theirs, and it says where it comes from.
 
 ## They may be right
 
@@ -62,6 +62,7 @@ A suggestion offers an idea, which you may take in your own way or leave with a 
 ## Write it
 
 - **Begin with the answer,** or with whatever they need most. After it comes what they need in order to use it: the condition, and the place where they can see for themselves. Then who does what next, if anyone has to.
+- **Let a comparison be seen.** If the answer rests on a few numbers, two short rows are read faster than a sentence that carries four of them.
 - **Leave out how you got there,** the announcements, and thanks that follow a pattern.
 - **Say whose error it was,** once and in ordinary words: "we sent you the wrong list on Monday". "There was some confusion" leaves them wondering whether it was theirs. They usually noticed one symptom, so set right in the same message whatever else they have from the same source.
 - **Let them check.** Someone who will build on your numbers gets the file and how it was made. Someone who asked in passing gets the number.
@@ -71,7 +72,7 @@ A suggestion offers an idea, which you may take in your own way or leave with a 
 
 ## Two layers
 
-The user and the recipient need different things. The user needs your reading of the request, what you found, what is unsure and what they have to decide. The recipient needs the message. Keep the two apart, so that the message can be copied as it stands and nothing internal travels with it. For a small matter the message is enough, perhaps with a line above it.
+The user and the recipient need different things. The user needs your reading of the request, what you found, what is unsure and what they have to decide. The recipient needs the message. Keep the two apart, so that the message can be copied as it stands and nothing internal travels with it. When you save them, that means separate files, since people forward a whole file sooner than they cut a part out of it. For a small matter the message is enough, perhaps with a line above it.
 
 The sender has to stand behind every sentence and answer the question that comes next. Tell them which sentences are promises, which are inferences and what you could not check. When they stop at a sentence and ask "does this imply that ...?", go back to the material, because that is a question about the matter more often than about the wording. They may end up writing it themselves. Then what they took from you was the understanding, and that was the use of it.
 

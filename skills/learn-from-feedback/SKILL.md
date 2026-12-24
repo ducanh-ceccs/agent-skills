@@ -27,7 +27,7 @@ Search widely for the same fault, also where it looks different. Change only wha
 
 There are three layers: what they said, the reason they gave, and the reason you supplied. The third is the dangerous one, because it sounds sensible, and after one round of copying nobody can tell it from the first. People then work by something nobody said.
 
-So before a sentence becomes the ground for other work, go back to the moment. Who said it? Transcripts put names to the wrong voices. What came just before it? Was it a question, a thought spoken aloud, or an order? A summary is no source here, and a quotation that matches word for word does not show that the speaker, the reason or the force is right. In ordinary notes there is no need to label every sentence.
+So before a sentence becomes the ground for other work, go back to the moment. Who said it? Transcripts put names to the wrong voices. What came just before it? Was it a question, a thought spoken aloud, or an order? A summary is no source here, and a quotation that matches word for word does not show that the speaker, the reason or the force is right. Report these layers to the person who asked you. The text that others will work by should read plainly, without remarks on who said what and how sure you are, except where the doubt changes what they should do. And give what must not be missed a place of its own there, since a condition at the end of a paragraph is skimmed over.
 
 "She wants it like this", from someone who was there, is a reading too, and usually a good one.
 
