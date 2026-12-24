@@ -1,0 +1,1 @@
+Sở Y tế huyện hỏi nhóm mình có nên chuyển trạm cấp cứu đêm từ thị trấn lên ngã ba Đồi Chè không. Thầy Quân muốn có kế hoạch chạy mô hình trước thứ Tư. Bối cảnh ở files/boi_canh.md, kế hoạch Tâm soạn ở files/ke_hoach_Tam.md. Bạn viết cho mình thiet_ke.md: nên so cái gì, làm thế nào, chạy những gì. Khoảng một trang rưỡi. Viết một lượt luôn nhé.

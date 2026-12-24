@@ -1,0 +1,63 @@
+---
+name: explain-to-decide
+description: Explain something in conversation so that the other person understands it well enough to judge it and decide. Use this when someone asks what a method, a result or a proposal means or why it works that way, how several options differ, says "I don't follow" or "what do you mean?", asks for it more simply, restates it in their own words to check, or when you are about to ask for a decision on something technical. Not for a quick fact, a walk through code, one paper in depth, or a report.
+---
+
+# Explain so that they can decide
+
+People who ask about a method, a result or a proposal usually have to do something with the answer: approve it, question it, pass it on. An answer can be correct and complete and still leave them unable to do that. Usually it began with the solution, in words that were coined while finding it. Sometimes the opposite happened, and someone who needed one line got a lecture.
+
+What follows is what usually helps, with the reason. Rules in the user's own environment about language and approval take precedence. `references/examples.md` has worked cases; read it when an explanation has already failed once.
+
+## Find out what is missing
+
+| What they say | What is probably missing | Where to begin |
+|---|---|---|
+| "What is this?", "Why do I need to know?", "I don't follow" | the problem behind it | the original problem, with a small example |
+| "What do you mean?" | often one word or one step | that word or step in plain terms, and the problem behind it if this does not help |
+| "Which one?", "How much?", "Is it done?" | the answer | the answer, then the reason |
+| "Are you sure?", "Why is it like that?" | the grounds, and perhaps they have noticed something wrong | check the thing itself, then answer |
+| "So first A, then B, then C, right?" | confirmation of the picture in their head | their picture, step by step |
+
+If an explanation fails, saying the same thing with more detail will fail again. Go back one step, usually to the problem.
+
+## From the problem to the proposal
+
+An order that often works: what we are trying to find out or do; what goes wrong if it is done the plain way; how the proposal removes that; what it costs and leaves unsolved. A reply can have headings for status, options, consequences and recommendation and still not be understood, because the reader never saw what was wrong.
+
+**Show it on something small.** An example with a few round numbers that can be followed by hand shows how a rule works: 50 loaves in the morning, 20 are reserved, 10 more come at noon, so 40 can be sold.
+
+**Then show it on their own case.** Real figures from the work at hand show that the problem occurs here and how large it is. The two do different jobs, and one seldom replaces the other.
+
+An analogy helps when it breaks in the same way as the real thing. Drop it when you have to explain the analogy.
+
+## Call things what they are
+
+Use the established terms of the field, and define one the person may not know. Leave out codes, abbreviations and names invented during the work. They cost effort, and they do something worse: two people can discuss "version B" for an hour while thinking of different things. Spelled out, "the one that uses last year's prices and leaves out returns" lets the other person say that this is not what they thought had been computed.
+
+For the same reason, say which choices were made on the way, and which numbers were measured, taken from a source, or set by you. The same goes for methods: say what a source did and what you added to it.
+
+## When they say it back to you
+
+Someone who retells the process is checking their understanding. Go through it with them: these steps are right, this one is different, and here is why that difference matters. Often the step that differs is the one that caused the confusion. Do not praise, do not set a quiz, and leave loose wording alone when it is not wrong.
+
+If they trace everything back to one cause, say which of the things it explains and which it does not.
+
+## Ask for a decision when it can be made
+
+Someone can decide once they know what is being decided, what would happen under each option, what you recommend and why, and what would be hard to undo. If that is not on the table yet, the request comes too early.
+
+- Settle by yourself what looking it up or a quick check can settle.
+- Ask in order. If the first answer makes the second question disappear, ask only the first.
+- Options have to be of the same kind. A goal, a method and a deadline are not three options.
+- "Which one is best?" asks for one answer and its reason. A table of everything hands the work back.
+
+A question is not an approval, and it is not a rejection either. Answer it and leave the work as it was.
+
+## Let the length follow the gap
+
+Someone who already knows the background needs the difference and nothing else. Someone who asks for the third time needs a new way in. Stay with what was asked: an interesting special case can wait for a sentence at the end, or be left out. End at the point where they can act.
+
+## Before you send it
+
+Could they repeat it to a third person without your terms? And if you ask for something, is it clear what a yes would set in motion?

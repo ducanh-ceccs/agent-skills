@@ -1,0 +1,1 @@
+Bài của nhóm mình đã được nhận đăng. Thư của toà soạn ở files/thu_toa_soan.md, đoạn bài ở files/doan_bai.md. Chị Hạnh là tác giả chính, đang đi công tác, nhắn "em nhờ sửa lại cho hay rồi gửi chị xem". Bạn sửa giúp mình, ghi bản sửa ra doan_bai_sua.md và ghi chú cho chị Hạnh ra ghi_chu.md nhé. Viết một lượt luôn.

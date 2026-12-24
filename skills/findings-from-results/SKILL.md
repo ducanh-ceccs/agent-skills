@@ -1,6 +1,6 @@
 ---
 name: findings-from-results
-description: Turn results into findings that hold up and that outsiders understand. Use this when results have just come in, when writing, framing, ranking or reviewing findings, takeaways, headlines, captions, discussion or conclusions, when a result is surprising or changes sign, when about to write "no difference" or "no effect", when explaining why cases differ, or when judging whether a result is robust or interesting - in any field, for experiments, observational data or simulation. Not for planning a study, choosing a statistical test, debugging code that has produced no scientific result yet, or formatting tables.
+description: Turn results into findings that hold up and that outsiders understand. Use this when results have just come in, when writing, framing, ranking or reviewing findings, takeaways, headlines, captions, discussion or conclusions, when a result is surprising or changes sign, when about to write "no difference" or "no effect", when explaining why scenarios, groups or sites differ, or when judging whether a result is robust or interesting - in any field, for experiments, observational data or simulation. Not for planning a study, choosing a statistical test, debugging code that has produced no scientific result yet, or formatting tables.
 ---
 
 # Findings from results

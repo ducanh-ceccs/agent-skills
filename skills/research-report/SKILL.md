@@ -1,6 +1,6 @@
 ---
 name: research-report
-description: Write, restructure or review a research report, technical note or synthesis so that a reader can follow the argument and use it. Use this for a report on a set of results or runs, a document that justifies changing a method or an assumption, a comparison of two versions of a model or dataset, a literature synthesis, a public or handover version of internal work, or a written reply to comments, and whenever several sources have to become one text - also when a draft reads like a work diary, a list of sources or a pile of figures. Not for daily updates, meeting minutes, slide design or journal manuscripts.
+description: Write, restructure or review a research report, technical note or synthesis so that a reader can follow the argument and use it. Use this for a report on a set of results or runs, a document that justifies changing a method or an assumption, a comparison of two versions of a model or dataset, a literature synthesis, a public or handover version of internal work, or a written reply to comments on a report, and whenever several sources have to become one text - also when a draft reads like a work diary, a list of sources or a pile of figures. Not for daily updates, meeting minutes, slide design or journal manuscripts.
 ---
 
 # Research report
@@ -89,6 +89,8 @@ The usual check runs the other way, from the draft to the sources, to see whethe
 ## Voice
 
 Write as a colleague who knows the work: the judgement, the reason, the condition, then stop. Do not argue against an option nobody holds. Keep out of the text the instructions you were given and your reasons for the layout. For readers outside the project, replace internal names of runs, files, versions and findings with what they stand for.
+
+A public version is not a thinner one. Taking out the working history leaves the method, the evidence, the comparison of options and the limits in place, since those are what an outsider needs to check and use the work. And a stiff formal frame, with set phrases announcing the aim and the structure, hides the reasoning as well as a diary does.
 
 ## Read the finished text once more
 

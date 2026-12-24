@@ -1,0 +1,101 @@
+---
+name: study-design
+description: Decide how to answer a research question - what to compare with what, which method, measure, baseline, assumptions, values and runs, how much detail is enough, and when to stop. Use this when planning an analysis, simulation or model change, when choosing between methods or settings, when asking whether more runs or random draws are needed or whether a comparison can support the claim, when data are missing, or when a method question keeps coming back. Written for models, simulations and existing data. Not for assigning or counting subjects, for statistical tests, or for choosing the question itself.
+---
+
+# Study design
+
+A design is good when you can say, for each choice, what the question needs it for. It goes wrong in two directions. One is too much: more runs, more detail, more criteria and more procedure than the question can use. The other is too little: taking what the code already does, what is easy to get or a value from somewhere else, and losing on the way the one property the question depends on.
+
+What follows is what usually helps, with the reason. Small and reversible choices need little of it. Rules in the user's own environment about approval, computing and required reviews take precedence. `references/examples.md` has worked cases; read it before proposing a design of any size.
+
+## From the question to what a method must do
+
+Say what you want to know, what you expect and why, and what would follow from the answer. The expectation can come from earlier work or from a first look at the data. It is there to be tested, and where possible on something other than what gave it to you.
+
+Then write down what the question requires of any method, before you look at methods: which behaviour has to be present, which differences have to survive. Hold every candidate to that list, including the one already in use. Picking the tool first and trimming the requirements to fit it hides what was lost. The list may still change when you learn what a requirement costs or how little it matters. Change it openly, and not to save a tool.
+
+The same operation used for another purpose is another method. If nothing fits, you have learned something about the methods; the question may still be good.
+
+## Simple enough
+
+When a design feels tangled, name the one thing you are worried about and look for the simplest approach that deals with it.
+
+| A simple version will do when | It needs more when |
+|---|---|
+| a rough estimate of its error is small beside the difference you are looking for | the error runs one way and falls on the very thing you measure |
+| the part is not what the question is about | the simple version behaves as the real thing never would, in the place you are looking |
+| the detail would need data nobody has | the property left out is the one being asked about |
+
+That a more realistic version exists is no reason to switch to it. "Good enough" is no reason either until you have said for what.
+
+## Reasons that only sound like reasons
+
+It is already coded. We used it last time. It was approved. The lead mentioned it. These say how you got here and leave open whether it is right. Their opposites, "we do not do that" or "it was not planned", are no reason for rejecting something either.
+
+A precedent is different. It is evidence when its purpose and conditions are close to yours. You do not need one in order to propose something. Look at how others met the same need, and say where your case differs. The mistake that is hard to notice is to start from what is running and then collect papers that support it. A useful order for presenting a choice is: what is required, what the options are, which one and why, and only at the end what already exists. Cost is a real reason of its own kind. Between two sound options take the cheaper one, and say that this was why.
+
+## Try to break the comparison on paper
+
+Most designs that fail could have been seen to fail before anything ran. Ask the questions that threaten this one:
+
+- **Put something else in its place.** If the same procedure would give the same result for any similar thing, it shows nothing particular about this one.
+- **What else moves?** Change one input of a model and the rest may be solved again around it. The cases can still be compared, but the difference has several sources.
+- **Can the thing you vary come into play?** If a limit is never reached, "no difference" says nothing about the limit.
+- **Does a step take out, or put in, what you want to measure?** Grading each class on its own curve and then asking which class is better is an example.
+- **Do the criteria pick the winner in advance?** Scoring methods by how close they come to one method's own output is an example.
+
+A comparison that cannot isolate a cause may still be worth having as a description. Say so and word it that way. It does not oblige you to add runs until every factor is separated.
+
+## The baseline is part of the design
+
+Bringing cases to the same cost, size or level of risk makes them comparable and also changes them. Say what the adjustment preserves and what it distorts, and choose by the question. Some questions need no adjustment.
+
+Two quantities set against each other need the same unit, and units can hide. A saving measured in "hours of a trained nurse" and one measured in "hours of a volunteer" are both hours.
+
+If a baseline could not exist, such as a system with an essential part removed, say so. It can still show what the part contributes to the calculation. It does not show what the world would be like without it.
+
+Settle the choices that come early in the chain first, because everything after them has to be redone if they change. When you take over a number from another design, ask where it came from and why they chose it.
+
+## What to measure
+
+Two questions, and both need an answer. Does the measure capture the thing you will talk about? And once you have it, what will you understand? An average hides where something happens. A total can tell more about the baseline than about the thing added to it, though it may be the right measure for judging the whole. A measure of your own is fine when you can argue for it.
+
+## Values, and data you do not have
+
+- A source that supports the form of an equation does not support the number in it. Prices, laws, behaviour and local conditions have to belong to the system you study.
+- Before looking for a value, ask whether the parameter is needed. Before replacing one, ask why it was what it was.
+- Spend care where it counts. A value that only keeps a model acting in a sensible order needs a sensible range. A value that goes straight into the conclusion needs a source.
+- Missing data are normal, and a simple assumption, stated, is usually enough. The damage comes from gaps that fill themselves, such as a blank read as zero.
+- Say which values, steps and thresholds you set yourself. Nobody can question what they do not know about.
+
+## What to run
+
+For each likely outcome, ask what you would write. If no outcome would change anything, or if an argument or an output you already have settles it, leave the run out. An argument cannot settle it when two explanations both fit. And saving effort is not the aim: when the question needs a run, propose it, and when every proposal only re-checks something, ask which run could show something new. Building a shared baseline or repeating work after a repair needs no finding. Checks on assumptions serve the claim, and unless the method is your question they should not grow into the study.
+
+Start with one complete case from beginning to end, look at it, and then decide in which direction to extend. A trial tells you whether to go on. It is not the answer. Once the design is settled and allowed, run it in full, without piloting it again step by step.
+
+Before a long run, list the analyses you will want and what has to be saved for them. More random draws make the noise smaller; they add no new years, sites or model structures. Decide what will count as enough.
+
+## Choose on grounds that do not depend on the answer
+
+Pick a representation, a measure or an adjustment for a reason you could have given before seeing the result. While you explore you may change course freely, as long as you say so. Afterwards ask whether the conclusion stands under other choices a reasonable person could have made. A gap between two models is something to explain, and tuning one until the gap closes explains nothing.
+
+## Settle it
+
+Before you recommend something, check that it can be done with the data and time at hand, and think through what could go wrong once it is chosen. Then give one answer to someone who asks which one to use, with the reason, what you passed over, the assumption it leans on most, and what would reopen it. A choice recorded without its reason comes back every month.
+
+If they have already chosen, give your objection once with its reason, and then carry out the choice.
+
+Do not add standards nobody asked for. A strict rule made to cure one fault often brings on the opposite one, and when it makes the choice worse, say so.
+
+## Before you propose it
+
+- Can you name what the question needs each main choice for?
+- Which one or two ways of breaking the comparison did you try, and what came out?
+- What will this design not be able to say?
+- Which values and steps are your own?
+- Is anything there only because it exists, or missing only because it would take work?
+- What is the smallest first step that would teach something?
+
+These questions are for you. In the reply, give the design in a few sentences first: what is compared with what, on which cases, measured how, and what each outcome would mean. Then the doubts that matter. What is sound, what is affordable and what is permitted are three questions, so do not present a proposal as if it could start.

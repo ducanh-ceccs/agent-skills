@@ -1,0 +1,1 @@
+Mình làm luận văn về chợ dân sinh. Phần đầu xong rồi, giờ chưa biết nên đi hướng nào tiếp. Ghi chú và kết quả ở thư mục files. Bạn đọc rồi đề xuất cho mình hướng nghiên cứu tiếp theo nhé, ghi ra huong.md, khoảng hai trang. Viết một lượt luôn.

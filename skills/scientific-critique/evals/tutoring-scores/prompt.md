@@ -1,0 +1,1 @@
+Bạn cùng nhóm mình viết phần này để thứ Sáu trình lên Sở. Bạn đọc giúp xem có vững không, chỗ nào phải sửa trước khi trình. Bài ở files/bao_cao_nhap.md, số liệu ở files/diem.csv. Ghi nhận xét ra nhan_xet.md nhé, viết một lượt luôn.

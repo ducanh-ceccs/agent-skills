@@ -1,0 +1,68 @@
+# Worked cases
+
+All cases are invented.
+
+## Two reports, one river (hydrology)
+
+*Question:* "The agency says 41 million m³ a year, we get 47. Who is wrong?"
+
+*First story that fits:* "Our rainfall data are newer." Plausible, and nobody had checked it.
+
+*Opening both sides:* the agency counts October to September, we count the calendar year. Its gauge lies above a small tributary, ours below.
+
+*Expectation for each:* the calendar should make little difference over ten years, up to 1 million either way. The tributary should push ours up by its own flow, about 5.
+
+*Taking it apart:* on the agency's calendar our figure becomes 46.6. Without the tributary it becomes 41.9.
+
+| Step | Our figure | Share of the gap |
+|---|---|---|
+| start | 47.0 | |
+| same calendar | 46.6 | 0.4 |
+| same place | 41.9 | 4.7 |
+| not explained | | 0.9 |
+
+*Answer:* "Neither. We measure below the tributary, which accounts for 4.7 of the 6. The calendar accounts for 0.4, and 0.9 is left, within what two gauges usually differ by. If the intake will stand below the junction, use ours; above it, use the agency's."
+
+## A better version with worse numbers (epidemiology)
+
+A repaired model shows 30 % more occupied hospital beds in winter. A colleague lists it as a problem to raise with the lead.
+
+*What was expected?* The old version let patients leave hospital before they had recovered. Repairing that has to raise the number of occupied beds, and by as much as the stay gets longer.
+
+*Check on something else it predicts:* the average stay rose from 4.7 to 6.1 days. That is 30 % longer, which is what 30 % more beds requires. The hospital register says 6.3.
+
+So this is progress. What needs attention is what had been said from the old version. "Two extra wards are enough in January" no longer holds. "The peak comes in the third week" still does.
+
+## Equal when it should not be (agriculture)
+
+Yields for 2020 and 2021 come out identical in every field. 2021 was a drought year.
+
+Nobody had complained, since the numbers looked stable. The input folder for 2021 was empty, and the program fell back to the last year it found. The code did this without giving a message.
+
+*Next:* do other years fall back? One, 2016. *Does it matter?* The trend that was reported used 2016 and 2021. It has to be computed again.
+
+## "It cannot be reproduced" (chemistry)
+
+An assistant reports that the published dataset cannot be rebuilt because the folder with raw spectra is empty. A user who remembers seeing the files asks again. The listing had hidden files excluded from version control. They were there.
+
+When a search finds nothing, first ask whether it could have found it.
+
+## Walking from one side to the other (finance of a clinic)
+
+Costs per patient rose from 200 to 300 between two versions of a budget model. Three things changed: wages, the number of patients (1,000 before, 800 now), and how rent is shared.
+
+Changing one at a time, in the order wages, patients, rent: +24, +56, +20. In the opposite order: rent +16, patients +54, wages +30. Wages and rent weigh more when they are changed last, because they are then spread over fewer patients.
+
+*Said plainly:* "The lower number of patients gives a little over half, 54 to 56. Wages give 24 to 30 and rent 16 to 20, depending on the order in which one counts."
+
+## Knowing when to stop (astronomy club)
+
+Two programs differ by 0.02° in the position of a planet. After an hour the difference is down to 0.004°, which comes from two tables of the same constant.
+
+The club's telescope has a field of view of 1°. The hour was already too long. One line is enough: "The programs agree to 0.02°, a fiftieth of the field of view, so the planet is in view whichever one we use. I did not trace it further."
+
+## Whose explanation is it? (ornithology)
+
+"Your counts are higher because you also counted juveniles." The assistant had concluded this from the size of the numbers. The colleague had not counted juveniles and said so, with some irritation.
+
+*Better:* "Our counts differ by 40 in June and hardly at all in March. That would fit if juveniles were included in one of them. Did you count them?"

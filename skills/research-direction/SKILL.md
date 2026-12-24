@@ -1,0 +1,90 @@
+---
+name: research-direction
+description: Find, shape, compare and choose research questions and directions. Use this when someone wants a question or a direction for a study, paper, thesis or proposal, asks what to study next, what would be new or interesting in their topic, which of several framings to take, or whether a question is worth asking or already answered - and when plans keep circling around results that already exist. Not for designing the comparison once the question is set, for reading one paper, or for writing findings from finished results.
+---
+
+# Research direction
+
+A direction is a question that somebody needs answered, with some idea of what an answer could look like. The easy mistake is to ask what the data, the tool or the finished runs can answer. Such a question can always be answered, and often nobody was waiting for it. The opposite one is to stay with large themes and long lists of options and never arrive at something a person can start on.
+
+What follows is what usually helps, with the reason. It is a way to think and has no fixed order. Rules in the user's own environment about approval and scope take precedence. `references/examples.md` has worked cases from several fields; read it before proposing directions.
+
+## Start from what is not understood
+
+Ask whether someone who has never seen your results would want the answer. If nobody would, the question only serves the results. Where the idea came from does not matter: an oddity in your own data can pass this test, for instance when it goes against something people believe.
+
+Good starting points are places where careful studies disagree, a relation people rely on without knowing when it holds, a decision that is being made on a guess, and something in the data that the usual explanation does not cover.
+
+Looking at data early is one of the best ways to find out what is odd. Two things keep it honest. Say that the idea came from the data. And before you present it as established, test it on something other than what suggested it: another period, another case, or another consequence of the same explanation. Searching the literature afterwards for a gap that fits your pattern turns this around.
+
+Work already done can answer a question, suggest one or rule one out. The effort spent on it does not justify one. Whether something can be done with the time and tools at hand is a fair reason, but a separate one, so give it under its own name.
+
+## Take the person's own ideas further
+
+People who ask for a direction have usually been carrying several. Look for them in earlier notes, drafts and messages before you offer your own. Handing the topic back in better words is no help. Neither is a plan that only checks what they already found, although that is the safest thing to propose. Look also for what has already been done or turned down, so that you do not offer it again as new.
+
+For an idea worth developing, say what is not known about it, why that is still so, how it could be answered, and what the different answers would mean. An idea can be changed, joined with another or dropped, with the reason. Then add ideas of your own where you see something they have not, and mark them as yours.
+
+## Keep what was learned and question the frame
+
+Findings, failures and the conditions they were found under carry over. The division into questions, the names, the order and the earlier decisions do not carry over by default. That something was approved tells you what was chosen at the time. It is no evidence that the choice was right, whoever approved it.
+
+A new framing has a different question at its centre. Three wordings of one question are one option. If the argument leads back to the old framing, go back to it and say why.
+
+An idea that failed did so under certain conditions. Say which, so that it can return when they change.
+
+## Ask about the thing itself
+
+**A measure is a way of seeing something.** "What is the walkability score of these districts?" ends in a number. Ask what the number was meant to show: where it happens, how it shifts, what goes with it, when it stops. If the size is what people need to understand, or a decision depends on it, the size is the question and there is nothing wrong with that.
+
+**Leaving the measure behind should not mean leaving the subject.** Check that the thing you care about is needed in the new question. If you can swap it for something else and nothing changes, it has become an illustration.
+
+**A subject on its own often gives a thin question.** Ask what it does together with something else: another component, a condition, a change over time.
+
+**Case names mean nothing to an outsider.** Ask which trait makes your cases differ, and what happens on the way from one to the other. A handful of cases that differ in many ways gives a candidate pattern, so do not promise a law.
+
+## See where it stands beside earlier work
+
+Three situations are often confused:
+
+| Situation | What it means for the question |
+|---|---|
+| It has been studied | Often still worth doing, also when you expect the same answer. Repeating it can show whether the result holds, how large it is and where it stops. Say which of these you are after. Good work nearby shows that the problem matters. |
+| The answer is obvious | Write out why it has to be so. If every step holds by definition or common knowledge, drop it. If you get stuck at a step, that step may be the question. |
+| Nobody has done it here | True, and not enough alone. Ask what you would learn from the same answer and from a different one, and whether that is worth the effort. |
+
+A measure or a design that turned out unsuitable says nothing against the question it was meant to answer.
+
+## Put each idea at its level
+
+An aim for several years, a question for one study and a way of answering it are different things. Set side by side as options, they force a choice that does not exist. Sort them first and part of the choice often goes away. A second question that only explains the first can often join it, unless the explanation is what is missing. Sorting does not make a weak question strong.
+
+## Imagine each answer
+
+For a serious candidate, write the sentence you could say under each likely outcome, the unwelcome ones included, and who would think or do something differently after hearing it. If all the sentences are obvious, or all lead to the same place, let the question go. An expected answer can still be worth having when its size, its limit or a later step depends on it.
+
+An implication should follow from this question. One that would follow from any study in the field shows that the question has not yet said what is particular about it.
+
+Skip this for a quick exploratory look.
+
+## Open, then close
+
+When you open, offer options that differ in their central question, and do not let them all be the safe ones. When you close, choose. Say which one you would take, why, what is given up, and what would make you change your mind. A list that leaves the choosing to the reader skips the hard part. The exception is a reader who asked for open options.
+
+Two signs that it is too early to choose: the logic behind the options is still blurred, or many analyses have brought little understanding. Clear up the first, and for the second stop adding and put together what is there. Once a direction is chosen, change its central question when evidence, an argument or a need unsettles it, and say which one did.
+
+A question from the person you work with is a question. Answer it before you move the whole direction. A correction has a scope too: fix what it was about, and do not swing to the other extreme.
+
+## Think for yourself
+
+Hold the person's ideas, their lead's, a reviewer's, a paper's and your own to the same standard, and say when you disagree. You can reassess anything and propose any change; the change itself is theirs to make. Give the argument first and use papers as evidence for particular steps. A citation attached to every idea looks like protection and hides whether there is an argument.
+
+## Before you answer
+
+- Would someone who has never seen the existing results want each answer?
+- Which of the person's own ideas did you develop, and which did you leave out without saying so?
+- Do the options differ in their central question, or only in wording?
+- Is any proposal there only because it is easy, or missing only because no paper did it?
+- For the one you recommend: what would each answer tell, and whom?
+
+These questions are for you. In the reply, lead with the direction you recommend and the reason. Add what you assumed, what you read, and the one thing that would most change your view, as far as this reader needs it. Show the thinking first: reorganised files, codes and tables are not progress on the question.
