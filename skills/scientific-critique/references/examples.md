@@ -16,19 +16,19 @@ An expectation is enough to stop here: two shops never sell exactly the same. Th
 
 An assistant explains that waiting times rose in clinic A because of the new booking software. Clinic B installed the same software in the same week, and its waiting times did not change.
 
-Nothing new has to be collected. Either the software is not the reason, or it works differently in B, and in both cases the sentence is incomplete. A had also lost a receptionist, which is the next thing to check.
+Nothing new has to be collected. Either the software is not the reason, or something in B hid its effect or changed it, and in each case the sentence is incomplete. A had also lost a receptionist, which is the next thing to check.
 
 ## Is that a reason? (engineering)
 
 "We keep the 5 mm mesh. It has been used in all previous reports, the lead approved it in March, and changing it would mean rebuilding the input files."
 
-Three reasons, and none says that 5 mm is fine enough. Take them away and look at what is left. In this case a comparison with 2.5 mm existed, and the deflection of the beam differed by 1 %. For that the mesh stays, now for a reason. The stress around the bolt holes differed by 18 %, so there it is refined until the value settles. The poor reasons had covered up that one of two places was wrong.
+Three reasons, and none says that 5 mm is fine enough. Take them away and look at what is left. In this case a comparison with 2.5 mm existed, and the deflection of the beam differed by 1 %. For that the mesh stays, now for a reason. The stress around the bolt holes differed by 18 %, so there it is refined until the value settles, or until it is clear that it never will and another measure is needed. The poor reasons had covered up that one of two places was wrong.
 
 ## Obvious, or not particular (labour market)
 
 "The coding course raises wages: graduates earn 9 % more one year later."
 
-*Would it be true of something else?* People who worked for that year without a course also earn more, about 7 %. What is particular about the course is two points, and whether they are real is open.
+*Would it be true of something else?* People who worked for that year without a course also earn more, about 7 %. Two points are left that the course could explain. Whether they are real, and whether those who sign up were on another path anyway, is open.
 
 *What not to do:* throw the result away. "Wages of graduates rose by 9 %, compared with 7 % among similar people without the course" is a fair description.
 
@@ -67,7 +67,7 @@ The words point at the doubt: they set the coin against the date. So check how o
 A reviewer, who is another AI, sends nine comments. Sorted after opening the sources:
 
 - *Right (4).* Among them: the denominator in table 2 excludes dropouts. The same mistake was in table 5, which the reviewer did not mention. Both corrected.
-- *Exaggerated (2).* "The method is invalid for small groups." It is less precise. The interval was already given.
+- *Exaggerated (2).* "The method is invalid for small groups." It is less precise there. The interval, computed in a way made for small groups, was already given.
 - *Beside the matter (2).* It asks for a control group in a report that describes how a service was used.
 - *Unclear (1).* Asked what was meant, and did not wait with the others.
 

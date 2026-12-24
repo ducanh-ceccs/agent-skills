@@ -33,13 +33,15 @@ Ranked by cost, three crews win. The cost counts wages and fuel. It has no entry
 
 *Repairing it:* compare plans that reach the level of service people need, and take that level from those who answer for it. The road authority may already have one, for instance main roads open by seven. Or put a price on a closed road and say where it comes from. Cost per kilometre cleared does not repair it. It is about the same for both plans here, and it still says nothing about the roads that stay closed.
 
-## Two reasons for "no effect" (nurses in a flu winter)
+## "No effect", for one reason after another (nurses in a flu winter)
 
 The scenario "flu winter" moves the waiting times for operations slightly in ward A. In wards B to F they equal those of the normal winter to the last digit. All tests pass.
 
 *It had not arrived.* The input file that the model read has fewer nurses in ward A. Wards B to F are still filled from the template. To be sure of the repair, one nurse is made absent on 3 March at 14:00, and the gap is looked up in the roster the model wrote.
 
 *It arrives and hardly bites.* After the repair, waiting times still move very little in any ward. The absences had been drawn for weekends, when no operations are planned. That is a result about the scenario, and a reason to look at how the absences were drawn. It says nothing about whether flu matters. The scenario also leaves out the additional patients that such a winter brings, which a ward sister would ask about first.
+
+*It acts, and the average does not show it.* With absences taken from a real flu winter, nurses are missing on working days, and the mean wait in ward E still stays where it was. Operations there start later, which lengthens the wait, and the longest ones are moved to spring, which takes them out of the average. The list of postponed operations shows what the mean hides: 41 where it used to be 3.
 
 ## A blank that became a number (groundwater)
 

@@ -1,6 +1,6 @@
 ---
 name: figures-and-slides
-description: Decide what a figure, a diagram or a slide deck should let people see, and get it there. Use this when planning, redesigning or reviewing research charts, multi-panel figures, diagrams or slides, when someone asks how to show a finding or which version is better, says a figure is confusing, too plain, repeats another one or tells them nothing, or when a deck needs a story. Use a plotting, chart-design or slide tool alongside it for colours, axes, checks and export. Not for a small edit such as a colour or a label, or for one journal's format rules.
+description: Decide what a research figure, diagram or slide deck should let people see, and get it there. Use this when planning, redesigning or reviewing one, when someone asks how to show a finding or which version is better, says a figure is confusing, too plain, repetitive or tells them nothing, or when a deck needs a story. Use a plotting or slide tool alongside it for colours, axes and export. Not for small edits such as a label, or one journal's format rules.
 ---
 
 # Figures and slides
@@ -23,7 +23,7 @@ Go the other way as well. For each sentence that carries a conclusion, ask what 
 
 After reading the sentence, does the figure let someone understand, check or remember more? Seeing a regularity with one's own eyes counts. Two numbers seldom need a chart. A page of numbers without one is slow for everybody. The number of figures is not a measure of quality.
 
-## One result, one figure
+## What does it add to the figures you have?
 
 Before drawing, look at what the project already has. The same result in another chart type is still the same result, and people who know the work notice at once and have to read it all again. Add to the existing figure, or replace it when the new one is clearly better.
 
@@ -63,9 +63,9 @@ Show how uncertain the values are where a viewer might otherwise read noise as a
 
 ## Drafts and reactions
 
-It is hard to know a good figure before seeing it. Where the choice is open, draw two or three versions that really differ, put them side by side, and say which you prefer and why. New colours do not make a new version.
+It is hard to know a good figure before seeing it. Where you cannot tell which view will work, draw more than one, make them really differ, put them side by side, and say which you prefer and why. New colours do not make a new version.
 
-Read a reaction for what it says. A suggestion is a candidate. A request for a certain form is a request: draw it, say what it costs, and put your alternative beside it if you have a better one. A complaint says what is wrong, not what to do instead. "These two figures do not show the same thing" may call for another label and no redrawing. And if one figure has a fault, check the others for it.
+Read a reaction for what it says. A suggestion is a candidate. A request for a certain form is a request: draw it, and say in a sentence if it misleads or if you know a better one. A complaint says what is wrong, not what to do instead. "These two figures do not show the same thing" may call for another label and no redrawing. And if one figure has a fault, check the others for it.
 
 A figure that has been agreed on stays in use, and the next document uses that version. A mistake in it reopens it at once. If you have a clearly better one, show it beside the old one and let them choose.
 
@@ -80,13 +80,13 @@ For anyone outside the work, leave out its traces: file names, version marks, wh
 ## Slides
 
 - Each slide may rely only on what came before it. For people new to the subject that usually means what the system looks like, what happens, then why. People who know it can start with the result.
-- Write the line of thought in about ten plain sentences and agree on that before moving slides around. If the sentence that leads from one slide to the next does not come naturally, one of the two is in the wrong place or does not belong.
+- Write the line of thought in a few plain sentences before moving slides around, and for a long or important deck agree on it first. If the sentence that leads from one slide to the next does not come naturally, one of the two is in the wrong place or does not belong.
 - Let titles say what can be understood. Read alone, in order, they should make an argument.
 - Say in words what each symbol in a formula stands for before you show its value.
 
 ## Diagrams
 
-The shape should say the relation: what flows into what, what limits what, what is shared and where two things part. Sentences in boxes are still a list. If you cannot say in two sentences how the parts relate, no layout will help. When two redrawings in a row get the same complaint, stop drawing, work the relation out in words, agree on it, and come back. One case walked through the diagram often explains it better than more labels.
+The shape should say the relation: what flows into what, what limits what, what is shared and where two things part. Sentences in boxes are still a list. If you cannot say in two sentences how the parts relate, no layout will help. When redrawing keeps bringing the same complaint, work the relation out in words, agree on it, and come back to the drawing. One case walked through the diagram often explains it better than more labels.
 
 ## Before you hand it over
 

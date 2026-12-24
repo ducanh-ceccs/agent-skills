@@ -30,11 +30,11 @@ A paper that builds a model is told in the same spirit: what the earlier models 
 
 **Following the letter.** Six levels on nine plots. Hardly any repetition, so the noise hides the curve.
 
-**Shrinking without thinking.** Three levels, none, half and full, "following the paper". The paper's lesson is the shape between the ends. With three spread-out points there is no bend to see, and the label tells readers there is.
+**Shrinking without thinking.** Three levels, none, half and full, "following the paper". The paper's lesson is the shape between the ends. Three spread-out points can show that the line bends, but not where, and the label promises more.
 
 **Working from the reason.** Their six levels were needed because nobody knew where the bend was. The paper and two local trials now put it between 80 and 120. Our question is whether going from 90 to 120 still raises the yield on our soil. A level in between does not help to answer that, so all nine plots go to the two ends, five at 90 and four at 120. No paper did exactly this. The grounds are the known range, the local trials, and last year's plots, whose spread tells how large a gain must be before nine plots can show it. A gain that only just pays for the fertiliser is smaller than that. So the proposal says two things in advance: the trial cannot tell where the bend is, and finding no gain will not mean that 120 does not pay.
 
-The design is new and carries its own name. It can show a large gain and cannot rule out a small one that would still pay, so whether nine plots are worth starting with is the first thing to settle. Whether the plots are free this season, and who approves it, are separate matters.
+The design is new, and the text says so. It can show a large gain and cannot rule out a small one that would still pay, so whether nine plots are worth starting with is the first thing to settle. Whether the plots are free this season, and who approves it, are separate matters.
 
 ## Does the source support this much? (medicine)
 

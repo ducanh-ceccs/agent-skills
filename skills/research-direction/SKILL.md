@@ -1,6 +1,6 @@
 ---
 name: research-direction
-description: Find, shape, compare and choose research questions and directions. Use this when someone wants a question or a direction for a study, paper, thesis or proposal, asks what to study next, what would be new or interesting in their topic, which of several framings to take, or whether a question is worth asking or already answered - and when plans keep circling around results that already exist. Not for designing the comparison once the question is set, for reading one paper, or for writing findings from finished results.
+description: Find, shape, compare and choose research questions and directions. Use this when someone wants a question or direction for a study, paper, thesis or proposal, asks what to study next, what would be new or interesting, which framing to take, or whether a question is worth asking or already answered, and when plans keep circling around results that already exist. Not for designing the comparison once the question is set, or for writing findings from finished results.
 ---
 
 # Research direction
@@ -17,13 +17,15 @@ A question that only compares your own faulty version with the repaired one is a
 
 Good starting points are places where careful studies disagree, a relation people rely on without knowing when it holds, a decision that is being made on a guess, and something in the data that the usual explanation does not cover.
 
-Looking at data early is one of the best ways to find out what is odd. Two things keep it honest. Say that the idea came from the data. And before you present it as established, test it on something other than what suggested it: another period, another case, or another consequence of the same explanation. Searching the literature afterwards for a gap that fits your pattern turns this around.
+A question need not ask why something happens or whether one thing affects another. What is there, how it varies, what people mean by it, and whether an idea holds together are questions too, and each has its own idea of a good answer.
+
+Looking at data early is one of the best ways to find out what is odd. Say that the idea came from the data, and keep apart what was seen and how far it reaches. An observation made with care stands for the cases it was made on, and describing them well can be a whole study. The step beyond them needs something more: that the same holds elsewhere, or that a certain reason explains it. For that, look at something other than what suggested it, such as another period, another case or another consequence of the same explanation. Searching the literature afterwards for a gap that fits your pattern gets the order wrong.
 
 Work already done can answer a question, suggest one or rule one out. The effort spent on it does not justify one. Whether something can be done with the time and tools at hand is a fair reason, but a separate one, so give it under its own name.
 
 ## Take the person's own ideas further
 
-People who ask for a direction have usually been carrying several. Look for them in earlier notes, drafts and messages before you offer your own. Handing the topic back in better words is no help. Neither is a plan that only checks what they already found, although that is the safest thing to propose. Look also for what has already been done or turned down, so that you do not offer it again as new.
+People who ask for a direction have usually been carrying several. Look for them in what they have told you and in the notes of the project before you offer your own. Handing the topic back in better words is no help. Neither is a plan that only checks what they already found, although that is the safest thing to propose. Look also for what has already been done or turned down, so that you do not offer it again as new.
 
 For an idea worth developing, say what is not known about it, why that is still so, how it could be answered, and what the different answers would mean. An idea can be changed, joined with another or dropped, with the reason. Then add ideas of your own where you see something they have not, and mark them as yours.
 
@@ -49,13 +51,13 @@ An idea that failed did so under certain conditions. Say which, so that it can r
 
 ## See where it stands beside earlier work
 
-Three situations are often confused:
+Three situations are often confused, and telling the first from the third takes a search, not a memory:
 
 | Situation | What it means for the question |
 |---|---|
 | It has been studied | Often still worth doing, also when you expect the same answer. Repeating it can show whether the result holds, how large it is and where it stops. Say which of these you are after. Good work nearby shows that the problem matters. |
-| The answer is obvious | Write out why it has to be so. If you get stuck at a step, that step may be the question. If every step holds by definition, there is nothing to find out. If it only rests on what everyone expects, ask whether anyone has tested it, how large it is and where it stops. |
-| Nobody has done it here | True, and not enough alone. Ask what you would learn from the same answer and from a different one, and whether that is worth the effort. |
+| The answer is obvious | Write out why it has to be so. If you get stuck at a step, that step may be the question. If every step holds by definition, measuring it will teach nothing, though in theoretical work it can still be worth finding out what else follows. If it only rests on what everyone expects, ask whether anyone has tested it, how large it is and where it stops. |
+| Nobody has done it here | True, and seldom enough alone. Ask what you would learn from the same answer and from a different one, and whether that is worth the effort. A first account of something can be, when people need to know what is there. |
 
 Each premise has to lead to the question. Test it by taking it away. If the question follows just as well without it, it was decoration, however true.
 
@@ -67,11 +69,11 @@ An aim for several years, a question for one study and a way of answering it are
 
 ## Imagine each answer
 
-For a serious candidate, write the sentence you could say under each likely outcome, the unwelcome ones included, and who would think or do something differently after hearing it. If they all lead to the same place, ask what the study would still add: confirmation of something others build on, a size, a limit, a check of a method. An expected answer can be well worth having for one of these. If you find none, let the question go.
+For a serious candidate, write the sentence you could say under each likely outcome, the unwelcome ones included, and who would think or do something differently after hearing it. If they all lead to the same place, ask what the study would still add: confirmation of something others build on, a size, a limit, a check of a method. An expected answer can be well worth having for one of these. When the question is open and its answers cannot be listed, say what people would know afterwards and what they could do with it. If you find nothing either way, let the question go.
 
 An implication should follow from this question. One that would follow from any study in the field shows that the question has not yet said what is particular about it.
 
-Skip this for a quick exploratory look.
+Skip this for a quick look, and for exploratory work where the answers cannot be listed beforehand.
 
 ## Open, then close
 

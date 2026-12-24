@@ -1,6 +1,6 @@
 ---
 name: daily-report
-description: Write or revise a short work update for a lead or a team - a daily report, stand-up note, end-of-day message or a catch-up covering several days - from work sessions, logs, commits or rough notes. Use this whenever someone asks for a daily, a progress update or "what did I do today", even if they only say "check today's sessions and write it up", and when they say an update is too long, too thin, full of numbers or sounds like a diary. Not for meeting minutes or full research reports.
+description: Write or revise a short work update for a lead or team, such as a daily report, stand-up note or catch-up over several days, from sessions, logs, commits or notes. Use this when someone asks for a daily, a progress update or "what did I do today", or says an update is too long, too thin, full of numbers or sounds like a diary. Not for meeting minutes or full research reports.
 ---
 
 # Daily report
@@ -17,9 +17,9 @@ Section names, tone, links, figures and where the text goes are the team's busin
 
 ## Collect the whole day first
 
-Have the whole day in view before choosing, including the late hours. A piece of work that seemed minor may hold the result of the day, and work often goes on after the first draft.
+If the author has given you the points, write from those, and look further only where one is unclear or does not fit the results. Otherwise have the whole day in view before choosing, including the late hours. A piece of work that seemed minor may hold the result of the day, and work often goes on after the first draft.
 
-If something already sums up the day, such as a running log, session summaries or the author's own notes, start from it. Check that it reaches the end of the day, covers every line of work and was written from what came out, not from what was planned. Then open the original records only where it is thin or contradicts itself, and for the results you are going to report. Where there is no such summary, go through the records themselves. Either way, note four things:
+If something already sums up the day, such as a running log or session summaries, start from it. Check that it reaches the end of the day, covers every line of work and was written from what came out, not from what was planned. Then open the original records only where it is thin or contradicts itself, and for the results you are going to report. Where there is no such summary, go through the records themselves. Either way, note four things:
 
 - what each piece of work was started for: a question from the lead, a problem that stood in the way, a next step promised earlier,
 - what came out, from the latest output. A plan, an early message or an earlier run may have been overtaken, and what was said about that run does not carry over to the new one,
@@ -28,7 +28,7 @@ If something already sums up the day, such as a running log, session summaries o
 
 ## Start each item from what the work was for
 
-One item answers one question. Two tasks on the same object stay apart when they answer different questions, and reading, checking and coding done for a task belong to that task. If you cannot tell what an item was for, ask the author or leave it out. Readers will not be able to tell either.
+An item is easiest to follow when it answers one question. So two tasks on the same object usually stay apart when they answer different questions, and reading, checking and coding done for a task belong to that task. If you cannot tell what an item was for, ask the author or leave it out. Readers will not be able to tell either.
 
 Say the question or the problem in a few words, then what was found for it. When the lead asked for something specific, such as whether there is a common way of doing a step, the item has to answer that, and "none found so far" is an answer.
 
@@ -40,7 +40,7 @@ Give the result and what it means for the question. The lead wants the author's 
 
 A number stays when the point is unclear without it. "Outages fall by four fifths" may be the point. Six values from a table are there to be looked up, and the link or the figure does that.
 
-Work with nothing to conclude yet gets one line and its state. Unfinished is a fine state. Say which part of the result exists.
+Work with nothing to conclude yet usually needs no more than a line with its state. Unfinished is a fine state. Say which part of the result exists.
 
 ## Give room by what was learned
 
@@ -67,7 +67,7 @@ Upkeep that others rely on, such as minutes or a tracker brought up to date, can
 
 Both have the same cause: nobody chose. Trimming every line of a long draft keeps the list and loses the point. Decide what the reader should take away, bring together the lines that serve it, and let go of those that serve nothing. There is no right length. A day with four results is longer than a day with one.
 
-When the day looks thin, search it again for real work nobody has heard about, such as a question settled, a dataset made usable, something handed to a colleague. Do not split one task into several or dress up housekeeping. For work that runs over weeks, report what moved today and word it so that it does not read as one day's achievement.
+When the author finds it too thin, look again for real work nobody has heard about, such as a question settled, a dataset made usable, something handed to a colleague. Do not split one task into several or dress up housekeeping. For work that runs over weeks, report what moved today and word it so that it does not read as one day's achievement.
 
 ## Next steps
 
@@ -83,4 +83,4 @@ Take them from where the work stands when the update goes out. An earlier plan m
 - Does every number, state and next step match the latest records, and does each result name the version it comes from when that matters?
 - Does anything in the last update need correcting here?
 
-In your reply, list the work you left out in a line or two, so that the author can put something back, offer the readings you think are missing, and point out results that have not been checked.
+These questions are for you. In your reply, mention only what the author may want to put back, add or check: work you left out, a reading you think is missing, a result nobody has checked. If there is nothing of the kind, the update is the whole reply.

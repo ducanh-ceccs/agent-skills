@@ -2,13 +2,23 @@
 
 All cases are invented. They show the reasoning, not a format to copy.
 
+## Looking first (mountain rescue)
+
+*Question:* why do teams sometimes arrive late? The table at hand lists the twenty days with the most calls, and teams were hardly slower on them. "Workload does not explain it" is the sentence on offer.
+
+None of the 38 late arrivals falls on those twenty days. The list was cut by calls, and the thing in question is not in it.
+
+*Starting from the late arrivals:* 31 of the 38 came in the hour after a change of shift. Is that much? That hour holds 8 % of all calls, so an ordinary share would be three. With two hours after the change it is 33 of 38 against 17 % of the calls, so the pattern does not hang on the choice of one hour. The other seven are spread over the day.
+
+*What can be said now:* "Late arrivals gather in the hour after a change of shift, on quiet days as well as busy ones." It was seen while looking around, after days of the week and weather had shown nothing, and that is said too. Whether the handover causes it is the next question, and the records of what the teams did in that hour come before another chart.
+
 ## From a number to a finding (education)
 
 **Result.** "In school A, maths scores rose 8 %."
 
 **Why it is not a finding.** Nobody outside knows what school A is, and nobody can tell whether 8 % is the programme or the year.
 
-**What the data show.** Six schools ran the same after-school class. Two gained clearly, and in both few pupils had private tutors. In the four that did not gain, most pupils had one. In one of the two the class was given to half the pupils by lottery, and the gain appeared only in that half.
+**What the data show.** Six schools ran the same after-school class. Two gained clearly, and in both few pupils had private tutors. In the other four the gain was near zero, clearly below those two, and most pupils had one. In one of the two the class was given to half the pupils by lottery, and the gain appeared only in that half.
 
 **Finding.** "Scores rose clearly after the class only in the schools where few pupils have private tutors."
 
@@ -24,7 +34,7 @@ It is tempting to end the finding with "probably because there it is the only ex
 
 The model sets transmission to fall with vaccination, so every run must show this. It checks the code.
 
-**What remains.** "In the model, regions with crowded housing gain little until coverage passes about half." No rule sets such a threshold, so this is something the model produced. Spread within households may be the reason. In a simulation that is cheap to test: switch off household transmission and see whether the threshold goes. If it does, "because" is earned, for the model. Whether real regions behave this way needs household data. Here the question was "how much coverage is enough", so the number belongs in the sentence.
+**What remains.** "In the model, regions with crowded housing gain little until coverage passes about half." No rule sets such a threshold, so this is something the model produced. Spread within households may be the reason. In a simulation that is cheap to test: switch off household transmission, raise the rest until the disease spreads as fast as before, and see whether the threshold goes. Without that second step the disease is also weaker, and that alone would move a threshold. If the threshold goes, "because" is earned, for the model. Whether real regions behave this way needs household data. Here the question was "how much coverage is enough", so the number belongs in the sentence.
 
 ## No difference (medicine)
 
@@ -44,7 +54,7 @@ With the same estimate and an interval of 0.1 to 0.7: "The dressing changes reco
 
 **Result.** "The bus lane saved 40,000 passenger-hours in city P and 6,000 in city Q, so the lane works better in P."
 
-P has seven times as many passengers. The total ranks the cities by size. The percentage carries the starting point as well: Q's buses were much slower to begin with, so the same minutes saved come out as a smaller share there. Minutes saved per trip on comparable road sections answer the question that was asked.
+P has seven times as many passengers. The total ranks the cities by size. The percentage carries the starting point as well: Q's buses were much slower to begin with, so the same minutes saved come out as a smaller share there. Slower buses also have more minutes to gain. Minutes saved per trip on road sections that were equally slow answer the question that was asked.
 
 ## Following the change (transport)
 
@@ -56,15 +66,15 @@ A congestion charge cut traffic in one city and hardly moved it in another.
 
 ## Robust to what? (economics)
 
-"The scholarship raises graduation" was checked with four comparison groups. The effect ranges from 3 to 9 points and is always positive. The sentence holds; the size does not. If the sentence had been "raises graduation by 9 points", it would have failed.
+"The scholarship raises graduation" was checked with four comparison groups. The effect ranges from 3 to 9 points, and every interval lies above zero. The sentence holds; the size does not. All four use the same scholarship holders, so they are not four confirmations. If the sentence had been "raises graduation by 9 points", it would have failed.
 
 A fifth comparison group contained only pupils who had refused the scholarship. Nobody would defend that choice, so it is left out with the reason given, whichever way its result points.
 
 ## Merging (hospital operations)
 
-Twelve indicators worsened after a ward merger: waiting time, corridor beds, late discharges and nine others. The other eleven went back to normal on the days when patients still left in the morning. That is one finding, about late discharges, with eleven pieces of evidence.
+Twelve indicators worsened after a ward merger: waiting time, corridor beds, late discharges and nine others. The other eleven went back to normal on the days when patients still left in the morning. That is one finding, seen in eleven indicators: they go wrong on the days when patients leave late. Whether late discharge causes the rest, or a full ward causes both, is still open.
 
-Falls also rose, but at night, when discharges do not matter. That is a second finding, even while its reason is unknown, because fixing discharges would not touch it.
+Falls also rose, but at night, when discharges do not matter. That is a second finding, even while its reason is unknown, because it happens at another time of day and asks for something else to be done.
 
 ## A finding without a decision or a reason (ecology)
 

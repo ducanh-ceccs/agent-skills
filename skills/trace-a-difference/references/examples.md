@@ -59,7 +59,13 @@ Changing one at a time, in the order wages, patients, rent: +24, +56, +20. In th
 
 Two programs differ by 0.02° in the position of a planet. After an hour the difference is down to 0.004°, which comes from two tables of the same constant.
 
-The club's telescope has a field of view of 1°. The hour was already too long. One line is enough: "The programs agree to 0.02°, a fiftieth of the field of view, so the planet is in view whichever one we use. I did not trace it further."
+The club's telescope has a field of view of 1°. The hour was already too long. One line is enough: "The programs agree to 0.02°, a fiftieth of the field of view, so the planet is in view whichever one we use. Tables of constants differ by about that much, and I did not trace it further."
+
+## Small, and not harmless (payroll)
+
+Two payroll programs differ by 40 euros on a monthly total of two million. No decision depends on 40 euros. But both read the same staff list and apply the same rules, so the difference should have been nothing at all.
+
+By department it is 18,260 less in one care home and 18,300 more in the other. Eight people had moved between the homes in the middle of the month, and the new program books the whole month to the second home. The two errors nearly cancel in the total. They do not cancel for the two funders, who each pay for one home, and next month thirty people move.
 
 ## Whose explanation is it? (ornithology)
 

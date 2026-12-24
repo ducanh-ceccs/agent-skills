@@ -1,6 +1,6 @@
 ---
 name: research-report
-description: Write, restructure or review a research report, technical note or synthesis so that a reader can follow the argument and use it. Use this for a report on a set of results or runs, a document that justifies changing a method or an assumption, a comparison of two versions of a model or dataset, a literature synthesis, a public or handover version of internal work, or a written reply to comments on a report, and whenever several sources have to become one text - also when a draft reads like a work diary, a list of sources or a pile of figures. Not for daily updates, meeting minutes, slide design or journal manuscripts.
+description: Write, restructure or review a research report, technical note or synthesis so that a reader can follow the argument and use it. Use this for a report on results or runs, a document that justifies changing a method, a comparison of two versions of a model or dataset, a literature synthesis, a public version of internal work, or whenever several sources have to become one text, also when a draft reads like a work diary or a list of sources. Not for daily updates, meeting minutes, slides or journal manuscripts.
 ---
 
 # Research report
@@ -82,7 +82,7 @@ The same work may feed a short update, a report, minutes and a paper. Let each d
 
 Leaving things out is part of the job. Losing them is not, and the writer seldom notices, because the draft reads well without them.
 
-So make a separate pass that runs from the sources to the draft. Open each source again, say its main conclusion in one sentence, and look for that sentence in your text. When it is missing, either add it or decide that this reader does not need it. Do the same for anything the person you write for has already chosen, such as an option, an example or a source: keep it, and offer a replacement as a suggestion. This matters most when you shorten, because their choices are easily cut along with yours.
+So make a separate pass that runs from the sources to the draft. Open each source again and note what it holds for this reader's question. That is often more than one conclusion, and it includes the conditions they hold under, results that go the other way, and what the source says it could not show. Take a long source section by section, because a list made from memory repeats what you already used. When you only shorten a text, the longer version is the source. Then look for each point in your text. What is missing was left out on purpose, because this reader does not need it, or it was lost and goes in. Look hardest at a source you used for a single number. Do the same for anything the person you write for has already chosen, such as an option, an example or a source: keep it, and offer a replacement as a suggestion. This matters most when you shorten, because their choices are easily cut along with yours.
 
 When you rebuild a document, its earlier version is one of the sources. Note what worked in it, such as a table people read first, and check that it is still there. Unless you were asked only for a review, repair faults in the text itself and do not hand over a list of them. Earlier versions laid end to end are not a synthesis.
 
@@ -104,6 +104,6 @@ A public version is not a thinner one. Taking out the working history leaves the
 - Where does the reader have to supply a step?
 - For a choice: was the result judged against the requirements stated at the start, also where it falls short?
 - Which sentences exist only because something was done, and not because the reader needs it?
-- Which main conclusion of a source is not in the text, and did you decide that?
+- Which conclusions in the sources are not in the text, and did you decide that for each?
 
-In your reply, name what you left out and why, which reasons and inferences are yours, and what you could not check.
+These questions are for you. In your reply, mention what the reader of the report would not see and the person who asked should know: a conclusion you left out, a step that is yours, something you could not check.

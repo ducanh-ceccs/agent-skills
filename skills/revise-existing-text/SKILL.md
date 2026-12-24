@@ -1,6 +1,6 @@
 ---
 name: revise-existing-text
-description: Correct, revise, polish or comment on an existing text that other people have a stake in - an accepted or submitted manuscript, publisher proofs and author queries, a co-author's draft, a shared proposal or form, a document your lead has commented on, or a draft another AI wrote. Use this when someone asks to proofread, tighten, clean up or apply comments to such a text, or to answer the publisher's questions. It settles how far to change it, what to leave alone and how to show it. Not for a new text, your own rough draft, judging the science, removing AI-sounding style, or a response letter to reviewers.
+description: Correct, revise or comment on an existing text that other people have a stake in, such as a submitted or accepted manuscript, proofs and author queries, a co-author's draft, a shared proposal or form, or a document your lead has commented on. Use this when someone asks to proofread, tighten, clean up or apply comments to such a text. It settles how far to change it, what to leave alone and how to show it. Not for a new text, judging the science, removing AI-sounding style, or a response letter to reviewers.
 ---
 
 # Revise an existing text
@@ -13,8 +13,8 @@ What follows is what usually helps, with the reason. A typo needs none of it. Ru
 
 ## Find out what you were invited to do
 
-- **Whose text is it, and who decides?** The person asking may be neither the author nor the one who approves. Find out who else is writing in it now, and leave those parts alone.
-- **What stage is it in?** A rough draft can be rebuilt. A draft in circulation keeps its argument and its order. A submitted text changes where the reviewers or the partner asked. An accepted text or a proof changes only where the publisher asks and where something is wrong.
+- **Whose text is it, and who decides?** The person asking may be neither the author nor the one who approves. Leave alone the parts somebody else is still writing.
+- **What stage is it in?** This gives a first idea of how far to go. A rough draft can be rebuilt. A draft in circulation usually keeps its argument and its order, unless the owner wants them reworked. A submitted text changes mainly where the reviewers or the partner asked. An accepted text or a proof changes where the publisher asks and where something is wrong, and hardly anywhere else.
 - **What was asked, in the original words?** Read the message, the checklist or the guideline before the first change, and the conversation around it when there is one. Two documents in the same package can need different things: one only has to be free of errors, the other has to persuade.
 
 If the request and the stage pull apart, for example "make it better" on an accepted paper, say so before you start.
@@ -45,7 +45,7 @@ A lead's edit or a remark in a meeting shows what they are after. Work out the p
 
 ## Make the smallest change that solves it
 
-Keep the author's point, order, grouping and emphasis. Grouping often carries the idea, so a tidier arrangement can delete a thought without deleting a word. If you believe the structure is the problem, say so and propose it; do not do it on the way.
+Unless you were asked for more, keep the author's point, order, grouping and emphasis. Grouping often carries the idea, so a tidier arrangement can delete a thought without deleting a word. If you believe the structure is the problem, say so and propose it, and do not do it on the way.
 
 Small does not mean timid. If a paragraph rests on a wrong premise, changing one word in it is not a repair.
 
@@ -55,7 +55,7 @@ Then read the whole paragraph, and any text that must agree with it, such as the
 
 ## Show it so that the owner can decide
 
-Give each change as where, from what, to what and why, in tracked changes or a short table. Keep three groups apart: what you changed, what you propose, and what you noticed and left alone. Say what you deleted. Do not present something as new that was already there. When the text you check is itself a revision, say of each remark whether the sentence is new, changed or old, since the old ones may have been through review already.
+Let the owner see where something changed, from what, to what and why. Tracked changes do this, and so does a short table. Changes of wording can be grouped, changes of meaning have to be seen one by one. Keep apart what you changed, what you propose, and what you noticed and left alone. Say what you deleted. Do not present something as new that was already there. When the text you check is itself a revision, say of each remark whether the sentence is new, changed or old, since the old ones may have been through review already.
 
 When the owner turns a change down, drop it everywhere it occurs, including the places that followed from it.
 

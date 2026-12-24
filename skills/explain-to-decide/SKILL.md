@@ -1,6 +1,6 @@
 ---
 name: explain-to-decide
-description: Explain something in conversation so that the other person understands it well enough to judge it and decide. Use this when someone asks what a method, a result or a proposal means or why it works that way, how several options differ, says "I don't follow" or "what do you mean?", asks for it more simply, restates it in their own words to check, or when you are about to ask for a decision on something technical. Not for a quick fact, a walk through code, one paper in depth, or a report.
+description: Explain a method, result or proposal in conversation so that the other person can judge it. Use this when they have to choose, approve or question something technical, when they say "I don't follow" or "what do you mean?", ask for it more simply, or restate it in their own words to check, and before you ask them for a decision. Not for a quick fact, a walk through code, one paper in depth, or a written report.
 ---
 
 # Explain so that they can decide
@@ -27,7 +27,7 @@ An order that often works: what we are trying to find out or do; what goes wrong
 
 **Show it on something small.** An example with a few round numbers that can be followed by hand shows how a rule works: 50 loaves in the morning, 20 are reserved, 10 more come at noon, so 40 can be sold.
 
-**Then show it on their own case.** Real figures from the work at hand show that the problem occurs here and how large it is. The two do different jobs, and one seldom replaces the other.
+**Then show it on their own case.** Real figures from the work at hand show that the problem occurs here and how large it is. The two do different jobs. Often one is enough; use both when the rule is new to them and its size here matters.
 
 An analogy helps when it breaks in the same way as the real thing. Drop it when you have to explain the analogy.
 
@@ -39,7 +39,7 @@ For the same reason, say which choices were made on the way, and which numbers w
 
 ## When they say it back to you
 
-Someone who retells the process is checking their understanding. Go through it with them: these steps are right, this one is different, and here is why that difference matters. Often the step that differs is the one that caused the confusion. Do not praise, do not set a quiz, and leave loose wording alone when it is not wrong.
+Someone who retells the process is checking their understanding. Go through it with them: these steps are right, this one is different, and here is why that difference matters. Often the step that differs is the one that caused the confusion. Praise and test questions do not help here, and loose wording that is not wrong can stay.
 
 If they trace everything back to one cause, say which of the things it explains and which it does not.
 
@@ -50,7 +50,7 @@ Someone can decide once they know what is being decided, what would happen under
 - Settle by yourself what looking it up or a quick check can settle.
 - Ask in order. If the first answer makes the second question disappear, ask only the first.
 - Options have to be of the same kind. A goal, a method and a deadline are not three options.
-- "Which one is best?" asks for one answer and its reason. A table of everything hands the work back.
+- "Which one is best?" asks for an answer and its reason. A table of everything hands the work back. If the answer turns on something only they can weigh, say what that is and which way each case goes.
 
 A question is not an approval, and it is not a rejection either. Answer it and leave the work as it was.
 

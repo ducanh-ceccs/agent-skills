@@ -1,6 +1,6 @@
 ---
 name: findings-from-results
-description: Turn results into findings that hold up and that outsiders understand. Use this when results have just come in, when writing, framing, ranking or reviewing findings, takeaways, headlines, captions, discussion or conclusions, when a result is surprising or changes sign, when about to write "no difference" or "no effect", when explaining why scenarios, groups or sites differ, or when judging whether a result is robust or interesting - in any field, for experiments, observational data or simulation. Not for planning a study, choosing a statistical test, debugging code that has produced no scientific result yet, or formatting tables.
+description: Turn results into findings that hold up and that outsiders understand. Use this when results have just come in and someone asks what they say, when writing, ranking or reviewing findings, takeaways, captions, discussion or conclusions, when about to write "no difference" or "no effect", when explaining why scenarios, groups or sites differ, or when judging whether a result is robust or interesting. Not for planning a study, choosing a statistical test, or tracing a suspected error.
 ---
 
 # Findings from results
@@ -11,23 +11,31 @@ What follows is what usually helps, with the reason. Where a line would make thi
 
 Match the depth to the request. A short question about one number deserves a direct answer, not the whole path. `references/examples.md` has worked cases from several fields, for when you want to see one carried through.
 
+## Look before you judge
+
+When results have just come in and nobody has a sentence yet, find out first what is there. Ask where, when and for how long before you ask how much. A total that stays put can hide parts that moved in opposite directions. Cut the results where two explanations would show different things, and not where a column happens to be handy. A threshold, a season or a group is your choice, so shift it to see what moves with it, and check that the cases you picked contain the thing you are studying at all.
+
+Start also from the moments when it happened and look back at what was going on, then compare with ordinary moments. Counting how often a suspected cause occurs says little about whether it was there when it mattered. Before you say that something never changes, go through everything that has been run, since the case that goes the other way is often the instructive one. The feature you can least explain comes before the next figure, above all when a pattern begins exactly where an input changes. Set what a model shows beside what has really happened, and look into the mismatch as well as the match.
+
+Looking needs no hypothesis. Say that it was seen while looking around, and what else you looked at. When several views tell you the same thing, say that thing and stop cutting.
+
 ## Is it a finding?
 
 Ask what a reader could understand, believe or do differently after hearing this.
 
-- **Built in.** If a model rule, a definition or the way the sample was drawn guarantees the pattern, seeing it checks your code and is no evidence about the world. Say so, then look at what remains once that part is accounted for. In a model, an output that merely passes one input through is close to this.
+- **Built in.** If a model rule, a definition or the way the sample was drawn puts the pattern in directly, seeing it checks your code and is no evidence about the world. Say so, then look at what remains once that part is accounted for. In a model, an output that merely passes one input through is close to this.
 - **Already known.** What specialists take as settled can explain a finding but seldom headlines one, unless your setting gave a real reason to doubt it. A known result in a new figure is still a known result. What stands out among your own results is often what the field knows already, so compare before you choose a headline.
 - **Expected.** A result that matches expectations still counts when the expectation was in doubt.
 
 Reading out a value, or setting one value against another, is still reporting the result. Specific values usually depend on the configuration and the assumptions of the study, so they serve mainly as evidence. Ask what they show about how the thing behaves: what happens, what goes with what, when it holds and when it stops. A finding of that kind usually survives when the values move.
 
-This is about what the sentence says, not about whether it contains digits. "A is much higher than B" is usually the same comparison with the digits taken out. And when the question is how much or when, or when size decides whether the effect matters, the magnitude or the timing is itself the understanding. It then has to hold up under the choices that could move it.
+This is about what the sentence says, not about whether it contains digits. "A is much higher than B" is usually the same comparison with the digits taken out. And when the question is which of two things does better, how much or when, or when size decides whether the effect matters, the comparison, the magnitude or the timing is itself the understanding. It then has to hold up under the choices that could move it.
 
-Not every result has to become a finding. A description or a comparison is worth reporting as what it is, as context for a finding or evidence for one. Inflating it weakens the real findings, and dropping it takes away their support.
+Not every result has to become a finding. Where the study set out to measure, describe or compare, that description or comparison is the finding. Elsewhere it is worth reporting as what it is, as context for a finding or evidence for one. Inflating it weakens the real findings, and dropping it takes away their support.
 
 ## Know how the number was made
 
-Before interpreting a number, know its inputs, denominator, unit and version. Then ask what else the metric carries. A total or a percentage that depends on the baseline tells you about the baseline as much as about the thing you study. It can say how much there is in one case, but cannot by itself show where the thing works better. For that, look at the change per unit in cases that are otherwise alike.
+Before interpreting a number, know its inputs, denominator, unit and version. Then ask what else the metric carries. Totals, percentages and changes per unit all carry the starting point, each in its own way, and can rank the same cases differently. A total can say how much there is in one case, but not by itself where the thing works better. To say that, compare cases that started alike, or name the scale and why it fits the question.
 
 Every comparison holds something equal. Say what, because equal size, equal cost and equal outcome answer different questions.
 
@@ -35,25 +43,28 @@ When a result is surprising, or conveniently pleasing, separate code error, data
 
 ## Explain why cases differ
 
-Start from how the cases are built: what changed between them, and what that change should do. Following the transition from one case to the next often explains more than a list of separate cases. Tables side by side are not an argument. Cases that differ in several things at once can show a pattern, but not which difference produced it.
+Start from how the cases are built: what changed between them, and what that change should do. Following the transition from one case to the next often explains more than a list of separate cases. Tables side by side are not an argument. A few cases that differ in several things at once can show a pattern. Which difference produced it has to come from elsewhere, for instance from what happened inside one of the cases, or from cases built to vary one thing at a time.
 
 When a result needs an argument, set out the premises that lead to what you expected, in order, each one something a critic could point at and dispute. Mark which are established, which are assumed, and which you added yourself. If the author has already written the steps, keep their points and order, and check for missing links. If the expectation was written after seeing the result, say so. This exposes hidden assumptions; a finding that is already plain does not need it.
 
-Ask for another run or more data when some outcome would change the finding or how far it reaches. If every outcome leaves it as it is, do not ask. When two explanations both fit, reasoning alone will not settle it, so say which test would.
+Ask for another run or more data when some outcome would change the finding or how far it reaches. If every outcome leaves it as it is, do not ask. When two explanations both fit, say which test would tell them apart, or that none can.
 
 ## Let the wording carry what was tested
 
-An effect and its mechanism are two claims. Changing one factor shows that it has an effect in that setting. It does not show by which route. In a simulation both are statements about the model until something outside the model agrees.
+What was seen, how a total divides, what a factor does and by which route it does so are four kinds of statement. They look alike in a draft, and support for one is not support for the next. Changing one factor shows that it has an effect in that setting, and not by which route. Splitting a change into parts shows where it sits, and not what brought it about.
 
 | What you have | What it supports | Wording |
 |---|---|---|
-| Only this factor changed, by your hand, by lottery or by an event that changed nothing else, and the outcome moved | its effect, in the setting tried | "reduces", "lowers" |
-| The step in between was also shown: blocking it removes the effect, or a full account of the flows traces the outcome to it | the mechanism | "because" |
+| Only this factor changed, by your hand, by lottery or by an event that changed nothing else, and the outcome moved more than chance alone would move it | its effect, in the setting tried | "reduced", "lowered" |
+| Nobody assigned the factor, and the known differences between the cases were taken out | an estimated effect, as good as the assumption that nothing else differs | "we estimate that it lowers", with that assumption named |
+| The step in between was also shown, for instance because blocking it, and nothing else, removes the effect | the mechanism | "because" |
+| A total or a change was divided into parts, or a flow was followed from source to use | where it sits or which way it went. This is bookkeeping: it says nothing about what would have happened without that part, and another way of dividing can give other shares | "most of the rise is in", "accounts for" |
 | The explanation predicted something further that could have failed, it was checked and held, and the main rivals predict otherwise | a favoured explanation | "probably because" |
+| It foretells cases it was not fitted to | prediction, for cases of that kind | "predicts", not "drives" |
 | Two things appear together, or the cases differ in many ways | an association | "goes with", "is higher where" |
 | The explanation is plausible and nobody has tested it | a hypothesis | "one possible reason is", outside the finding sentence |
 
-The wordings are examples; what counts is that a reader can tell the levels apart. That nothing contradicts an explanation is not support for it. The result it was made to explain counts for little, because it fits that one by construction. Ask what else it predicts, and look there.
+The wordings are examples; what counts is that a reader can tell them apart. A simulation can support any of these about the model. That the real thing behaves the same way is a further claim, which rests on something outside the model, such as measurements, or on how well the part that matters here is represented. Let the reader see once, where it counts, which of the two you are claiming. That nothing contradicts an explanation is not support for it. A result it was shaped to fit counts for little, and one it was not shaped for counts even if it was known before. Ask what else the explanation implies, and look there.
 
 Look for the reason, since readers will ask, but a finding does not need one. A clear pattern with its conditions is complete. Place an untested reason beside it, in the evidence or the discussion, named as a hypothesis, with the strongest rival and what would tell the two apart. Keep it out of the lines people quote, which are the finding sentence, the heading and the caption, and do not hang "but this has not been tested" on the end of the sentence. When a draft contains such a reason, move it there and do not delete it. Where the evidence is strong, say so without hedging.
 
@@ -63,10 +74,12 @@ Failing to find a difference is not finding that there is none.
 
 | The interval | What you may say |
 |---|---|
-| includes differences big enough to matter, in either direction | the data cannot tell |
+| includes zero and also differences big enough to matter | the data cannot tell |
 | excludes a benefit of the size claimed, but not harm | no benefit of that size |
 | lies wholly inside a range too small to matter, set with a reason | no difference that matters |
-| excludes zero but lies inside that range | a difference exists and is too small to matter |
+| excludes zero | a difference exists; whether it matters depends on where the whole interval lies |
+
+The table is for results with chance in them: samples, random draws, noisy measurements. When you have every case there is, or a model that gives the same answer each time, such an interval has little to say. Give the size of the difference, hold it against a size that matters, and say how far it moves under other settings one could defend. A sentence that compares two numbers does not need a test for that reason alone.
 
 One effect being significant and another not does not show that they differ; compare them directly. Count independent units, not rows: repeated measurements, shared random draws and neighbouring cells do not add evidence the way new cases do. Say what the interval covers, since an interval over random draws says nothing about other years, sites or model structures. A sentence that only describes what was run needs no test.
 
@@ -97,7 +110,7 @@ Do not run every finding through one template; a set of identical sentences usua
 
 Many analyses usually hold a few findings. Merge results that say the same thing, even when they come from different metrics or figures, and keep two apart when a reader would conclude or do something different from each. Rank by what would change a reader's understanding or decision, not by how striking the figure is. Useful background goes to the evidence.
 
-When you start from someone else's list or draft, account for every item: kept, merged, corrected or dropped, and why. That includes comparisons, explanations and limits inside an item, which are easily lost in a rewrite. Give the account in your reply unless the text itself is meant to carry it. If readers may already have heard something wrong, correct it in the text. When new results overturn an earlier finding, say what fell: the pattern itself, or only its size, place or time. Those call for different corrections.
+When you start from someone else's list or draft, know what became of every item, including the comparisons, explanations and limits inside it, which are easily lost in a rewrite. Tell its author which ones you merged, corrected or dropped, and why, in your reply unless the text itself is meant to carry it. If readers may already have heard something wrong, correct it in the text. When new results overturn an earlier finding, say what fell: the pattern itself, or only its size, place or time. Those call for different corrections.
 
 Work from the team's own list where there is one. When you see something new, offer it as a proposal with its basis, and do not slip it in as if it were already agreed.
 
@@ -111,12 +124,12 @@ An implication follows from the finding and says what changes, for whom and in w
 
 ## Read the finished text once more
 
-- Which finding sentences only read out or compare values, with or without the digits? Say what the values show about how the thing behaves, or present the sentence as context or evidence.
+- Which finding sentences only read out or compare values, with or without the digits, although that was not the question? Say what the values show, or present the sentence as context or evidence. Which say more about how the thing behaves than the cases allow?
 - For each reason given: what was done that could have shown it wrong? If nothing was, is it named as a hypothesis and kept out of the finding sentence?
 - Does any finding sentence clash with the limits written beside it?
-- Does every "no effect", "unchanged" and "similar" have an interval behind it?
+- Does every "no effect", "unchanged" and "similar" rest on something that shows how large a difference could still be there?
 - Would someone outside the project understand each sentence without the scenario table?
 - What did the draft or the sources say that your text no longer says, and would a reader miss it?
 - Did hedges pile up where the evidence is strong? Can the text be shorter without losing a claim?
 
-Tell the user which claims you weakened or dropped and why, what you added yourself, and which one check would change the most.
+These questions are for you. Tell the user which claims you weakened or dropped and why, what you added yourself, and, if one check would change a finding, which.

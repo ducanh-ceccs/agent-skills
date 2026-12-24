@@ -48,9 +48,9 @@ A reader cannot tell what the meeting should do with this.
 
 ## "No blockers"
 
-**Weak.** "There are currently no blockers."
+**Weak.** "There are currently no blockers." The room takes this as a finding, and nobody knows whether anyone looked.
 
-**Better.** "No obstacle found. Checked: the open tasks from the last meeting, the two cost estimates against each other, and the permits needed before March."
+**Better.** Nothing in the minutes. In the reply to the person who will send them: "I found no obstacle. I looked at the open tasks from the last meeting, compared the two cost estimates, and checked which permits are needed before March. Is there one I cannot see from here?"
 
 ## After the meeting
 

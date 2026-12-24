@@ -1,6 +1,6 @@
 ---
 name: learn-from-literature
-description: Learn from papers and their code how others asked a question, designed a study, built a model or an argument and showed their finding, and carry that into your own research. Use this when reading or explaining a paper in depth, when asking how others handle a step or whether a convention exists, when choosing, adapting, combining or inventing a method, metric, baseline or experiment with earlier work in view, when checking whether a precedent really applies, or when judging whether to repeat or extend a known study. Not for finding or downloading papers, formatting references, running a systematic review, or writing up the finished text.
+description: Learn from papers and their code how others asked a question, designed a study and showed their finding, and carry that into your own work. Use this when reading a paper in depth, when asking how others handle a step or whether a convention or precedent exists and really applies, when adapting or combining published methods, or when judging whether to repeat or extend a known study. Not for finding or downloading papers, formatting references, or running a systematic review.
 ---
 
 # Learn from literature
@@ -15,13 +15,13 @@ Two reference files go further, for when you want more than what stands here. `r
 
 ## Start from what you do not know
 
-Write down the question and what your own results and notes already say about it, before you open a paper. Then read for how someone answered that kind of question. A method taken from a paper and run on your data always gives a new figure, so the figure itself tells you nothing about whether you learned something. Ask what it would add to what you have: an answer, a size, a condition, a check that something holds.
+When you read to solve a problem of your own, write down the question and what you do not know about it before you open a paper. Then read for how someone answered that kind of question. A method taken from a paper and run on your data always gives a new figure, so the figure itself tells you nothing about whether you learned something. Ask what it would add to what you have: an answer, a size, a condition, a check that something holds.
 
 When you do not have a question yet, reading widely to find one is a different job and a good one. Then collect questions, not methods, and say for each paper what it opens up that you have not looked at. "Nothing new for us" often means that the paper was read for confirmation.
 
 Find out what others do before you hold it against your own set-up, and report it in its own right. Reading that starts from what you already have, or from what the person asking has proposed, tends to come back as agreement. When someone else, or a fresh session, reads in order to test your results, do not tell them what you found, not even without the project's name.
 
-Search by the kind of question and not only by topic. A study of another technology or another field that faced the same problem can teach more than one on your own subject. Look for the study that disagrees. Stop when new papers no longer change your answer, and say what you searched and how many you read, so that others can judge.
+Your own reading notes come before a new search, and what is already in them is not a discovery: say that it was read before and what you see in it now. Search by the kind of question and not only by topic. A study of another technology or another field that faced the same problem can teach more than one on your own subject. Look for the study that disagrees. Stop when new papers no longer change your answer, and say what you searched and how many you read, so that others can judge.
 
 ## Find what carries each claim
 
@@ -33,13 +33,16 @@ For each claim that matters to you, ask what it would fall without. That differs
 | describes something | how the units were chosen, defined and measured | whom or what the description covers, and whether another reasonable definition would tell another story |
 | explores | how widely they looked and what made the pattern stand out | what else they looked at, and which question it opens that nobody was asking |
 | reasons from theory | the assumptions and the steps between them | which assumption does the work, and what happens when it is relaxed |
+| interprets texts, events or what people say | the material and the way it was read | what in the material fits badly, and whether another reading would account for it as well |
 | builds a model, a method or a tool | what earlier ones could not do, the choice that answers it, and the cases it was tried on | whether those cases exercise the new part, and what it was compared with |
 
 The authors' conclusion can be wider than what carries it. The part that carries it is what you can rely on and borrow. Do not hold a study to the standard of another kind: an exploratory paper that ends in a good question has done its job without a controlled comparison, and a description can be worth more than a weak explanation.
 
 Then ask why the design looks the way it does. Some parts carry the conclusion: take them away and the finding no longer follows. Others are there because of the authors' data, budget or habit. The paper seldom says which is which. The question it set out to answer usually does.
 
-Look also at the move that turns the results into a claim a critic accepts: bringing the cases to the same level before comparing them, changing one thing inside one case, taking a model apart one detail at a time, blocking the step in between, finding the place where two explanations predict different things, reproducing a case whose answer is known. Such moves travel between fields better than methods do. A question that asks why needs a controlled change or a prediction that could have failed. The prediction can often be checked on output you already have, but drawing the same pattern in another way checks nothing. A pattern found by looking around stays a candidate until something that did not suggest it agrees.
+Look also at the move that turns the results into a claim a critic accepts: bringing the cases to the same level before comparing them, changing one thing inside one case, taking a model apart one detail at a time, blocking the step in between, finding the place where two explanations predict different things, reproducing a case whose answer is known. Such moves travel between fields better than methods do. An answer to "why" needs something that could have gone against it: a controlled change, a prediction, or traces of the steps in between that a rival explanation would not have left. Often this can be checked on output you already have, but drawing the same pattern in another way checks nothing.
+
+A pattern found by looking around is an observation about the cases that were looked at, and it can be worth reporting as that. Whether it holds beyond them is a separate question. It stays open until something that did not suggest the pattern agrees.
 
 When the paper is silent on a step, the code or the supplement often is not. Report what you found there and name the version you read. If a tool reads for you, ask it only what the source says, in the source's own terms. The inference stays with you, and a checked quotation is not a paper read.
 
@@ -56,7 +59,7 @@ What makes a design of your own trustworthy is not that a reason was given for e
 
 Say what each source supports: a general principle, the structure of a method, one parameter value, or the whole set-up. Support for one does not carry to the others.
 
-If you say you follow a study, readers will assume your design is theirs. Put the two side by side when they differ: what is fixed, what varies and over how many levels, on what kind of system. Give your own design its own name.
+If you say you follow a study, readers will assume your design is theirs. Put the two side by side when they differ: what is fixed, what varies and over how many levels, on what kind of system. Do not call your own design by theirs.
 
 Keep three questions apart, because people mix them up in both directions: is it scientifically sound, can we afford it, and are we allowed to run it. A tight budget does not make a weak design sound. A design that is too expensive or not yet approved can still be the right one to propose. And a good proposal is not a permission to start. When you add a part, say what it costs in time, money or consent, and whether the study still stands without it.
 
@@ -80,7 +83,7 @@ End with an answer someone can use: whether there is a convention, what principl
 
 ## Let the reading change your mind
 
-Look for the paper most likely to show that you are wrong. Start from how its authors set up the problem and ask what your own version leaves out. Afterwards, say what changed because of the reading. If nothing did, name the source that could have changed it and why it did not.
+Look for the paper most likely to show that you are wrong. Start from how its authors set up the problem and ask what your own version leaves out. Afterwards, know what changed because of the reading. If nothing did, ask whether you read for confirmation.
 
 This cuts both ways. A more elaborate method in a new paper is no reason to switch when yours is good enough for the question.
 
@@ -99,3 +102,5 @@ With several papers, let the length follow their use. The closest one may need a
 - Is any idea missing from your proposals only because no paper did the same?
 - Where you wrote "worth doing", did you say what would be learned?
 - What did you read in full, what only in part, and does the text say so?
+
+These questions are for you. In the reply, begin with what the reading means for the question, then what it rests on.

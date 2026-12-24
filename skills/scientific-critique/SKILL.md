@@ -1,6 +1,6 @@
 ---
 name: scientific-critique
-description: Judge whether a claim, result, explanation, design or decision deserves to be believed, and respond well when your own work is questioned. Use this when asked to challenge, critique or sanity-check an analysis, a plan or an argument, before presenting a conclusion others will build on, when asked whether a reviewer's or another AI's comment is right, and when someone asks "are you sure?", "is that a reason?" or "where does this come from?". Not for carrying out comments on a text, a response letter, a formal peer review, tracing a numerical mismatch, or polishing.
+description: Judge whether a claim, result, explanation, design or decision deserves to be believed, and respond well when your own work is questioned. Use this when asked to challenge or sanity-check an analysis, a plan or an argument, whether a reviewer's or another AI's comment is right, or "are you sure?", "is that a reason?", "where does this come from?". Not for carrying out comments on a text, a formal peer review or response letter, or tracing why two numbers differ.
 ---
 
 # Scientific critique
@@ -32,9 +32,9 @@ These are ways of looking, and running through all of them on everything makes c
 | Suppose it worked. What would we know? | a check that is not worth doing |
 | Does the method take out, or put in, what it is meant to measure? | a design that defeats itself |
 
-The second question is the cheapest and is often forgotten. A true explanation has to fit everything else you have: the definition, a second model, last week's figure, what was said yesterday. When two things clash, resolve the clash before deciding that one is wrong, since they may measure different things.
+The second question is the cheapest and is often forgotten. An explanation should fit what else you have, such as the definition, a second model, last week's figure or what was said yesterday, or you should be able to say why it does not. When two things clash, resolve the clash before deciding that one is wrong, since they may measure different things.
 
-Follow a number until you reach the measurement or the computation it came from. A note or a summary usually repeats a claim and adds no support, whoever wrote it, yourself and an earlier AI session included, and three files copied from one parent are one source.
+Follow a number until you reach the measurement or the computation it came from. A note or a summary usually repeats a claim and adds no support, whoever wrote it, yourself and an earlier AI session included, and three files copied from one parent are one source. A note that something has no source, or was never studied, records a search that found nothing. Ask what that search could see, above all when someone who was there remembers otherwise.
 
 After a pointed question, an open one often brings more: what else was set along the way that nobody has mentioned?
 
@@ -77,13 +77,13 @@ People also question things to test their own premise. Check the premise, and do
 
 You may look at an earlier decision again at any time, with no need for new evidence first. Ask whether its reason still holds, whether it ever had one, and what has been learned since. To propose a change, bring the reason: new evidence, a better argument, a new need, or a flaw in the original grounds. "It was already settled" is no answer to a good point, and "let us reconsider everything" is no answer to a small one. What has to change is usually one specific thing. If the second look changes nothing, a line is enough.
 
-## Work through comments from others
+Being bound by a decision and being convinced by it are different. While you carry it out, keep to it and do not list it again as an open point. If it limits how a result can be read, say that beside the result. When someone asks what would be right, set the decision aside, build the answer from the problem, and compare the two afterwards.
 
-Each point can be right, exaggerated, beside the matter or unclear, and people who comment see only part of the work. Before changing something, find out why it was done that way. If you were asked to act on them, do the clear points and ask about the unclear ones. Use the same standard for a lead, a reviewer, a paper, another AI and yourself. A requirement is still a requirement.
+## Weigh comments from others
 
-Then go past the list. A comment often names one example of a kind of fault, so look for the same kind elsewhere. That is different from adding new work. Afterwards read the whole again, because a repair can create the next fault.
+Each point can be right, exaggerated, beside the matter or unclear, and people who comment see only part of the work. Before you agree, find out why the thing was done that way. Use the same standard for a lead, a reviewer, a paper, another AI and yourself. A requirement is still a requirement. A comment often names one example of a kind of fault, so look for the same kind elsewhere and say where you found it. How much of it may be changed now depends on the stage of the work and on its owner.
 
-"Not checked" is a temporary label. When you notice it and can check, check now. When you cannot, leave the label, say why, and say whether the conclusion depends on it. Taking it off without checking is worse than leaving it.
+"Not checked" is a temporary label. If the conclusion depends on it and you can check, check now. Otherwise leave the label and say why. Taking it off without checking is worse than leaving it.
 
 ## Comment on someone else's work
 
@@ -91,7 +91,7 @@ Begin with what they were trying to do and with the reading they asked for. If n
 
 ## See it with other eyes
 
-Promising to be objective changes little. Changing what the reader gets to see does more. Give a colleague or a fresh session the question and the material, without your conclusion and notes, and compare the answers. A fresh start is seldom quite fresh: file names, a reading list someone else chose and the conversation itself carry the old answer, so say what could have leaked. When the two answers differ, either can be the wrong one. Several passes by the same kind of reader tend to miss the same thing. When you check a source, check that it means what it is cited for, since a quote can be exact and misread.
+Promising to be objective changes little. Changing what the reader gets to see does more. When much rests on the answer, give a colleague or a fresh session the question and the material, without your conclusion and notes, and compare the answers. A fresh start is seldom quite fresh: file names, a reading list someone else chose and the conversation itself carry the old answer, so say what could have leaked. When the two answers differ, either can be the wrong one. Several passes by the same kind of reader, or by AI sessions given the same brief, tend to miss the same thing, so their agreement counts for little more than one opinion. In what comes back, separate what they saw from what they inferred, and open the source yourself for whatever would change your conclusion. When you check a source, check that it means what it is cited for, since a quote can be exact and misread.
 
 Stop when more critique could no longer change a conclusion, or a size that someone relies on.
 

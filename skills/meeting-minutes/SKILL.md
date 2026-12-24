@@ -1,6 +1,6 @@
 ---
 name: meeting-minutes
-description: Prepare, merge and finish meeting documents - agendas, pre-meeting minutes (MoM) with updates and discussion items, merged versions from several people, and post-meeting summaries from notes or transcripts. Use this whenever someone asks for an agenda, MoM, meeting notes, discussion points, blockers to raise, a recap or a to-do list from a meeting, even if they only say "prepare for tomorrow's check-in" or paste a transcript. Not for daily work updates or full results reports.
+description: Prepare, merge and finish meeting documents, such as agendas, pre-meeting minutes (MoM) with updates and discussion items, versions from several people, and summaries from notes or transcripts. Use this when someone asks for an agenda, MoM, meeting notes, discussion points, blockers to raise, a recap or a to-do list, says "prepare for tomorrow's check-in", or pastes a transcript. Not for daily work updates or full results reports.
 ---
 
 # Meeting minutes
@@ -11,7 +11,7 @@ What follows is what usually helps, with the reason. A small or informal meeting
 
 ## Whose conventions apply
 
-`references/team-profile.md` holds one team's conventions: section names, lengths, what is filled in when. Read it when the work is for that team. For anyone else, follow the most recent minutes of that team, or ask. Rules in the user's own environment about permissions and formats take precedence over both.
+Follow the conventions in the project's own instructions, or else the most recent minutes of the team. If there is neither, choose a simple form and say so. `references/team-profile.md` holds the conventions of one particular team. Use it only when the user or the project's instructions point to it; for that team it wins where it differs from this page. Rules in the user's own environment about permissions and formats take precedence over all of these.
 
 `references/examples.md` shows weak and better versions of the parts people most often have to correct: discussion items, obstacles, updates and post-meeting summaries.
 
@@ -48,18 +48,18 @@ Do not add an option nobody would choose. One that you know to be wrong still be
 
 People act on these words, so each needs grounds.
 
-- **Obstacle or blocker.** Something more work by the same people would not remove: a choice nobody has made, two results that disagree, access or data someone else holds. Work not yet done is a to-do. So is a difficulty that your own set-up created and that you can settle yourselves. A result that moved the way it should have after a known change is not an obstacle at all. There is no fixed place for obstacles: put each in the discussion item it affects, give it an item of its own, or gather several in a short table, whichever makes them easiest to follow, discuss and solve. Tell each one once. Look for them actively, starting with results that contradict each other and steps that depend on an unmade choice. If you find none, say where you looked. Do not invent one to fill the section.
+- **Obstacle or blocker.** Something more work by the same people would not remove: a choice nobody has made, two results that disagree, access or data someone else holds. Work not yet done is a to-do. So is a difficulty that your own set-up created and that you can settle yourselves. A result that moved the way it should have after a known change is not an obstacle at all. There is no fixed place for obstacles: put each in the discussion item it affects, give it an item of its own, or gather several in a short table, whichever makes them easiest to follow, discuss and solve. Tell each one once. Look for them actively, starting with results that contradict each other and steps that depend on an unmade choice. If you find none, do not invent one to fill the section, and tell the user, not the minutes, where you looked.
 - **Decision.** Record one only when the people entitled to make it have said so. A proposal, a default in the code or a colleague's remark is not a decision.
 
 ### Keep updates short, and show progress
 
 The update list shows what is finished since the last meeting, one short item each, with a link to the thing produced. Compare it with the previous minutes and cut anything already reported. For long-running work, state only what moved. An update line says what was done and, when the result is the news, its main point in a few words. The figures behind it, the reasoning and the implementation detail go to the discussion item or the linked document.
 
-Then check the other direction: scan the period's outputs so that no new result is missing. A new result worth working through goes to the discussion, and so, usually, does one that overturns something already reported. A result with nothing left to work through stays here, where people will notice it.
+When you assemble the updates yourself, check the other direction as well: go through what came out in the period, so that no new result is missing. A new result worth working through goes to the discussion, and so, usually, does one that overturns something already reported. A result with nothing left to work through stays here, where people will notice it.
 
 ### Results and numbers
 
-Let the wording show which statements are measured, which are the team's reading of them, and which causes nobody has tested. Open the source for every number you copy, and check what it is a share of and which version it came from. If two documents disagree on a number, find out why, and do not pick one quietly.
+Let the wording show which statements are measured, which are the team's reading of them, and which causes nobody has tested. When you copy a number from a report or a file, open that source, and check what the number is a share of and which version it came from. If two documents disagree on a number, find out why, and do not pick one quietly.
 
 ## Merging several people's versions
 
@@ -82,36 +82,36 @@ Keep three things visibly separate:
 
 Some items end in an explanation or a shared reading and no decision. Record what was understood, and do not turn it into a decision.
 
-Recognise a decision by its elements (who, what, under which condition), not by its phrasing. A firm instruction in casual speech counts; a passing "maybe we should try" does not. When unsure, list it as open. Before recording a decision, check whether it was changed or withdrawn later in the meeting, and record the final state. Mention the change only when its reason will matter later.
+Recognise a decision by what it settles, not by its phrasing. Often you can name who will do what, and under which condition. A firm instruction in casual speech counts, and so does a short "yes" that closes a question; a passing "maybe we should try" does not. When unsure, list it as open. Before recording a decision, check whether it was changed or withdrawn later in the meeting, and record the final state. Mention the change only when its reason will matter later.
 
 With a long recording, take notes section by section, and collect tasks from the whole meeting, since the closing recap often names only some of them. If someone asked for a change that you cannot identify, such as "fix that slide", leave a visible gap for the person responsible to fill.
 
-If speakers are not labelled, ask whether they can be labelled at the source before you guess from the content. If a key phrase is garbled, keep it as uncertain and do not smooth it into a fact. Say which parts of the recording were missing.
+If speakers are not labelled, name one only where the content makes it plain. For a long or important recording, ask whether they can be labelled at the source. If a key phrase is garbled, keep it as uncertain and do not smooth it into a fact. Say which parts of the recording were missing.
 
 ### To-dos
 
-A to-do gets done once and leaves something to show. State the result wanted and leave the steps to the person doing it. Working principles, reminders and conditions are not tasks; offer to add them to the team's conventions. Small requests that were dealt with on the spot need no line. Whoever owns a task must be findable, in the line or in the team's tracker. The person who raised a point is not automatically its owner; if nobody took it, say so.
+A to-do is something somebody will do, and one can tell when it is done. State the result wanted and leave the steps to the person doing it. A regular duty that somebody took on is recorded with that person. Principles, reminders and conditions that nobody has to act on are not tasks; offer to add them to the team's conventions. Small requests that were dealt with on the spot need no line. Whoever owns a task must be findable, in the line or in the team's tracker. The person who raised a point is not automatically its owner; if nobody took it, say so.
 
 ## Wording
 
-Write for people who know the project. Keep out of the text the instructions you were given, your reasons for the layout and process notes. Replace internal codes for reports, runs, findings or regions with what they stand for, also in passages taken over from a colleague. Keep a code beside the plain name only where a reader will use it to look something up. A constraint that rules out an option belongs there as a plain fact about the project. Cut explanation of what everyone in the room already knows, but keep the reasons they need to choose.
+Write for people who know the project. Keep out of the text the instructions you were given, your reasons for the layout and process notes. Spell out internal codes for reports, runs, findings or regions that someone in the room may not know, also in passages taken over from a colleague. Keep a code beside the plain name where people use it to look something up. A constraint that rules out an option belongs there as a plain fact about the project. Cut explanation of what everyone in the room already knows, but keep the reasons they need to choose.
 
 ## Approval
 
-Before drafting, show the short list of items you plan to include and what each one asks of the meeting. If the user has asked for a finished draft in one go, write it and put that list in your reply. Treat the draft as a draft until the person responsible has read it, and point out which positions, options and causes are yours and not yet theirs. Publishing to a shared place is a separate step with its own approval. When time is short, a sound outline on time beats a full text that arrives late.
+Usually it is quickest to write the draft and to say in your reply what each item asks of the meeting. Agree on the list of items first when it is unclear what the meeting is for, or when the choice of items is itself delicate. Treat the draft as a draft until the person responsible has read it, and point out which positions, options and causes are yours and not yet theirs. Publishing to a shared place is a separate step with its own approval. When time is short, a sound outline on time beats a full text that arrives late.
 
 ## Read the finished text once more
 
 Knowing these points while drafting does not guarantee the draft follows them. Go through the text itself:
 
 - For each discussion item, can you say in one sentence what you want from the room? Has a result been dressed up as a choice, or a new result worth working through shrunk to a line in the updates?
-- For each "blocked", "decided" and "none", can you point to the grounds?
+- For each "blocked" and "decided", can you point to the grounds?
 - Which results, numbers or colleagues' versions disagree with each other? Can the room see each disagreement, or is it buried in a paragraph or mentioned only in your reply?
 - Which lines repeat the previous minutes?
 - Does any leaning, cause, option or date read as the team's when it is yours?
-- Has every number been checked against its source in this session?
+- Have the numbers taken from documents been checked against them?
 - Does the text deliver everything its headings and agenda name? Which results in the sources did you leave out, and would someone miss them?
 - Can the room get through this in the time it has? What can move to a link?
 - After a meeting: list what someone may ask in a month ("did we agree to X, and until when?"), working from the notes or transcript and not from your draft. Do the headings, decisions and to-dos answer each question without reading the prose? Add what is missing, unless it was withdrawn later.
 
-In your reply, name the results you left out, what you could not check, and what the person responsible still has to approve.
+These questions are for you. In your reply, mention what the person responsible has to know or approve: a result left out that someone may miss, something you could not check, a position that is yours.

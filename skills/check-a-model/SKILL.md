@@ -1,6 +1,6 @@
 ---
 name: check-a-model
-description: Find out whether a model, a simulation, a software tool or a data pipeline really does what you think it does, before running it at scale or reading meaning into its output. Use this when a model was just built, changed or taken over, when a mechanism, an input or a scenario was added and must be shown to have arrived, when inputs are translated from one model or source to another, before a large batch of runs, when first results look fine and nobody has looked inside yet, or when someone asks whether a model is ready to be used or whether the tool really handles something the way they assume. Not for tracing why two numbers differ or why one result looks wrong, for choosing what to run, for checking statistical assumptions, or for software that crashes.
+description: Find out whether a model, simulation or data pipeline really does what you think it does. Use this when one was just built, changed or taken over, when a new mechanism, input or scenario must be shown to have arrived, before a large batch of runs, when first results look fine and nobody has looked inside yet, or when someone asks whether the model is ready to use. Not for tracing why two numbers differ or one result looks wrong, for choosing what to run, or for software that crashes.
 ---
 
 # Check a model before you believe it
@@ -27,7 +27,7 @@ The code looks right, the tests pass, the scenarios have different names. None o
 
 - Open the input that the model actually read, not the one you meant to give it.
 - Put in one event you can recognise, and find it in the log at the right time and place.
-- Run with it and without it. If nothing moves, it did not arrive, or it never bites, or both. A ban on driving during storms does nothing if nobody drives at that hour anyway. Each is worth knowing, and repairing the first can still leave the numbers unchanged. Where the model draws random numbers, something always moves. Use the same draws in both runs, or first see how far two runs without the change lie apart.
+- Run with it and without it, and look first close to where it should act, in single rows and not in the total. If nothing moves there either, it may not have arrived, or it never comes into play: a ban on driving during storms does nothing if nobody drives at that hour anyway. If something moves there and the result does not, two effects may cancel, the measure may not register it, or the average may run mostly over places it never touches. Several of these can hold at once, so repairing one can still leave the numbers unchanged. Where the model draws random numbers, something always moves. Use the same draws in both runs, which takes more than the same seed once the change adds or removes a draw, or first see how far two runs without the change lie apart.
 - At the other end, open what was saved. Does it still have the time step, the units and the cases that the next step needs?
 
 ## Follow one case, then several
@@ -40,7 +40,7 @@ Do this first on an ordinary case, without the change you want to study, and bef
 
 What people already know about the real system is a good test, and often the first one you have. Stores empty and fill again. Beyond some distance the small van stops being worth it. Such behaviour tests the model only if you did not build it in. So take a few cases where people know what should happen, let all options compete there, and see whether it does.
 
-If it does not, there are three possibilities: a fault, a mechanism that is missing or represented wrongly, or an expectation that belongs to other conditions. Find out which before you touch a value. A match that came after adjusting a price or switching the measure says nothing more about that behaviour. The model has been calibrated to it, and should be described that way. Repairing a mechanism or a measure is different when the reason would stand without the match. Either way, test the repaired model on something you did not use.
+If it does not, find out why before you touch a value. It can be a fault, an input, a mechanism that is missing or represented wrongly, the way the outcome is measured or added up, or an expectation that belongs to other conditions. The first of these that fits is not yet the answer. A match that came after adjusting a price or switching the measure says little more about that behaviour. The model has been calibrated to it, and should be described that way. Repairing a mechanism or a measure is different when the reason would stand without the match. Either way, test the repaired model on something you did not use.
 
 Balances are different. What goes in must come out, be kept or be lost, and checking that finds errors even where the equation was written in.
 

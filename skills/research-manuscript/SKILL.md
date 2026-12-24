@@ -1,6 +1,6 @@
 ---
 name: research-manuscript
-description: Write or rebuild a journal or conference manuscript, a thesis chapter, or one section of them, so that a reader outside the project can follow the argument and believe it. Use this when drafting or restructuring an abstract, introduction, methods, results, discussion or conclusion, when turning a report, model documentation or AI draft into a paper, when deciding what goes in the main text or the supplement, or when a draft that is still open has to be rebuilt because co-authors find it confusing, full of numbers, repetitive or like AI. Not for deciding what the findings are, for applying comments to a text whose argument and order should stay, for proofs, for a response letter, for internal reports, or for journal formatting.
+description: Write or rebuild a journal or conference manuscript, a thesis chapter or a section of one, so that a reader outside the project can follow and believe it. Use this when drafting or restructuring an abstract, introduction, methods, results or discussion, when turning a report or AI draft into a paper, when choosing between main text and supplement, or when co-authors find a draft confusing, repetitive or full of numbers. Not for deciding what the findings are, light edits to a settled text, proofs, response letters or journal formatting.
 ---
 
 # Research manuscript
@@ -11,11 +11,11 @@ What follows is what usually helps, with the reason. The journal's instructions,
 
 ## Know what the paper says
 
-Try to write the answer of the paper in one or two sentences, and beside it the three or four results that carry it, each with the figure or table that shows it. Everything in the main text then has a task: it leads to one of these, supports it, speaks against it, or says how far it reaches. If the sentences will not come, polishing paragraphs will not help. Go back to the results.
+Try to write the answer of the paper in a sentence or two, and beside it the results that carry it, each with the figure or table that shows it. Everything in the main text then has a task: it leads to one of these, supports it, speaks against it, or says how far it reaches. If the sentences will not come, polishing paragraphs will not help. Go back to the results.
 
 The results can be drafted before the last runs are in, and that is a good way to see which figure or run is still missing. Give each part its question, analyse what exists, mark every open place, and word the text around it so that an unwelcome result would fit as well. A figure borrowed to hold a place is not evidence, so remove it before anyone outside reads the text.
 
-Read a few recent papers from the target journal that do a similar job. See what each section does for the argument, how much is explained, what the figures carry and what is always there, such as a closing paragraph on how the paper is organised. Take over what works, and do not pour your content into their mould.
+Before building a whole paper or section, read a few recent papers from the target journal that do a similar job. See what each section does for the argument, how much is explained, what the figures carry and what is always there, such as a closing paragraph on how the paper is organised. Take over what works, and do not pour your content into their mould.
 
 ## What each part has to do
 
@@ -25,13 +25,13 @@ Reviews, theory papers and some journals divide the work differently. The tasks 
 
 **The methods have to be believed on a first pass.** A competent reader goes from top to bottom and wants to feel that each step follows, before giving an hour to the equations. Say for the choices that matter what was chosen, what else was possible and on what grounds. A standard method needs its source. A measure of your own needs its definition, what a high and a low value mean, what it could be mistaken for, and a word that it is yours. Separate what was tested from what was only considered. The laborious step on which the conclusion rests deserves its space, and routine conversions do not. Models go on changing after the methods were written, so hold every equation, threshold and data version in the text against what was actually run. Where they differ, find out which of the two departed from what was decided.
 
-**The results say what is the case.** Open a paragraph with that, then give the observations that show it, and stop. A closing sentence is worth having only when the paragraph is long. State the result and point to the figure in brackets, since "Figure 4 shows the distribution of" delays it. A small point can be one sentence. Put the findings in an order in which each can be pictured from what came before, for instance the whole, then time, then place, then how firm it is. The order in which the work was done is seldom that order. Unless the journal joins the two, leave recommendations and untested reasons for the discussion. A reason that the study itself tested is a result.
+**The results say what is the case.** A paragraph usually reads best when it opens with that and then gives the observations that show it. A closing sentence that says it again helps only in a long one. State the result and point to the figure in brackets, since "Figure 4 shows the distribution of" delays it. A small point can be one sentence. Put the findings in an order in which each can be pictured from what came before, for instance the whole, then time, then place, then how firm it is. The order in which the work was done is seldom that order. Unless the journal joins the two, leave recommendations and untested reasons for the discussion. A reason that the study itself tested is a result.
 
 **The discussion starts where the results stop.** It says what they mean beside what was known. If they agree with earlier work, that is the beginning: what does your resolution, your measure or your setting show that the known pattern did not? If they disagree, why might that be? Then say what someone should now understand or do differently, and under which condition. Do not go through the numbers again. Repeat one where it is set beside something new, such as the size an earlier study found. A sentence for every possible user of the study is a list, and it hides the one implication that really follows.
 
 **Limits tell the reader what not to conclude**, and what would lift the limit. If an unfinished check could change a result, do it before submission. If that is impossible, lower the claim and tell the reader why. Unfinished work that changes nothing for the reader stays in your notes.
 
-**The abstract is read alone.** It needs the problem, what was done, the main answer with the one or two numbers that carry it, how firm it is, and what follows, without terms that only the paper explains.
+**The abstract is read alone.** It needs the problem, what was done, the main answer, with a number where it carries the point, how firm it is, and what follows, without terms that only the paper explains.
 
 ## Read it as a stranger
 
@@ -56,11 +56,11 @@ The authors go over such phrases without noticing, because they know what is mea
 - It comments on its own figures: which colours were used, why values should be compared from the labels. If a figure needs that, change the figure.
 - It gives an inventory first, such as areas, counts, medians and percentiles for every case, and the message last or never.
 - It uses the project's words: names of versions, files and runs, the code's word for an area, a scenario called by its label with no word on what it is like.
-- It repeats, because each section was written as if the others did not exist. Beside a table the text needs the one or two numbers that carry the point, and not the rest.
+- It repeats, because each section was written as if the others did not exist. Beside a table the text needs the numbers that carry its point, and not the rest.
 
 ## Numbers
 
-Keep the numbers that let the reader see how large, where or when, and leave the others to the table or figure. A number that stays needs something to be measured against: a limit, a typical value, the other case. Cutting all of them is as bad as listing all, because "substantially higher" cannot be weighed. The word next to a number has to match it, since a third is not "slightly". A number that carries a claim keeps its interval or spread, and the number of cases where readers need it. Say what an average is taken over. A number that appears in several places has to be the same in all of them, so check abstract, text, tables and captions together after every change. Check too which run each figure was drawn from, since a figure can be right and belong to an earlier version.
+Keep the numbers that let the reader see how large, where or when, and leave the others to the table or figure. A number that carries a point needs something to be measured against: a limit, a typical value, the other case. Cutting all of them is as bad as listing all, because "substantially higher" cannot be weighed. The word next to a number has to match it, since a third is not "slightly". A number that carries a claim keeps its interval or spread, if it has one, and the number of cases where readers need it. Say what an average is taken over. A number that appears in several places has to be the same in all of them, so check abstract, text, tables and captions together after every change. Check too which run each figure was drawn from, since a figure can be right and belong to an earlier version.
 
 ## One name for one thing
 

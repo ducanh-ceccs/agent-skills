@@ -27,7 +27,7 @@ The literature is the same. In the first outline it is a list; in the second it 
 
 The reader now has three facts, two of which seem to clash.
 
-**Better.** "Money is the reason pupils name most (A), yet leaving does not rise where fees are higher (C). The two fit if the money they mean is the wage a family needs and not the fee. That may weigh most with pupils who are already behind, since in the two schools followed over time nearly all who left had repeated a year (B). None of the reports asked which money was meant, or asked about money and repetition together, so this reading is ours. A survey that asks both would test it."
+**Better.** "Money is the reason pupils name most (A), yet the one report that looked at fees found no link with leaving (C). The two fit if the money they mean is the wage a family needs and not the fee. That may weigh most with pupils who are already behind, since in the two schools followed over time nearly all who left had repeated a year (B), though B does not say how many of those who stayed had. None of the reports asked which money was meant, or asked about money and repetition together, so this reading is ours. A survey that asks both would test it."
 
 The second version answers the question, uses the clash, says which step is the writer's own, and says what is missing.
 
@@ -57,4 +57,6 @@ A bar chart of mean waiting time by district shows that B waits longer. It says 
 
 ## What the second pass finds (public health)
 
-A synthesis of five studies on walking programmes reads well and every number in it is right. Going back to each source for its main conclusion, the writer finds that the fourth concluded "the gain is gone a year after the programme ends". The draft uses that study twice, both times for its attendance figures. For a reader deciding whether to pay for a programme, the missing sentence is the most important one in the pile.
+A synthesis of five studies on walking programmes reads well and every number in it is right. The writer goes back to each source, section by section, and notes what it holds for a reader who has to decide whether to pay for a programme. The fourth study has three such points: attendance halves after two months, people over 70 gain most, and the gain is gone a year after the programme ends. The draft uses the study twice, both times for attendance. Had the writer asked only for its main conclusion, the answer would have been the second point, which stands in its abstract. The third stands in the last table and one sentence of the discussion, and for this reader it matters most.
+
+The same pass turns up two points that stay out, a comparison of two step counters and a result about walking groups for children. They were left out on purpose, and the reply says so in half a line.
