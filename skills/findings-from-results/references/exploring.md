@@ -28,7 +28,9 @@ Then shift the cut and look at three things: what changes, what stays, and wheth
 
 There are two ways to read a suspected cause. Forward: how often did it occur? Backward: when the thing happened, what was the state of everything else, at that moment and in the hours or weeks before? Forward is easier to count. Backward tells you whether the cause was there when it mattered.
 
-Compare with ordinary moments, because what was present at every accident may be present on every other day too. The near misses are worth a look as well: the times when all the conditions were there and nothing happened.
+Then turn round. Take every moment that had the same state, and count in how many nothing happened, because what was present at every accident may be present on every other day too. "With the car park full, there were complaints on 21 of 28 days when the lift was broken, and on 9 of 205 when it worked" says more than any share of the complaints. If several cases went through the same days, weather or people, look at the very same moments in the others. That is the best comparison you will get without a new run.
+
+Be careful with shares. That sixty per cent of the losses fall after a change does not make the change responsible for sixty per cent. Some of them would have come anyway, so look at which ones lack any other explanation.
 
 ## Everything that has been run, before "always"
 
