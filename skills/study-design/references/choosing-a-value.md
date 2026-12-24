@@ -6,9 +6,11 @@ For when the design is settled and one slot is empty, when a number from elsewhe
 
 Before searching, say what the number has to include and leave out, from which moment to which, at what scale, and what the model adds by itself. A repair time that already contains the waiting is counted twice by a model that adds the waiting. When a result looks absurd, look here first. If the definition is unclear, find out what the author of the tool put there and why. That tells you what the slot means, not what the right value is for you.
 
+A column in your data with nearly the right name is the easiest mistake of all. "Distance to the road" may count farm tracks as roads. A name that fits ends the questions too early, so read how it was measured.
+
 ## Is it worth the search?
 
-Try a low and a high value that one could still defend. If the conclusion stays, take a reasonable convention, call it a convention, and stop. If it moves, this is where the care goes. Count the cost of finding the number as well: a calculation run only to get a starting value can take longer than the study needs. "It makes no difference" holds for the cases you tried.
+Try a low and a high value that one could still defend. If the conclusion stays, take a reasonable convention, call it a convention, and stop. If it moves, this is where the care goes. When the model cannot be run yet, ask instead at which point of the conclusion the number would enter. Count the cost of finding the number as well: a calculation run only to get a starting value can take longer than the study needs. "It makes no difference" holds for the cases you tried.
 
 ## What kind of number is it?
 

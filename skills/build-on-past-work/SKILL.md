@@ -43,7 +43,7 @@ Take the purpose from the person who asked for the work: the first request, the 
 
 ## How far is it?
 
-"It is there" covers very different things. The file exists; the code is written; something calls it; it ran once on a trial; it ran for real; somebody uses the result. Say which of these it is and what you saw that tells you. The last one matters most and is asked least, since a strange part that no result rests on is no worry. A result older than the last change to the code belongs to the old code, and nothing will warn you. "All 40 letters sent" in a log is a claim, and the outbox may show 31.
+"It is there" covers very different things. The file exists; the code is written; something calls it; it ran once on a trial; it ran for real; somebody uses the result. Say which of these it is and what you saw that tells you. The last one matters most and is asked least, since a strange part that no result rests on is no worry. A result older than the last change to the code belongs to the old code, and nothing will warn you. In a description, what it calls "current" goes stale first, while what it says about the structure may still hold. Two things with nearly one name, such as a model and the set of results it once gave, are easily taken for one. "All 40 letters sent" in a log is a claim, and the outbox may show 31.
 
 ## What is missing, and does it matter?
 
