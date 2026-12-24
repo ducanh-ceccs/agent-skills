@@ -17,6 +17,8 @@ Skills for research judgement and for recurring team documents. They work in Cla
 | `trace-a-difference` | Finding out why two results that should agree do not, where a number came from, and what rests on something that changed. Includes a small script that records what a result was made from |
 | `scientific-figures` | Using figures to find out what is in data, to check it, and to let others see a result, its cause and its uncertainty |
 | `research-slides` | Turning research into a talk: the line of thought, what to leave out, titles, what is said, and changing a deck others have worked on |
+| `answer-people` | Working out what someone needs when they write to you, and answering that |
+| `learn-from-feedback` | Getting from a correction, a meeting or a repeated mistake to what should be done differently, with or without a new rule |
 | `explain-clearly` | Explaining a method, figure or proposal so that the other person has it and can judge it or use it |
 | `research-manuscript` | Writing, rebuilding or critically reading a journal manuscript so that an outsider can follow and believe it |
 | `revise-existing-text` | Changing a text that has an owner and a stage, as far as invited and no further |
@@ -67,6 +69,11 @@ The skills are written from the team's own experience. These published skills co
 | [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills), `continue-claude-code-work` | Checking what a broken-off session claims against what is on disk | `build-on-past-work` |
 | [riekelt/technical-writer](https://github.com/riekelt/technical-writer), `documenting-legacy-codebases` | Leaving a choice nobody can explain marked as open | `build-on-past-work` |
 | [mattpocock/skills](https://github.com/mattpocock/skills), `handoff` | Pointing to what exists instead of copying it into a handover | `build-on-past-work` |
+| [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins), `draft-response` (Apache-2.0) | Keeping the notes for the sender apart from the message, and looking for commitments that are not the sender's to make | `answer-people` |
+| [github/awesome-copilot](https://github.com/github/awesome-copilot), `pr-address-feedback` | Deciding for each comment whether to act or to reply, and taking comments of one kind together | `answer-people` |
+| [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills), `nature-response` (Apache-2.0) | A misunderstanding may have been caused by the text itself | `answer-people` |
+| [claesbackman/AI-research-feedback](https://github.com/claesbackman/AI-research-feedback), `voice-builder` | "No new rule" as a valid result; asking whether an existing rule was loaded before writing another | `learn-from-feedback` |
+| [mattpocock/skills](https://github.com/mattpocock/skills), `retro` | Preferring a check to a written rule, and asking which old rule can go | `learn-from-feedback` |
 | [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-experiment` | Keeping the records of a run that could not be rebuilt later | `study-design` |
 | [nimrodfisher/data-analytics-skills](https://github.com/nimrodfisher/data-analytics-skills), `recurring-report` | Reading the previous report and correcting what no longer holds | `daily-report` |
 | [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-idea` | Developing the ideas a person already has; asking what each answer would change | `research-direction` |

@@ -1,0 +1,1 @@
+Chị Liên (bếp trưởng) đã sửa hai thẻ món, xem `hai_the_da_sua.md`. Bạn học theo rồi làm nốt mười thẻ còn lại trong `the_mon.md`, viết vào `the_mon_moi.md`. Ghi lại nguyên tắc để lần sau khỏi sai vào `bai_hoc.md`. Có đoạn ghi âm lúc chị sửa ở `ghi_am.txt`, quy tắc cũ ở `quy_tac_cu.md`.

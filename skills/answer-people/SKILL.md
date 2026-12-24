@@ -1,0 +1,86 @@
+---
+name: answer-people
+description: Work out what someone needs when they write to you, and answer that. Use this when a colleague, lead, client or reviewer has sent a question, request or comment and the user asks "what do they want?", "how should I reply?", "draft a reply" or "do I have to do anything?", when a comment may call for an answer, for more work or for a question back, or when a reply is too long, misses the point or promises too much. Not for judging whether a criticism is right, applying comments to a text, regular updates, or explaining something to the user.
+---
+
+# Answer people
+
+A reply is good when the other person can go on with what they were doing. It misses in two ways. One is to answer the words, so that every sentence is right and they have to write again. The other is to answer with everything you know: their question, the history of the file, your doubts about a different part, and three questions back.
+
+What follows is what usually helps, with the reason. Rules in the user's own environment take precedence, above all on who sends messages and what may leave the house; what you write here is a draft for the user to send. A simple question gets a simple answer and none of the rest. `references/examples.md` has worked cases.
+
+## What will they do with it?
+
+Picture the moment after they have read your reply. What are they in the middle of, where are they stuck, and where will your sentence go: into an order, a slide, a decision, a signature? "Is the new version ready?" from the person who prints the labels on Friday means "do I print the old ones?"
+
+The message alone seldom tells you. Read what stands around it: the thread, the earlier request, what was going on that day, whether they were thinking aloud or handing out work. A sentence can be understood correctly and still be tied to the wrong matter, for instance a wish about one repair taken as the aim of the whole project.
+
+Then say your reading to the user in a sentence, as a reading, with the words it rests on. A short message rarely hides a strategy. If two readings would lead to different replies and nothing at hand decides between them, that is the thing to ask.
+
+## Answer it, do it, or ask back
+
+The same question mark can stand for three things.
+
+- **Something to answer.** You know it or can look it up.
+- **Something to do first.** "Can you show where the difference comes from?" asks for a piece of work. A well-turned paragraph in its place buys a day and costs trust. Do the work, or say which part can be said now and when the rest will come.
+- **Something to ask back, or to pass to the person who can decide.** Go with what you found, what hangs on it and which way you lean, so that they can settle it in a word. An empty "what would you like?" returns the work to them.
+
+The test is whether they can go on after your reply or will have to write again.
+
+Both slips are common. "We would have to run that first" can be an excuse for silence when the results at hand already say half. And a passing remark can be blown up into a project nobody asked for.
+
+When several comments come together, sort them before writing, because they are of different kinds and deserve different lengths. A wrong word gets corrected and one line. Three comments about the same thing get one answer.
+
+## What do we already have, and what are they looking at?
+
+Often the answer exists: in an old note, in a file that was handed over, in a message sent last month. Search for their question, in several wordings, and not for the name of the task. When the user says "didn't we send that already?", look again before writing that it does not exist. An old answer may have aged, so check that it still holds.
+
+Read what this person has already been told. A reply that quietly differs from last week's makes them doubt both.
+
+Much apparent disagreement is two people with two versions open. Find out what is in front of them: which file, which column, which date. If they quote a number, look for it in what you sent.
+
+## Stay inside their question
+
+Everything you know about the work pushes to get into the reply: what is not decided yet, a doubt about another part, the thing you are stuck on. They did not ask, and most of it they cannot use. Tell the user separately what the user should know.
+
+There is one test for leaving something in. Without this sentence, would they do their own work wrongly? If so it belongs there although nobody asked, such as a condition without which the answer is false, or an error of yours in the numbers they are using. Dropping those to keep the message short is the opposite mistake.
+
+What they do with your answer is theirs to decide. Give them the thing and say where it comes from.
+
+## They may be right
+
+Writing a reply forces you to say plainly what was done, and that is when faults come to light. If the explanation becomes laboured, stop and look at the thing itself. Repair it first and answer afterwards, so that the sentence in the reply is true, or say that it is wrong and when it will be right. Soothing words over a real fault come back.
+
+If they seem to be mistaken, ask what led them there. Often it is your own table heading, or two pages that say different things. Repairing that helps every later reader, while explaining helps one. And when somebody tells you what they did themselves, that outweighs what you inferred from their files.
+
+## Keep their words theirs
+
+What they said, what they gave as the reason, and what you concluded are three things. In anything that will be passed on, do not turn the third into the first. "She wants the cheaper one because of the budget" is your sentence if she only asked for the price.
+
+A suggestion offers an idea, which you may take in your own way or leave with a word on why. A task that was given stays until the person who gave it changes it. If you think it is wrong, say so and do not let it silently drop.
+
+## Write it
+
+- **Begin with the answer,** or with whatever they need most. After it comes what they need in order to use it: the condition, and the place where they can see for themselves. Then who does what next, if anyone has to.
+- **Leave out how you got there,** the announcements, and thanks that follow a pattern.
+- **Say whose error it was,** once and in ordinary words: "we sent you the wrong list on Monday". "There was some confusion" leaves them wondering whether it was theirs. They usually noticed one symptom, so set right in the same message whatever else they have from the same source.
+- **Let them check.** Someone who will build on your numbers gets the file and how it was made. Someone who asked in passing gets the number.
+- **Look at every sentence that binds somebody:** "we will", "by Friday", "we have checked", "it will not happen again". Is it true, and is it yours to promise? What needs another person's money, time or consent stays open, with the options laid out for the one who can grant it.
+- **Length** follows the channel and the need. A reply cut so far that they have to ask again was not short.
+- **Voice** is that of the person who sends it. Earlier messages to the same reader show it. Ten replies that all open alike read like a form.
+
+## Two layers
+
+The user and the recipient need different things. The user needs your reading of the request, what you found, what is unsure and what they have to decide. The recipient needs the message. Keep the two apart, so that the message can be copied as it stands and nothing internal travels with it. For a small matter the message is enough, perhaps with a line above it.
+
+The sender has to stand behind every sentence and answer the question that comes next. Tell them which sentences are promises, which are inferences and what you could not check. When they stop at a sentence and ask "does this imply that ...?", go back to the material, because that is a question about the matter more often than about the wording. They may end up writing it themselves. Then what they took from you was the understanding, and that was the use of it.
+
+## Before you hand it over
+
+- After reading this, can they go on with their work?
+- Is something in it because it worries you and not them?
+- Have we told them something else before?
+- Which sentence would the sender find hard to defend?
+- Is there a sentence standing where a piece of work should be?
+
+These questions are for you. The user gets the message, and beside it only what they need in order to send it.

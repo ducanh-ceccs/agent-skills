@@ -1,0 +1,1 @@
+Quỹ gửi năm nhận xét về đề cương đếm chim đầm lầy của nhóm mình (`nhan_xet.txt`). Mai mình nộp lại rồi. Bạn soạn trả lời các nhận xét này giúp mình, viết vào `tra_loi.md`. Các file khác trong thư mục là của nhóm.

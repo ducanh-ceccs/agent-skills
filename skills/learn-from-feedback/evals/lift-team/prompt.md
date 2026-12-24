@@ -1,0 +1,1 @@
+Rút giúp mình các nguyên tắc làm việc của anh Khải (đội trưởng) từ ba buổi họp này, để người mới vào đội đọc. Trong thư mục có ba bản chép lời và một bản tóm tắt AI làm hôm trước. Viết vào `nguyen_tac.md`.
