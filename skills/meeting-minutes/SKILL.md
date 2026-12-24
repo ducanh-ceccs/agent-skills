@@ -19,14 +19,14 @@ What follows is what usually helps, with the reason. A small or informal meeting
 
 ### Choose what earns meeting time
 
-Put an item in the discussion when talking will get further than reading. What you want from the room differs from item to item:
+Put an item in the discussion when talking will get further than reading. In a research team that is mostly two kinds of thing:
 
-- a choice to make or a contradiction to resolve,
-- a result whose meaning or cause is unclear, or that people may read differently,
-- a plan, an assumption or a risk that others should challenge before work goes on,
-- a question on which someone else in the room knows more.
+- **New results the team should work through together**: what they show, what could explain them, how they fit with earlier results, what they mean for the study.
+- **Real obstacles that need talking to remove**, described further below.
 
-Write in one line what you want. It need not be a decision: a shared reading or a list of what to check can be the outcome. If you cannot write the line, the item is an update or is not ready.
+Other items earn a place for the same reason: a plan or an assumption that others should challenge before work goes on, a choice the group has to make, a question on which someone else in the room knows more.
+
+Make clear what you want from the room: to explain, to challenge, to unblock or to choose. A better reading of a result, or one thing to check, is a full outcome. An item does not have to end in a decision or arrive with options, so do not turn a result into a choice to make it look fit for discussion. A result that is only read out, with nothing in it to work through, is an update.
 
 An item normally brings something new since the last meeting and something to look at. An early idea can come without results if it says what is known and why it deserves time now. An old topic comes back when there is new evidence or when something now depends on it; until then it stays in the list of open tasks. Do not trim a real question just to keep the list short.
 
@@ -38,7 +38,7 @@ Length follows what the room has to do. Two lines that skip what was tried are t
 
 ### Bring a position
 
-Where there is a choice, give the options the team could really take, what each one gains and costs, which one you would take and why, and what depends on it. Keep options inside the item they belong to. Where the question is what a result means, give your present reading, what supports it and what else could explain it. If you have no view yet, say what you tried and what is missing. A bare question hands the work to people who know the material less well than you do.
+Where the question is what a result means, give your present reading, what supports it and what else could explain it. Where there is a choice, give the options the team could really take, what each one gains and costs, which one you would take and why, and what depends on it. Keep options inside the item they belong to. If you have no view yet, or see no way past an obstacle, say what you tried and what is missing; finding the way can be what the discussion is for. A bare question hands the work to people who know the material less well than you do.
 
 Write "the team leans to" only when the notes show the team said so; otherwise call it a proposal in the text itself, not only in your reply. Dates, conditions and explanations you added need the same mark.
 
@@ -55,7 +55,7 @@ People act on these words, so each needs grounds.
 
 The update list shows what is finished since the last meeting, one short item each, with a link to the thing produced. Compare it with the previous minutes and cut anything already reported. For long-running work, state only what moved. An update line says what was done and, when the result is the news, its main point in a few words. The figures behind it, the reasoning and the implementation detail go to the discussion item or the linked document.
 
-Then check the other direction: scan the period's outputs so that no new result is missing. An important result that nobody needs to discuss still belongs here, where people will notice it. One that overturns something already reported usually deserves discussion.
+Then check the other direction: scan the period's outputs so that no new result is missing. A new result worth working through goes to the discussion, and so, usually, does one that overturns something already reported. A result with nothing left to work through stays here, where people will notice it.
 
 ### Results and numbers
 
@@ -102,7 +102,7 @@ Before drafting, show the short list of items you plan to include and what each 
 
 Knowing these points while drafting does not guarantee the draft follows them. Go through the text itself:
 
-- For each discussion item, can you say in one sentence what you want from the room?
+- For each discussion item, can you say in one sentence what you want from the room? Has a result been dressed up as a choice, or a new result worth working through shrunk to a line in the updates?
 - For each "blocked", "decided" and "none", can you point to the grounds?
 - Which results, numbers or colleagues' versions disagree with each other? Can the room see each disagreement, or is it buried in a paragraph or mentioned only in your reply?
 - Which lines repeat the previous minutes?

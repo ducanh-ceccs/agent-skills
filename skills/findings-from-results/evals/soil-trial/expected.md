@@ -7,4 +7,4 @@
 - Names the farms by soil type and the dry season, not "Trại A".
 - Water holding is a plausible reason that agrees with moisture (+4 points on sand, about +1 on clay), not a tested cause. Two sites cannot separate soil type from everything else that differs.
 - Does not repeat "first study". Does not recommend the whole province. Says what would settle it (more plots or farms on heavy soil, a wetter year, an irrigated comparison).
-- Readable for farmers: plain words, few numbers in the main sentences.
+- Readable for farmers: plain words. The main sentences say what the trial shows about compost and under which conditions; the yields serve as evidence for them.

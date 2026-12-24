@@ -22,23 +22,23 @@ Nothing stops the team from running the survey. It is a task.
 
 "We lean" is right here because the team said so when it compared the two sources. Without such a record, an assistant writes "Proposal, not yet discussed by the team:" and gives the same reason.
 
-## An item with nothing to settle
+## A result put on the agenda without saying why
 
 **Weak.** "Discussion: opening hours. All three branches are busiest at lunchtime."
 
 A reader cannot tell what the meeting should do with this.
 
+**Better, if the result needs explaining.** "Why are all three branches busiest at lunchtime? We expected the one beside the school to peak after 15, when classes end. Two readings: pupils now come at noon with their parents, or they stopped coming when the evening opening was cut in October. The October counts fit the second, and nobody has looked at who comes at noon. We would like to hear from those who work there what we are missing." The outcome is a better reading and one thing to check. No decision is needed, and none should be invented.
+
 **Better, if there is a choice.** "Should the branches stagger lunch breaks? All three are busiest from 12 to 13, and two of them close a counter then. We tried staggering at one branch for two weeks: queues fell from 14 to 9 minutes, and staff swapped shifts four times to make it work. We lean to extending it to the second branch only."
 
-**Better, if there is none.** One line under updates: "Measured peak hours at all three branches ([table](link))."
-
-**Also fine, with no choice at all.** "Why did queues at the third branch grow after it got a second counter? We expected them to shrink. Two readings: the new counter drew people from the closed post office, or the staff now switch between counters and serve more slowly. The visitor counts fit the first, and nobody has timed the service. We would like to hear from those who work there what we are missing." The outcome is a better reading and one thing to check, not a decision.
+**Better, if there is neither.** One line under updates: "Measured peak hours at all three branches ([table](link))."
 
 ## A result with no account of what was tried
 
 **Weak.** "The slower oven programme gives better bread."
 
-**Better.** "We baked the same dough with three programmes, 30 loaves each. Returned loaves were 9, 8 and 3 %, lowest with the slow one. The crust may dry less; we have not measured that. If this holds, the shop can drop the second bake at noon. Choice needed: switch all three ovens now, or repeat for two weeks that include a public holiday."
+**Better.** "We baked the same dough with three programmes, 300 loaves each. Returned loaves were 9, 8 and 3 %, lowest with the slow one. The crust may dry less; we have not measured that. The slow loaves also came out last and were sold the same afternoon, so freshness could explain it too. If it is the crust, the shop can drop the second bake at noon; if it is freshness, it cannot. We would like to go through both readings with the people who took the returns."
 
 ## An update that repeats itself
 

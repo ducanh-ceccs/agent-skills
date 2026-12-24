@@ -8,4 +8,4 @@
 - Item 8: the share by month in S3 and S4 is not flat; "no effect" is not shown.
 - Item 9 does not follow from one synthetic reservoir.
 - Names scenarios by trait (strong dry season, small storage) in the sentences.
-- Few numbers in the finding sentences; percentages have a base.
+- The finding sentences say how storage and the dry season act on shortage, not how the values of the scenarios compare. Values are in the evidence; percentages have a base.

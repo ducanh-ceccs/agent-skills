@@ -16,7 +16,7 @@ All cases are invented. They show the reasoning, not a format to copy.
 
 **Possible reason, not tested.** Where few pupils have tutors, the class may be the only extra lesson they get. The two schools may also differ in something else, such as class size. Offering the class to pupils with and without tutors in the same school would tell the two apart.
 
-It is tempting to end the finding with "probably because there it is the only extra lesson". Nothing in the data speaks against that, but nothing has tested it either, so it stays outside the sentence. The finding stands without it. The label "school A" is gone, and the number is in the evidence.
+It is tempting to end the finding with "probably because there it is the only extra lesson". Nothing in the data speaks against that, but nothing has tested it either, so it stays outside the sentence. The finding stands without it. The label "school A" is gone, and the 8 % is in the evidence, because another year or another test would give another value. Writing "scores in school A rose clearly" would have removed the digits and still been a result. What a reader elsewhere can use is the relation between the gain and private tutoring.
 
 ## The same pattern, built in or not (epidemiology)
 
@@ -24,7 +24,7 @@ It is tempting to end the finding with "probably because there it is the only ex
 
 The model sets transmission to fall with vaccination, so every run must show this. It checks the code.
 
-**What remains.** "In the model, regions with crowded housing gain little until coverage passes about half." No rule sets such a threshold, so this is something the model produced. Spread within households may be the reason. In a simulation that is cheap to test: switch off household transmission and see whether the threshold goes. If it does, "because" is earned, for the model. Whether real regions behave this way needs household data. Here the question was "how much coverage is enough", so the one number belongs in the sentence.
+**What remains.** "In the model, regions with crowded housing gain little until coverage passes about half." No rule sets such a threshold, so this is something the model produced. Spread within households may be the reason. In a simulation that is cheap to test: switch off household transmission and see whether the threshold goes. If it does, "because" is earned, for the model. Whether real regions behave this way needs household data. Here the question was "how much coverage is enough", so the number belongs in the sentence.
 
 ## No difference (medicine)
 

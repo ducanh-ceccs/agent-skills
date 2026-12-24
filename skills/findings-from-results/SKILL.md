@@ -5,7 +5,7 @@ description: Turn results into findings that hold up and that outsiders understa
 
 # Findings from results
 
-A result is what came out of the run. A finding is what someone else can now know: what happens, under which conditions, and why when there is support for a reason. Most of the work lies between the two, and it fails in two directions. One is to report numbers, or tell a smooth story, as if that were a finding. The other is to hedge and test until nothing is said.
+A result is what came out of the run. A finding is what someone else can now know from it: a phenomenon, a relation, a characteristic, the conditions under which something holds, or another piece of understanding that the evidence supports. Most of the work lies between the two, and it fails in two directions. One is to report or compare numbers, or tell a smooth story, as if that were a finding. The other is to hedge and test until nothing is said.
 
 What follows is what usually helps, with the reason. Where a line would make this finding less true or less useful, set the line aside. Rules and required reviews in the user's own environment take precedence.
 
@@ -19,7 +19,9 @@ Ask what a reader could understand, believe or do differently after hearing this
 - **Already known.** What specialists take as settled can explain a finding but seldom headlines one, unless your setting gave a real reason to doubt it. A known result in a new figure is still a known result.
 - **Expected.** A result that matches expectations still counts when the expectation was in doubt.
 
-Lead with the direction. Numbers are usually the evidence, and a finding survives when they move but the sentence stays true. When the question is how much or when, or when size decides whether the effect matters, the magnitude or the timing is the finding, and it has to hold up under the choices that could move it.
+Reading out a value, or setting one value against another, is still reporting the result. Specific values usually depend on the configuration and the assumptions of the study, so they serve mainly as evidence. Ask what they show about how the thing behaves: what happens, what goes with what, when it holds and when it stops. A finding of that kind usually survives when the values move.
+
+This is about what the sentence says, not about whether it contains digits. "A is much higher than B" is usually the same comparison with the digits taken out. And when the question is how much or when, or when size decides whether the effect matters, the magnitude or the timing is itself the understanding. It then has to hold up under the choices that could move it.
 
 ## Know how the number was made
 
@@ -83,7 +85,7 @@ Name a case by a trait an outsider can recognise, because a scenario label tells
 
 Call something a type when it has appeared in more than one place and you can say what would exclude a case. Until then it is a candidate.
 
-One plain sentence usually serves best: what happens, in which direction, under which conditions, and the reason if it is supported. Keep the numbers a reader needs to grasp the point, often one or none, and move the rest to the evidence, with the limits. A limit the sentence would be false without belongs in the sentence as a condition. A sentence that has grown to three clauses is often two findings, or carries its own evidence.
+One plain sentence usually serves best: what happens or how things relate, under which conditions, and the reason if it is supported. A number belongs in it when the reader needs that number to understand the point. The others go to the evidence, with the configuration they come from and the limits. A limit the sentence would be false without belongs in the sentence as a condition. A sentence that has grown to three clauses is often two findings, or carries its own evidence.
 
 Do not run every finding through one template; a set of identical sentences usually means the thinking was skipped. Where a table has a row for a result that was dropped or cannot yet be stated, leave the finding blank and say why beside it.
 
@@ -105,7 +107,7 @@ An implication follows from the finding and says what changes, for whom and in w
 
 ## Read the finished text once more
 
-- Which sentences only read out a result?
+- Which sentences only read out or compare values, with or without the digits? What do those values say about how the thing behaves?
 - For each reason given: what was done that could have shown it wrong? If nothing was, is it named as a hypothesis and kept out of the finding sentence?
 - Does any finding sentence clash with the limits written beside it?
 - Does every "no effect", "unchanged" and "similar" have an interval behind it?
