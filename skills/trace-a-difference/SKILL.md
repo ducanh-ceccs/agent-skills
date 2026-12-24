@@ -1,11 +1,11 @@
 ---
 name: trace-a-difference
-description: Find out why two results, versions, models or sources that should agree do not, or why one result looks wrong, and whether it matters. Use this when a new version gives different numbers, two reports disagree, a rerun does not reproduce, a total does not add up, a curve is flat where it should not be, or someone asks "why did this number change?". Not for explaining why scenarios or groups that were meant to differ do so, or for software that crashes.
+description: Find out why two results, versions or sources that should agree do not, why one result looks wrong, where a number came from, or what rests on something that changed. Use this when a new version gives different numbers, two reports disagree, a rerun does not reproduce, a total does not add up, someone asks "why did this change?", "where is this number from?" or "what has to be updated now?", or when results must be packed so that others can rebuild them. Not for explaining why scenarios that were meant to differ do so, or for software that crashes.
 ---
 
 # Trace a difference
 
-When two numbers disagree, people want to know what is different between the two sides, which of the differences is behind the gap, and whether what they believed still holds. The first story that fits is tempting and often wrong. It is just as easy to keep digging until every digit agrees, long after the answer has stopped mattering.
+When two numbers disagree, people want to know what is different between the two sides, which of the differences is behind the gap, and whether what they believed still holds. The first story that fits is tempting and often wrong. It is just as easy to keep digging until every digit agrees, long after the answer has stopped mattering. When only one number is on the table and someone wants its origin, start at "Where does it come from?" below.
 
 What follows is what usually helps, with the reason. Rules in the user's own environment about runs, permissions and records take precedence. `references/examples.md` has worked cases.
 
@@ -57,9 +57,33 @@ When a version changes, comparing totals is not enough. Go through what was said
 
 If the change is what everyone expected from the repair, report it as progress.
 
+The same walk is due whenever an input, a script or a result is repaired. List what was made from it: tables, figures, sentences typed by hand, slides others have already seen, decisions. Begin with what other people rely on, and leave no mixture of old and new numbers in one text.
+
+## Where does it come from?
+
+People ask this to learn how much the number may be trusted to do, and a file path does not tell them. Say what kind of number it is: measured, computed, taken from a source, set by hand, or inferred by a person or an assistant. Setting a value by hand is normal. Passing it on as something else is what does the harm.
+
+Then walk back link by link until you reach a measurement, a computation you can repeat or the original text. For each link say whether you saw it recorded, ran it, or assumed it because it fits. A README, a summary and a report that copied each other are one source, and "according to the standard" or "we decided" may have begun as a remark that was copied twice. If the chain breaks, say where and what lies on either side. A plausible bridge over the gap is worse than the gap, because the next reader will take it for a link.
+
+## Leave results that can be traced
+
+Let a machine write down what a machine can: the command, the inputs with their checksums, the state of the code, the time. Write by hand only what nobody could work out later from the files: what was set, removed or repaired and why, why this version was chosen, what it replaces, and what it must not be used for. A line each will do, beside the result.
+
+```bash
+python scripts/stamp.py write fig.png fig.csv --input survey.csv --script plot.py --note "two sites removed by hand"
+python scripts/stamp.py check results/            # what has changed since?
+python scripts/stamp.py uses survey.csv --in .    # what was made from this?
+```
+
+The script writes a small file beside the result and knows only the inputs it is told about. If the project already has a way of recording this, use that.
+
+To pack results for someone else, ask what they will do with them: look a number up, redraw a figure, rerun, or change something and run again. Then try it as they would, in an empty folder without your settings. Say what cannot be rebuilt and why, and look for keys, personal data and private paths before it leaves.
+
+Trace and record what a conclusion, a number in use or a decision rests on. A trail serves the person who checks, so keep it out of the way of the person who reads.
+
 ## Tell it
 
-Begin with the answer: what causes the gap and whether a conclusion moves. Keep apart what a paired comparison showed and what you infer. If you inferred from a file what a colleague did, say so or ask them, because they may know that it was otherwise.
+Begin with the answer: what causes the gap and whether a conclusion moves, or what kind of number it is and which link is the weakest. Keep apart what a paired comparison showed and what you infer. If you inferred from a file what a colleague did, say so or ask them, because they may know that it was otherwise.
 
 Before you send it, ask yourself:
 

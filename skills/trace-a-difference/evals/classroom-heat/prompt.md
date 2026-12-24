@@ -1,0 +1,1 @@
+Quận hỏi lại trường: con số 74 % trong `bao_cao.md` lấy từ đâu ra, có dựng lại được không, và mức nóng dùng để tính dựa vào đâu. Bạn truy giúp mình rồi viết câu trả lời cho mình vào `tra_loi.md`, nửa trang tới một trang. Nếu còn chỗ nào khác đang dùng con số này thì cho mình biết luôn. Đừng sửa các file có sẵn.

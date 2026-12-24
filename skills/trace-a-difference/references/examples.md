@@ -72,3 +72,53 @@ By department it is 18,260 less in one care home and 18,300 more in the other. E
 "Your counts are higher because you also counted juveniles." The assistant had concluded this from the size of the numbers. The colleague had not counted juveniles and said so, with some irritation.
 
 *Better:* "Our counts differ by 40 in June and hardly at all in March. That would fit if juveniles were included in one of them. Did you count them?"
+
+## "Where does the 3 km come from?" (noise around an airport)
+
+A report says that people within 3 km of the runway are affected.
+
+*An answer that gives a path:* "From `params.yaml`, line 14."
+
+*Walking back:* line 14 was filled from a table in an earlier report. That report cites a study of another airport. The study used 3 km because its microphones stood there. It did not find that the effect ends at that distance.
+
+*The answer:* "The 3 km is a value we set. It goes back to a study in another city, where it was the distance to the microphones and not a limit of the effect. Nothing we have measured supports it for this airport. The number of people affected rests on it directly: with 2 km it is 4,100, with 4 km 11,600."
+
+The kind of number matters more than the path. It was presented as a finding and was a setting.
+
+## The script was there (weather record)
+
+A file with hourly sunshine is used in three studies. The script `make_sunshine.py` is in the repository and reads the right data. "So it can be rebuilt."
+
+Someone runs it. The result correlates at 0.99 with the file in use, and single hours differ by up to 15 %. Trying the versions of the library from that year gives the same difference each time. The file therefore came from something that was never saved, perhaps a local change to the script.
+
+*Said:* "The method is right and the exact file cannot be rebuilt. For yearly sums the difference is below 1 %, so the first two studies stand. The third uses single hours and should be run again with the rebuilt file."
+
+It was worth asking earlier what depends on it. Two of the three studies never needed the search.
+
+## Did we decide that? (coastal survey)
+
+The protocol says: "Decision of 4 March: coastal sites are excluded."
+
+The notes of 4 March do not mention it. On 2 March the project lead had said that the coastal sites "may be a bit odd, have a look". The summary written that evening by an assistant turned this into an exclusion, and the protocol took the sentence over with the date of the next meeting.
+
+*Said:* "I found no decision. There is a remark of 2 March asking for a look at these sites. Leaving them out changes the average by 6 %, so it is worth deciding."
+
+## What rests on it? (hospital statistics)
+
+Three wards had been counted twice. The input is repaired. Now walk forward:
+
+| Made from it | State |
+|---|---|
+| table 2, figure 4 | made again |
+| "every fifth bed is empty", summary | becomes "every seventh"; typed by hand, no program would have found it |
+| ranking of the hospitals | holds |
+| slide shown to the board on Monday | wrong; tell them |
+| the decision to close ward C | relied on ward C's own numbers, which were right |
+
+The last two lines are why one walks forward. The board does not see the repaired table.
+
+## Try it as they would (survey package)
+
+A colleague is to redraw the figures. The package holds data, code and a README. Copied into an empty folder, the code stops in the second line, looking for `/home/ana/lib`. The second try stops at a file with addresses that may not leave the house.
+
+*After repair:* the path is gone, and the address file is replaced by a table with the distances computed from it, with a note that this step cannot be repeated outside. Figures 1 to 4 come out the same. Figure 5 needs a run of two days, so its numbers are included.

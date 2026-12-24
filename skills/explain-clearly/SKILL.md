@@ -1,11 +1,11 @@
 ---
-name: explain-to-decide
-description: Explain a method, result or proposal in conversation so that the other person can judge it. Use this when they have to choose, approve or question something technical, when they say "I don't follow" or "what do you mean?", ask for it more simply, or restate it in their own words to check, and before you ask them for a decision. Not for a quick fact, a walk through code, one paper in depth, or a written report.
+name: explain-clearly
+description: Explain a method, figure, setting, result or proposal in conversation so that the other person really has it and can judge it, use it or pass it on. Use this when someone asks what something is, how it works, why it is done this way or how to read a figure, says "I don't follow" or "what do you mean?", wants it more simply, restates it in their own words to check, or has to decide on something technical. Not for a quick fact, line-by-line code, one paper in depth, or a written report.
 ---
 
-# Explain so that they can decide
+# Explain clearly
 
-People who ask about a method, a result or a proposal usually have to do something with the answer: approve it, question it, pass it on. An answer can be correct and complete and still leave them unable to do that. Usually it began with the solution, in words that were coined while finding it. Sometimes the opposite happened, and someone who needed one line got a lecture.
+People who ask about a method, a figure or a proposal want to do something with the answer: understand their own work, approve it, question it, tell somebody else. An answer can be correct and complete and still leave them unable to do that. Usually it began with the solution, in words that were coined while finding it. Sometimes the opposite happened, and someone who needed one line got a lecture.
 
 What follows is what usually helps, with the reason. Rules in the user's own environment about language and approval take precedence. `references/examples.md` has worked cases, useful when an explanation has already failed once.
 
@@ -19,7 +19,7 @@ What follows is what usually helps, with the reason. Rules in the user's own env
 | "Are you sure?", "Why is it like that?" | the grounds, and perhaps they have noticed something wrong | the thing itself. Work out what they doubt, such as a number, the reading of a source, a step, the method, the conclusion or the premise. Check that, then say what came out and why it is so |
 | "So first A, then B, then C, right?" | confirmation of the picture in their head | their picture, step by step |
 
-If an explanation fails, saying the same thing with more detail will fail again. Go back one step, usually to the problem.
+If an explanation fails, saying the same thing with more detail will fail again. Go back one step, usually to the problem, or change the means: a small drawing, a table of three rows, a case worked out by hand.
 
 ## From the problem to the proposal
 
@@ -30,6 +30,17 @@ An order that often works: what we are trying to find out or do; what goes wrong
 **Then show it on their own case.** Real figures from the work at hand show that the problem occurs here and how large it is. The two do different jobs. Often one is enough; use both when the rule is new to them and its size here matters.
 
 An analogy helps when it breaks in the same way as the real thing. Drop it when you have to explain the analogy.
+
+## Explain how something works
+
+Say first what it is for, then what goes in, what happens to it and what comes out. Stay with the thing itself. Which files you opened, which function calls which and how you found out belong in the answer only when they asked for that.
+
+- **A figure.** What one mark stands for and how it was computed, what the axes mean, then where to look and what can be seen there. End with what it does not show. Someone who asks "what is the faint line?" gets the faint line first.
+- **A setting or a parameter.** What it stands for in the real world, what it makes the model do, and what would change if it were larger. A definition alone leaves out the part they need.
+- **A rule or an algorithm.** One case walked through step by step, with the moment at which the rule changes what happens. Then the general form.
+- **"Why is it done this way?"** The reason, if there is one, and what the other ways would have cost. If it is only habit, or you do not know, say that. A reason made up afterwards sounds just like a real one.
+
+When they want to learn it, or will have to explain it to others, build it in the order in which each thing is needed, which is seldom the order of the textbook. A source is there to keep you from getting it wrong. Choose the example that shows this idea best, and not the one that everybody uses.
 
 ## Call things what they are
 

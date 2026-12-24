@@ -1,6 +1,6 @@
 ---
 name: check-a-model
-description: Find out whether a model, simulation or data pipeline really does what you think it does. Use this when one was just built, changed or taken over, when a new mechanism, input or scenario must be shown to have arrived, before a large batch of runs, when first results look fine and nobody has looked inside yet, or when someone asks whether the model is ready to use. Not for tracing why two numbers differ or one result looks wrong, for choosing what to run, or for software that crashes.
+description: Find out whether a model, simulation or data pipeline really does what you think it does. Use this when one was just built or changed, when a new mechanism, input or scenario must be shown to have arrived, before a large batch of runs, when first results look fine and nobody has looked inside yet, or when someone asks whether the model is ready to use. Not for tracing why two numbers differ or one result looks wrong, for choosing what to run, or for software that crashes.
 ---
 
 # Check a model before you believe it

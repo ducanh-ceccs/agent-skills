@@ -74,8 +74,7 @@ Sensitivity tests are the usual place where a paper grows. Lead with the ones th
 
 ## Working on it with others
 
-- Read all the comments before answering the first one. A comment usually names one example of a fault, so look for the same fault in the whole section. A comment can also be a suggestion, or rest on a misunderstanding that the text caused.
-- Change no more than the fault requires. When a new run moves the numbers and leaves the finding, the sentence stays where its words still fit the new size, and the numbers change.
+- A comment usually names one example of a fault, or shows what the text led someone to misunderstand. Look for the same fault in the whole section, and change no more than it requires.
 - When you drop an idea, say so and say why. Authors find out later that a point has gone, and then trust the whole revision less. That you found no support yet is a reason to word it as open, not to delete it.
 - Remove the obvious faults before a senior author reads. Their hour should go to the argument.
 - Read the whole section again from the top after a round of changes. Added sentences often repeat what was there, or answer a question the text no longer raises.

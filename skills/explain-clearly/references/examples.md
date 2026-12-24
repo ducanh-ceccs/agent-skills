@@ -22,6 +22,28 @@ Now the reader can decide, or object that spring is when the new hours matter mo
 
 *What made the difference:* the original problem, one small comparison, and the real numbers that show how much it matters.
 
+## "What does this figure show?" (city noise)
+
+*Weak:* "It shows the L90 percentile by hour, from `noise_h.csv`, computed in `agg.py` with a rolling window." The reader has learned where it was made.
+
+*Better:* "Each line is one street, and each point tells how loud it is there at its quietest, in that hour of the day. We took the level that is exceeded nine tenths of the time, so a single motorbike does not count. Look at the grey band on the left: between two and four in the morning five streets fall silent and the harbour road does not. That is the point of the figure. It does not say how loud the loudest moments are."
+
+*The follow-up:* "Why nine tenths and not the average?" "Because one lorry an hour moves the average and leaves the quiet unchanged, and we were asked about sleep. The usual rule for noise at night is another measure, which counts the loud moments. I can put it beside this one."
+
+## When words have failed twice (ferry timetable)
+
+"The second pass uses the result of the first as a bound." "I don't get it." The same sentence comes back with the word "constraint" in it.
+
+*Another means:* a table of one day.
+
+| Boat | First pass: how many passengers at most? | Second pass: which boat goes when? |
+|---|---|---|
+| 8:00 | 120 | the large one |
+| 9:00 | 40 | the small one |
+| 10:00 | 45 | the small one, same crew |
+
+"First we find out how many people have to be carried. Then we plan the boats, and the plan may not leave any of them on the quay. Doing both at once takes a day of computing. The price is that the first step does not know that a crew needs a break."
+
 ## Saying it back (grading)
 
 *User:* "So we drop the lowest of the five marks, average the other four, add the project as one more mark, and round at the end. Right?"

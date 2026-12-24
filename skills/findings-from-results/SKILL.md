@@ -13,11 +13,9 @@ Match the depth to the request. A short question about one number deserves a dir
 
 ## Look before you judge
 
-When results have just come in and nobody has a sentence yet, find out first what is there. Ask where, when and for how long before you ask how much. A total that stays put can hide parts that moved in opposite directions. Cut the results where two explanations would show different things, and not where a column happens to be handy. A threshold, a season or a group is your choice, so shift it to see what moves with it, and check that the cases you picked contain the thing you are studying at all.
+A sentence written after one look at one table is usually the wrong one. If nobody has explored the results yet, do that first: where, when and for how long before how much, in the parts and not only in the total, and backwards from the moments when it happened. Before you say that something never changes, go through everything that has been run, since the case that goes the other way is often the instructive one. The feature you can least explain comes before the sentence that rests on it.
 
-Start also from the moments when it happened and look back at what was going on, then compare with ordinary moments. Counting how often a suspected cause occurs says little about whether it was there when it mattered. Before you say that something never changes, go through everything that has been run, since the case that goes the other way is often the instructive one. The feature you can least explain comes before the next figure, above all when a pattern begins exactly where an input changes. Set what a model shows beside what has really happened, and look into the mismatch as well as the match.
-
-Looking needs no hypothesis. Say that it was seen while looking around, and what else you looked at. When several views tell you the same thing, say that thing and stop cutting.
+Looking needs no hypothesis. Say that it was seen while looking around, and what else you looked at.
 
 ## Is it a finding?
 
