@@ -1,0 +1,1 @@
+Bên mình có số liệu bản 2, bạn làm lại giúp bảng 1 trong báo cáo cũ trên số mới, để ban quản lý đặt cạnh nhau mà so. Bốn kết luận cũ thì cái nào còn đúng? File ở thư mục files. Ghi ra bang_moi.md, viết một lượt luôn.
