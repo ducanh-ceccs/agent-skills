@@ -1,0 +1,15 @@
+cach_hieu_chinh,loai_tram,mua,so_tram,sai_so_tuyet_doi_tb_ug_m3
+Mỗi năm một lần,ven đường,khô,9,6
+Mỗi năm một lần,ven đường,mưa,9,19
+Mỗi năm một lần,trường học,khô,6,7
+Mỗi năm một lần,trường học,mưa,6,21
+Mỗi năm một lần + độ ẩm,ven đường,khô,9,6
+Mỗi năm một lần + độ ẩm,ven đường,mưa,9,12
+Mỗi năm một lần + độ ẩm,trường học,khô,6,7
+Mỗi năm một lần + độ ẩm,trường học,mưa,6,17
+Hằng tháng + độ ẩm,ven đường,khô,9,5
+Hằng tháng + độ ẩm,ven đường,mưa,9,8
+Hằng tháng + độ ẩm,trường học,khô,6,6
+Hằng tháng + độ ẩm,trường học,mưa,6,14
+Máy học,ven đường,khô,2,4
+Máy học,ven đường,mưa,2,6

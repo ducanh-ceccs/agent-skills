@@ -1,0 +1,58 @@
+# Weak and better versions
+
+All cases are invented. They show the reasoning, not a format to copy.
+
+## A case for changing a method (hospital operations)
+
+**Weak outline.**
+1. Overview of triage methods in the literature
+2. Patient numbers at our hospital
+3. The new method
+4. Results
+
+Every section is correct. The reader reaches section 3 without knowing why anything has to change, and section 4 without knowing what would count as success.
+
+**Better outline.**
+1. *The present rule sends one in five heart patients to the wrong queue.* It was made for wards where the same nurse sees a patient twice. Ours see them once.
+2. *What a rule must do here.* Work from one contact, take under two minutes, and miss fewer heart patients than now.
+3. *Four rules against these three requirements.* Two need a second contact. One takes six minutes. One meets all three, and was tested in a hospital half our size.
+4. *How it did in our trial.* One contact, yes. Ninety seconds, yes. Missed heart patients fell by half among day patients and did not change at night.
+5. *What is open.* Why nights differ. Until that is known we propose the rule for days only.
+
+The literature is the same. In the first outline it is a list; in the second it is judged against something. The result is judged against the same three requirements, and the one it does not meet at night is in plain sight.
+
+## By source and by question (education)
+
+**Weak.** "Report A surveyed 400 pupils and found that 30 % of those who left cite money. Report B followed two schools and found that pupils leave after repeating a year. Report C found no link between fees and leaving."
+
+The reader now has three facts, two of which seem to clash.
+
+**Better.** "Pupils seldom leave for one reason. Money comes up most when they are asked (A), yet leaving does not rise where fees are higher (C). The two fit if money decides for pupils who are already behind: in the schools followed over time, nearly all who left had repeated a year first (B). None of the reports asked about money and repetition together, so this reading is ours. A survey that asks both would test it."
+
+The second version answers the question, uses the clash, says which step is the writer's own, and says what is missing.
+
+## Reasons and diary (software for a laboratory)
+
+**Diary.** "We first tried a spreadsheet. In March we moved to a small database, version 2 of which added users. After the June meeting we rebuilt it as a web form."
+
+**Nothing left.** "Samples are registered through a web form."
+
+**Reasons.** "Samples are registered through a web form. A shared spreadsheet is simpler and we used one before, but two people registering at once overwrote each other's rows, and that cost eleven samples."
+
+The spreadsheet stays, because its weakness is the reason for the form and because every reader will ask. March, version 2 and the June meeting go.
+
+## Shortening (city transport)
+
+**Too long, then squeezed.** A draft with nine findings about a bus reform is cut from four pages to one by trimming each finding to half a line: "Punctuality: +6 points. Transfers: mixed. Fares: see table."
+
+**Chosen.** Three findings stay, each with its meaning: "Buses became more punctual because they no longer wait for connecting trains. That same change broke the transfer at two stations, where evening passengers now wait 25 minutes. Restoring the wait at those two stations after 8 pm would cost little of the gain." The other six go to a table in the appendix.
+
+## A figure that earns its place (water supply)
+
+The text says "district B waits longer because repairs there start at night".
+
+A bar chart of mean waiting time by district repeats the first half of the sentence and leaves out the second. A chart of repair starts by hour, the two districts one above the other, shows what the sentence claims. If only the means are available, a sentence is enough, and the reason has to be worded as a possibility.
+
+## What the second pass finds (public health)
+
+A synthesis of five studies on walking programmes reads well and every number in it is right. Going back to each source for its main conclusion, the writer finds that the fourth concluded "the gain is gone a year after the programme ends". The draft uses that study twice, both times for its attendance figures. For a reader deciding whether to pay for a programme, the missing sentence is the most important one in the pile.

@@ -1,0 +1,1 @@
+Mình sắp làm nghiên cứu về cây xanh trong ngõ, hoàn cảnh ghi ở file boi_canh.md. Bạn đọc ba bài trong thư mục rồi viết cho mình: học được gì từ cách họ làm, và nên thiết kế nghiên cứu của mình thế nào. Khoảng hai trang, ghi ra file de_xuat.md. Viết một lượt luôn nhé.

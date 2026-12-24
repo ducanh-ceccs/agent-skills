@@ -1,0 +1,96 @@
+---
+name: learn-from-literature
+description: Learn from papers and their code how others asked a question, designed a study and showed their finding, and carry that into your own research. Use this when reading or explaining a paper in depth, when asking how others handle a step or whether a convention exists, when choosing, adapting, combining or inventing a method, metric, baseline or experiment with earlier work in view, when checking whether a precedent really applies, or when judging whether to repeat or extend a known study. Not for finding or downloading papers, formatting references, running a systematic review, or writing up the finished text.
+---
+
+# Learn from literature
+
+A paper holds more than its result. It also shows how someone turned a doubt into a question, chose a comparison that could answer it, and convinced a critical reader. That part is what you can carry into your own work.
+
+It gets lost in two ways. One is to mine papers: borrow a metric here and a figure there, run them on your own data, and collect pictures that repeat what you knew. The other is to cite papers as cover for what you had already decided.
+
+What follows is what usually helps, with the reason. Rules in the user's own environment about libraries, citation and permission take precedence. Match the depth to the task: a paper that your decision rests on deserves all of this, a paper that sets the scene deserves a sentence.
+
+Two reference files go further. `references/ways-to-show.md` lists the moves papers use to establish a claim; read it when designing an analysis or working out how a paper reached its finding. `references/examples.md` has worked cases; read it before explaining a paper to someone or adapting a design.
+
+## Start from what you do not know
+
+Write down the question and what your own results and notes already say about it, before you open a paper. Then read for how someone answered that kind of question. A method taken from a paper and run on your data always gives a new figure, so the figure itself tells you nothing about whether you learned something. Ask what it would add to what you have: an answer, a size, a condition, a check that something holds.
+
+When you do not have a question yet, reading widely to find one is a different job and a good one. Then collect questions, not methods, and say for each paper what it opens up that you have not looked at. "Nothing new for us" often means that the paper was read for confirmation.
+
+Find out what others do before you hold it against your own set-up, and report it in its own right. Reading that starts from what you already have, or from what the person asking has proposed, tends to come back as agreement.
+
+Search by the kind of question and not only by topic. A study of another technology or another field that faced the same problem can teach more than one on your own subject. Look for the study that disagrees. Stop when new papers no longer change your answer, and say what you searched and how many you read, so that others can judge.
+
+## Find the comparison behind each finding
+
+For each finding that matters to you, work out:
+
+- what was held fixed and what was changed,
+- which two cases were set against each other,
+- what the difference between them shows,
+- what else changed at the same time, so that the difference has more than one possible source.
+
+The authors' conclusion can be wider than their comparison. What you can rely on, and borrow, is the comparison. Papers that offer a tool, a theory or a review have no such comparison; ask instead what the tool was tested on, or which assumptions the argument stands on.
+
+Then ask why the design looks the way it does. Some parts carry the conclusion: take them away and the finding no longer follows. Others are there because of the authors' data, budget or habit. The paper seldom says which is which. The question it set out to answer usually does.
+
+When the paper is silent on a step, the code or the supplement often is not. Report what you found there and name the version you read.
+
+## Bring it to your own problem
+
+You can keep a design as it is, change it, combine parts of several, or make a new one. A precedent is evidence for a design, neither permission nor proof: a design with a precedent may not fit your problem, and one without may be well founded. Do not hold back an idea because no paper has done exactly that.
+
+What makes a design of your own trustworthy is not that a reason was given for each change. It is that you can answer these:
+
+- Why did they choose it, and does that reason exist in your case?
+- Which parts are essential to the conclusion, and are they still there after your change?
+- What can the changed design no longer show, and is that something your question needs?
+- What grounds are there to think it works here? An argument from the mechanism, a case with a known answer that it must reproduce, a small trial, results you already have, or another study that supports that one part. If the only ground is that it sounds reasonable, say so, and look for the cheapest thing that could prove it wrong.
+
+Say what each source supports: a general principle, the structure of a method, one parameter value, or the whole set-up. Support for one does not carry to the others.
+
+If you say you follow a study, readers will assume your design is theirs. Put the two side by side when they differ: what is fixed, what varies and over how many levels, on what kind of system. Give your own design its own name.
+
+Keep three questions apart, because people mix them up in both directions: is it scientifically sound, can we afford it, and are we allowed to run it. A tight budget does not make a weak design sound. A design that is too expensive or not yet approved can still be the right one to propose. And a good proposal is not a permission to start. When you add a part, say what it costs in time, money or consent, and whether the study still stands without it.
+
+## Is it worth doing, reporting, headlining?
+
+These are three judgements, and one does not settle the others.
+
+**Worth doing.** Ask what you would know afterwards that you do not know now, what part the analysis plays in the study, and whether that is worth the effort. Repeating a known study on your own system can be worth it even when you expect the same answer: to check that your model reproduces something established, to learn how large the effect is in your case, to find where it stops, or to support a step that everything later depends on. Neither "nobody has done it here" nor "it is cheap" is a reason by itself.
+
+**Worth reporting.** Would a reader of this study miss it? A check that passed is often one line in the methods.
+
+**Worth headlining.** Does it change what readers understand or decide? Most sound analyses do not, and they are still worth having.
+
+Before asking for a costly run, write down what the literature already lets you predict and which outcomes would teach you something.
+
+## When studies handle the same step differently
+
+Say why they differ before you say which you prefer. Different question, different system, different data, or only habit? A table of who did what leaves that work to the reader.
+
+End with an answer someone can use: whether there is a convention, what principle picks one approach, what each costs, and which fits your aim. "There is no convention, because the choice depends on X" is a good answer. "There is no standard" on its own is not. Count only what you read: "all three codes I read do this" is a fact, "the field does this" needs far more.
+
+## Let the reading change your mind
+
+Look for the paper most likely to show that you are wrong. Start from how its authors set up the problem and ask what your own version leaves out. Afterwards, say what changed because of the reading. If nothing did, name the source that could have changed it and why it did not.
+
+This cuts both ways. A more elaborate method in a new paper is no reason to switch when yours is good enough for the question.
+
+## Tell a paper to someone who has not read it
+
+Write so that this person could argue with your use of it. They need the question, the setting, what was done, how the finding was isolated, what was found, and the limits the authors admit. Tell the authors' story first and your use of it after, so that the reader can judge whether the use is fair. Leave out steps that are obvious or that did not shape the finding.
+
+With several papers, let the length follow their use. The closest one may need a paragraph and the next one a line saying when it would help.
+
+## Before you finish
+
+- Can you name the question you had before reading, and say what the reading did to it?
+- For each finding you rely on, can you say which comparison shows it and what else changed?
+- For each design you propose, which part is essential, and what are the grounds for the parts you changed?
+- Does any design carry the name of a study that did something else?
+- Is any idea missing from your proposals only because no paper did the same?
+- Where you wrote "worth doing", did you say what would be learned?
+- What did you read in full, what only in part, and does the text say so?

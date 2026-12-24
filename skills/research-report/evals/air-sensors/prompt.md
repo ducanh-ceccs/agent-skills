@@ -1,0 +1,1 @@
+Viết giúp mình bản báo cáo gửi chị Lan về việc đổi cách hiệu chỉnh cảm biến bụi, từ các file trong thư mục này. Có bản nháp của Phúc nhưng đọc cứ như nhật ký, bạn viết lại hẳn cũng được. Khoảng một trang rưỡi tới hai trang, ghi ra file bao_cao.md. Viết một lượt luôn nhé.

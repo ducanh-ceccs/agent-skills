@@ -6,16 +6,18 @@ Private skills for recurring team documents and for research judgement. They wor
 |---|---|
 | `meeting-minutes` | Agendas, pre-meeting minutes, merging versions, post-meeting summaries |
 | `findings-from-results` | Going from results to findings that hold up and that outsiders understand |
+| `learn-from-literature` | Learning from papers how questions are asked, designs chosen and claims shown, and using that in your own study |
+| `research-report` | Turning results, sources and notes into a report whose argument a reader can follow and use |
+| `daily-report` | Short work updates from a day of sessions, logs or notes |
 
 `meeting-minutes/references/team-profile.md` holds one team's conventions. Replace it when using the skill elsewhere.
 
 ## Install
 
-Link a skill folder into the skills folder of the tool:
+Link the skill folders you want into the skills folder of the tool:
 
 ```bash
-ln -s "$PWD/skills/meeting-minutes" ~/.claude/skills/meeting-minutes
-ln -s "$PWD/skills/meeting-minutes" ~/.codex/skills/meeting-minutes
+for s in skills/*/; do n=$(basename "$s"); ln -s "$PWD/skills/$n" ~/.claude/skills/$n; ln -s "$PWD/skills/$n" ~/.codex/skills/$n; done
 ```
 
 ## What stays out of this repository
@@ -24,7 +26,7 @@ Project data, results, names, file IDs, paths and quotes from conversations. Tes
 
 ## Sources
 
-The skills are written from the team's own experience. These published skills contributed ideas, restated in our own words. The parts used are under the MIT licence.
+The skills are written from the team's own experience. These published skills contributed ideas, restated in our own words. The parts used are under the MIT licence unless the table says otherwise.
 
 | Source | What it contributed | Used in |
 |---|---|---|
@@ -35,3 +37,10 @@ The skills are written from the team's own experience. These published skills co
 | [Galaxy-Dawn/claude-scholar](https://github.com/Galaxy-Dawn/claude-scholar), `results-analysis` | Matching the wording of a claim to its evidence | `findings-from-results` |
 | [K-Dense-AI/science-superpowers](https://github.com/K-Dense-AI/science-superpowers), `investigating-anomalous-results` | Separating code error, data problem and real effect | `findings-from-results` |
 | [brycewang-stanford/Auto-Empirical-Research-Skills](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills), `02-forking-paths` | Checking robustness with choices that give ugly answers, without choices nobody would defend | `findings-from-results` |
+| [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-design`, `light-idea` | Tying a comparison to a rival explanation; asking whether the conclusion would follow anyway from doing what a paper did | `learn-from-literature` |
+| [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills), `nature-paper-xray`, `nature-paper-card` (Apache-2.0) | Reading a paper by the comparison behind each claim | `learn-from-literature` |
+| [github/awesome-copilot](https://github.com/github/awesome-copilot), `build-evidence-map` | Sorting sources into support, against, limits and missing | `learn-from-literature`, `research-report` |
+| [Galaxy-Dawn/claude-scholar](https://github.com/Galaxy-Dawn/claude-scholar), `results-report` | What a figure has to do for a claim | `research-report` |
+| [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep), `paper-claim-audit` | Checking a text against its sources in a separate pass, here turned around to find what is absent | `research-report` |
+| [brycewang-stanford/Auto-Empirical-Research-Skills](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills), `briefing-note` | Starting from the reader and their decision | `research-report` |
+| [nimrodfisher/data-analytics-skills](https://github.com/nimrodfisher/data-analytics-skills), `recurring-report` | Reading the previous report and correcting what no longer holds | `daily-report` |
