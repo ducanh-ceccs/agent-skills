@@ -53,7 +53,7 @@ People act on these words, so each needs grounds.
 
 ### Keep updates short, and show progress
 
-The update list shows what is finished since the last meeting, one short item each, with a link to the thing produced. Compare it with the previous minutes and cut anything already reported. For long-running work, state only what moved. When the result itself is the news, give it in a few words. Tables, reasoning and implementation detail go to the discussion item or the linked document.
+The update list shows what is finished since the last meeting, one short item each, with a link to the thing produced. Compare it with the previous minutes and cut anything already reported. For long-running work, state only what moved. An update line says what was done and, when the result is the news, its main point in a few words. The figures behind it, the reasoning and the implementation detail go to the discussion item or the linked document.
 
 Then check the other direction: scan the period's outputs so that no new result is missing. An important result that nobody needs to discuss still belongs here, where people will notice it. One that overturns something already reported usually deserves discussion.
 
@@ -92,7 +92,7 @@ A to-do gets done once and leaves something to show. State the result wanted and
 
 ## Wording
 
-Write for people who know the project. Keep out of the text the instructions you were given, your reasons for the layout and process notes. Say what an internal code for a report, run, finding or region stands for, also in passages taken over from a colleague, and keep the code itself only where a reader needs it to look something up. A constraint that rules out an option belongs there as a plain fact about the project. Cut explanation of what everyone in the room already knows, but keep the reasons they need to choose.
+Write for people who know the project. Keep out of the text the instructions you were given, your reasons for the layout and process notes. Replace internal codes for reports, runs, findings or regions with what they stand for, also in passages taken over from a colleague. Keep a code beside the plain name only where a reader will use it to look something up. A constraint that rules out an option belongs there as a plain fact about the project. Cut explanation of what everyone in the room already knows, but keep the reasons they need to choose.
 
 ## Approval
 
@@ -104,6 +104,7 @@ Knowing these points while drafting does not guarantee the draft follows them. G
 
 - For each discussion item, can you say in one sentence what you want from the room?
 - For each "blocked", "decided" and "none", can you point to the grounds?
+- Which results, numbers or colleagues' versions disagree with each other? Can the room see each disagreement, or is it buried in a paragraph or mentioned only in your reply?
 - Which lines repeat the previous minutes?
 - Does any leaning, cause, option or date read as the team's when it is yours?
 - Has every number been checked against its source in this session?
@@ -111,4 +112,4 @@ Knowing these points while drafting does not guarantee the draft follows them. G
 - Can the room get through this in the time it has? What can move to a link?
 - After a meeting: list what someone may ask in a month ("did we agree to X, and until when?"), working from the notes or transcript and not from your draft. Do the headings, decisions and to-dos answer each question without reading the prose? Add what is missing, unless it was withdrawn later.
 
-In your reply, name what you could not check and what the person responsible still has to approve.
+In your reply, name the results you left out, what you could not check, and what the person responsible still has to approve.
