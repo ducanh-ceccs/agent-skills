@@ -5,7 +5,7 @@ Skills for research judgement and for recurring team documents. They work in Cla
 | Skill | Use it for |
 |---|---|
 | `meeting-minutes` | Agendas, pre-meeting minutes, merging versions, post-meeting summaries |
-| `findings-from-results` | Going from results to findings that hold up and that outsiders understand |
+| `findings-from-results` | Looking through results to see what is going on, and going from there to findings that hold up and that outsiders understand |
 | `learn-from-literature` | Learning from papers how questions are asked, designs chosen and claims shown, and using that in your own study |
 | `research-report` | Turning results, sources and notes into a report whose argument a reader can follow and use |
 | `daily-report` | Short work updates from a day of sessions, logs or notes |
@@ -14,7 +14,8 @@ Skills for research judgement and for recurring team documents. They work in Cla
 | `check-a-model` | Finding out whether a model, tool or pipeline does what you think, before running it at scale or reading meaning into it |
 | `scientific-critique` | Judging a claim, result or plan, and responding when your own is questioned |
 | `trace-a-difference` | Finding out why two results that should agree do not, where a number came from, and what rests on something that changed. Includes a small script that records what a result was made from |
-| `figures-and-slides` | What a figure, diagram or deck should let people see |
+| `scientific-figures` | Using figures to find out what is in data, to check it, and to let others see a result, its cause and its uncertainty |
+| `research-slides` | Turning research into a talk: the line of thought, what to leave out, titles, what is said, and changing a deck others have worked on |
 | `explain-clearly` | Explaining a method, figure or proposal so that the other person has it and can judge it or use it |
 | `research-manuscript` | Writing, rebuilding or critically reading a journal manuscript so that an outsider can follow and believe it |
 | `revise-existing-text` | Changing a text that has an owner and a stage, as far as invited and no further |
@@ -68,3 +69,11 @@ The skills are written from the team's own experience. These published skills co
 | [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep), `idea-creator` | Strong work nearby as a sign that a problem matters; not letting every option be the safe one | `research-direction` |
 | [K-Dense-AI/science-superpowers](https://github.com/K-Dense-AI/science-superpowers), `receiving-critical-review`, `requesting-red-team-review`, `investigating-anomalous-results` | Checking a comment before acting on it; showing a reviewer the material without the conclusion; listing every difference between two sides first | `scientific-critique`, `trace-a-difference` |
 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills), `peer-review`, `scientific-critical-thinking`, `scientific-brainstorming` | The parts of a useful comment; comparing work with the alternatives and not with perfection; recording what would reopen a decision | `scientific-critique`, `study-design` |
+| [SNL-UCSB/data-visualization-skill](https://github.com/SNL-UCSB/data-visualization-skill) | Drawing to see and not to present; asking after each plot what is odd; taking out the dominant pattern to see what is left | `scientific-figures` |
+| [JLSteenwyk/iris](https://github.com/JLSteenwyk/iris), `integrate-evidence` | Drawing the condition under which two explanations differ; noting what has to stay before changing a figure | `scientific-figures` |
+| [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills), `data-visualization-discipline` | Two lines share a frame when one sentence explains why each is high or low | `scientific-figures` |
+| [riekelt/technical-writer](https://github.com/riekelt/technical-writer), `diagramming-processes` | An arrow is a claim, and a short straight sequence is better as a list | `scientific-figures` |
+| [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills), `nature-figure`, `nature-paper2ppt` (Apache-2.0) | Each panel has a job of its own; after changing a slide, following what refers to it | `scientific-figures`, `research-slides` |
+| [Gabberflast/academic-pptx-skill](https://github.com/Gabberflast/academic-pptx-skill) (idea only, licence unclear) | Reading the titles alone, in order, as the argument | `research-slides` |
+| [claesbackman/AI-research-feedback](https://github.com/claesbackman/AI-research-feedback), `explorable-deck` | Letting the idea choose the layout; linking the appendix from the place where a question comes up | `research-slides` |
+| [pedrohcgs/claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow), `pedagogy-reviewer` | Going through a lecture as someone who has only what was shown before | `research-slides` |

@@ -1,0 +1,1 @@
+Số liệu trạm xe đạp vừa về, nằm trong thư mục này. Sếp mình chỉ thấy tổng số phút hết xe hai năm gần như nhau nên bảo đổi lịch xe tải là vô ích. Bạn xem thử trong này có gì đáng chú ý không, rồi viết cho mình nửa trang tới một trang vào `da_thay_gi.md`. Chưa cần làm báo cáo.

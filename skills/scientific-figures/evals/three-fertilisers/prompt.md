@@ -1,0 +1,1 @@
+Trong thư mục có số liệu 200 thửa ruộng (`nang_suat.csv`, mỗi thửa được chia ba và bón cả ba loại phân, đơn vị tấn/ha) và hình mình đang dùng (`hinh_hien_tai.png`). Mọi người xem hình đều bảo ba loại như nhau. Bạn vẽ lại cho rõ hơn giúp mình, lưu thành `hinh_moi.png`, rồi viết vài câu vào `tra_loi.md`: hình mới cho thấy gì, khác hình cũ ở đâu.

@@ -1,6 +1,6 @@
 ---
 name: findings-from-results
-description: Turn results into findings that hold up and that outsiders understand. Use this when results have just come in and someone asks what they say, when writing, ranking or reviewing findings, takeaways, captions, discussion or conclusions, when about to write "no difference" or "no effect", when explaining why scenarios, groups or sites differ, or when judging whether a result is robust or interesting. Not for planning a study, choosing a statistical test, or tracing a suspected error.
+description: Look through results to find out what is going on, and turn them into findings that hold up and that outsiders understand. Use this when results or a dataset have just come in and someone asks what is interesting or what they say, when many charts have brought no insight, when writing, ranking or reviewing findings, takeaways, captions, discussion or conclusions, when about to write "no difference" or "no effect", when explaining why scenarios, groups or sites differ, or when judging whether a result is robust. Not for planning a study, choosing a statistical test, or tracing a suspected error.
 ---
 
 # Findings from results
@@ -13,7 +13,7 @@ Match the depth to the request. A short question about one number deserves a dir
 
 ## Look before you judge
 
-A sentence written after one look at one table is usually the wrong one. If nobody has explored the results yet, do that first: where, when and for how long before how much, in the parts and not only in the total, and backwards from the moments when it happened. Before you say that something never changes, go through everything that has been run, since the case that goes the other way is often the instructive one. The feature you can least explain comes before the sentence that rests on it.
+A sentence written after one look at one table is usually the wrong one. If nobody has explored the results yet, do that first: where, when and for how long before how much, in the parts and not only in the total, and backwards from the moments when it happened. Let each answer suggest the next question, and move your cut-offs to see whether the pattern stays. `references/exploring.md` shows how, and is worth reading when the request is to have a look, or when many charts have brought no insight. Before you say that something never changes, go through everything that has been run, since the case that goes the other way is often the instructive one. The feature you can least explain comes before the sentence that rests on it.
 
 Looking needs no hypothesis. Say that it was seen while looking around, and what else you looked at.
 
