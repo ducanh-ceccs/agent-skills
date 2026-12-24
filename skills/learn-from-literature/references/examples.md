@@ -32,25 +32,25 @@ A paper that builds a model is told in the same spirit: what the earlier models 
 
 **Shrinking without thinking.** Three levels, none, half and full, "following the paper". The paper's lesson is the shape between the ends. With three spread-out points there is no bend to see, and the label tells readers there is.
 
-**Working from the reason.** Their six levels were needed because nobody knew where the bend was. The paper and two local trials now put it between 80 and 120. Our question is whether going from 90 to 120 pays on our soil. Three levels at 90, 105 and 120, three plots each, can speak to that. No paper did exactly this. The grounds are the known range, the local trials, and last year's plots, whose spread suggests that a gain large enough to pay for the fertiliser would show. What it cannot tell is where the bend is, and the proposal says so.
+**Working from the reason.** Their six levels were needed because nobody knew where the bend was. The paper and two local trials now put it between 80 and 120. Our question is whether going from 90 to 120 still raises the yield on our soil. A level in between does not help to answer that, so all nine plots go to the two ends, five at 90 and four at 120. No paper did exactly this. The grounds are the known range, the local trials, and last year's plots, whose spread tells how large a gain must be before nine plots can show it. A gain that only just pays for the fertiliser is smaller than that. So the proposal says two things in advance: the trial cannot tell where the bend is, and finding no gain will not mean that 120 does not pay.
 
-The design is new, sound for its question, and carries its own name. Whether the plots are free this season, and who approves it, are separate matters.
+The design is new and carries its own name. It can show a large gain and cannot rule out a small one that would still pay, so whether nine plots are worth starting with is the first thing to settle. Whether the plots are free this season, and who approves it, are separate matters.
 
 ## Does the source support this much? (medicine)
 
 A trial in adults found that dosing by body weight works better than one dose for all. Someone cites it for giving children 5 mg per kg.
 
-- The principle, dose by weight, has some support.
+- The principle, dose by weight, has support in adults and is a reasonable guess for children.
 - The value, 5 mg per kg, was set for adults and has none.
 - The whole set-up, including how often the drug was given, was never tried in children.
 
-Citing the trial for "we scale the dose with weight" is fair. For the value, look for a study in children, or present it as an assumption and say what would show it to be wrong.
+Citing the trial for "in adults, dosing by weight works better than one dose for all" is fair. For children, look for a study in children, for the principle as well as for the value, since their bodies clear drugs at a different rate. Until there is one, present it as an assumption and say what would show it to be wrong.
 
 ## How do others do it? (sleep research)
 
 **Weak.** A table of ten papers with the columns author, year and method, and the line "there is no standard".
 
-**Better.** "Ten papers measure sleep in three ways. The four that ask about health use a wrist device, because people misjudge how long they slept by up to an hour. The five that ask about habits use a questionnaire, since they need years of memory that no device has. One uses both to compare them. So the choice follows the question. There is no convention across the field, but there is one inside each kind of question. We ask about health over two weeks, so a device fits. It costs us the people who refuse to wear one, who tend to be older."
+**Better.** "Ten papers measure sleep in three ways. The four that ask about health use a wrist device, because people misjudge how long they slept by up to an hour. The five that ask about habits use a questionnaire, since they need years of memory that no device has. One uses both to compare them. So the choice follows the question. Among these ten there is no single way, but there is one for each kind of question. We ask about health over two weeks, so a device fits. It costs us the people who refuse to wear one, who tend to be older."
 
 ## Worth doing, worth reporting, worth headlining (climate and crops)
 
@@ -65,4 +65,4 @@ Five studies in temperate regions find that night warming lowers wheat yield. We
 
 A team knows from its survey that people move house less often as they get older. They read three papers and make a survival curve, a heat map and a flow diagram. All three show that people move less as they get older.
 
-They had not written down what they did not know. Once they do, it is whether age itself matters or whether older people simply own their homes more often. One of the three papers had answered such a question by comparing owners and renters of the same age. That comparison was the thing to borrow, and it needs only a table.
+They had not written down what they did not know. Once they do, it is whether age itself matters or whether older people simply own their homes more often. One of the three papers had answered such a question by comparing younger and older people among owners only, and again among renters only. That comparison was the thing to borrow, and it needs only a table.

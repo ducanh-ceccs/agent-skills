@@ -1,0 +1,79 @@
+---
+name: check-a-model
+description: Find out whether a model, a simulation, a software tool or a data pipeline really does what you think it does, before running it at scale or reading meaning into its output. Use this when a model was just built, changed or taken over, when a mechanism, an input or a scenario was added and must be shown to have arrived, when inputs are translated from one model or source to another, before a large batch of runs, when first results look fine and nobody has looked inside yet, or when someone asks whether a model is ready to be used or whether the tool really handles something the way they assume. Not for tracing why two numbers differ or why one result looks wrong, for choosing what to run, for checking statistical assumptions, or for software that crashes.
+---
+
+# Check a model before you believe it
+
+The costly faults are quiet. Nothing crashes, the tests pass, the figures look plausible, and the model answers a slightly different question from the one you have in mind. Such faults tend to come out late, after thousands of runs, when somebody asks about one odd detail. The opposite failure is to check everything line by line until the checking becomes the project, or to trust nothing until the model matches the world in every respect.
+
+What follows is what usually helps, with the reason. A small change to a model you know needs one or two of these. Rules in the user's own environment about runs and permissions take precedence. `references/examples.md` has worked cases, for when you want to see one carried through.
+
+## Know what the tool does with what you give it
+
+Be able to say in plain words what happens between the input and the output. Where the documentation is silent or may be out of date, read the code or give the tool a tiny case whose answer you know. Notes tell you where to look. A note by you or by an earlier AI session does not show what the tool does, however official the folder looks, and three notes copied from one are one note. Whether something was a decision or a mistake is shown by a record from the time it was decided.
+
+**Every slot has a definition.** Before filling one, find out what it includes, what the model adds by itself, and at which height, scale and period it applies. Begin with those that go straight into the result and those that can be read in more than one way. A slot that asks for hours of work, filled with six weeks that include waiting for a crew, counts the waiting twice, because the model adds its own. The same name in two models can stand for two quantities. A limit taken over from an earlier model may have been a physical limit, a rule, or only a shortcut, so find out which before you keep it.
+
+**Inputs that occur together in reality belong together.** Demand of one year on the weather of another makes a case that never existed. That is acceptable when the link between the two does not matter for the answer, or when an invented case is what you want. Say which it is.
+
+**Know where blanks go.** Programs that find no data often use zero, a default or last year's value, and do not mention it. A zero and a blank are different facts. Look for such places before the results lead you to them, and ask which conclusions rest on the filled values. If the output is finer than the input, find the assumption that split it.
+
+**Ask what is left out.** Go through the job in your mind as somebody who does it, and note each step that takes time, space or money. Then look for that step in the model. A ferry that never has to refuel gives no error message. An input column that changes nothing in the output is often the trace of such a step. Leaving something out can be right. What matters is whether it would change the answer you want from the model.
+
+## See that the change arrived
+
+The code looks right, the tests pass, the scenarios have different names. None of this shows that the change reached the place where it acts.
+
+- Open the input that the model actually read, not the one you meant to give it.
+- Put in one event you can recognise, and find it in the log at the right time and place.
+- Run with it and without it. If nothing moves, it did not arrive, or it never bites, or both. A ban on driving during storms does nothing if nobody drives at that hour anyway. Each is worth knowing, and repairing the first can still leave the numbers unchanged. Where the model draws random numbers, something always moves. Use the same draws in both runs, or first see how far two runs without the change lie apart.
+- At the other end, open what was saved. Does it still have the time step, the units and the cases that the next step needs?
+
+## Follow one case, then several
+
+Take one patient, one machine, one reservoir, and follow it from beginning to end like a story: what happened, when, why, and what the conditions were. Wrong durations, units and orders of events show up here, and averages hide them. A case followed through can reveal a fault and cannot show that there is none. Then follow several at once, because one case shows the chain of events and only several show what they compete for.
+
+Do this first on an ordinary case, without the change you want to study, and before you draw many figures. Then follow the same case once more with the change.
+
+## Let known behaviour appear by itself
+
+What people already know about the real system is a good test, and often the first one you have. Stores empty and fill again. Beyond some distance the small van stops being worth it. Such behaviour tests the model only if you did not build it in. So take a few cases where people know what should happen, let all options compete there, and see whether it does.
+
+If it does not, there are three possibilities: a fault, a mechanism that is missing or represented wrongly, or an expectation that belongs to other conditions. Find out which before you touch a value. A match that came after adjusting a price or switching the measure says nothing more about that behaviour. The model has been calibrated to it, and should be described that way. Repairing a mechanism or a measure is different when the reason would stand without the match. Either way, test the repaired model on something you did not use.
+
+Balances are different. What goes in must come out, be kept or be lost, and checking that finds errors even where the equation was written in.
+
+Estimate from the inputs roughly how large the result should be, if you can before you open it. When you cannot run the model but its rules are simple, recompute a few saved rows from the description, chosen so that they use different rules. If they match, the arithmetic is fine for cases like these, and what remains is the inputs, the way the winner is chosen and whatever was left out. Extremes help where the answer is known: no demand, no storage, far more crews than there is work.
+
+## Look at who wins
+
+When the model ranks or chooses, ask whether the winner does the job. A repair crew that never arrives is cheap. If the measure does not charge for failing, an option that fails can come out best, and the measure is what needs attention. Removing the embarrassing cases with a cut-off of your own hides this, and if the winner changes with the cut-off, the cut-off is your result. A level of service that a law, a contract or the people responsible require is something else. Use it, say where it comes from, and show at which level the choice would turn. Doing nothing can really be the best option. Then it should be possible to say why.
+
+Where options tie, see what the program does. Often it takes the first in the list, and the map then shows a preference that nobody has.
+
+## When something looks odd
+
+The data may be wrong, or the model, or the drawing, or your own idea of the thing. Each leads to different work, so open the case before you explain it. A fluent explanation from sound theory has covered many faults. Ask first whether it explains the odd detail itself and not only something like it. Then ask what else it would have to predict, and look there.
+
+When a value turns out to be wrong, ask which calculations use it. Ask the same of the labels derived from it: the wrong floor area may only be printed on a plan, while the number of occupants that was derived from it decides how many exits are built.
+
+## How much is enough
+
+Spend the effort where the conclusion rests, where something is new, and where numbers were carried from one source or model to another. A check that could not have failed adds nothing. One fault found does not mean it was the only one, so in a new or inherited model go once through the inputs, the scenarios, a single case and the winner. Stop when no further check could change a conclusion, a size that others will use, or what someone will do.
+
+**Sort the faults by what repairing them takes.** Some need a new run, others only a new calculation. A wrong repair time changes what happens, so the batch has to wait for it. A wrong price, or a wrong rule for picking the winner, can be put right afterwards from the saved results, as long as every option was saved, the counts are right and nothing inside the model reacts to that value. And ask what a wrong batch would cost. If it runs in minutes, let it run as a draft and say what it may not be used for. If it takes a week, or somebody will act on it, repair first.
+
+Passing shows that the faults you looked for are not there, in the cases you opened. Whether what you meant resembles the world is another question, and it needs measurements, a different model or someone who knows the system. Agreement with an earlier model is weak support when both share the same inputs or simplifications. For something that much depends on, a second version built without looking at the first is a strong check.
+
+A model with a known fault can still serve for questions the fault does not touch. Say which those are.
+
+## Before you say that it works
+
+- What did you open yourself, and what do you only believe because of code, names or notes?
+- Which behaviour did you expect beforehand, and did it appear without having been put in?
+- Does the winning option do its job?
+- Where do missing values go, and which steps of the real job are not in the model?
+- What did you not check, and which conclusions rest on it?
+
+These questions are for you. In the reply, answer first whether it can be run or used now, and for what. Then say what has to be repaired, with the evidence for each point, and what you could not see. A check that passed deserves a place only if the reader will lean on it.

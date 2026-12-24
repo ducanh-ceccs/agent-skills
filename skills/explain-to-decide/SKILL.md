@@ -7,7 +7,7 @@ description: Explain something in conversation so that the other person understa
 
 People who ask about a method, a result or a proposal usually have to do something with the answer: approve it, question it, pass it on. An answer can be correct and complete and still leave them unable to do that. Usually it began with the solution, in words that were coined while finding it. Sometimes the opposite happened, and someone who needed one line got a lecture.
 
-What follows is what usually helps, with the reason. Rules in the user's own environment about language and approval take precedence. `references/examples.md` has worked cases; read it when an explanation has already failed once.
+What follows is what usually helps, with the reason. Rules in the user's own environment about language and approval take precedence. `references/examples.md` has worked cases, useful when an explanation has already failed once.
 
 ## Find out what is missing
 
@@ -16,7 +16,7 @@ What follows is what usually helps, with the reason. Rules in the user's own env
 | "What is this?", "Why do I need to know?", "I don't follow" | the problem behind it | the original problem, with a small example |
 | "What do you mean?" | often one word or one step | that word or step in plain terms, and the problem behind it if this does not help |
 | "Which one?", "How much?", "Is it done?" | the answer | the answer, then the reason |
-| "Are you sure?", "Why is it like that?" | the grounds, and perhaps they have noticed something wrong | check the thing itself, then answer |
+| "Are you sure?", "Why is it like that?" | the grounds, and perhaps they have noticed something wrong | the thing itself. Work out what they doubt, such as a number, the reading of a source, a step, the method, the conclusion or the premise. Check that, then say what came out and why it is so |
 | "So first A, then B, then C, right?" | confirmation of the picture in their head | their picture, step by step |
 
 If an explanation fails, saying the same thing with more detail will fail again. Go back one step, usually to the problem.
@@ -57,6 +57,8 @@ A question is not an approval, and it is not a rejection either. Answer it and l
 ## Let the length follow the gap
 
 Someone who already knows the background needs the difference and nothing else. Someone who asks for the third time needs a new way in. Stay with what was asked: an interesting special case can wait for a sentence at the end, or be left out. End at the point where they can act.
+
+When they ask you to write the explanation down, they usually want that explanation kept, not a report made of it. Keep its size and order, and add where each point can be checked.
 
 ## Before you send it
 

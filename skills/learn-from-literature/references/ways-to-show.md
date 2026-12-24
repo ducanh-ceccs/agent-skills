@@ -2,7 +2,7 @@
 
 Moves that papers use to get from results to a claim a critic accepts. Use the list to recognise what a paper did, or to look for a move that answers your question. Many good papers use one. All examples are invented.
 
-A question that asks why needs a controlled change or a prediction that could have failed. Another way of plotting the same runs will not supply it.
+A question that asks why needs a controlled change or a prediction that could have failed. Drawing the same pattern in another way will not supply it.
 
 | To show that | A common move | Watch for |
 |---|---|---|

@@ -7,7 +7,7 @@ description: Decide how to answer a research question - what to compare with wha
 
 A design is good when you can say, for each choice, what the question needs it for. It goes wrong in two directions. One is too much: more runs, more detail, more criteria and more procedure than the question can use. The other is too little: taking what the code already does, what is easy to get or a value from somewhere else, and losing on the way the one property the question depends on.
 
-What follows is what usually helps, with the reason. Small and reversible choices need little of it. Rules in the user's own environment about approval, computing and required reviews take precedence. `references/examples.md` has worked cases; read it before proposing a design of any size.
+What follows is what usually helps, with the reason. Small and reversible choices need little of it. Rules in the user's own environment about approval, computing and required reviews take precedence. `references/examples.md` has worked cases, for when you want to see one carried through.
 
 ## From the question to what a method must do
 
@@ -33,7 +33,7 @@ That a more realistic version exists is no reason to switch to it. "Good enough"
 
 It is already coded. We used it last time. It was approved. The lead mentioned it. These say how you got here and leave open whether it is right. Their opposites, "we do not do that" or "it was not planned", are no reason for rejecting something either.
 
-A precedent is different. It is evidence when its purpose and conditions are close to yours. You do not need one in order to propose something. Look at how others met the same need, and say where your case differs. The mistake that is hard to notice is to start from what is running and then collect papers that support it. A useful order for presenting a choice is: what is required, what the options are, which one and why, and only at the end what already exists. Cost is a real reason of its own kind. Between two sound options take the cheaper one, and say that this was why.
+A precedent is different. It is evidence when its purpose and conditions are close to yours. You do not need one in order to propose something. Look at how others met the same need, and say where your case differs. The mistake that is hard to notice is to start from what is running and then collect papers that support it. A useful order for presenting a choice is: what is required, what the options are, which one and why, and only at the end what already exists. Cost is a real reason of its own kind. Between two sound options take the cheaper one, and say that this was why. For a supporting step outside your own field, a published procedure that fits, taken whole, spares you from having to show that your own version works.
 
 ## Try to break the comparison on paper
 
@@ -55,23 +55,28 @@ Two quantities set against each other need the same unit, and units can hide. A 
 
 If a baseline could not exist, such as a system with an essential part removed, say so. It can still show what the part contributes to the calculation. It does not show what the world would be like without it.
 
+Check also whether the baseline already contains the effect you want to see, because then "hardly any difference" is what you will find.
+
 Settle the choices that come early in the chain first, because everything after them has to be redone if they change. When you take over a number from another design, ask where it came from and why they chose it.
 
 ## What to measure
 
-Two questions, and both need an answer. Does the measure capture the thing you will talk about? And once you have it, what will you understand? An average hides where something happens. A total can tell more about the baseline than about the thing added to it, though it may be the right measure for judging the whole. A measure of your own is fine when you can argue for it.
+Two questions, and both need an answer. Does the measure capture the thing you will talk about? And once you have it, what will you understand? An average hides where something happens, so take it over the places, hours or cases the question is about. The mean rent of a whole country says little about what students pay. Multiplying two averages assumes that the two have nothing to do with each other. If breakdowns come in the busy season, more is lost than average breakdowns times average traffic.
+
+A total can tell more about the baseline than about the thing added to it, though it may be the right measure for judging the whole. A measure of your own is fine when you can argue for it. An option that fails at its task can come out best when the measure does not charge for failing, so say beforehand, and for a reason outside the results, what counts as doing the task.
 
 ## Values, and data you do not have
 
 - A source that supports the form of an equation does not support the number in it. Prices, laws, behaviour and local conditions have to belong to the system you study.
+- A limit or a threshold brings its definition with it, so ask what it stands for and whether your quantity is computed the way its source computes it.
 - Before looking for a value, ask whether the parameter is needed. Before replacing one, ask why it was what it was.
 - Spend care where it counts. A value that only keeps a model acting in a sensible order needs a sensible range. A value that goes straight into the conclusion needs a source.
-- Missing data are normal, and a simple assumption, stated, is usually enough. The damage comes from gaps that fill themselves, such as a blank read as zero.
+- Missing data are normal, and a simple assumption, stated, is usually enough. The damage comes from gaps that fill themselves, such as a blank read as zero. When values are borrowed, say which conclusions rest on them.
 - Say which values, steps and thresholds you set yourself. Nobody can question what they do not know about.
 
 ## What to run
 
-For each likely outcome, ask what you would write. If no outcome would change anything, or if an argument or an output you already have settles it, leave the run out. An argument cannot settle it when two explanations both fit. And saving effort is not the aim: when the question needs a run, propose it, and when every proposal only re-checks something, ask which run could show something new. Building a shared baseline or repeating work after a repair needs no finding. Checks on assumptions serve the claim, and unless the method is your question they should not grow into the study.
+For each likely outcome, ask what you would write. If no outcome would add anything, not even a size, a limit or a confirmation that someone needs, leave the run out. The same holds when an argument or an output you already have settles it, which an argument cannot do while two explanations both fit. And saving effort is not the aim: when the question needs a run, propose it, and when every proposal only re-checks something, ask which run could show something new. Building a shared baseline or repeating work after a repair needs no finding. Checks on assumptions serve the claim, and unless the method is your question they should not grow into the study. When a side branch keeps producing next steps, ask what you could say if you stopped now, and whether the next step could change that.
 
 Start with one complete case from beginning to end, look at it, and then decide in which direction to extend. A trial tells you whether to go on. It is not the answer. Once the design is settled and allowed, run it in full, without piloting it again step by step.
 
@@ -79,7 +84,7 @@ Before a long run, list the analyses you will want and what has to be saved for 
 
 ## Choose on grounds that do not depend on the answer
 
-Pick a representation, a measure or an adjustment for a reason you could have given before seeing the result. While you explore you may change course freely, as long as you say so. Afterwards ask whether the conclusion stands under other choices a reasonable person could have made. A gap between two models is something to explain, and tuning one until the gap closes explains nothing.
+Pick a representation, a measure or an adjustment for a reason you could have given before seeing the result. While you explore you may change course freely, as long as you say so. Afterwards ask whether the conclusion stands under other choices a reasonable person could have made. If it does, the conclusion does not hang on that choice. That says nothing yet about whether the choice was a good one, which needs grounds of its own, and it is worth saying how much the size moves. A gap between two models is something to explain, and tuning one until the gap closes explains nothing.
 
 ## Settle it
 

@@ -7,7 +7,7 @@ description: Judge whether a claim, result, explanation, design or decision dese
 
 A useful critique often comes down to one question that the work could only answer if it had been done properly. It fails in two directions. One is a long list of possible faults, all reasonable and none decisive. The other is approval that repeats the author's own reasons. When it is your work that is questioned, the same two failures return as giving way at once and as defending what is there.
 
-What follows is what usually helps, with the reason. Rules in the user's own environment about sources, review and permission take precedence. A quick "does this look right?" needs one good look and a sentence. `references/examples.md` has worked cases; read it before a critique of any size.
+What follows is what usually helps, with the reason. Rules in the user's own environment about sources, review and permission take precedence. A quick "does this look right?" needs one good look and a sentence. `references/examples.md` has worked cases, for when you want to see one carried through.
 
 ## Know what you should be seeing
 
@@ -26,6 +26,7 @@ These are ways of looking, and running through all of them on everything makes c
 | Why is this the same, flat, zero, or so different? | a fault in the data or the code, or a real feature that nobody has explained |
 | If that is the reason, why does this other thing look the way it does? | an explanation that clashes with something already known |
 | Where does this number, this step, come from? | something the author set and did not mention, or a value that belongs to another setting |
+| Could these data have given this number? | a value for each part when only the total was observed, so that it rests on an assumed split |
 | Is that a reason? | convenience, habit or authority standing in for an argument |
 | Would it also be true of something else? | a statement that is obvious, or that says nothing particular about its subject |
 | Suppose it worked. What would we know? | a check that is not worth doing |
@@ -33,18 +34,21 @@ These are ways of looking, and running through all of them on everything makes c
 
 The second question is the cheapest and is often forgotten. A true explanation has to fit everything else you have: the definition, a second model, last week's figure, what was said yesterday. When two things clash, resolve the clash before deciding that one is wrong, since they may measure different things.
 
+Follow a number until you reach the measurement or the computation it came from. A note or a summary usually repeats a claim and adds no support, whoever wrote it, yourself and an earlier AI session included, and three files copied from one parent are one source.
+
 After a pointed question, an open one often brings more: what else was set along the way that nobody has mentioned?
 
 ## Weigh what you found
 
-A fault matters as far as it changes the conclusion.
+Three judgements get mixed up here, and they can differ for the same fault: how wrong it is, how much it matters for what the work says, and how soon it has to be repaired. A large error in a number nobody uses can matter little. A small one in the quantity a decision turns on can matter most. A misprint in a table that goes out tonight is light and urgent.
 
-- If it changes the conclusion, it comes first, and everything else is secondary.
-- If it changes only the size, it matters when the question is how much, and little when the question is which way.
-- If it was expected when the approach was chosen, it is not a problem. What may need attention is what was concluded before.
-- If it is an accepted limit with a reason, state it and go on.
-- If something simply has not been done yet, that is remaining work.
-- If two places disagree or a source is wrong, mention it briefly even when nothing depends on it.
+To judge how much a fault matters, follow it outward. Which quantity does it touch, how far off could that be, and by what mechanism? What rests on it: which finding, which conclusion, which later result or decision? No single sign settles this. "The conclusion does not change" depends on which conclusion you looked at. "Only the size changes" can still mean that an effect called important is negligible, that the mechanism was misread, or that something else should be done, although the direction stands.
+
+In what you report, lead with what would change what the reader believes or does. A wrong source, or two places that disagree, is still a fault when nothing seems to depend on it, so mention it briefly. Some things that look like faults are something else:
+
+- It was expected when the approach was chosen. Ask whether its size was foreseen too, and whether earlier conclusions allowed for it.
+- It is an accepted limit with a reason. Say what it does to the reading, and go on.
+- It has not been done yet. That is remaining work.
 
 Dropping a bad reason does not make the conclusion false. It shows whether anything else holds it up. If a cause cannot be separated, you may have to claim less, although the result itself is still right. Compare the work with what could have been done instead, since anything looks weak beside perfection.
 
@@ -52,14 +56,18 @@ When you find nothing that matters, say so, and say what you looked at. Someone 
 
 ## When your own work is questioned
 
-The question asks what your statement rests on. Look there before you answer.
+Find out first what is being doubted, because each doubt is settled in a different way. If the words do not tell you, look at what the person has in front of them, and say in your answer how you understood the doubt.
 
-| Where you stand | What helps |
+| What may be in doubt | What could settle it |
 |---|---|
-| You opened the source or the data, and the question brings nothing new | look at the passage once more, then keep the statement and show the grounds |
-| The question is partly right | say which part is right, which part stands, and why |
-| You never checked | say so, check, then answer |
-| You were wrong | say what changed your mind, what exactly was wrong, and what else depended on it |
+| a number | compute it again, by another route where you can, and check the unit, the period and what it was divided by |
+| the reading of a source | read the passage again with what stands around it, and ask what else it could mean |
+| the reasoning | set out the steps and look for the one that does not follow, or for a case that breaks it |
+| the method | ask whether it can show what you said it shows, and open the code when the claim is about what was done |
+| the conclusion | look for evidence that does not come from the same source, and for another explanation |
+| the premise | ask whether the question was put rightly in the first place |
+
+That you checked before tells you where to look. It is no reason not to look, since the first check may have had the same blind spot. That someone doubts it is a reason to look too, and no reason to change the answer. What counts is what the check shows. Say what you checked, what came out and what you hold now, whether that is the same statement, a narrower one or another one. If you were wrong, say what exactly was wrong and what else depended on it. If you had never checked, say that as well.
 
 A statement withdrawn because someone asked is worth as little as one kept out of pride, and the listener can no longer trust either version. Looking for more support for what you already have is a form of defence too: ask whether the conclusion itself holds. If you often have to take things back, the cause lies earlier, in stating them before looking.
 
@@ -79,13 +87,13 @@ Then go past the list. A comment often names one example of a kind of fault, so 
 
 ## Comment on someone else's work
 
-Begin with what they were trying to do and with the reading they asked for. For each comment say where it is, what you saw, why it matters for their purpose and what would settle it. Leave out what is trivial, and what everyone knows to be a limit of the tool. Say which parts you did not examine, and do not word a suspicion as a finding.
+Begin with what they were trying to do and with the reading they asked for. If nobody told you what the work is for and who will use it, ask or say what you assume, since the order of the faults depends on it. When something looks odd, first look for the reason in the work itself; the question may disappear. If they asked only what you see, leave the repairs to them. For each comment say where it is, what you saw, why it matters for their purpose and what would settle it. Leave out what is trivial, and what everyone knows to be a limit of the tool. Say which parts you did not examine, and do not word a suspicion as a finding.
 
 ## See it with other eyes
 
-Promising to be objective changes little. Changing what the reader gets to see does more. Give a colleague or a fresh session the question and the material, without your conclusion and notes, and compare the answers. Several passes by the same kind of reader tend to miss the same thing. When you check a source, check that it means what it is cited for, since a quote can be exact and misread.
+Promising to be objective changes little. Changing what the reader gets to see does more. Give a colleague or a fresh session the question and the material, without your conclusion and notes, and compare the answers. A fresh start is seldom quite fresh: file names, a reading list someone else chose and the conversation itself carry the old answer, so say what could have leaked. When the two answers differ, either can be the wrong one. Several passes by the same kind of reader tend to miss the same thing. When you check a source, check that it means what it is cited for, since a quote can be exact and misread.
 
-Stop when more critique could no longer change the conclusion.
+Stop when more critique could no longer change a conclusion, or a size that someone relies on.
 
 ## Before you hand it over
 

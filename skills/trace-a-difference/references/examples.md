@@ -51,9 +51,9 @@ When a search finds nothing, first ask whether it could have found it.
 
 Costs per patient rose from 200 to 300 between two versions of a budget model. Three things changed: wages, the number of patients (1,000 before, 800 now), and how rent is shared.
 
-Changing one at a time, in the order wages, patients, rent: +24, +56, +20. In the opposite order: rent +16, patients +54, wages +30. Wages and rent weigh more when they are changed last, because they are then spread over fewer patients.
+Changing one at a time, in the order wages, patients, rent: +24, +56, +20. In the opposite order: rent +16, patients +54, wages +30. With patients changed first it is +50, with patients changed last +60. Wages and rent weigh more when they are changed last, because they are then spread over fewer patients.
 
-*Said plainly:* "The lower number of patients gives a little over half, 54 to 56. Wages give 24 to 30 and rent 16 to 20, depending on the order in which one counts."
+*Said plainly:* "The lower number of patients gives half or a little more, 50 to 60. Wages give 24 to 30 and rent 16 to 20, over all the orders in which one can count."
 
 ## Knowing when to stop (astronomy club)
 

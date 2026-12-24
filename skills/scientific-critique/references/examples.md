@@ -40,9 +40,21 @@ Suppose it worked: parks are cooler, as everyone knew. Suppose it did not: peopl
 
 *A version worth doing:* how far from the park's edge does the cooling reach on windless nights? Here the answer is open, and planners would act differently on ten metres and on two hundred.
 
+## It only changes the size (public health)
+
+A report recommends reminder letters: vaccination rose by 6 percentage points among the 40,000 people who got one, at one euro per letter. A critic finds that people who had moved away were counted in one group and left out of the other. Done consistently, the rise is 0.5 points.
+
+*Too quick:* "The direction is the same, letters still help, so this is a minor correction."
+
+*Followed outward:* 6 points are 2,400 more people vaccinated, about 17 euros each. Half a point is 200 people, 200 euros each, and the district nurse does it for 60. The recommendation turns round although the sign does not. The report had also explained the rise by forgetfulness. If the letters were read, forgetting can hardly be what keeps most of these people away.
+
+*Another fault in the same report:* the introduction gives the mean age as 47, and the table says 45. One of the two is plainly wrong, nothing rests on it, and the brochure goes to print tonight, so it is looked up and corrected first. The sentence recommending the letters comes out tonight as well. Rewriting the report around the new figure matters far more, and that takes a week.
+
 ## Asked "are you sure?" (archaeology)
 
 An assistant wrote that a grave dates from the 4th century. The user asks: "Are you sure? Wasn't the coin older?"
+
+The words point at the doubt: they set the coin against the date. So check how old the coin is, and what the date rests on.
 
 *Giving way:* "You are right, my mistake, it is probably 3rd century." Nothing was checked, and now there are two unsupported dates.
 
@@ -73,4 +85,4 @@ Two of these are padding: one is always true and one is a matter of taste. The t
 
 The editors ask whether the way they rate restaurants is still right. The assistant first defends every choice with new citations. Told to stop defending, it proposes a new system.
 
-*What was needed:* for each choice, does its reason still hold, and is there anything new? The anonymous visits still make sense. The five-point scale was copied from another guide and never had a reason of its own, but nobody can name a decision that it distorts. The price class is based on lunch menus, which most of these places have dropped. That one has to change, and the other two are left with a line saying that they were looked at.
+*What was needed:* for each choice, does its reason still hold, and is there anything new? The anonymous visits still make sense. The five-point scale was copied from another guide and never had a reason of its own, but nobody can name a decision that it distorts. The price class is based on lunch menus, which most of these places have dropped. That one has to change. The visits stay. The scale stays for now, with a line saying that it has no grounds of its own and that no decision is known to suffer from it.

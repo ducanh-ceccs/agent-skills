@@ -13,7 +13,7 @@ What follows is what usually helps, with the reason. Rules in the user's own env
 
 Open both sides. Many gaps end here, because the two are not the same quantity: another unit, period, denominator, coverage, or version of the file. A summary, a note or somebody's memory tells you where to look. It does not replace opening the file.
 
-Ask at once how large the gap would have to be to change anything. If it is far smaller, say so and stop. Ask also how large a gap chance alone would give: rerun one side with another seed, or compare two years that nothing separates.
+Ask early how large the gap would have to be to change something that rests on these numbers: a size that is quoted, a ranking, the choice between two explanations, a decision. If it is far smaller than that, in the total and in the part people talk about, say so and stop. Ask also how large a gap chance alone would give: rerun one side with another seed, or compare two years that nothing separates.
 
 "It cannot be reproduced" and "it is not there" are claims too. Before making them, check that the tool you searched with can see the place.
 
@@ -33,7 +33,7 @@ Neither side is the reference just because it is older, newer or published. A ne
 - **Take the cheapest check that could rule something out.** Saved output, the input file and the code path come before a new run.
 - **Test an explanation on something else it predicts.** That it fits the gap counts for little.
 
-The cause can sit in the drawing, the code, the input data, a rule built into the model, the way the measure is computed, or the world. Keep all six open for a while. A strange result can be real.
+The cause can sit in the drawing, the code, the input data, a rule built into the model, the way the measure is computed, or the world. Keep all six open for a while. A strange result can be real. A cause that hides well is a program that did not find its data and quietly used something else, such as zeros, a default or last year's values.
 
 Then put it together again, by adding or multiplying as the quantity requires, and see whether what you found is large enough to explain the gap. What is left over stays visible as unexplained.
 
@@ -41,13 +41,13 @@ Work out the share of each cause when someone will use the shares, or when it is
 
 ## Does it matter?
 
-Put the gap beside what is being concluded. Which statement would change? A gap that is small in the total can be large in the place or the hour under discussion.
+Put the gap beside what is being concluded. Which statement would change? A gap that is small in the total can be large in the place or the hour under discussion. And a gap that leaves the direction alone is not harmless for that reason: it can change how important the effect is, which mechanism is at work, or what should be done.
 
 If someone who knows the material says that it feels wrong, treat that as a lead. Such impressions are often right about something, though not always about what.
 
 When you find a fault, look for the same fault elsewhere, and repair it where it arises, not in the output.
 
-Stop when the cause is known, or known well enough that nothing further could change a conclusion. Say what you left untraced. Few shares are worth a run of their own.
+Stop when the cause is known, or known well enough that nothing further could change a conclusion or a number that others rely on. Say what you left untraced. Few shares are worth a run of their own.
 
 ## What still stands
 

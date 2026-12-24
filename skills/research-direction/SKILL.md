@@ -7,11 +7,13 @@ description: Find, shape, compare and choose research questions and directions. 
 
 A direction is a question that somebody needs answered, with some idea of what an answer could look like. The easy mistake is to ask what the data, the tool or the finished runs can answer. Such a question can always be answered, and often nobody was waiting for it. The opposite one is to stay with large themes and long lists of options and never arrive at something a person can start on.
 
-What follows is what usually helps, with the reason. It is a way to think and has no fixed order. Rules in the user's own environment about approval and scope take precedence. `references/examples.md` has worked cases from several fields; read it before proposing directions.
+What follows is what usually helps, with the reason. It is a way to think and has no fixed order. Rules in the user's own environment about approval and scope take precedence. `references/examples.md` has worked cases from several fields, for when you want to see one carried through.
 
 ## Start from what is not understood
 
 Ask whether someone who has never seen your results would want the answer. If nobody would, the question only serves the results. Where the idea came from does not matter: an oddity in your own data can pass this test, for instance when it goes against something people believe.
+
+A question that only compares your own faulty version with the repaired one is a check, however much effort went into it, and it may still have to be done. It can become a question when it compares choices that others could defend as well.
 
 Good starting points are places where careful studies disagree, a relation people rely on without knowing when it holds, a decision that is being made on a guess, and something in the data that the usual explanation does not cover.
 
@@ -39,6 +41,8 @@ An idea that failed did so under certain conditions. Say which, so that it can r
 
 **Leaving the measure behind should not mean leaving the subject.** Check that the thing you care about is needed in the new question. If you can swap it for something else and nothing changes, it has become an illustration.
 
+**A method can be the subject.** How to represent something in a model, or whether a common shortcut holds, is often a choice to settle and move past. It is a research question in its own right when others face the same choice, and knowing whether, how far or where it holds would change how such studies are done or read.
+
 **A subject on its own often gives a thin question.** Ask what it does together with something else: another component, a condition, a change over time.
 
 **Case names mean nothing to an outsider.** Ask which trait makes your cases differ, and what happens on the way from one to the other. A handful of cases that differ in many ways gives a candidate pattern, so do not promise a law.
@@ -50,8 +54,10 @@ Three situations are often confused:
 | Situation | What it means for the question |
 |---|---|
 | It has been studied | Often still worth doing, also when you expect the same answer. Repeating it can show whether the result holds, how large it is and where it stops. Say which of these you are after. Good work nearby shows that the problem matters. |
-| The answer is obvious | Write out why it has to be so. If every step holds by definition or common knowledge, drop it. If you get stuck at a step, that step may be the question. |
+| The answer is obvious | Write out why it has to be so. If you get stuck at a step, that step may be the question. If every step holds by definition, there is nothing to find out. If it only rests on what everyone expects, ask whether anyone has tested it, how large it is and where it stops. |
 | Nobody has done it here | True, and not enough alone. Ask what you would learn from the same answer and from a different one, and whether that is worth the effort. |
+
+Each premise has to lead to the question. Test it by taking it away. If the question follows just as well without it, it was decoration, however true.
 
 A measure or a design that turned out unsuitable says nothing against the question it was meant to answer.
 
@@ -61,7 +67,7 @@ An aim for several years, a question for one study and a way of answering it are
 
 ## Imagine each answer
 
-For a serious candidate, write the sentence you could say under each likely outcome, the unwelcome ones included, and who would think or do something differently after hearing it. If all the sentences are obvious, or all lead to the same place, let the question go. An expected answer can still be worth having when its size, its limit or a later step depends on it.
+For a serious candidate, write the sentence you could say under each likely outcome, the unwelcome ones included, and who would think or do something differently after hearing it. If they all lead to the same place, ask what the study would still add: confirmation of something others build on, a size, a limit, a check of a method. An expected answer can be well worth having for one of these. If you find none, let the question go.
 
 An implication should follow from this question. One that would follow from any study in the field shows that the question has not yet said what is particular about it.
 

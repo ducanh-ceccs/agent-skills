@@ -11,7 +11,7 @@ It gets lost in two ways. One is to mine papers: borrow a metric here and a figu
 
 What follows is what usually helps, with the reason. Rules in the user's own environment about libraries, citation and permission take precedence. Match the depth to the task: a paper that your decision rests on deserves all of this, a paper that sets the scene deserves a sentence.
 
-Two reference files go further. `references/ways-to-show.md` lists the moves papers use to establish a claim; read it when designing an analysis or working out how a paper reached its finding. `references/examples.md` has worked cases; read it before explaining a paper to someone or adapting a design.
+Two reference files go further, for when you want more than what stands here. `references/ways-to-show.md` lists the moves papers use to establish a claim, with what to watch for in each. `references/examples.md` has worked cases.
 
 ## Start from what you do not know
 
@@ -19,7 +19,7 @@ Write down the question and what your own results and notes already say about it
 
 When you do not have a question yet, reading widely to find one is a different job and a good one. Then collect questions, not methods, and say for each paper what it opens up that you have not looked at. "Nothing new for us" often means that the paper was read for confirmation.
 
-Find out what others do before you hold it against your own set-up, and report it in its own right. Reading that starts from what you already have, or from what the person asking has proposed, tends to come back as agreement.
+Find out what others do before you hold it against your own set-up, and report it in its own right. Reading that starts from what you already have, or from what the person asking has proposed, tends to come back as agreement. When someone else, or a fresh session, reads in order to test your results, do not tell them what you found, not even without the project's name.
 
 Search by the kind of question and not only by topic. A study of another technology or another field that faced the same problem can teach more than one on your own subject. Look for the study that disagrees. Stop when new papers no longer change your answer, and say what you searched and how many you read, so that others can judge.
 
@@ -39,7 +39,9 @@ The authors' conclusion can be wider than what carries it. The part that carries
 
 Then ask why the design looks the way it does. Some parts carry the conclusion: take them away and the finding no longer follows. Others are there because of the authors' data, budget or habit. The paper seldom says which is which. The question it set out to answer usually does.
 
-When the paper is silent on a step, the code or the supplement often is not. Report what you found there and name the version you read.
+Look also at the move that turns the results into a claim a critic accepts: bringing the cases to the same level before comparing them, changing one thing inside one case, taking a model apart one detail at a time, blocking the step in between, finding the place where two explanations predict different things, reproducing a case whose answer is known. Such moves travel between fields better than methods do. A question that asks why needs a controlled change or a prediction that could have failed. The prediction can often be checked on output you already have, but drawing the same pattern in another way checks nothing. A pattern found by looking around stays a candidate until something that did not suggest it agrees.
+
+When the paper is silent on a step, the code or the supplement often is not. Report what you found there and name the version you read. If a tool reads for you, ask it only what the source says, in the source's own terms. The inference stays with you, and a checked quotation is not a paper read.
 
 ## Bring it to your own problem
 
@@ -72,7 +74,7 @@ Before asking for a costly run, write down what the literature already lets you 
 
 ## When studies handle the same step differently
 
-Say why they differ before you say which you prefer. Different question, different system, different data, or only habit? A table of who did what leaves that work to the reader.
+Say why they differ before you say which you prefer. Different question, different system, different data, or only habit? A table of who did what leaves that work to the reader. If the table will be used again, name its columns by the scientific idea and not by a variable in your code, fill a cell only from a paper you opened, and let your own study be one row among the others.
 
 End with an answer someone can use: whether there is a convention, what principle picks one approach, what each costs, and which fits your aim. "There is no convention, because the choice depends on X" is a good answer. "There is no standard" on its own is not. Count only what you read: "all three codes I read do this" is a fact, "the field does this" needs far more.
 

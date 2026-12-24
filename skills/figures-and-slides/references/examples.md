@@ -10,7 +10,7 @@ All cases are invented.
 
 *What should they see?* One long block against scattered fragments. That is not in the summary table. It is in the raw recordings.
 
-*Better:* one row per person, 24 hours across from noon to noon, dark where asleep. Day workers form a solid column. Night workers look like torn paper. The means go into the caption.
+*Better:* one row per person, 24 hours across from six in the evening to six in the evening, so that few sleeps are cut at the edge, dark where asleep. Day workers form a solid column. Night workers look like torn paper. The means go into the caption.
 
 *What it cost:* the new picture has no intervals. The text says so and gives them.
 
@@ -48,7 +48,7 @@ Order of slides: quota rules, why boats stay in port in May, catches by month, s
 
 The second slide explains something nobody has seen. The audience does not yet know that May is empty.
 
-*Better:* what the fleet looks like; catches by month, with the gap in May; what is in the sea in May; the quota rule that causes the gap; what would change with another rule. Titles written for that order already make an argument when read alone, for example "In May the boats stay in port" and "The quota runs out in April".
+*Better:* what the fleet looks like; catches by month, with the gap in May; what is in the sea in May; the quota rule that causes the gap; what would change with another rule. Titles written for that order already make an argument when read alone, for example "In May the boats stay in port" and "The spring quota runs out in April and the next one opens in June".
 
 ## The picture as a check (air quality)
 

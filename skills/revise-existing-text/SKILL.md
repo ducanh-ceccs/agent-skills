@@ -9,7 +9,7 @@ A text that already exists has an owner, a stage and a request attached to it. T
 
 It goes wrong in two ways. One is to improve everything: forty sentences read better, two of them now mean something else, and the author has to check all forty although the editor asked for three. The other is to be so careful that a wrong number passes without a word.
 
-What follows is what usually helps, with the reason. A typo needs none of it. Rules in the user's own environment about permission, tracked changes and publishing take precedence. `references/examples.md` has weak and better versions; read it before a revision of more than a few lines.
+What follows is what usually helps, with the reason. A typo needs none of it. Rules in the user's own environment about permission, tracked changes and publishing take precedence. `references/examples.md` has weak and better versions, for when you want to see one carried through.
 
 ## Find out what you were invited to do
 
@@ -24,11 +24,14 @@ If the request and the stage pull apart, for example "make it better" on an acce
 | What you found | What to do with it |
 |---|---|
 | It is wrong: a fact, a number, a source, or a sentence that says something other than the author means | correct it visibly or raise it, at every stage and whoever wrote it |
+| It claims more than its source shows | in a draft, keep what the source carries and word the rest as open; late in the process, raise it with the owner. Say so either way. Not having found support is no reason to delete the idea |
 | A reader would stumble or miss something needed | fix it in a draft; late in the process, raise it and let the owner weigh it |
 | The recipient requires another form: house style, a template, a length | do it, and only as far as the requirement goes |
 | You would have written it differently | leave it |
 
 Two questions settle most doubtful cases. Does this need to change at all, and what happens if it does not? Would the change alter what the sentence claims? A long list in which matters of meaning sit among commas and capitals hides the few things that matter, so lead with meaning.
+
+A text that has been through many rounds carries traces of them: an answer to a comment no reader has seen, a label whose companions were cut, a count or a figure from an earlier version, a reference added in haste. Each sentence sounds fine, so look for one kind of trace at a time, through text, tables and figures.
 
 When the request is to polish or tighten a draft, the wording is what you were invited to change. Work freely within the meaning, give back the clean text first, and list only the changes that touch the meaning.
 
@@ -48,11 +51,11 @@ Small does not mean timid. If a paragraph rests on a wrong premise, changing one
 
 In a proposal, an application or a contract, a verb is a promise. Ask who will deliver it, whether they can, and to whom the product belongs. Wording it down until nothing is promised is a mistake as well, because then the product is worth nothing to the reader.
 
-Then read the whole paragraph, and any text that must agree with it, such as the form that goes with the proposal. Added words often repeat what stood two lines below, and a corrected term often survives somewhere else.
+Then read the whole paragraph, and any text that must agree with it, such as the form that goes with the proposal. Added words often repeat what stood two lines below, and a corrected term often survives somewhere else. After a pass against overclaiming, go once from the original to your version and ask what was cut too far.
 
 ## Show it so that the owner can decide
 
-Give each change as where, from what, to what and why, in tracked changes or a short table. Keep three groups apart: what you changed, what you propose, and what you noticed and left alone. Say what you deleted. Do not present something as new that was already there.
+Give each change as where, from what, to what and why, in tracked changes or a short table. Keep three groups apart: what you changed, what you propose, and what you noticed and left alone. Say what you deleted. Do not present something as new that was already there. When the text you check is itself a revision, say of each remark whether the sentence is new, changed or old, since the old ones may have been through review already.
 
 When the owner turns a change down, drop it everywhere it occurs, including the places that followed from it.
 

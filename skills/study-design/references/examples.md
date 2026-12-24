@@ -66,7 +66,7 @@ The references are real, and they support the way the cost enters the equation. 
 
 *Name the worry:* that closing schools will look useless, since the model has children meeting at random.
 
-*Simplest approach that deals with it:* separate school, household and other contacts, since children who are not at school are at home. A rough trial with two seasons showed that season shifts the size of the wave and leaves the comparison of school policies as it was, so it was not built in.
+*Simplest approach that deals with it:* separate school, household and other contacts, since children who are not at school are at home. A rough trial with two seasons showed that season shifts the size of the wave but moves neither the order of the school policies nor the gap between them. The question is which policy to choose, so season was not built in. Had anyone needed the number of beds, it would have been.
 
 *What would reopen it:* if the question moves to when to close schools, the season matters after all.
 

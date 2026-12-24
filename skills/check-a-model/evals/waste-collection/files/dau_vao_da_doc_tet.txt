@@ -1,0 +1,4 @@
+# Chương trình in ra khi nạp kịch bản "tet"
+phuong A: so_diem=40 phut_chay=6 rac=8.0 he_so_rac=1.6 phut_boc=14
+phuong B: so_diem=45 phut_chay=5 rac=9.5 he_so_rac=1.0 phut_boc=14
+phuong C: so_diem=60 phut_chay=4 rac=0.0 he_so_rac=1.0 phut_boc=14

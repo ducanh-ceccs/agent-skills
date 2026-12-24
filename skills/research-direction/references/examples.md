@@ -10,9 +10,9 @@ Take the results away and little is left. Nobody was wondering about these four 
 
 Reading around shows something else. Several studies find that passengers care more about a wait they cannot predict than about a long one. Agencies are still paid by average delay. Two studies disagree about whether real-time information removes the difference.
 
-*Better:* "When passengers can see where the bus is, does unpredictability still cost them more than lateness?" The four cities can serve the question, because two introduced displays during the period. The arrival data give lateness and unpredictability. What these cost passengers needs something else, such as ticket counts per stop, so that is the first thing to look for. The answer matters to whoever writes the contracts. If the difference disappears with displays, contracts can stay as they are. If it does not, they reward the wrong thing.
+*Better:* "When passengers can see where the bus is, does unpredictability still cost them more than lateness?" The four cities can serve the question, because two introduced displays during the period. The arrival data give lateness and unpredictability. What these cost passengers needs something else, such as ticket counts per stop, so that is the first thing to look for. The answer matters to whoever writes the contracts. If the difference disappears with displays, contracts can stay as they are where there are displays. If it does not, they reward the wrong thing.
 
-The index is still used, now as one way of measuring lateness.
+The index is still used, now as one way of measuring unpredictability.
 
 ## Handing the topic back (education)
 

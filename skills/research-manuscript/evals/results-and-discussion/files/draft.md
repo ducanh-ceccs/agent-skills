@@ -1,0 +1,7 @@
+### 3.1 Results
+
+Table 2 presents the results of the analysis for the canonical flats (run v3) in the three towns. The sample contains 212, 148 and 96 flats in Aldermoor, Brackwell and Corvey, with median daily maximum indoor temperatures of 31.8, 30.1 and 33.4 °C without a tree and 29.6, 29.7 and 32.9 °C with a tree, corresponding to median differences of -2.2, -0.4 and -0.5 °C. The share of flats above 32 °C falls from 46 % to 12 %, from 21 % to 18 % and from 71 % to 66 %, which is a slight reduction in all towns. The share above 32 °C is indicative of heat exposure and should not be read as a health outcome. In Aldermoor the windows of the sampled flats face west, whereas in the other two towns most face north or are shaded by the opposite houses. Most of the variation in temperature lies between streets.
+
+### 4 Discussion (second paragraph)
+
+Trees reduce the median daily maximum by 2.2 °C in Aldermoor, 0.4 °C in Brackwell and 0.5 °C in Corvey, and the share of flats above 32 °C falls from 46 % to 12 % in Aldermoor. This does not mean that cities should plant trees everywhere. City planners can use the results for planting programmes. Housing associations can use them for renovation. Health authorities can use them for heat plans. Our results agree with the literature, in which trees cool buildings by up to 3 °C (Ruiz et al., measured on west walls in one Spanish town). Version 4 of the data will include wind.

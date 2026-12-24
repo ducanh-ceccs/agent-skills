@@ -9,14 +9,14 @@ A result is what came out of the run. A finding is what someone else can now kno
 
 What follows is what usually helps, with the reason. Where a line would make this finding less true or less useful, set the line aside. Rules and required reviews in the user's own environment take precedence.
 
-Match the depth to the request. A short question about one number deserves a direct answer, not the whole path. `references/examples.md` has worked cases from several fields; read it when writing or rewriting findings.
+Match the depth to the request. A short question about one number deserves a direct answer, not the whole path. `references/examples.md` has worked cases from several fields, for when you want to see one carried through.
 
 ## Is it a finding?
 
 Ask what a reader could understand, believe or do differently after hearing this.
 
-- **Built in.** If a model rule, a definition or the way the sample was drawn guarantees the pattern, seeing it checks your code and is no evidence about the world. Say so, then look at what remains once that part is accounted for.
-- **Already known.** What specialists take as settled can explain a finding but seldom headlines one, unless your setting gave a real reason to doubt it. A known result in a new figure is still a known result.
+- **Built in.** If a model rule, a definition or the way the sample was drawn guarantees the pattern, seeing it checks your code and is no evidence about the world. Say so, then look at what remains once that part is accounted for. In a model, an output that merely passes one input through is close to this.
+- **Already known.** What specialists take as settled can explain a finding but seldom headlines one, unless your setting gave a real reason to doubt it. A known result in a new figure is still a known result. What stands out among your own results is often what the field knows already, so compare before you choose a headline.
 - **Expected.** A result that matches expectations still counts when the expectation was in doubt.
 
 Reading out a value, or setting one value against another, is still reporting the result. Specific values usually depend on the configuration and the assumptions of the study, so they serve mainly as evidence. Ask what they show about how the thing behaves: what happens, what goes with what, when it holds and when it stops. A finding of that kind usually survives when the values move.
@@ -27,11 +27,11 @@ Not every result has to become a finding. A description or a comparison is worth
 
 ## Know how the number was made
 
-Before interpreting a number, know its inputs, denominator, unit and version. Then ask what else the metric carries. A total or a percentage that depends on the baseline tells you about the baseline as much as about the thing you study. It can say how much there is in one case, but cannot by itself show where the thing works better.
+Before interpreting a number, know its inputs, denominator, unit and version. Then ask what else the metric carries. A total or a percentage that depends on the baseline tells you about the baseline as much as about the thing you study. It can say how much there is in one case, but cannot by itself show where the thing works better. For that, look at the change per unit in cases that are otherwise alike.
 
 Every comparison holds something equal. Say what, because equal size, equal cost and equal outcome answer different questions.
 
-When a result is surprising, or conveniently pleasing, separate code error, data problem and real effect before you explain it. Repeating a simulation with new random draws does not reveal an error in its structure. Stop tracing once nothing further could change the conclusion. If you worked out a number or ran a check yourself, say so and how, so that the authors can repeat it or leave it out.
+When a result is surprising, or conveniently pleasing, separate code error, data problem and real effect before you explain it. Repeating a simulation with new random draws does not reveal an error in its structure. Stop tracing once nothing further could change the conclusion or a size that readers will use. If you worked out a number or ran a check yourself, say so and how, so that the authors can repeat it or leave it out.
 
 ## Explain why cases differ
 
@@ -72,7 +72,7 @@ One effect being significant and another not does not show that they differ; com
 
 ## Does it hold?
 
-A finding is robust when the sentence stays true under the other choices a reasonable analyst could have made. Numbers will move; ask whether the claim does.
+A finding is robust when the sentence stays true under the other choices a reasonable analyst could have made. Numbers will move; ask whether the claim does. Where the size is part of the claim, or decides what people will do with it, ask the same of the size. A claim that survives a choice does not show that the choice was sound: an assumption needs grounds of its own.
 
 - Vary the choices most able to break it, include those that give an ugly answer, and leave out those nobody would defend.
 - Say what the weakness of each choice is.
@@ -80,7 +80,8 @@ A finding is robust when the sentence stays true under the other choices a reaso
 - The sentence should hold for every measure and case listed under it. If one of three measures agrees, name that measure.
 - When two measures or two versions of the model disagree, explaining the gap is half the answer. Say which one speaks to your question and why, or that neither does.
 - A few cases do not set a threshold. "Works in firms above 50 staff" is not shown by three firms with 60, 80 and 90 staff and one with 12; describe the firms.
-- If it holds only under some choices, put that condition in the sentence. What it depends on may be the more useful finding. A pass rate hides which choice breaks it, and means little across checks that measure different things.
+- If it holds only under some choices, say which, and ask what kind of thing it depends on. Something in the world, such as the season, the place or the make-up of the system, belongs in the sentence as a condition and may be the more useful finding. Your own calibration, baseline or measure is a limit on the claim, unless the method is what you study. It tells readers how far to trust it, and it still goes into the sentence when the sentence would be false without it.
+- A pass rate hides which choice breaks it, and means little across checks that measure different things.
 
 ## Write it for someone outside the project
 

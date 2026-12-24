@@ -44,4 +44,4 @@ The assistant asks who makes it. The partner runs the model and owns the output,
 
 **Weak.** "The project may explore aspects of flood mapping." Nobody can be held to this, and nobody would fund it.
 
-**Better.** "The project will deliver a flood map for the two surveyed provinces, produced with the partner's model, and an assessment of what is needed to extend it to the delta."
+**Better.** "The project will deliver a flood map for the two surveyed provinces, produced with the partner's model and released with the partner's agreement, and an assessment of what is needed to extend it to the delta."

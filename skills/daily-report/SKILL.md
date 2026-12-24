@@ -9,7 +9,7 @@ The people who read this were not there. They want to know what moved, where to 
 
 The person who did the work knows far too much about the day. The difficulty is choosing. An update that retells the day buries the one thing worth knowing. An update trimmed to bare task names says nothing either.
 
-What follows is what usually helps, with the reason. `references/examples.md` shows weak and better versions; read it before drafting.
+What follows is what usually helps, with the reason. `references/examples.md` shows weak and better versions, for when you want to see one carried through.
 
 ## Use the team's form
 
@@ -36,7 +36,7 @@ A route was often chosen for a reason, and that reason tells you what to report.
 
 ## Say what came out, and no more than the day supports
 
-Give the result and what it means for the question. The lead wants the author's reading as well as the fact, so look for that reading in the records. When it is not there, do not make one up in the author's name: leave the fact to speak, and offer the reading in your reply. Looking into something is not proposing it, and a proposal is not a decision.
+Give the result and what it means for the question. The lead wants the author's reading as well as the fact, so look for that reading in the records. When it is not there, do not make one up in the author's name: leave the fact to speak, and offer the reading in your reply. Looking into something is not proposing it, and a proposal is not a decision. Wording the author hands you is checked against the results like any other: if it says higher and the numbers say lower, tell them.
 
 A number stays when the point is unclear without it. "Outages fall by four fifths" may be the point. Six values from a table are there to be looked up, and the link or the figure does that.
 

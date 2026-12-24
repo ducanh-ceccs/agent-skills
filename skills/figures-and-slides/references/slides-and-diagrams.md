@@ -1,12 +1,14 @@
 # Slides and diagrams
 
+The main points are in SKILL.md. This adds the reasons, exceptions and examples.
+
 ## Slides
 
-**Build on what the audience has seen.** Each slide may rely only on what came before it. The usual trouble is an explanation of something nobody has been shown yet: the reason for the Monday rush appears before the rush does. A common order is what the system looks like, what happens, why, and what follows. It is no fixed form. People who know the background can skip it. A talk may open with its conclusion if the conclusion needs nothing that has not been explained.
+**Build on what the audience has seen.** The usual trouble is an explanation of something nobody has been shown yet: the reason for the Monday rush appears before the rush does. There is no fixed order. A talk may open with its conclusion if the conclusion needs nothing that has not been explained.
 
-**Say it aloud.** If the sentence that leads from one slide to the next comes naturally, the order is right. If you need a trick to connect them, one of them is in the wrong place, or does not belong. Do not force a link to every earlier talk.
+**Say it aloud.** If you need a trick to connect two slides, the order is wrong. Do not force a link to every earlier talk.
 
-**Write the line of thought first.** When a deck does not hold together, put the story down in ten plain sentences and agree on that. Moving slides around before then wastes the work.
+**A slide made because of a comment** speaks to the room, not to the person who commented.
 
 **Let titles say something.** "Robustness check of the clinic data" tells what you did. "Evening hours shorten the wait on Mondays and hardly on other days" tells what can be understood. Read the titles alone, in order: do they make an argument?
 
@@ -18,9 +20,9 @@
 
 ## Diagrams
 
-**The shape should say the relation:** what flows into what, what limits what, what is shared and where two things part. Sentences in boxes are still a list. A comparison table pasted into a frame is still a table.
+**The shape should say the relation.** A comparison table pasted into a frame is still a table.
 
-**Understand, then draw.** If you cannot say in two sentences how the parts relate, no layout will help. When two redrawings in a row get the same complaint, stop drawing, work out what the relation is, agree on that in words, and come back. A rough sketch may help you find out.
+**Understand, then draw.** A rough sketch may help you find out how the parts relate. It is not yet the diagram.
 
 **Choose the axis by the idea.** Two schools of thought compared report by report show who wrote what. Compared by the point at which they part, they show why they differ.
 

@@ -8,7 +8,7 @@ All cases are invented. They show the reasoning, not a format to copy.
 
 **Why it is not a finding.** Nobody outside knows what school A is, and nobody can tell whether 8 % is the programme or the year.
 
-**What the data show.** Six schools ran the same after-school class. Two gained clearly, and in both few pupils had private tutors. In one of them the class was given to half the pupils by lottery, and the gain appeared only in that half.
+**What the data show.** Six schools ran the same after-school class. Two gained clearly, and in both few pupils had private tutors. In the four that did not gain, most pupils had one. In one of the two the class was given to half the pupils by lottery, and the gain appeared only in that half.
 
 **Finding.** "Scores rose clearly after the class only in the schools where few pupils have private tutors."
 
@@ -44,7 +44,7 @@ With the same estimate and an interval of 0.1 to 0.7: "The dressing changes reco
 
 **Result.** "The bus lane saved 40,000 passenger-hours in city P and 6,000 in city Q, so the lane works better in P."
 
-P has seven times as many passengers. The total ranks the cities by size. The percentage has the opposite problem, because Q started from much slower buses. Minutes saved per trip on comparable road sections answer the question that was asked.
+P has seven times as many passengers. The total ranks the cities by size. The percentage carries the starting point as well: Q's buses were much slower to begin with, so the same minutes saved come out as a smaller share there. Minutes saved per trip on comparable road sections answer the question that was asked.
 
 ## Following the change (transport)
 
@@ -58,11 +58,11 @@ A congestion charge cut traffic in one city and hardly moved it in another.
 
 "The scholarship raises graduation" was checked with four comparison groups. The effect ranges from 3 to 9 points and is always positive. The sentence holds; the size does not. If the sentence had been "raises graduation by 9 points", it would have failed.
 
-One comparison group contained only pupils who had refused the scholarship. Nobody would defend that choice, so it is left out with the reason given, whichever way its result points.
+A fifth comparison group contained only pupils who had refused the scholarship. Nobody would defend that choice, so it is left out with the reason given, whichever way its result points.
 
 ## Merging (hospital operations)
 
-Twelve indicators worsened after a ward merger: waiting time, corridor beds, late discharges and nine others. All twelve went back to normal on the days when discharges still left in the morning. That is one finding, about late discharges, with twelve pieces of evidence.
+Twelve indicators worsened after a ward merger: waiting time, corridor beds, late discharges and nine others. The other eleven went back to normal on the days when patients still left in the morning. That is one finding, about late discharges, with eleven pieces of evidence.
 
 Falls also rose, but at night, when discharges do not matter. That is a second finding, even while its reason is unknown, because fixing discharges would not touch it.
 

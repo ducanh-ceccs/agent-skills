@@ -13,7 +13,7 @@ What follows is what usually helps, with the reason. A small or informal meeting
 
 `references/team-profile.md` holds one team's conventions: section names, lengths, what is filled in when. Read it when the work is for that team. For anyone else, follow the most recent minutes of that team, or ask. Rules in the user's own environment about permissions and formats take precedence over both.
 
-`references/examples.md` shows weak and better versions of the parts people most often have to correct. Read it before drafting discussion items, obstacles or a post-meeting summary.
+`references/examples.md` shows weak and better versions of the parts people most often have to correct: discussion items, obstacles, updates and post-meeting summaries.
 
 ## Before the meeting
 
@@ -42,7 +42,7 @@ Where the question is what a result means, give your present reading, what suppo
 
 Write "the team leans to" only when the notes show the team said so; otherwise call it a proposal in the text itself, not only in your reply. Dates, conditions and explanations you added need the same mark.
 
-Do not add an option nobody would choose. If only one route is workable, say so and say what waiting would cost.
+Do not add an option nobody would choose. One that you know to be wrong still belongs there when it is the present way or the first thing people will ask about; say what is wrong with it. If only one route is workable, say so and say what waiting would cost.
 
 ### Obstacles, decisions and "nothing to report"
 
@@ -83,6 +83,8 @@ Keep three things visibly separate:
 Some items end in an explanation or a shared reading and no decision. Record what was understood, and do not turn it into a decision.
 
 Recognise a decision by its elements (who, what, under which condition), not by its phrasing. A firm instruction in casual speech counts; a passing "maybe we should try" does not. When unsure, list it as open. Before recording a decision, check whether it was changed or withdrawn later in the meeting, and record the final state. Mention the change only when its reason will matter later.
+
+With a long recording, take notes section by section, and collect tasks from the whole meeting, since the closing recap often names only some of them. If someone asked for a change that you cannot identify, such as "fix that slide", leave a visible gap for the person responsible to fill.
 
 If speakers are not labelled, ask whether they can be labelled at the source before you guess from the content. If a key phrase is garbled, keep it as uncertain and do not smooth it into a fact. Say which parts of the recording were missing.
 

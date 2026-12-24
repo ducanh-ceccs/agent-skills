@@ -23,11 +23,11 @@ The literature is the same. In the first outline it is a list; in the second it 
 
 ## By source and by question (education)
 
-**Weak.** "Report A surveyed 400 pupils and found that 30 % of those who left cite money. Report B followed two schools and found that pupils leave after repeating a year. Report C found no link between fees and leaving."
+**Weak.** "Report A asked 400 pupils who had left; money was the reason named most often, by 30 %. Report B followed two schools and found that nearly all who left had repeated a year. Report C found no link between fees and leaving."
 
 The reader now has three facts, two of which seem to clash.
 
-**Better.** "Pupils seldom leave for one reason. Money comes up most when they are asked (A), yet leaving does not rise where fees are higher (C). The two fit if money decides for pupils who are already behind: in the schools followed over time, nearly all who left had repeated a year first (B). None of the reports asked about money and repetition together, so this reading is ours. A survey that asks both would test it."
+**Better.** "Money is the reason pupils name most (A), yet leaving does not rise where fees are higher (C). The two fit if the money they mean is the wage a family needs and not the fee. That may weigh most with pupils who are already behind, since in the two schools followed over time nearly all who left had repeated a year (B). None of the reports asked which money was meant, or asked about money and repetition together, so this reading is ours. A survey that asks both would test it."
 
 The second version answers the question, uses the clash, says which step is the writer's own, and says what is missing.
 
@@ -47,13 +47,13 @@ The spreadsheet stays, because its weakness is the reason for the form and becau
 
 **Cut to fit.** Six findings are deleted and three remain. The page reads well. One of the six was that two villages lost their last evening bus, which the council will be asked about.
 
-**Shortened.** Reading the nine side by side shows why the draft was long. Four of them describe the same change from different counts, so they become one: "Buses became more punctual because they no longer wait for connecting trains. That same change broke the transfer at two stations, where evening passengers now wait 25 minutes." Two pages told how the counts were made, and move to an appendix. The villages keep their own sentence. The three checks that found nothing unusual share one line that points to the table.
+**Shortened.** Reading the nine side by side shows why the draft was long. Five of them describe the same change from different counts, so they become one: "Buses became more punctual because they no longer wait for connecting trains. That same change broke the transfer at two stations, where evening passengers now wait 25 minutes." Two pages told how the counts were made, and move to an appendix. The villages keep their own sentence. The three checks that found nothing unusual, fares among them, share one line that points to the table.
 
 ## A figure that shows the claim (water supply)
 
 The text says "district B waits longer because repairs there start at night".
 
-A bar chart of mean waiting time by district shows that B waits longer. It says nothing about the reason, so a reader who doubts the reason is no further. A chart of repair starts by hour, the two districts one above the other, lets the reader see the whole claim and check it. It tells them nothing the sentence did not, and it is still the figure to use. If only the means are available, show them, and word the reason as a possibility.
+A bar chart of mean waiting time by district shows that B waits longer. It says nothing about the reason, so a reader who doubts the reason is no further. A chart of the hours at which repairs start shows the reason and loses the waiting. One line per repair, from the hour it was reported to the hour it was finished, with a mark where work began, the two districts one above the other, lets the reader see both halves: how much longer B waits, and how much of that is waiting for the night. It tells them nothing the sentence did not, and it is still the figure to use. If only the means are available, show them, and word the reason as a possibility.
 
 ## What the second pass finds (public health)
 

@@ -1,0 +1,1 @@
+Mô phỏng thu gom rác chạy thử xong ba phường rồi, test đạt hết, không báo lỗi gì. Tối nay mình định chạy cả 40 phường, 3 phương án, 5 kịch bản, rồi tuần sau trình thành phố phương án cho từng phường. File ở thư mục files. Bạn xem kết quả thử có tin được không, chạy luôn được chưa?

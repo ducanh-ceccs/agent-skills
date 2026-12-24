@@ -6,7 +6,7 @@ All cases are invented. They show the reasoning, not a format to copy.
 
 **Too long.**
 
-> - Applied the leak-detection method of two recent papers to the pressure data and had it independently checked. The check reproduced all of yesterday's numbers but dropped the reading that leaks are worse in the old district, because the sensors there were replaced in May and the two halves of the year cannot be compared. In the new district night flow is 4.1, 4.4 and 3.9 l/s in the three zones against 2.0, 2.1 and 2.3 l/s expected. Fixed a time-zone error in the import script that had shifted the night window by an hour. The write-up is only on my laptop for now.
+> - Applied the leak-detection method of two recent papers to the flow data and had it independently checked. The check reproduced all of yesterday's numbers but dropped the reading that leaks are worse in the old district, because the sensors there were replaced in May and the two halves of the year cannot be compared. In the new district night flow is 4.1, 4.4 and 3.9 l/s in the three zones against 2.0, 2.1 and 2.3 l/s expected, so I do not think it is a single burst. Fixed a time-zone error in the import script that had shifted the night window by an hour. The write-up is only on my laptop for now.
 
 **Too thin.**
 
@@ -14,11 +14,11 @@ All cases are invented. They show the reasoning, not a format to copy.
 
 **Better.**
 
-> - Looked for where the network loses water at night, using the pressure data ([note](#)).
->   - In the new district night flow is about twice what it should be, in all three zones, so the loss is spread out and is not one broken pipe.
+> - Looked for where the network loses water at night, using the flow data ([note](#)).
+>   - In the new district night flow is 1.7 to 2.1 times what it should be, in all three zones, so it does not look like one broken pipe.
 >   - Yesterday I wrote that the old district is worse. That no longer holds: its sensors were changed in May, so its figures cannot be compared across the year.
 
-The method's origin, the check and the script repair are gone, because they only show how the author got there. The correction stays, since people read yesterday's version. Six flow values became one relation. The note is linked because it was put where others can open it.
+The method's origin, the check and the script repair are gone, because they only show how the author got there. The correction stays, since people read yesterday's version. Six flow values became one relation, and the reading beside it is the one the author wrote down. The note is linked because it was put where others can open it.
 
 ## Same topic, two questions (school meals)
 
@@ -47,7 +47,7 @@ The first line is about the team's own work, the second could have been written 
 **Better.**
 
 > - Opened the counting scripts of five libraries to see how they treat very short visits, which their reports do not explain ([notes](#)).
->   - There is no common limit. Three drop visits under a minute, and two keep everything and correct the total once a year.
+>   - There is no common way. Three drop visits under a minute, and two keep everything and correct the total once a year.
 >   - The choice follows the purpose: those funded by visitor numbers drop short visits, those that only follow trends do not.
 >   - Worth reusing: library C's yearly correction, if we ever stop counting at the side door.
 

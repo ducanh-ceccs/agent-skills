@@ -11,10 +11,12 @@ Private skills for recurring team documents and for research judgement. They wor
 | `daily-report` | Short work updates from a day of sessions, logs or notes |
 | `research-direction` | Finding, shaping and choosing research questions |
 | `study-design` | Deciding what to compare, with which method, measure, baseline and runs, and when it is enough |
+| `check-a-model` | Finding out whether a model, tool or pipeline does what you think, before running it at scale or reading meaning into it |
 | `scientific-critique` | Judging a claim, result or plan, and responding when your own is questioned |
 | `trace-a-difference` | Finding out why two results that should agree do not, and whether it matters |
 | `figures-and-slides` | What a figure, diagram or deck should let people see |
 | `explain-to-decide` | Explaining something so that the other person can judge it |
+| `research-manuscript` | Writing, rebuilding or critically reading a journal manuscript so that an outsider can follow and believe it |
 | `revise-existing-text` | Changing a text that has an owner and a stage, as far as invited and no further |
 
 `meeting-minutes/references/team-profile.md` holds one team's conventions. Replace it when using the skill elsewhere.

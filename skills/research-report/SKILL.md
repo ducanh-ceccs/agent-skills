@@ -9,7 +9,7 @@ A report lets someone who did not do the work follow the reasoning, check it and
 
 What follows is what usually helps, with the reason. A one-page note needs little of it. Rules in the user's own environment about formats, permissions and required reviews take precedence.
 
-`references/examples.md` has weak and better versions of the parts that most often go wrong. Read it before drafting a document that argues for a choice or draws on several sources.
+`references/examples.md` has weak and better versions of the parts that most often go wrong, for when you want to see one carried through.
 
 ## Settle what the document is for
 
@@ -30,7 +30,7 @@ The purpose decides the opening, the depth and what can go. Some common kinds, a
 
 Write the answer to the reader's question in a sentence or two. Then write the questions that answer rests on. Those questions usually make better sections than the sources, the methods or the dates do. If you cannot write the answer yet, the report can still say what is known, what is not and what would settle it.
 
-For each question, gather across the sources: what supports the answer, what goes against it, what limits it, and what nobody has shown.
+Read a long source in passages, and put what matters under its question before you read on; read in one go and written up at the end, the middle gets lost. For each question, gather across the sources: what supports the answer, what goes against it, what limits it, and what nobody has shown.
 
 - When two sources disagree, look for a difference in conditions, definitions or versions before you call one of them wrong.
 - Supply the step between two facts yourself. If the reader has to supply it, the synthesis has not been done. Say that the step is yours, and word it only as firmly as the facts allow.
@@ -84,11 +84,15 @@ Leaving things out is part of the job. Losing them is not, and the writer seldom
 
 So make a separate pass that runs from the sources to the draft. Open each source again, say its main conclusion in one sentence, and look for that sentence in your text. When it is missing, either add it or decide that this reader does not need it. Do the same for anything the person you write for has already chosen, such as an option, an example or a source: keep it, and offer a replacement as a suggestion. This matters most when you shorten, because their choices are easily cut along with yours.
 
+When you rebuild a document, its earlier version is one of the sources. Note what worked in it, such as a table people read first, and check that it is still there. Unless you were asked only for a review, repair faults in the text itself and do not hand over a list of them. Earlier versions laid end to end are not a synthesis.
+
 The usual check runs the other way, from the draft to the sources, to see whether each number and claim is right. It is needed as well, and it cannot find what is absent.
 
 ## Voice
 
 Write as a colleague who knows the work: the judgement, the reason, the condition, then stop. Do not argue against an option nobody holds. Keep out of the text the instructions you were given and your reasons for the layout. For readers outside the project, replace internal names of runs, files, versions and findings with what they stand for.
+
+A request to sound less like a machine is about how the text reads, and is no request for less content. If you are unsure of the tone, rewrite one passage and show it before you redo the rest.
 
 A public version is not a thinner one. Taking out the working history leaves the method, the evidence, the comparison of options and the limits in place, since those are what an outsider needs to check and use the work. And a stiff formal frame, with set phrases announcing the aim and the structure, hides the reasoning as well as a diary does.
 
