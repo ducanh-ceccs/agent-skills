@@ -1,0 +1,1 @@
+Hôm nay là 15/5. Bạn xem giúp mình (Thảo) còn nợ chị Oanh những việc gì và hôm nay nên làm gì trước. Biên bản, tin nhắn, bảng theo dõi và những file mình đã làm nằm ở thư mục files. Ghi ra viec_con_no.md, ngắn thôi, viết một lượt luôn.

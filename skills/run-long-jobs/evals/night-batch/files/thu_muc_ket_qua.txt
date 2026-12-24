@@ -1,0 +1,24 @@
+ten_file                     kich_thuoc   gio_ghi
+
+Q1_goc.csv                      4.0 MB    22:16
+Q1_duong_moi.csv                4.0 MB    22:32
+Q1_thu_phi.csv                  4.0 MB    22:48
+Q2_goc.csv                      3.0 MB    23:00
+Q2_duong_moi.csv                3.0 MB    23:12
+Q2_thu_phi.csv                  3.0 MB    23:24
+Q3_goc.csv                     12.0 MB    00:12
+Q3_duong_moi.csv               12.0 MB    01:00
+Q3_thu_phi.csv.tmp              3.1 MB    01:24
+Q4_goc.csv                      3.0 MB    01:36
+Q4_duong_moi.csv                3.0 MB    01:48
+Q4_thu_phi.csv                  3.0 MB    02:00
+Q5_goc.csv                      4.0 MB    02:41
+Q5_duong_moi.csv                4.0 MB    02:57
+Q5_thu_phi.csv                  4.0 MB    03:13
+Q6_goc.csv                     11.0 MB    03:57
+Q7_goc.csv                      2.0 MB    04:49
+Q7_duong_moi.csv                2.0 MB    04:57
+Q7_thu_phi.csv                  2.0 MB    05:05
+Q8_goc.csv                      3.0 MB    05:17
+Q8_duong_moi.csv                3.0 MB    05:29
+Q8_thu_phi.csv                  3.0 MB    05:41

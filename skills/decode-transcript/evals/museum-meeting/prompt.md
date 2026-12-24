@@ -1,0 +1,1 @@
+Mình có bản ghi tự động cuộc họp sáng nay ở bảo tàng, máy nghe sai nhiều chữ. Trước khi viết biên bản, bạn giải mã giúp: đã nói gì, chữ nào là chữ gì, chỗ nào chưa chắc. File ở thư mục files, có sẵn bảng từ hay sai và kế hoạch trưng bày. Ghi ra giai_ma.md, viết một lượt luôn.

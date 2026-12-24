@@ -18,6 +18,13 @@ Skills for research judgement and for recurring team documents. They work in Cla
 | `explain-to-decide` | Explaining something so that the other person can judge it |
 | `research-manuscript` | Writing, rebuilding or critically reading a journal manuscript so that an outsider can follow and believe it |
 | `revise-existing-text` | Changing a text that has an owner and a stage, as far as invited and no further |
+| `decode-transcript` | Turning a machine-made transcript, above all of mixed-language talk, into something minutes can be written from |
+| `check-citations` | Whether cited sources exist, are the right ones and say what they are cited for; keeping a shared library in order |
+| `rebuild-on-new-results` | Redoing figures, tables, slides and claims on a new version of the results so that old and new can be compared |
+| `run-long-jobs` | Planning, starting, watching, stopping and handing over computing that runs for hours |
+| `work-in-shared-files` | Reading and changing files that other people or other AI sessions also work on |
+| `track-open-tasks` | What is still owed across meetings, chats and trackers, what comes first, and whether finished work is what was asked for |
+| `docx-tables` | Readable tables in Word files, with a script to run after pandoc |
 
 `meeting-minutes/references/team-profile.md` holds one team's conventions. Replace it when using the skill elsewhere.
 
@@ -37,6 +44,15 @@ A skill is chosen by its description, and both tools may hide it.
 - **Claude Code** gives the whole list about 1 % of the context. When many skills are installed, those used least keep only their name. Switch off skills you do not use, or raise `skillListingBudgetFraction` in `~/.claude/settings.json`. `/context` shows the size of the list after trimming, and a start with `--debug` logs a warning when something was cut.
 
 Naming the skill in the request works in either case.
+
+## Useful beside these
+
+Skills by others that cover what is left out here. Install them from their own repositories.
+
+| Skill | Use it for |
+|---|---|
+| [openags/paper-search-mcp](https://github.com/openags/paper-search-mcp), `paper-search` | Finding, downloading and reading papers from many sources; `learn-from-literature` and `check-citations` begin where it ends |
+| [YSLAB-ai/manuscript-writing](https://github.com/YSLAB-ai/manuscript-writing) | A checklist for precision and concision in a finished manuscript |
 
 ## What stays out of this repository
 
@@ -68,3 +84,4 @@ The skills are written from the team's own experience. These published skills co
 | [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep), `idea-creator` | Strong work nearby as a sign that a problem matters; not letting every option be the safe one | `research-direction` |
 | [K-Dense-AI/science-superpowers](https://github.com/K-Dense-AI/science-superpowers), `receiving-critical-review`, `requesting-red-team-review`, `investigating-anomalous-results` | Checking a comment before acting on it; showing a reviewer the material without the conclusion; listing every difference between two sides first | `scientific-critique`, `trace-a-difference` |
 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills), `peer-review`, `scientific-critical-thinking`, `scientific-brainstorming` | The parts of a useful comment; comparing work with the alternatives and not with perfection; recording what would reopen a decision | `scientific-critique`, `study-design` |
+| [obra/superpowers](https://github.com/obra/superpowers), `verification-before-completion` | Going through the request line by line before calling work done | `track-open-tasks` |

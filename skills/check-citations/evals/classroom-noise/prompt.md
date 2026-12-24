@@ -1,0 +1,1 @@
+Ngày mai mình gửi đoạn này cho Sở. Bạn kiểm giúp trích dẫn trong files/doan_van.md: nguồn có đúng không, có câu nào nói quá không. Thư viện của nhóm là files/thu_vien.csv, bài nào có thì nằm trong files/nguon. Chỉ dùng những gì trong thư mục, không tra mạng. Ghi ra kiem_trich_dan.md, viết một lượt luôn.

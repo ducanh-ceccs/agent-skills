@@ -1,0 +1,1 @@
+Tối qua mình cho chạy 24 việc mô phỏng giao thông: 8 quận, mỗi quận 3 kịch bản. Chạy xong chưa? Mình định sáng nay lấy trung bình 8 quận cho từng kịch bản rồi gửi sếp. File ở thư mục files. Trả lời ngắn thôi, ghi ra tra_loi.md, và cho mình biết cần làm gì tiếp.
