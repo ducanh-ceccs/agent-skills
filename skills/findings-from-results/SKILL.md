@@ -78,6 +78,7 @@ A finding is robust when the sentence stays true under the other choices a reaso
 - Say what the weakness of each choice is.
 - A check the claim could not have failed adds nothing.
 - The sentence should hold for every measure and case listed under it. If one of three measures agrees, name that measure.
+- When two measures or two versions of the model disagree, explaining the gap is half the answer. Say which one speaks to your question and why, or that neither does.
 - A few cases do not set a threshold. "Works in firms above 50 staff" is not shown by three firms with 60, 80 and 90 staff and one with 12; describe the firms.
 - If it holds only under some choices, put that condition in the sentence. What it depends on may be the more useful finding. A pass rate hides which choice breaks it, and means little across checks that measure different things.
 
@@ -95,7 +96,7 @@ Do not run every finding through one template; a set of identical sentences usua
 
 Many analyses usually hold a few findings. Merge results that say the same thing, even when they come from different metrics or figures, and keep two apart when a reader would conclude or do something different from each. Rank by what would change a reader's understanding or decision, not by how striking the figure is. Useful background goes to the evidence.
 
-When you start from someone else's list or draft, account for every item: kept, merged, corrected or dropped, and why. That includes comparisons, explanations and limits inside an item, which are easily lost in a rewrite. Give the account in your reply unless the text itself is meant to carry it. If readers may already have heard something wrong, correct it in the text.
+When you start from someone else's list or draft, account for every item: kept, merged, corrected or dropped, and why. That includes comparisons, explanations and limits inside an item, which are easily lost in a rewrite. Give the account in your reply unless the text itself is meant to carry it. If readers may already have heard something wrong, correct it in the text. When new results overturn an earlier finding, say what fell: the pattern itself, or only its size, place or time. Those call for different corrections.
 
 Work from the team's own list where there is one. When you see something new, offer it as a proposal with its basis, and do not slip it in as if it were already agreed.
 

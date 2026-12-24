@@ -38,7 +38,7 @@ Length follows what the room has to do. Two lines that skip what was tried are t
 
 ### Bring a position
 
-Where the question is what a result means, give your present reading, what supports it and what else could explain it. Where there is a choice, give the options the team could really take, what each one gains and costs, which one you would take and why, and what depends on it. Keep options inside the item they belong to. If you have no view yet, or see no way past an obstacle, say what you tried and what is missing; finding the way can be what the discussion is for. A bare question hands the work to people who know the material less well than you do.
+Where the question is what a result means, give your present reading, what supports it and what else could explain it. Where there is a choice, give the options the team could really take, what each one gains and costs, which one you would take and why, and what depends on it. Keep options inside the item they belong to. If you have no view yet, or see no way past an obstacle, say what you tried and what is missing; finding the way can be what the discussion is for. A bare question hands the work to people who know the material less well than you do. Ask what they can answer from what they know and what you show them; a question that only more work would settle is a task.
 
 Write "the team leans to" only when the notes show the team said so; otherwise call it a proposal in the text itself, not only in your reply. Dates, conditions and explanations you added need the same mark.
 
@@ -48,7 +48,7 @@ Do not add an option nobody would choose. If only one route is workable, say so 
 
 People act on these words, so each needs grounds.
 
-- **Obstacle or blocker.** Something more work by the same people would not remove: a choice nobody has made, two results that disagree, access or data someone else holds. Work not yet done is a to-do. There is no fixed place for obstacles: put each in the discussion item it affects, give it an item of its own, or gather several in a short table, whichever makes them easiest to follow, discuss and solve. Tell each one once. Look for them actively, starting with results that contradict each other and steps that depend on an unmade choice. If you find none, say where you looked. Do not invent one to fill the section.
+- **Obstacle or blocker.** Something more work by the same people would not remove: a choice nobody has made, two results that disagree, access or data someone else holds. Work not yet done is a to-do. So is a difficulty that your own set-up created and that you can settle yourselves. A result that moved the way it should have after a known change is not an obstacle at all. There is no fixed place for obstacles: put each in the discussion item it affects, give it an item of its own, or gather several in a short table, whichever makes them easiest to follow, discuss and solve. Tell each one once. Look for them actively, starting with results that contradict each other and steps that depend on an unmade choice. If you find none, say where you looked. Do not invent one to fill the section.
 - **Decision.** Record one only when the people entitled to make it have said so. A proposal, a default in the code or a colleague's remark is not a decision.
 
 ### Keep updates short, and show progress
@@ -72,7 +72,7 @@ Raise an apparent error with its author. Do not correct it silently in the share
 
 ## After the meeting
 
-Organise by issue, not by who spoke when. Bring together points on one issue that were scattered through the talk, and keep unrelated points apart. A shorter text that keeps every commitment is better than a faithful retelling.
+Organise by issue, not by who spoke when. Bring together points on one issue that were scattered through the talk, and keep unrelated points apart. A shorter text that keeps every commitment is better than a faithful retelling. Write down the point a remark made, as an attentive colleague would, and not each question in the words it was asked.
 
 Keep three things visibly separate:
 
@@ -88,7 +88,7 @@ If speakers are not labelled, ask whether they can be labelled at the source bef
 
 ### To-dos
 
-A to-do gets done once and leaves something to show. State the result wanted and leave the steps to the person doing it. Working principles, reminders and conditions are not tasks; offer to add them to the team's conventions. Whoever owns a task must be findable, in the line or in the team's tracker. The person who raised a point is not automatically its owner; if nobody took it, say so.
+A to-do gets done once and leaves something to show. State the result wanted and leave the steps to the person doing it. Working principles, reminders and conditions are not tasks; offer to add them to the team's conventions. Small requests that were dealt with on the spot need no line. Whoever owns a task must be findable, in the line or in the team's tracker. The person who raised a point is not automatically its owner; if nobody took it, say so.
 
 ## Wording
 

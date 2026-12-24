@@ -45,13 +45,15 @@ The spreadsheet stays, because its weakness is the reason for the form and becau
 
 **Too long, then squeezed.** A draft with nine findings about a bus reform is cut from four pages to one by trimming each finding to half a line: "Punctuality: +6 points. Transfers: mixed. Fares: see table."
 
-**Chosen.** Three findings stay, each with its meaning: "Buses became more punctual because they no longer wait for connecting trains. That same change broke the transfer at two stations, where evening passengers now wait 25 minutes. Restoring the wait at those two stations after 8 pm would cost little of the gain." The other six go to a table in the appendix.
+**Cut to fit.** Six findings are deleted and three remain. The page reads well. One of the six was that two villages lost their last evening bus, which the council will be asked about.
 
-## A figure that earns its place (water supply)
+**Shortened.** Reading the nine side by side shows why the draft was long. Four of them describe the same change from different counts, so they become one: "Buses became more punctual because they no longer wait for connecting trains. That same change broke the transfer at two stations, where evening passengers now wait 25 minutes." Two pages told how the counts were made, and move to an appendix. The villages keep their own sentence. The three checks that found nothing unusual share one line that points to the table.
+
+## A figure that shows the claim (water supply)
 
 The text says "district B waits longer because repairs there start at night".
 
-A bar chart of mean waiting time by district repeats the first half of the sentence and leaves out the second. A chart of repair starts by hour, the two districts one above the other, shows what the sentence claims. If only the means are available, a sentence is enough, and the reason has to be worded as a possibility.
+A bar chart of mean waiting time by district shows that B waits longer. It says nothing about the reason, so a reader who doubts the reason is no further. A chart of repair starts by hour, the two districts one above the other, lets the reader see the whole claim and check it. It tells them nothing the sentence did not, and it is still the figure to use. If only the means are available, show them, and word the reason as a possibility.
 
 ## What the second pass finds (public health)
 

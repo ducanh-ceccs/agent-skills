@@ -12,6 +12,16 @@ A listener cannot tell how the 12 % was isolated, so they can neither trust it n
 
 The second version is not much longer. It tells what was compared, where the comparison is not clean, and which part is worth borrowing.
 
+## A paper with no comparison in it (urban planning)
+
+**Weak.** "The authors walked 60 streets and sorted street life into four types. There is no control group, so the evidence is weak."
+
+The paper never claimed a cause, so the objection misses it, and the listener still does not know what the four types stand on.
+
+**Better.** "They ask what street life is made of, because planners count only pedestrians. Two observers coded who stays, for how long and doing what, on 60 streets drawn from every district. The four types stand on that coding. The observers agreed on nine cases in ten, and the types came back when the streets were sorted by a second method. The weak spot is the season, since all visits were in summer. For us the use is the definition: a place where people stay longer than ten minutes is something we can count from our own footage. Why some streets have more of it is a question the paper opens and leaves to others."
+
+A paper that builds a model is told in the same spirit: what the earlier models got wrong, which choice answers that, and whether the test cases were ones where the choice matters.
+
 ## Changing a design because you know what it was for (agriculture)
 
 **The paper.** Six fertiliser levels on thirty plots, to find where yield stops rising.

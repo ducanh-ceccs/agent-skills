@@ -1,11 +1,11 @@
 ---
 name: learn-from-literature
-description: Learn from papers and their code how others asked a question, designed a study and showed their finding, and carry that into your own research. Use this when reading or explaining a paper in depth, when asking how others handle a step or whether a convention exists, when choosing, adapting, combining or inventing a method, metric, baseline or experiment with earlier work in view, when checking whether a precedent really applies, or when judging whether to repeat or extend a known study. Not for finding or downloading papers, formatting references, running a systematic review, or writing up the finished text.
+description: Learn from papers and their code how others asked a question, designed a study, built a model or an argument and showed their finding, and carry that into your own research. Use this when reading or explaining a paper in depth, when asking how others handle a step or whether a convention exists, when choosing, adapting, combining or inventing a method, metric, baseline or experiment with earlier work in view, when checking whether a precedent really applies, or when judging whether to repeat or extend a known study. Not for finding or downloading papers, formatting references, running a systematic review, or writing up the finished text.
 ---
 
 # Learn from literature
 
-A paper holds more than its result. It also shows how someone turned a doubt into a question, chose a comparison that could answer it, and convinced a critical reader. That part is what you can carry into your own work.
+A paper holds more than its result. It also shows how someone turned a doubt into a question, found a way to answer it, and convinced a critical reader. That part is what you can carry into your own work.
 
 It gets lost in two ways. One is to mine papers: borrow a metric here and a figure there, run them on your own data, and collect pictures that repeat what you knew. The other is to cite papers as cover for what you had already decided.
 
@@ -23,16 +23,19 @@ Find out what others do before you hold it against your own set-up, and report i
 
 Search by the kind of question and not only by topic. A study of another technology or another field that faced the same problem can teach more than one on your own subject. Look for the study that disagrees. Stop when new papers no longer change your answer, and say what you searched and how many you read, so that others can judge.
 
-## Find the comparison behind each finding
+## Find what carries each claim
 
-For each finding that matters to you, work out:
+For each claim that matters to you, ask what it would fall without. That differs with the kind of work, and a paper is often several kinds at once:
 
-- what was held fixed and what was changed,
-- which two cases were set against each other,
-- what the difference between them shows,
-- what else changed at the same time, so that the difference has more than one possible source.
+| The work | What carries the claim | Worth asking |
+|---|---|---|
+| sets cases against each other, by experiment, observation or simulation | the comparison: what was held fixed, what was changed, which cases were compared | what else changed at the same time, so that the difference has more than one source |
+| describes something | how the units were chosen, defined and measured | whom or what the description covers, and whether another reasonable definition would tell another story |
+| explores | how widely they looked and what made the pattern stand out | what else they looked at, and which question it opens that nobody was asking |
+| reasons from theory | the assumptions and the steps between them | which assumption does the work, and what happens when it is relaxed |
+| builds a model, a method or a tool | what earlier ones could not do, the choice that answers it, and the cases it was tried on | whether those cases exercise the new part, and what it was compared with |
 
-The authors' conclusion can be wider than their comparison. What you can rely on, and borrow, is the comparison. Papers that offer a tool, a theory or a review have no such comparison; ask instead what the tool was tested on, or which assumptions the argument stands on.
+The authors' conclusion can be wider than what carries it. The part that carries it is what you can rely on and borrow. Do not hold a study to the standard of another kind: an exploratory paper that ends in a good question has done its job without a controlled comparison, and a description can be worth more than a weak explanation.
 
 Then ask why the design looks the way it does. Some parts carry the conclusion: take them away and the finding no longer follows. Others are there because of the authors' data, budget or habit. The paper seldom says which is which. The question it set out to answer usually does.
 
@@ -81,14 +84,14 @@ This cuts both ways. A more elaborate method in a new paper is no reason to swit
 
 ## Tell a paper to someone who has not read it
 
-Write so that this person could argue with your use of it. They need the question, the setting, what was done, how the finding was isolated, what was found, and the limits the authors admit. Tell the authors' story first and your use of it after, so that the reader can judge whether the use is fair. Leave out steps that are obvious or that did not shape the finding.
+Write so that this person could argue with your use of it. They need the question, the setting, what was done, what the claim rests on, what was found, and the limits the authors admit. Tell the authors' story first and your use of it after, so that the reader can judge whether the use is fair. Leave out steps that are obvious or that did not shape the finding.
 
 With several papers, let the length follow their use. The closest one may need a paragraph and the next one a line saying when it would help.
 
 ## Before you finish
 
 - Can you name the question you had before reading, and say what the reading did to it?
-- For each finding you rely on, can you say which comparison shows it and what else changed?
+- For each claim you rely on, can you say what carries it and where that is weakest?
 - For each design you propose, which part is essential, and what are the grounds for the parts you changed?
 - Does any design carry the name of a study that did something else?
 - Is any idea missing from your proposals only because no paper did the same?

@@ -17,7 +17,9 @@ Section names, tone, links, figures and where the text goes are the team's busin
 
 ## Collect the whole day first
 
-Go through all of the day's records, including the late ones, before choosing. Sessions that seemed minor may hold the result of the day, and work often goes on after the first draft. While reading, note four things:
+Have the whole day in view before choosing, including the late hours. A piece of work that seemed minor may hold the result of the day, and work often goes on after the first draft.
+
+If something already sums up the day, such as a running log, session summaries or the author's own notes, start from it. Check that it reaches the end of the day, covers every line of work and was written from what came out, not from what was planned. Then open the original records only where it is thin or contradicts itself, and for the results you are going to report. Where there is no such summary, go through the records themselves. Either way, note four things:
 
 - what each piece of work was started for: a question from the lead, a problem that stood in the way, a next step promised earlier,
 - what came out, from the latest output. A plan, an early message or an earlier run may have been overtaken, and what was said about that run does not carry over to the new one,
@@ -48,20 +50,22 @@ Keep what the author picked, also when you shorten. If you would have chosen dif
 
 ## Choose what stays out
 
-- the reasoning the author was walked through during the day, which lives in the linked document,
-- checks and repairs of your own or the author's work that restore what should have been right anyway,
-- the instructions that started the task, and the rules you are following,
-- file names, versions, run counts and other signs of effort,
-- what earlier updates have told, tools the team uses every day, and arguments against something nobody is doing,
-- where files are stored. If readers should open something, get it to a place they can reach and link it. Otherwise do not mention it.
+These usually give the reader nothing to use:
 
-Two things look like diary and are worth keeping. An abandoned approach stays, in a few words, when it explains why the work changed direction. A correction stays when readers have already seen the wrong version, with how wrong it was.
+- step-by-step reasoning that lives in the linked document,
+- checks and repairs that restore what should have been right anyway,
+- the instructions that started the task, and the rules you are following,
+- file names, versions and run counts given as signs of effort,
+- what earlier updates have told, tools the team uses every day, and arguments against something nobody is doing,
+- where files are stored. If readers should open something, get it to a place they can reach and link it.
+
+The test is what this reader can do with it, not which kind of detail it is. A version belongs in the text when two are in circulation or the result holds for only one of them. A run count belongs there when it decides how far to trust the result, a file name when someone has to open or replace that file. The reason for a choice belongs there when the lead may see it differently. An abandoned approach stays, in a few words, when it explains why the work changed direction, and a correction stays, with how wrong it was, when readers have already seen the wrong version.
 
 Upkeep that others rely on, such as minutes or a tracker brought up to date, can be one short line. Problems go in when they change what readers should believe or when someone has to act, with what is blocked and what is needed.
 
 ## When it is too long, or too thin
 
-Both have the same cause: nobody chose. Trimming every line of a long draft keeps the list and loses the point. Decide which few things the reader should take away, and let the rest go.
+Both have the same cause: nobody chose. Trimming every line of a long draft keeps the list and loses the point. Decide what the reader should take away, bring together the lines that serve it, and let go of those that serve nothing. There is no right length. A day with four results is longer than a day with one.
 
 When the day looks thin, search it again for real work nobody has heard about, such as a question settled, a dataset made usable, something handed to a colleague. Do not split one task into several or dress up housekeeping. For work that runs over weeks, report what moved today and word it so that it does not read as one day's achievement.
 

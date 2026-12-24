@@ -62,11 +62,15 @@ The opposite mistake is as common. "We use method C" with no word on what else w
 
 Give each claim the evidence that could most easily have gone against it, and show the result that does not fit along with those that do. Say what a percentage is a share of, and which version or configuration a number comes from. Let the wording carry how firm each statement is, so that measured, inferred and assumed do not sound alike.
 
-Then pick the form that shows the point fastest. A sentence will do for one number, a table for values people look up or compare across several traits. A figure earns its place when the reader learns something from it that the sentence did not already say. If the text claims a difference, the figure should put the two things side by side on the scale where they differ.
+Then pick the form that serves the reader at that point. A sentence will do for one number, a table for values people look up or compare across several traits. A figure can do several jobs: show a pattern that words would only list, let the reader check a claim against the data behind it, explain how a system or a method works, or carry the main result to someone who only leafs through. It need not say anything the text does not. The figure that shows what a sentence claims is often the reason the sentence is believed. What wastes space is a figure whose job you cannot name, or one that shows something other than the claim beside it: if the text claims a difference, put the two things side by side on the scale where they differ.
 
-## Shorten by choosing
+## Make it shorter without losing the point
 
-When a text is too long, remove whole points. Then give each remaining point its purpose, what was found and what follows. Squeezing every point keeps the length of the list and loses the meaning. Details that only a few readers need can go to an appendix or a linked file, except a condition without which a statement would be false.
+First find out why it feels long. Often the points are not too many. The same thing is said in two places, the text explains what nobody asked, tells how the work went, or answers an objection nobody raised. Cut there first. Then merge points that rest on the same evidence, and move what only some readers need, such as secondary checks and full tables, to an appendix or a linked file, leaving behind the line that says what it shows.
+
+Dropping a point that the argument or the reader needs is not shortening. Do it only when this reader has no use for the point, and say in your reply that you did. A condition without which a statement would be false stays with the statement.
+
+Squeezing fails in the other direction. Every point is still there, in clipped phrases that only the author can unfold. Each point that stays keeps its purpose, what was found and what follows. If that needs two more lines, the lines are worth it.
 
 Let sections differ in length with what they carry. A set of sections with the same shape and size usually means that the shape was filled in, not that the content asked for it.
 
