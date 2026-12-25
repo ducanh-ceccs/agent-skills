@@ -96,24 +96,31 @@ If you can, let the same task run once without the new words. When the fault doe
 
 Often there is nothing to write. The principle exists and only has to be followed. The remark was a task. The case was unique. "No new rule" is a result, and worth telling the person who asked.
 
-If there is something, show it in the work first. People agree to a rule readily when they have just seen what it does to the piece in front of them, and an older sentence that says the opposite is then easy to point at. Keep it to a sentence or two with the purpose, the condition and the limit, in the place where people will meet it while they do the work, and in place of the older sentence. A diary of lessons is hardly ever opened at the moment it would have helped. Whether something was learned shows in the next piece of work.
+If there is something, ask first which of two things it is, because they belong in different places.
+
+- **A requirement** says what must or must not happen, and it holds also where the reader would judge otherwise: what may be sent, what a form must contain, a limit somebody else depends on. It goes among the rules, short.
+- **Experience** says how the work is done better, why, and when it does not apply. Written down as a rule it loses its reason, and is then followed into the cases where it is wrong. It goes where method is kept: a guide or skill for that kind of work, a worked case, a template.
+
+A fact or a decision about one project is neither, and belongs with that project.
+
+Then show it in the work, where that is possible, before asking for agreement to the sentence. It lets people judge what the sentence does and not how it sounds. Keep it to a sentence or two with the purpose, the condition and the limit, in the place where people will meet it while they do the work, and in place of the older sentence. A diary of lessons is hardly ever opened at the moment it would have helped. Whether something was learned shows in the next piece of work.
 
 ## Show that you understood
 
 Only the person who spoke knows what they meant, and if everything comes back to them it becomes their work. Do what is clear. Bring them the few lessons that can be read in two ways, that you state more broadly than they did, or that much will be built on.
 
-A quotation handed back proves that you found a sentence. What they can judge at a glance is what you would do with it. So give each such lesson as a card (`templates/lesson-card.md`):
+A quotation handed back proves that you found a sentence. Understanding shows when the reason is used somewhere new, where the repair has to look different. So the best proof is a piece of work they have not touched yet, done by the lesson, with the deciding reason in a line under it.
+
+Where nothing can be shown, such as how to choose or when to stop, give the lesson as a card (`templates/lesson-card.md`):
 
 - the lesson in your own words, and its reason;
 - a case where it leads to something other than their literal words would;
 - a case where it must not be applied;
-- a prediction for a situation that has not come up yet, so that "yes" or "no, because ..." is a full answer.
+- what you would do in a situation that has not come up yet, so that "yes" or "no, because ..." is a full answer.
 
-When the lesson is about making something, three or four finished pieces they have not touched yet, each with its deciding reason in a line, do the same job better than a card.
+The last one does the work. If the obvious reading of their words leads to the same, choose another case, since a yes would tell you nothing. The "because" is worth more than the yes.
 
-The prediction does the work. If the obvious reading of their words predicts the same, choose another case, since a yes would tell you nothing.
-
-When a whole set of lessons is to be trusted, for instance a style guide drawn from a year of comments, test it on past moments where they reacted: hide the reaction, let a fresh session predict it once with the lessons and once without, and compare. The arm without is not optional. A strong model guesses a good share of anyone's reactions from general sense, and those hits say nothing about the lessons. `references/check-understanding.md` says how to choose the moments and how to read the result. The script does the parts that go wrong by hand:
+Whether a whole set of lessons is worth having shows in the work done with it and without it, on tasks the lessons were not drawn from. Foretelling how one person will react is not what lessons are for. But past reactions are a good place to look for lessons that are too wide or missing: hide the reaction, let a fresh session say what is wrong with the piece, once with the lessons and once without, and read the misses. `references/check-understanding.md` says how, and what a poor result does not mean. The script does the parts that go wrong by hand:
 
 ```
 python3 scripts/blind_test.py find ~/.claude/projects/my-project --out moments.json   # moments where the person reacted, from session logs
@@ -129,7 +136,7 @@ It refuses a moment whose reaction shows through in the visible part or whose ke
 - Can you give the reason without the words of the repair?
 - Which part comes from them, and which from you?
 - Did you widen the fault, or the repair?
-- Where would this lesson do harm?
+- Where would this lesson do harm? Did you look for a moment that speaks against it, or only for more that agree?
 - Did it exist already? Then why was it not followed?
 
 These questions are for you. The reply shows the work done, then what you took from it in a few sentences, and the points you need confirmed.

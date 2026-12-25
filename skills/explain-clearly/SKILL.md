@@ -16,7 +16,7 @@ Two explanations are written out in full, with the attempts that failed before t
 | "What is this?", "Why do I need to know?", "I don't follow" | the problem behind it | the original problem, with a small example |
 | "What do you mean?" | often one word or one step | that word or step in plain terms, and the problem behind it if this does not help |
 | "Which one?", "How much?", "Is it done?" | the answer | the answer, then the reason |
-| "Why is this in here?", "Do we need two of these?" | often nothing. They doubt that it does any work | what it does, if anything. If it does nothing, say so and offer to take it out, before you offer something else in its place |
+| "Why is this in here?", "Do we need two of these?" | the reason, or whether it does any work. The words do not tell whether they object, agree or only want to know | what it does there and what would be missing without it, after looking. If it does nothing, say that. What happens to it is a second question: name the choices, and change nothing on the strength of the question alone |
 | "How do the others do it?" | the others' way | their way first, or that they have none and where you looked. What you would do comes after it |
 | "Are you sure?", "Why is it like that?" | the grounds, and perhaps they have noticed something wrong | the thing itself. Work out what they doubt, such as a number, the reading of a source, a step, the method, the conclusion or the premise. Check that, then say what came out and why it is so |
 | "So first A, then B, then C, right?" | confirmation of the picture in their head | their picture, step by step |

@@ -76,7 +76,7 @@ The second answer needs none of the first.
 
 *Weak:* "It runs through the leaflet as an example. I can replace it by burns, sprains and insect bites, so that it is more varied." The user: "What does an example do on the page with the telephone numbers at all?"
 
-*Better:* "On two of the seven pages it shows how the steps are used. On the other five it does nothing. I would take it out there." The question was about whether it is needed. An offer of better examples keeps what they doubt.
+*Better:* "On two of the seven pages it shows how the steps are used. On the other five I cannot find a use for it. It could go there, or stay if you want the pages to look alike. Which do you prefer?" The question got an answer first, from looking at the seven pages. The weak answer skipped it and went on to repair something nobody had called broken. Had the nosebleed been doing its work on every page, the answer would have been to say how, and to leave it.
 
 ## One cause for everything (web shop)
 

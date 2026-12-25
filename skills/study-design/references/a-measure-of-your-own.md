@@ -2,7 +2,7 @@
 
 For when no measure in use seems to answer the question, when somebody has already made one up, and when you are asked whether an index, a score or a ratio can be trusted.
 
-Making one is allowed, and good measures began that way. What makes it risky is not that it is new. It is that the person who invents a measure is badly placed to see its fault. An established measure comes with years of other people finding out where it misleads. With your own you have to do that work yourself, in an afternoon, before it carries a claim. The four things below are that work: know the ones that exist, show the need, give it grounds, and try to make it fail.
+Making one is allowed, and good measures began that way. What makes it risky is not that it is new. It is that the person who invents a measure is badly placed to see its fault. An established measure comes with years of other people finding out where it misleads. With your own you have to do that work yourself, in an afternoon, before it carries a claim. The four things below are that work: know the ones that exist, show the need, give it grounds, and try to make it fail. They are what a sceptical colleague would ask. Which form each takes depends on the measure and on how much will rest on it, and none of the examples or tests is a gate that every measure has to pass.
 
 The case that runs through this page is invented. A helpline promises that nobody waits more than 20 minutes. It has changed its rota and wants to know whether fewer people are left waiting far too long.
 
@@ -20,9 +20,9 @@ The mean calls all three equal. The share cannot tell A from B, where the late c
 
 Use the established one properly before you give up on it. When it shows little, it may be right that there is little, or it was taken over the wrong hours or cases. The same measure on another sample or under another condition is the cheaper step.
 
-## 2. Show the need with two cases
+## 2. Show the need
 
-The need is shown by a pair of cases that everyone would call different and that the measures in use call equal, or put in the wrong order. A and B are such a pair for the share. If you cannot write the pair down, there is no need yet, only a wish for something of your own.
+The shortest way is often a pair of cases that everyone would call different and that the measures in use call equal, or put in the wrong order. A and B are such a pair for the share. It is not the only way. The need can also lie in a property that the question requires and theirs lack (it has to add up over districts, or to exist for a single day), in a quantity they mix with another, or in a decision they would send the wrong way. If none of these can be written down, look again at whether there is a need, or only a wish for something of your own.
 
 Then ask what would do instead. Two established measures side by side often do: share and longest wait together tell A, B and C apart. That is the better answer for describing three days. It fails when sixty days have to be ranked or one figure has to be followed over time, and that is the need here.
 
@@ -37,6 +37,8 @@ A new measure also has to say something that the old one does not. If it is the 
 **Expect that they cannot all hold.** For the helpline one would like three: it falls when a late caller is served sooner; five people who only ask for the opening hours do not change it; two equal helplines counted as one give the same figure as each of them. No measure has all three. Take a day with two callers, both 10 minutes late. Answer one of them at once instead, and by the first wish the figure has to fall. But what is left is one late caller and one quick call, which by the second wish equals one late caller alone, and by the third equals the two we began with. So one has to go, and which one depends on what the figure is for. Other fields met the same thing: the usual loss limit of banks can rise when two holdings are merged, although spreading should not add risk, and the share of the poor does not move when a poor person becomes poorer. Saying which property you gave up, and why, is the most useful sentence you can write about your measure.
 
 ## 4. Try to make it fail
+
+Take the tests that can say something about your measure. A measure of a texture, a mood or a network may have no case with a known answer at all, and then theory, the judgement of people who know the cases, and what the measure should go with carry more of the weight.
 
 | Test | Question | For the helpline |
 |---|---|---|
@@ -68,7 +70,7 @@ A new measure that agrees with the old one everywhere is not needed, and one tha
 
 ## 5. When you use it
 
-Say that it is yours. Give the formula so that somebody can redo it on three rows, the need in one pair of cases, the property given up, and the case in which it would mislead. Put the established measure beside it in the same table, also when it is less flattering. Decide on the measure before you look at which one gives the wanted result; if you had looked already, say that.
+Say that it is yours. Give the formula so that somebody can redo it on three rows, the need, the property given up, how it was checked and what could not be checked, and where it would mislead. Put the established measure beside it in the same table, also when it is less flattering. Decide on the measure before you look at which one gives the wanted result; if you had looked already, say that.
 
 If all this is too much for the place the number will have, that is an answer as well: use the established one, and describe the rest in words.
 

@@ -1,10 +1,12 @@
 # Checking that a lesson was understood
 
-A lesson drawn from somebody's remarks can be wrong in ways that a matching quotation hides: the reason was supplied by the writer, the force is off, the condition got lost. The person who made the remarks can see it, if they are shown something they can judge quickly. There are two ways, and they answer different questions.
+A lesson drawn from somebody's remarks can be wrong in ways that a matching quotation hides: the reason was supplied by the writer, the force is off, the condition got lost. The person who made the remarks can see it, if they are shown something they can judge quickly.
+
+What you want to know in the end is whether the reason was understood well enough to do right in a situation nobody has spoken about. Two tools help with parts of that, and they answer different questions. Neither has foretelling the person's reactions as its goal.
 
 | | Card | Blind test |
 |---|---|---|
-| Question | Is this lesson what you meant? | Do these lessons, taken together, tell how this person decides? |
+| Question | Is this lesson what you meant? | Which of these lessons are too wide, too weak or missing? |
 | Who answers | the person, in a line per card | past reactions, without troubling the person |
 | Worth it for | three to five lessons that much will rest on | a guide or a set of skills others will work by |
 | Cost | a few minutes of theirs | an hour of reading and four or more model sessions |
@@ -42,7 +44,9 @@ Ask for one line back: "yes", or "no, because ...". The "because" is worth more 
 
 **Free prediction, not a choice among options.** Offering three possible reactions looks like an easier test and is a useless one. A real reaction sounds unlike two invented ones, and a reader without any lesson picks it out.
 
-**What a poor result means.** That the lessons do not foretell this person's reactions. They may still improve the work, which is another question and needs another test: the same task done with and without them.
+**What a poor result means.** That the lessons do not foretell this person's reactions, which is no fault by itself. Much of a reaction comes from things only the person knew that day. Whether the lessons improve the work is the question that counts, and it needs another test: a task they were not drawn from, done with and without them, and judged by what the work had to achieve.
+
+**Look also for what speaks against.** For each lesson, search the same record for moments where the person did or approved the opposite. Half an hour of that finds the missing condition sooner than ten more examples that agree.
 
 ## What happened when it was tried
 

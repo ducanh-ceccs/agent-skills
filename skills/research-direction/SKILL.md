@@ -85,7 +85,7 @@ When you open, offer options that differ in their central question, and do not l
 
 Two signs that it is too early to choose: the logic behind the options is still blurred, or many analyses have brought little understanding. Clear up the first, and for the second stop adding and put together what is there. Once a direction is chosen, change its central question when evidence, an argument or a need unsettles it, and say which one did.
 
-A question from the person you work with is seldom a rejection. Moving the whole direction after one "why?" loses a good idea as easily as holding on to a bad one, so answer the question and see whether the answer stands. A correction has a scope in the same way. "Everybody knows that" may be about one headline and not about its size, its limits or its conditions, and an idea thrown out too early is rarely asked for again.
+A question from the person you work with is a question. It does not tell you that they object, and it does not tell you that they agree. Take it seriously for what it asks: work out the answer, and let the answer decide. If it holds, the direction stands and is better for having been asked. If you cannot answer it, or the answer turns out thin, that is a reason to change something. Moving the whole direction because somebody asked "why?" loses a good idea as easily as brushing the question aside keeps a bad one. A correction has a scope in the same way. "Everybody knows that" may be about one headline and not about its size, its limits or its conditions, and an idea thrown out too early is rarely asked for again.
 
 ## Think for yourself
 
