@@ -18,6 +18,7 @@ and for use.
 """
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import subprocess
@@ -38,7 +39,8 @@ LIMIT = 300
 def run_test(job: tuple[str, Path, Path]) -> str:
     name, test, cwd = job
     try:
-        r = subprocess.run([sys.executable, "-B", str(test)], capture_output=True, text=True, cwd=cwd, timeout=300)
+        # with an empty home folder, as on a machine where nothing has been set up yet
+        r = subprocess.run([sys.executable, "-B", str(test)], capture_output=True, text=True, cwd=cwd, timeout=300, env={**os.environ, "HOME": str(cwd)})
     except subprocess.TimeoutExpired:
         return f"{name}: {test.name}: no end after 300 seconds"
     if r.returncode or not re.search("all checks passed|skipped", r.stdout):

@@ -643,7 +643,8 @@ def main() -> int:
         roots = [Path(p).expanduser() for p in a.root] if a.root else \
             [p for p in (Path.home() / ".claude" / "projects", Path.home() / ".codex" / "sessions") if p.is_dir()]
         missing = [str(p) for p in roots if not p.is_dir()]
-        if missing or not roots:
+        given_file = a.do == "resume" and Path(a.session).expanduser().is_file()      # then no folder has to be searched
+        if missing or not roots and not given_file:
             raise ValueError("no such folder: " + ", ".join(missing) if missing else "no transcript folder found, give one with --root")
         if a.do == "resume":
             found = find_session(a.session, roots)
