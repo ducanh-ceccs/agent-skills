@@ -102,7 +102,7 @@ def main() -> None:
         # Not numbers of the text: heading number, code, link, citation key. Cells 12 and 345 of the CSV are not 12,345.
         for absent in ("number 2.1", "number 999", "number 2024", "number 55", "number 2019"):
             assert absent not in out, (absent, out)
-        assert "numbers in code, links, citation keys, heading and list numbers, not checked: 4" in out, out
+        assert "numbers in code, HTML tags, links, citation keys, dates, powers, heading and list numbers, not checked: 4" in out, out
         assert "numbers inside a quotation or identifier, checked with it: 2" in out, out
         # Identifiers: RUN-1 is not found inside RUN-12.
         assert row(out, "line 13 id RUN-12").endswith("found as written in src.txt"), out
@@ -116,7 +116,7 @@ def main() -> None:
 
         # --what and --min-quote-words choose what is checked.
         code, out = run("doc.md", "--source", "src.txt", "--what", "quotes", "--min-quote-words", "2", cwd=d)
-        assert 'quote   "late spring"  found as written in src.txt' in out and " number " not in out, out
+        assert 'quote   "late spring"  found as written in src.txt' in out and " number  " not in out, out
 
         # Everything found gives status 0 and still the counts, never a bare "all found".
         (d / "fine.md").write_text('It says "found a mean of 3.14159 units" for 12345 households.\n', encoding="utf-8")
@@ -133,13 +133,39 @@ def main() -> None:
         # 1,234 and 1.234: read by the flag, and the other reading is named when the number is not found.
         (d / "amb.md").write_text("The share is 1.234 here.\n", encoding="utf-8")
         code, out = run("amb.md", "--source", "table.csv", cwd=d)
-        assert code == 1 and 'the source has "1,234" in table.csv, which is this value only with --decimal-comma' in out, out
+        assert code == 1 and 'the source has "1,234" in table.csv, which is this value only when its comma or point is read the other way' in out, out
+        # A document with decimal points checked against a source with decimal commas: each side is read its own way.
+        code, out = run("amb.md", "--source", "table.csv", "--decimal-comma", "sources", cwd=d)
+        assert code == 0 and "number  1.234  found after normalisation (decimal comma) in table.csv" in out, out
         (d / "amb2.md").write_text("The share is 1,234 here.\n", encoding="utf-8")
         code, out = run("amb2.md", "--source", "table.csv", "--decimal-comma", cwd=d)
         assert code == 0 and "number  1,234  found as written in table.csv" in out, out
         (d / "sign.md").write_text("The loss was 2.5 units.\n", encoding="utf-8")
         code, out = run("sign.md", "--source", "src.txt", cwd=d)
         assert code == 1 and "with the other sign" in out, out
+
+        # Small numbers and years are found in almost any source, and the report says so instead of counting them as support.
+        (d / "weak.md").write_text("In 2021 the 3 teams made 12345 visits.\n", encoding="utf-8")
+        (d / "weak.txt").write_text("Founded 2021. Page 3. There were 12345 visits.\n", encoding="utf-8")
+        code, out = run("weak.md", "--source", "weak.txt", cwd=d)
+        assert code == 0 and out.count("(weak: so short a number, or a year, stands in almost any source)") == 2, out
+        assert "of the numbers found, 2 are weak (under 100 without decimals, or a year) and 1 are not" in out, out
+        assert "Not checked: that a number is the one for its sentence" in out, out
+        # Dates, powers, digits inside codes and HTML tags are not numbers of the text.
+        (d / "odd.md").write_text('On 2031-03-09 and 09/03/2031 about 10^6 doses, run a1b2c3 at 5h30, <span data-n="77">ok</span>, 4096 left.\n', encoding="utf-8")
+        code, out = run("odd.md", "--source", "weak.txt", cwd=d)
+        assert code == 1 and out.count(" number  ") == 2 and "number  4096  NOT FOUND" in out, out
+        # Letters stored in another Unicode form, the place of a Vietnamese tone mark, raised digits, and a quotation in a quotation.
+        (d / "vi.txt").write_text("Nha\u0300 ma\u0301y th\u1ee7y \u0111i\u1ec7n nh\u1ecf c\u1ea5p n\u01b0\u1edbc cho 40 ha/km2. She said \"come back 'soon' please\" twice.\n", encoding="utf-8")
+        (d / "vi.md").write_text("Ghi: \"nh\u00e0 m\u00e1y thu\u1ef7 \u0111i\u1ec7n nh\u1ecf c\u1ea5p n\u01b0\u1edbc cho 40 ha/km\u00b2\" and \u201ccome back \u201csoon\u201d please\u201d.\n", encoding="utf-8")
+        code, out = run("vi.md", "--source", "vi.txt", "--what", "quotes", cwd=d)
+        assert code == 0 and "raised or lowered digits, Unicode form or place of a Vietnamese tone mark" in out, out
+        # A document or a set of sources without text stops with status 2: nothing was checked.
+        (d / "none.md").write_text("\n", encoding="utf-8")
+        code, out = run("none.md", "--source", "src.txt", cwd=d)
+        assert code == 2 and "has no text" in out, out
+        code, out = run("doc.md", "--source", "none.md", cwd=d)
+        assert code == 2 and "no source has any text" in out, out
 
         # LaTeX: quotes in ``...'' and a quote environment, numbers of the preamble, labels and comments left out.
         (d / "note.tex").write_text(
@@ -168,7 +194,11 @@ def main() -> None:
         empty = d / "no_programs"
         empty.mkdir()
         code, out = run("doc.md", "--source", "paper.pdf", cwd=d, env={**os.environ, "PATH": str(empty)})
-        assert code == 2 and "pdftotext" in out and "not on the path" in out, out
+        try:
+            import fitz  # noqa: F401  (PyMuPDF stands in for the program when it is installed, and says so)
+            assert code == 1 and "pdftotext is not on the path, so paper.pdf was read with PyMuPDF" in out, out
+        except ImportError:
+            assert code == 2 and "pdftotext" in out and "not on the path" in out, out
 
         if shutil.which("pdftotext"):
             (d / "pdf.md").write_text(
@@ -187,7 +217,19 @@ def main() -> None:
             # A PDF without any text layer says so.
             make_pdf(d / "scan.pdf", [[], []])
             code, out = run("pdf.md", "--source", "scan.pdf", cwd=d)
-            assert code == 1 and "NO page has a text layer" in out, out
+            assert code == 2 and "no source has any text" in out and "NOT FOUND" not in out, out
+            code, out = run("pdf.md", "--source", "scan.pdf", "--source", "paper.pdf", cwd=d)
+            assert code == 1 and "NO page has a text layer" in out and "a source without any text, in which nothing could be found: scan.pdf" in out, out
+
+            # A quotation with a page footer and header between its halves, and one whose word carries a reference number.
+            make_pdf(d / "ward.pdf", [["Each morning the night nurse wrote down each", "Ward report, page 12"],
+                                      ["Clinic of the north, 2031", "visit in the blue book of the ward.", "Waiting fell in every ward41. Staff agreed."]])
+            (d / "ward.md").write_text('It says "the night nurse wrote down each visit in the blue book" and\n"waiting fell in every ward. Staff agreed".\n', encoding="utf-8")
+            code, out = run("ward.md", "--source", "ward.pdf", "--what", "quotes", cwd=d)
+            assert code == 0, out
+            assert "(text between its two halves at a page break) in ward.pdf p.1-2" in row(out, "line 1 quote"), out
+            assert 'the source text has "ward report, page 12 clinic of the north, 2031"' in row(out, "line 1 quote"), out
+            assert "a reference or footnote number joined to a word in the source) in ward.pdf p.2" in row(out, "line 2 quote"), out
         else:
             skipped = "the checks on a PDF source were skipped, because pdftotext is not on the path"
     if skipped:

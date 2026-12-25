@@ -9,6 +9,8 @@ A project that has run for a while knows more than anyone in it remembers. Using
 
 The project's own rules on where records are kept and who may change them come first. `references/examples.md` has worked cases.
 
+Paths such as `scripts/...` and `references/...` start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
+
 ## Hold your list against the record
 
 Before you hand over proposals, open questions or next steps, take the items one by one. Was each done, answered or turned down, in the files or earlier in this conversation? Drop what is settled, and say in one line that you did.
@@ -34,6 +36,7 @@ A narrow question, such as whether anything still calls a function, needs a look
 
 - A result older than the last change to the code belongs to the old code, and nothing will warn you.
 - In a description, what it calls "current" goes stale first. What it says about structure may still hold.
+- Two things with nearly one name, such as a model and the set of results it once gave, are easily taken for one.
 - A line in a log is a claim. "All 40 letters sent" may meet an outbox that shows 31.
 
 ## Bound by a decision, or asked for an opinion
@@ -50,7 +53,7 @@ When you are asked what would be right, the decision is one view with reasons. B
 
 Old work carries the name it had on the day it was made. Ask who once wanted to know the same relation, for the same purpose. Search with several names, including those from before a renaming, and in every language the team writes in. Start from an index or a list of decisions if one is kept, and not from the title of your task. Then check that what you found did the same job.
 
-An empty result tells you about the search first. Doubt it when someone who was there remembers otherwise, or when you looked in one place with one word. An old note that says "no source found" records such a search too. Say where you looked and what you could not see.
+An empty result tells you about the search first. Doubt it when someone who was there remembers otherwise, when the busiest months show nothing, or when you looked in one place with one word. An old note that says "no source found" records such a search too. How far to go on depends on what it would cost to be wrong. Then say where you looked and what you could not see.
 
 ## Weigh what you find, and take it apart
 
@@ -59,6 +62,7 @@ An old note is somebody's statement. Ask who wrote it, from what they had in fro
 - The newer note is often right, and not always. A correction may sit in the older file, where someone had opened the source.
 - Decided, tried and proposed look alike once they stand in a summary. Look for the moment itself: who said it, how firmly, about what.
 - Approved means that someone may go ahead. It does not mean that it was checked.
+- Two statements that clash may both have been right in their place. Line up the dates and what each was about before you call it a contradiction.
 - Five documents that repeat one sentence are one source.
 
 Open the original for the part your conclusion will stand on, and rely on a good note for the rest.
@@ -69,19 +73,19 @@ The parts of old work are not right or wrong together. The data can be sound whe
 
 People need less than an inventory: what it is for, how far it is, what to leave alone, and what to do first.
 
-Take the purpose from the person who asked for the work, and check that a later request has not replaced the first. The step that was left unfinished is often a side branch. A session that stopped while renaming columns had been asked whether sales fell, and the columns were its own idea.
+Take the purpose from the person who asked for the work, and check that a later request has not replaced the first. The step that was left unfinished is often a side branch. A session that stopped while renaming columns had been asked whether sales fell, and the columns were its own idea. If nobody wrote the purpose down, the order of events may show it, such as what was split off, when, and after which meeting. Then say that you are inferring it.
 
-Fill a gap from what is in your hands before you report it. A date may stand in a title, or in a message quoted in the same entry. For the rest write "I do not see it here" and ask the owner once, with all such questions together. If you were asked to update or clean up a record, name the entries you would remove so that the owner can confirm, instead of leaving them as they were.
+Fill a gap from what is in your hands before you report it. A date may stand in a title, or in a message quoted in the same entry. For the rest write "I do not see it here" and ask the owner once, with all such questions together. It may be kept somewhere else, forgotten, held back on purpose or not made yet, so ask in a way that does not sound as if you had caught someone ("The missing sheet" in the examples). If you were asked to update or clean up a record, name the entries you would remove so that the owner can confirm, instead of leaving them as they were.
 
-Weigh each gap and fault against the purpose, since ten faults of equal weight leave the sorting to the reader. An error that makes a result wrong is always said.
+Weigh each gap and fault against the purpose, since ten faults of equal weight leave the sorting to the reader. A simplification may have been chosen to keep the question clean, and filling it in can change the question. An error that makes a result wrong is always said.
 
-Anything odd is a choice, a forgotten trial or a mistake. If no trace of the decision is left, ask. A reason that only sounds good will be read next year as the original one. For a colleague's change, compare the message with what was really changed and with what had been planned.
+Anything odd is a choice, a forgotten trial or a mistake. If no trace of the decision is left, ask. A reason that only sounds good will be read next year as the original one. Until you know which it is, do not build on it: a forgotten trial is no default, and an old mistake is no topic of research. For a colleague's change, compare the message with what was really changed and with what had been planned, and say what it drops and what it gains.
 
 If something is about to go wrong for somebody, such as a price list that goes out tonight with last year's prices, tell the person who can still stop it. That is a warning to pass on. The list of what to do first is still led by the reader's own deadline.
 
-Some things look like reading and are not, such as running a script that writes over the output somebody reads each morning. Try on a copy. Changes outside what you were asked to do wait for the owner.
+Some things look like reading and are not, such as running a script that writes over the output somebody reads each morning, switching the branch in a folder where someone is working, or starting a job on somebody else's machine. Try on a copy. Changes outside what you were asked to do wait for the owner.
 
-Then say it back in two or three sentences that could be wrong, and end with the few questions only a person can answer.
+Then say it back in two or three sentences that could be wrong, and end with the few questions only a person can answer. When they say it back to you, look for the error in it instead of agreeing.
 
 ## Resuming a session that broke off
 
@@ -97,11 +101,19 @@ Only assumed:       what you believe and have not seen
 Next step:          one action that serves the request, not the step the session happened to be in
 ```
 
-`scripts/sessions.py` in this skill reads Claude Code and Codex session files. `sessions.py list` shows past sessions, and `sessions.py resume <id>` shows where one stopped. Start there, before searching the raw files by hand.
+`python3 scripts/sessions.py` in this skill reads Claude Code and Codex session files. `python3 scripts/sessions.py list` shows past sessions, and `python3 scripts/sessions.py resume <id>` shows where one stopped. Start there, before searching the raw files by hand.
 
 ## Handing it on
 
-Say what we are trying to find out, what is done, what is left, and what should not be trusted yet. Mark what you only assumed, so that it is not read as checked. Point to what is written down instead of copying it, and put the date on it.
+Say what we are trying to find out, what is done, what is left, and what should not be trusted yet. Mark what you only assumed, so that it is not read as checked. Point to what is written down instead of copying it, and put the date on it. Leave out what mattered only today.
+
+If the next person is to judge for themselves, say that you have a view and keep it back. If they only have to finish the work, give them all of it ("A handover for a second look" in the examples).
+
+A parallel session or a helper starts with nothing but what you write. It cannot know what was decided or turned down an hour ago, which document is the current one, what already exists that it would otherwise make a second time, or what the person has said they do not want. Give these, each with the place where it is recorded, and point there instead of retelling it, because your retelling is one more copy that can go stale. A decision that touches work running elsewhere is passed on when it is made.
+
+Some things must not travel as settled: a proposal nobody approved, your guess at the cause, a result nobody checked. Give each with its state or leave it out. A helper sent to search is told what needs explaining and not which cause you suspect, since a search aimed at one cause mostly finds support for it.
+
+Ask which of two notes is wanted. One gives context, so that the other side can think and the person can work out the details with it: the aim, the state, what is fixed, where to read, and no list of steps. The other hands over a bounded task: what to produce, what it may touch, what counts as done. Steps written into the first kind settle what the person meant to settle themselves ("Context, not instructions" in the examples).
 
 ## Let it change the work
 

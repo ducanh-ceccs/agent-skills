@@ -13,7 +13,11 @@ B = "aaaa2222-0000-4000-8000-000000000002"   # a fork of A
 C = "cccc3333-0000-4000-8000-000000000003"   # a Codex session
 D = "dddd4444-0000-4000-8000-000000000004"   # a Codex fork of C
 E = "eeee5555-0000-4000-8000-000000000005"   # a Codex sub-agent
+F = "ffff7777-0000-4000-8000-000000000007"   # a session through a front end that adds text of its own
+G = "8888aaaa-0000-4000-8000-000000000008"   # a fork of F
+H = "bbbb9999-0000-4000-8000-000000000009"   # a Codex session in an editor
 DAY = "2021-03-02"
+LATER = "2021-03-05"
 
 
 def run(*args):
@@ -117,9 +121,97 @@ def build(d):
     return claude, cdx
 
 
+def build_later(claude, cdx):
+    """Rows as front ends and newer versions write them, on another day so that the counts above stay as they are."""
+    def row(clock, content, **more):
+        return {"type": "user", "timestamp": f"{LATER}T{clock}Z", "cwd": "/work/ferry", "isSidechain": False,
+                "message": {"role": "user", "content": content}, **more}
+
+    def reply(clock, text):
+        return {"type": "assistant", "timestamp": f"{LATER}T{clock}Z", "cwd": "/work/ferry",
+                "message": {"role": "assistant", "content": [{"type": "text", "text": text}]}}
+
+    asked = [{"question": "Which unit for the depth?", "options": [{"label": "metres"}, {"label": "fathoms"}]},
+             {"question": "Which pier?", "options": [{"label": "north"}, {"label": "south"}]}]
+    agent_note = row("08:20:00.000", '[Harbour Desk: the agent in thread "night watch" sent this message, not the user.]\n\nThe night run is done.')
+    write(claude / "-work-ferry" / f"{F}.jsonl", [
+        row("08:00:00.000", 'Check this list <pasted_content id="7">ferry-a\n<old-name>kept as pasted</old-name></pasted_content id="7"> please'),
+        row("08:05:00.000", "Rename <spare-part>the winch</spare-part> in the log"),
+        row("08:06:00.000", "<harbour-notice>written by a front end</harbour-notice>"),
+        row("08:10:00.000", 'Summarise the chart\n<t3_context version="1">\n<context kind="file" id="f1">\nname: tide_chart.pdf\nmimeType: application/pdf\n</context>\n</t3_context>'),
+        row("08:15:00.000", "<command-name>/depth</command-name>\n<command-message>depth</command-message>\n<command-args>at the north pier</command-args>"),
+        row("08:16:00.000", "<command-name>/chart</command-name>\n<command-message>chart</command-message>"),
+        row("08:16:00.001", [{"type": "text", "text": "Draw the neap tides in blue"}, {"type": "text", "text": "Base directory for this skill: /x"}],
+            isMeta=True, commandTextBlocks={"own": 1, "all": 2}),
+        agent_note,
+        row("08:21:00.000", "Delegated task node:n1 (count gulls) in child thread t1 [completed]:\nThere are 40 gulls."),
+        row("08:22:00.000", "Context handoff (full_thread_summary):\nEarlier the ferry log was read."),
+        row("08:23:00.000", "[Historical user; user_message; thread=t0; status=completed]\nAn old question about buoys"),
+        row("08:24:00.000", "Wake up and check the buoys", turnOrigin="scheduled"),
+        row("08:30:00.000", [{"type": "tool_result", "tool_use_id": "q1", "content": "answered"}],
+            toolUseResult={"questions": asked, "answers": {"Which unit for the depth?": "metres", "Which pier?": "the old stone one"}}),
+        row("08:40:00.000", "Call it with max_tokens=4096 and token_count: 12, the Cookie: sid=abc123def456; theme=dark\n"
+                            "and the password is tr0ub4dor3 and hf_abcdefghijklmnopqrstuvwx"),
+        reply("08:41:00.000", "Done."),
+    ])
+    write(claude / "-work-ferry" / f"{G}.jsonl", [
+        dict(agent_note, forkedFrom={"sessionId": F, "messageUuid": "u8"}),
+        row("09:00:00.000", "Now the south pier"),
+    ])
+    rules = "# AGENTS.md instructions for /work/ferry\n\n<INSTRUCTIONS>\nKeep the deck dry.\n</INSTRUCTIONS>"
+    editor = "# Context from my IDE setup:\n\n## Active file: ferry.py\n\n## Open tabs:\n- ferry.py\n\n## My request for Codex:\nShorten the crossing table"
+    named = '# Files mentioned by the user:\n\n## timetable.csv: /work/ferry/timetable.csv\n\n## My request for Codex:\nSort it by departure'
+    ask = json.dumps({"questions": [{"id": "hull", "question": "Which hull colour?", "options": [{"label": "red"}, {"label": "grey"}]}]})
+
+    def cx(clock, kind, **payload):
+        return {"timestamp": f"{LATER}T{clock}Z", "type": kind, "payload": payload}
+
+    def typed(clock, text):
+        return cx(clock, "response_item", type="message", role="user", content=[{"type": "input_text", "text": text}])
+
+    write(cdx / "2021" / "03" / "05" / f"rollout-{LATER}T10-00-00-{H}.jsonl", [
+        cx("10:00:00.000", "session_meta", id=H, cwd="/work/ferry", source="vscode"),
+        typed("10:00:01.000", rules),
+        typed("10:00:02.000", editor),
+        typed("10:05:00.000", named),
+        cx("10:06:00.000", "response_item", type="function_call", name="request_user_input", arguments=ask, call_id="r1"),
+        cx("10:07:00.000", "response_item", type="function_call_output", call_id="r1", output=json.dumps({"answers": {"hull": {"answers": ["grey"]}}})),
+    ])
+
+
+def check_later(roots, claude):
+    day = [*roots, "--tz", "UTC", "--since", LATER, "--until", LATER]
+    code, out = run("messages", *day, "--full")
+    assert code == 0, (code, out)
+    # Pasted text loses its wrapper also when the closing tag carries the id, and nothing inside it is cut.
+    assert "Check this list ferry-a\n<old-name>kept as pasted</old-name> please" in out and "pasted_content" not in out, out
+    # A block with an unknown name leaves a mark, and a message that is only such a block was not typed.
+    assert "Rename [spare-part block left out] in the log" in out and "harbour-notice" not in out and "front end" not in out, out
+    assert "Summarise the chart\n[attached: tide_chart.pdf]" in out and "mimeType" not in out, out
+    # Arguments after a command message, and words kept in a row of their own, belong to the command.
+    assert "/depth at the north pier" in out and "/chart Draw the neap tides in blue" in out and "Base directory" not in out, out
+    # Written by a program, copied history and scheduled prompts are not the person's messages, also in a fork.
+    for absent in ("night run", "40 gulls", "ferry log was read", "old question about buoys", "Wake up", "Keep the deck dry",
+                   "Active file", "timetable.csv:"):
+        assert absent not in out, (absent, out)
+    assert "messages written by a program or another agent, left out: 4" in out, out
+    # What an editor puts in front of a request is cut, and a reply to a question is shown with the question.
+    assert "\nShorten the crossing table\n" in out and "Sort it by departure\n[sent with: files mentioned by the user, not shown]" in out, out
+    assert "[chose, to the question: Which unit for the depth?]\nmetres\n[answered, to the question: Which pier?]\nthe old stone one" in out, out
+    assert "[chose, to the question: Which hull colour?]\ngrey" in out, out
+    # Counts stay readable, a cookie, a password in a sentence and a vendor token do not.
+    assert "max_tokens=4096 and token_count: 12, the Cookie: ***\nand the password is *** and ***" in out, out
+    assert "user messages: 11" in out and "Not known: whether a person typed them" in out, out
+    code, out = run("resume", str(claude / "-work-ferry" / f"{F}.jsonl"), "--tz", "UTC")
+    assert code == 0 and "[written by a program or another agent, not the user]\n    [Harbour Desk" in out, out
+    assert "[copied from an earlier session]\n    An old question about buoys" in out and "last words of the assistant, 2021-03-05 08:41:\n    Done." in out, out
+    assert "messages written by a program or another agent, marked: 3" in out, out
+
+
 def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         claude, cdx = build(Path(tmp))
+        build_later(claude, cdx)
         roots = ["--root", str(claude), "--root", str(cdx)]
         day = [*roots, "--tz", "UTC", "--since", DAY, "--until", DAY]
 
@@ -221,6 +313,7 @@ def main() -> None:
         assert run("list", "--root", str(Path(tmp) / "nowhere"))[0] == 2
         assert run("list", *roots, "--tz", "Nowhere/Land")[0] == 2
         assert run("list", *roots, "--tz", "UTC", "--since", "1999-01-01", "--until", "1999-01-02")[0] == 1
+        check_later(roots, claude)
     print("sessions.py: all checks passed")
 
 

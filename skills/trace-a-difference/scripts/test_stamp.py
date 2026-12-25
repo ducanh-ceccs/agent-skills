@@ -1,17 +1,148 @@
 #!/usr/bin/env python3
 """Checks of stamp.py on invented files. Run: python3 test_stamp.py"""
 import json
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from pathlib import Path
 
 STAMP = Path(__file__).with_name("stamp.py")
 
 
-def run(*args, cwd):
-    r = subprocess.run([sys.executable, str(STAMP), *args], cwd=cwd, capture_output=True, text=True)
+def run(*args, cwd, env=None):
+    r = subprocess.run([sys.executable, str(STAMP), *args], cwd=cwd, capture_output=True, text=True, env=env)
     return r.returncode, r.stdout + r.stderr
+
+
+def record_of(path):
+    return json.loads(Path(path).read_text())["stamp"]
+
+
+def faults_met_on_real_folders(d: Path) -> None:
+    """One invented miniature for each fault that turned up when the script was tried on real work."""
+    for name, text in [("visits.csv", "day,n\n1,4\n"), ("rooms.csv", "room\nA\n"), ("count.py", "print(1)\n"), ("table.csv", "n\n4\n")]:
+        (d / name).write_text(text)
+
+    # `check` says what it compared and what it cannot know, and `uses` gives one path per line and a status.
+    (d / "table.png").write_text("picture")
+    assert run("write", "table.csv", "table.png", "--input", "visits.csv", cwd=d)[0] == 0
+    code, out = run("check", "table.csv", cwd=d)
+    assert code == 0 and "3 files by checksum, 0 by size and date only" in out and "says nothing about whether the result is right" in out, out
+    code, out = run("uses", "visits.csv", cwd=d)
+    assert code == 0 and out.split() == ["table.csv", "table.png"], out
+    code, out = run("uses", "rooms.csv", cwd=d)
+    assert code == 1 and "no stamped result" in out, (code, out)
+
+    # A stamp file that is not JSON, or not shaped like a stamp, is named and does not stop the other checks.
+    (d / "more").mkdir()
+    (d / "more" / "list.csv").write_text("x\n")
+    assert run("write", "more/list.csv", "--input", "visits.csv", cwd=d)[0] == 0
+    (d / "broken.provenance.json").write_text("{half")
+    (d / "odd.provenance.json").write_text('{"stamp": {"outputs": "list.csv"}}')
+    code, out = run("check", ".", cwd=d)
+    assert code == 1 and "broken.provenance.json: cannot be read as a stamp" in out and "odd.provenance.json: cannot be read as a stamp" in out, out
+    assert "Traceback" not in out and "list.provenance.json: note" in out, out
+    code, out = run("uses", "visits.csv", cwd=d)
+    assert code == 0 and "could not be read and were left out: 1 (broken.provenance.json)" in out and "list.csv" in out, out
+    code, out = run("write", "broken.csv", "--input", "visits.csv", cwd=d)
+    assert code != 0, out
+    (d / "broken.csv").write_text("x\n")
+    code, out = run("write", "broken.csv", "--input", "visits.csv", cwd=d)
+    assert code != 0 and "left as it is" in out and (d / "broken.provenance.json").read_text() == "{half", out
+    (d / "broken.provenance.json").unlink()
+    (d / "odd.provenance.json").unlink()
+
+    # A result named as its own input, and a folder given as a result, are refused with the reason.
+    code, out = run("write", "table.csv", "--input", "./table.csv", cwd=d)
+    assert code != 0 and "its own input" in out, out
+    code, out = run("write", "more", "--input", "visits.csv", cwd=d)
+    assert code != 0 and "a folder cannot be stamped" in out, out
+
+    # A link is stamped under its own name, and pointing it at another file shows up as a change.
+    (d / "visits_b.csv").write_text("day,n\n1,5\n")
+    try:
+        os.symlink("visits.csv", d / "current.csv")
+        os.symlink("table.csv", d / "latest.csv")
+    except OSError:
+        pass
+    else:
+        code, out = run("write", "latest.csv", "--input", "current.csv", cwd=d)
+        assert code == 0 and (d / "latest.provenance.json").exists(), out
+        assert run("check", "latest.csv", cwd=d)[0] == 0
+        (d / "current.csv").unlink()
+        os.symlink("visits_b.csv", d / "current.csv")
+        code, out = run("check", "latest.csv", cwd=d)
+        assert code == 1 and "input has changed: current.csv" in out, (code, out)
+
+    # Results moved without an input that lies outside their folder: said to be not found, with the likely reason.
+    (d / "report").mkdir()
+    (d / "report" / "fig.csv").write_text("y\n")
+    assert run("write", "report/fig.csv", "--input", "visits.csv", cwd=d)[0] == 0
+    assert run("check", "report", cwd=d)[0] == 0
+    (d / "away").mkdir()
+    shutil.move(str(d / "report"), str(d / "away" / "report"))
+    code, out = run("check", "away/report", cwd=d)
+    assert code == 1 and "input is not found: ../visits.csv (it lies outside the stamped folder" in out, (code, out)
+
+    # A file above the limit is compared by size and date, to the nanosecond, and the output says content was not read.
+    (d / "big.bin").write_text("aaaaa")
+    assert run("write", "table.csv", "--input", "big.bin", "--limit", "4", cwd=d)[0] == 0
+    code, out = run("check", "table.csv", cwd=d)
+    assert code == 0 and "note: input compared by size and date only: big.bin" in out and "1 by size and date only" in out, out
+    before = (d / "big.bin").stat()
+    (d / "big.bin").write_text("bbbbb")
+    os.utime(d / "big.bin", ns=(before.st_atime_ns, before.st_mtime_ns + 1000))   # same size, same second
+    code, out = run("check", "table.csv", cwd=d)
+    assert code == 1 and "input has another size or date (content not compared): big.bin" in out, (code, out)
+
+    # Accents written composed in the stamp and decomposed on disk (as after a copy to some systems) still match.
+    composed, apart = unicodedata.normalize("NFC", "caf\u00e9.csv"), unicodedata.normalize("NFD", "caf\u00e9.csv")
+    (d / composed).write_text("cups\n3\n")
+    (d / "menu list.csv").write_text("x\n")
+    assert run("write", "menu list.csv", "--input", composed, cwd=d)[0] == 0
+    (d / composed).rename(d / apart)
+    if not (d / composed).exists():   # a file system that keeps the two spellings apart
+        code, out = run("check", "menu list.csv", cwd=d)
+        assert code == 0 and "not found" not in out, (code, out)
+        assert "menu list.csv" in run("uses", apart, cwd=d)[1]
+
+    # Secrets written as NAME=value and inside a URL are masked too. A short flag is not, and the docstring says so.
+    command = "DB_PASSWORD=pw111 fetch --password=pw222 --from https://ann:pw333@example.org/x --api-key pw444"
+    assert run("write", "table.csv", "--input", "visits.csv", "--command", command, cwd=d)[0] == 0
+    text = (d / "table.provenance.json").read_text()
+    assert not any(x in text for x in ("pw111", "pw222", "pw333", "pw444")) and "https://ann:***@example.org/x" in text, text
+
+    # Git: names with spaces or accents and renamed files are listed as they are, and "no git" is told apart.
+    if shutil.which("git"):
+        g = d / "repo"
+        (g / "lib").mkdir(parents=True)
+        for name in ("run.py", "lib/first name.py", "lib/b\u1ea3ng.py", "lib/old.py", "lib/same.py"):
+            (g / name).write_text("x = 1\n")
+        (g / "out.csv").write_text("y\n")
+        ident = ["-c", "user.name=test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false"]
+        for args in (["init", "-q"], ["add", "run.py", "lib"], [*ident, "commit", "-q", "-m", "start"]):
+            subprocess.run(["git", *args], cwd=g, check=True, capture_output=True)
+        assert run("write", "out.csv", "--script", "run.py", cwd=g)[0] == 0
+        assert record_of(g / "out.provenance.json")["script"]["script_state"] == "as committed"
+        for name in ("lib/first name.py", "lib/b\u1ea3ng.py"):
+            (g / name).write_text("x = 2\n")
+        subprocess.run(["git", "mv", "lib/old.py", "lib/new.py"], cwd=g, check=True, capture_output=True)
+        assert run("write", "out.csv", "--script", "lib/first name.py", cwd=g)[0] == 0
+        script = record_of(g / "out.provenance.json")["script"]
+        assert script["script_state"] == "changed since the commit" and script["other_changed_code"] == ["lib/b\u1ea3ng.py", "lib/new.py"], script
+        # The same folder with no git program to call: the stamp says the state is not known, and check repeats it.
+        bare = d / "bin"
+        bare.mkdir()
+        assert run("write", "out.csv", "--script", "run.py", cwd=g, env={"PATH": str(bare)})[0] == 0
+        assert "git could not be run" in record_of(g / "out.provenance.json")["script"]["reason"]
+        code, out = run("check", "out.csv", cwd=g)
+        assert code == 0 and "note: git could not be run" in out, (code, out)
+    code, out = run("write", "table.csv", "--script", "count.py", cwd=d)
+    code, out = run("check", "table.csv", cwd=d)
+    assert code == 0 and ("note: script is not in a git repository" in out or "note: script was not committed" in out or "note: git could not be run" in out), out
 
 
 def main() -> None:
@@ -54,7 +185,7 @@ def main() -> None:
         assert "abc123" not in text and "xyz" not in text
         (d / "run.png").unlink()
         code, out = run("check", ".", cwd=d)
-        assert code == 1 and "result is gone: run.png" in out, (code, out)
+        assert code == 1 and "result is not found: run.png" in out, (code, out)
         code, out = run("write", "run.csv", "--input", ".", cwd=d)
         assert code != 0 and "not files" in out, (code, out)
 
@@ -63,7 +194,9 @@ def main() -> None:
                          "stamped_earlier": [{"path": "old.png", "size": 1, "sha256": None, "mtime": 0}]}}
         (d / "run.provenance.json").write_text(json.dumps(old))
         code, out = run("check", "run.csv", cwd=d)
-        assert "stamp again" in out and "result is gone: old.png" in out, out
+        assert "stamp again" in out and "result is not found: old.png" in out, out
+    with tempfile.TemporaryDirectory() as tmp:
+        faults_met_on_real_folders(Path(tmp))
     print("stamp.py: all checks passed")
 
 

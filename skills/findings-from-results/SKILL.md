@@ -122,6 +122,8 @@ When a claim is meant to be about your case in particular, ask whether it would 
 
 An implication follows from the finding and says what changes, for whom and in which direction. That can be a decision, or how people understand, measure or model the thing. Do not attach a policy line to a finding that only adds understanding, and do not drop a finding because no decision waits for it.
 
+When an implication is meant for people who decide, set it beside what they do now: which measure or rule of thumb they use today, and what your finding shows that theirs cannot. State it with its conditions, in the form "if the second depot opens on time, the evening route is the one to add; if not, this does not hold". Name what the study left out that they will have to weigh. That makes it an input to their decision and not the decision. The study has not balanced what it did not model, such as money, other needs or what is fair, and a recommendation written as if it had will be set aside by the people who know those things.
+
 ## Read the finished text once more
 
 - Which finding sentences only read out or compare values, with or without the digits, although that was not the question? Say what the values show, or present the sentence as context or evidence. Which say more about how the thing behaves than the cases allow?

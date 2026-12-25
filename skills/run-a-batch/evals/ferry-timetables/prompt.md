@@ -1,0 +1,1 @@
+Lô 60 lần chạy mô phỏng lịch phà mình bật từ 8 giờ sáng nay, bây giờ là 14:20 ngày 12/03. Mình chép log và kết quả từ máy lab về, để trong thư mục files. Xong chưa? Chưa thì bao giờ xong? Tối nay mình cần số để làm slide.

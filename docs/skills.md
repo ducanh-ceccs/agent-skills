@@ -2,7 +2,7 @@
 
 For each skill: the problem it takes on, what is its own, how it stands beside published skills, what is in the folder, and how far it has been tested. The trials are described in [verification.md](verification.md) and the sources in [sources.md](sources.md).
 
-On 25 December 2026 every skill was held against the two or three closest published skills, read in full with their scripts and references, with four possible outcomes: use theirs, build on theirs, keep ours and use their tools, or keep building ours. No skill was replaced. Three sub-tasks were handed to published skills (close reading of one paper, journal format and submission package, a full reader for broken-off sessions), and for most skills the gain was a template, a procedure or a check taken over. That judgement rests on reading and on running their scripts, not on a measured difference in the quality of work.
+On 25 December 2026 every skill then in the set was held against the two or three closest published skills, read in full with their scripts and references, with four possible outcomes: use theirs, build on theirs, keep ours and use their tools, or keep building ours. No skill was replaced. Three sub-tasks were handed to published skills (close reading of one paper, journal format and submission package, a full reader for broken-off sessions), and for most skills the gain was a template, a procedure or a check taken over. That judgement rests on reading and on running their scripts, not on a measured difference in the quality of work.
 
 ## Thinking about the research
 
@@ -14,7 +14,7 @@ On 25 December 2026 every skill was held against the two or three closest publis
 
 **Beside published skills.** The procedure for checking earlier work and the card for an idea set aside come from `light-idea`. `light-idea` starts from a reading library and aims at a paper idea. It is the better choice when that is the situation.
 
-**In the folder.** `SKILL.md` (100 lines); references: `checking-earlier-work.md`, `examples.md`; 1 invented case.
+**In the folder.** `SKILL.md` (102 lines); references: `checking-earlier-work.md`, `examples.md`; templates: `positioning-note.md`; 1 invented case.
 
 **Not for** designing the comparison once the question is set, or for writing findings from finished results.
 
@@ -28,7 +28,7 @@ On 25 December 2026 every skill was held against the two or three closest publis
 
 **Beside published skills.** The design note and the table of rival explanations follow `light-design` and K-Dense `hypothesis-generation`. For experiments with subjects or machine-learning benchmarks `light-design` is the stronger base. Assignment, sample size and tests are left to K-Dense `experimental-design`, `statistical-power` and `statistical-analysis`.
 
-**In the folder.** `SKILL.md` (116 lines); references: `choosing-a-value.md`, `examples.md`; templates: `design-note.md`; 3 invented cases.
+**In the folder.** `SKILL.md` (120 lines); references: `choosing-a-value.md`, `examples.md`; templates: `design-note.md`, `method-map.md`; 3 invented cases.
 
 **Not for** assigning or counting subjects, statistical tests, or choosing the question itself.
 
@@ -42,9 +42,9 @@ On 25 December 2026 every skill was held against the two or three closest publis
 
 **Beside published skills.** Reading by what carries each claim follows `nature-paper-xray`, which is more concrete for the close reading of a single paper and is the one to use for that. Finding and downloading papers is left to K-Dense `paper-lookup` and `literature-review`.
 
-**In the folder.** `SKILL.md` (107 lines); references: `examples.md`, `ways-to-show.md`; scripts: `pdf_find.py`; 1 invented case.
+**In the folder.** `SKILL.md` (113 lines); references: `examples.md`, `notes-and-review-record.md`, `ways-to-show.md`; scripts: `pdf_find.py`; 1 invented case.
 
-**Not for** finding or downloading papers, formatting references, or running a systematic review.
+**Not for** finding or downloading papers, a claim-by-claim reading of one paper for its own sake, formatting references, or running a systematic review.
 
 **Tested.** In neither trial.
 
@@ -70,7 +70,7 @@ On 25 December 2026 every skill was held against the two or three closest publis
 
 **Beside published skills.** The note on what a calculation leaves open follows `light-analysis`, which is stronger on the numerical side of simulation and optimisation and weaker on finding a pattern without a hypothesis. Statistical tests are left to K-Dense `statistical-analysis`.
 
-**In the folder.** `SKILL.md` (135 lines); references: `examples.md`, `exploring.md`, `what-the-calculation-leaves-open.md`; 3 invented cases.
+**In the folder.** `SKILL.md` (137 lines); references: `examples.md`, `exploring.md`, `what-the-calculation-leaves-open.md`; 3 invented cases.
 
 **Not for** planning a study, choosing a statistical test, or tracing a suspected error.
 
@@ -86,7 +86,7 @@ On 25 December 2026 every skill was held against the two or three closest publis
 
 **Beside published skills.** No published skill was found that covers this. K-Dense `simpy` has a good method text for queue simulations. Units are left to K-Dense `uncertainty-and-units`. Balance checks and loaders that refuse a blank belong in the project as tests, not in a skill.
 
-**In the folder.** `SKILL.md` (81 lines); references: `examples.md`; 1 invented case.
+**In the folder.** `SKILL.md` (84 lines); references: `examples.md`; 1 invented case.
 
 **Not for** tracing why two numbers differ or one result looks wrong, for choosing what to run, or for software that crashes.
 
@@ -100,7 +100,7 @@ On 25 December 2026 every skill was held against the two or three closest publis
 
 **Beside published skills.** For a single odd result, `investigating-anomalous-results` and `diagnosing-bugs` give a tighter procedure, and two of their moves were taken over. For provenance at the scale of a project, DVC, Snakemake and DataLad do more than `stamp.py`. One published reconciliation script was run and found to ignore its arguments, so `gap.py` was written here.
 
-**In the folder.** `SKILL.md` (94 lines); references: `examples.md`; scripts: `gap.py`, `stamp.py`; 2 invented cases.
+**In the folder.** `SKILL.md` (96 lines); references: `examples.md`; scripts: `gap.py`, `stamp.py`; 2 invented cases.
 
 **Not for** explaining why scenarios that were meant to differ do so, or for software that crashes.
 
@@ -114,11 +114,11 @@ On 25 December 2026 every skill was held against the two or three closest publis
 
 **Beside published skills.** The block to fill when resuming a session follows `continue-claude-code-work`. Its companion reader of session files is a fuller tool than `sessions.py` and worth installing if broken-off sessions are frequent.
 
-**In the folder.** `SKILL.md` (108 lines); references: `examples.md`; scripts: `sessions.py`; 2 invented cases.
+**In the folder.** `SKILL.md` (120 lines); references: `examples.md`; scripts: `sessions.py`; 2 invented cases.
 
 **Not for** papers by others, testing whether a model is right, or tidying project documents.
 
-**Tested.** Trial of 24 December (two earlier tasks, skill named in the request, full instruction file loaded in both): 4.5 with the skill, 7.5 without, of 15 key points. This was the one clear loss, and the skill was rewritten after reading the scored answers. On its two invented cases the rewrite scored as the earlier text did, and a little above no skill on one of them (10.0 and 9.5 against 8.5 and 9.0 of 11). The earlier tasks have not been run again.
+**Tested.** Trial of 24 December (two earlier tasks, skill named in the request, full instruction file loaded in both): 4.5 with the skill, 7.5 without, of 15 key points. This was the one clear loss. The skill was rewritten after reading the scored answers, and 14 of the 45 ideas cut were put back after each was traced to its origin. Run again on the two earlier tasks, three times each: on one it opens by itself and scores 4.1 of 7 against 3.0 without; on the other it rarely opens by itself, and when named it is level with no skill (4.25 against 4.2 of 8) where the earlier text was below (3.4).
 
 ### `learn-from-feedback`
 
@@ -128,11 +128,55 @@ On 25 December 2026 every skill was held against the two or three closest publis
 
 **Beside published skills.** For a mechanical mistake that recurs, the published answer (`retro`, `poka-yoke`) is to build a check, and the skill now says so. Nothing published deals with what a person meant by a correction.
 
-**In the folder.** `SKILL.md` (98 lines); references: `examples.md`; 2 invented cases.
+**In the folder.** `SKILL.md` (110 lines); references: `examples.md`, `from-guidance-to-work.md`; 2 invented cases.
 
 **Not for** carrying out comments on a single text, writing minutes, or judging whether a criticism is right.
 
 **Tested.** In neither trial.
+
+## Working alone, and over a long time
+
+### `carry-work-through`
+
+**The problem.** Work that is handed back early (a question that could have been answered by looking, a stop after each item) or run past what was asked (unrequested changes, a remark taken for an order), and "done" said of something that only ran.
+
+**Its own part.** How a short request is read against what came before; closing, preparing or bringing each open point; what a question costs the person at different moments; what is theirs to decide; the grades of evidence behind "done", and what a claim that something is absent needs.
+
+**Beside published skills.** No published skill was found that does this (about 4,300 descriptions searched, three read in full). Three ideas are restated from `verification-before-completion`, `intent-drift` and `receipts`. Written from 403 of the owner's messages over four months.
+
+**In the folder.** `SKILL.md` (87 lines); references: `examples.md`; 2 invented cases.
+
+**Not for** answering where long work stands or keeping it tied to its question, replying to a third person, judging whether a result deserves belief, picking up old work, or turning a correction into a rule.
+
+**Tested.** Its two invented cases, twice each, in sessions with no instruction file: 8.0 and 8.0 of 8 with the skill against 7.5 and 7.5 without; 10 and 10 of 10 against 9 and 10. It opened by itself in three of four sessions. The cases are single requests and near the ceiling, so they say little about long unattended work, which is what the skill is for.
+
+### `keep-work-on-course`
+
+**The problem.** Long work that drifts from the question it was started for, loses what the person said or decided along the way, and answers "where are we?" with a list of activities.
+
+**Its own part.** A short brief that outlives the conversation; the moments at which to read it again; signs of drift; parking a side issue with a condition; the order of an answer to "where are we?", with findings apart from activity; what a context summary loses.
+
+**Beside published skills.** No published skill was found that does this. Four ideas are restated from `session-guard`, `define-goal`, `status-report` and `executing-plans`. Keeping a project's records up to date is left to rules and hooks on purpose.
+
+**In the folder.** `SKILL.md` (129 lines); references: `examples.md`; 2 invented cases.
+
+**Not for** a daily report to a team, for resuming or taking over old work, or for the last check before calling something done.
+
+**Tested.** Its two invented cases, twice each: 7.0 and 7.0 of 8 with the skill against 7.5 and 7.0 without; 6.5 and 6.0 of 7 against 6.0 and 6.0. It opened by itself in all four sessions. No difference shown, and the cases are single requests, not hours of work.
+
+### `run-a-batch`
+
+**The problem.** A batch of long computations of which nobody can say whether it is finished: jobs dead without an error line, result files that exist and are incomplete, a second copy started beside jobs that were alive, an estimate of the end taken from the plan.
+
+**Its own part.** What a job must leave behind to be watchable; reading the state now from two kinds of evidence; an estimate from the measured rate; one watch for failure, silence and finish; a stop that reaches every queue and a restart from an explicit list; other people's processes left alone.
+
+**Beside published skills.** Published skills on this are bound to machine-learning training or one platform. Three ideas are restated from `experiment-queue`, `batch-script-progress` and `light-experiment`. Schedulers and workflow tools (Slurm, GNU parallel, Make, Snakemake) do the running, and the skill names them.
+
+**In the folder.** `SKILL.md` (112 lines); references: `examples.md`; scripts: `batch_status.py`; 2 invented cases.
+
+**Not for** choosing which runs to do, for debugging what a model computes, or for one short command.
+
+**Tested.** Its two invented cases, twice each: 9.5 and 9.5 of 11 with the skill against 10.5 and 10.0 without; 7.0 and 7.5 of 10 against 6.5 and 6.5. It opened by itself in all four sessions. No difference shown beyond chance.
 
 ## Showing and telling
 
@@ -144,7 +188,7 @@ On 25 December 2026 every skill was held against the two or three closest publis
 
 **Beside published skills.** Plot code, colours and export are left to `scientific-visualization` and `nature-figure`. Their audit scripts and the `iris` preflight found every planted fault on a test figure, so the skill points to them instead of shipping its own. From the SNL-UCSB skill came the habit of checking the file the reader gets and saying what was inspected.
 
-**In the folder.** `SKILL.md` (98 lines); references: `examples.md`, `uncertainty-and-diagrams.md`; 2 invented cases.
+**In the folder.** `SKILL.md` (104 lines); references: `examples.md`, `uncertainty-and-diagrams.md`; 2 invented cases.
 
 **Not for** slides as a whole, small edits such as a label, or a journal's format rules.
 
@@ -158,11 +202,11 @@ On 25 December 2026 every skill was held against the two or three closest publis
 
 **Beside published skills.** File handling and rendering are left to Anthropic `pptx`. No published script lists the titles in order, which this skill treats as its main test, so `deck_outline.py` was written here.
 
-**In the folder.** `SKILL.md` (118 lines); references: `examples.md`; scripts: `deck_outline.py`; 2 invented cases.
+**In the folder.** `SKILL.md` (142 lines); references: `examples.md`, `team-profile.md`; scripts: `deck_outline.py`; 2 invented cases.
 
 **Not for** designing one figure, written reports, or a small wording fix.
 
-**Tested.** Trial of 24 December (two earlier tasks, skill named in the request, full instruction file loaded in both): 5.75 with the skill, 7.75 without, of 16 key points. The closest published skill, `academic-pptx`, scored 5.25. Four key points asked for an order of slides that none of the three versions proposed.
+**Tested.** Trial of 24 December (two earlier tasks, skill named in the request, full instruction file loaded in both): 5.75 with the skill, 7.75 without, of 16 key points. The closest published skill, `academic-pptx`, scored 5.25. Reading the scored answers showed that the skill had argued for moving away slides a lead had asked for, and that it knew result talks and not talks that make the case for a study. It was revised. On the two earlier tasks it now scores 6.9 of 9 and 3.7 of 7 against 5.4 and 1.0 without, but the revision was written with the key in view, so this shows little.
 
 ### `explain-clearly`
 
@@ -216,7 +260,7 @@ On 25 December 2026 every skill was held against the two or three closest publis
 
 **Beside published skills.** Nothing published does this better. It is also not shown that the skill beats a few plain lines of instruction.
 
-**In the folder.** `SKILL.md` (86 lines); references: `examples.md`; scripts: `sessions.py`; 1 invented case.
+**In the folder.** `SKILL.md` (98 lines); references: `examples.md`; scripts: `sessions.py`; 1 invented case.
 
 **Not for** meeting minutes or full research reports.
 
@@ -230,7 +274,7 @@ On 25 December 2026 every skill was held against the two or three closest publis
 
 **Beside published skills.** `technical-writing` is ahead on traceable claims. No published script checks every number of a text against its sources, so `in_source.py` was written here.
 
-**In the folder.** `SKILL.md` (112 lines); references: `examples.md`; scripts: `in_source.py`, `prose_check.py`; 1 invented case.
+**In the folder.** `SKILL.md` (122 lines); references: `examples.md`, `tables.md`; scripts: `in_source.py`, `prose_check.py`; 1 invented case.
 
 **Not for** daily updates, meeting minutes, slides or journal manuscripts.
 
@@ -244,7 +288,7 @@ On 25 December 2026 every skill was held against the two or three closest publis
 
 **Beside published skills.** `nature-writing` with `nature-shared` decides what goes where and prepares a submission package, and is the one to use for journal format and the cover letter. The two complement each other.
 
-**In the folder.** `SKILL.md` (91 lines); references: `before-and-after.md`; 1 invented case.
+**In the folder.** `SKILL.md` (97 lines); references: `before-and-after.md`; 1 invented case.
 
 **Not for** deciding what the findings are, light edits to a settled text, proofs, response letters or journal formatting.
 
@@ -258,7 +302,7 @@ On 25 December 2026 every skill was held against the two or three closest publis
 
 **Beside published skills.** No published skill starts from the owner and the stage. A published script that compares facts before and after an edit exists under a share-alike licence, so `kept_facts.py` was written here.
 
-**In the folder.** `SKILL.md` (82 lines); references: `examples.md`; scripts: `apply_edits.py`, `kept_facts.py`; 1 invented case.
+**In the folder.** `SKILL.md` (84 lines); references: `examples.md`; scripts: `apply_edits.py`, `kept_facts.py`; 1 invented case.
 
 **Not for** a new text, rebuilding an argument or structure from the ground up, judging the science, removing AI-sounding style, or a response letter to reviewers.
 

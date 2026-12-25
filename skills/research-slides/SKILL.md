@@ -9,7 +9,9 @@ A talk gives people one pass, in your order, at your speed. They cannot turn bac
 
 Four questions carry most of the work. What do the listeners know by now? What does this slide add? Where will they need it later? What would be lost without it? When you can answer them for every slide, there is a talk, and layout is a smaller matter.
 
-Changing one slide needs only a look at its two neighbours. House style, templates and required checks in the user's own environment take precedence. `references/examples.md` has worked cases.
+Changing one slide needs only a look at its two neighbours. House style, templates and required checks in the user's own environment take precedence. `references/team-profile.md` shows what one team's conventions look like, to be replaced with yours. `references/examples.md` has worked cases.
+
+Paths such as `scripts/...` and `references/...` start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
 
 ## What is the meeting for?
 
@@ -24,6 +26,8 @@ The same work makes different decks, because people leave with different things.
 | Class | do something they could not do before | cards, definitions and sources, and nothing to try |
 
 These are examples, and a real occasion often mixes them. If you do not know who is coming, how long there is, or whether the deck will be read later without a speaker, ask, or choose and say what you chose. People who are there to decide should hear in the first minutes what they are asked, and see the condition again beside the request. An internal deck may show work in progress, choices with their reasons, and doubts, with a date on them. In the other rooms these are noise.
+
+A check-in has an order of its own. The lead arrives with three things in mind: what they asked for last time, what is new, and what they have to decide. What they asked for is what they look for first, so it comes early and stays visible. What was shown last time gets a sentence and is not shown again. If a slide they asked for seems not to earn its place, tell the user and let them decide. Moving it to the appendix on your own is the wrong way to find out.
 
 ## Find the line of thought first
 
@@ -43,11 +47,23 @@ You may open with a question, a guess or even the conclusion, as long as it can 
 
 People who are new to the subject usually need the system first, then what happens, then why. A finding surprises only those who had an expectation, so let them form one: how things are, what one would guess, what was found. In a talk you can ask the room for the guess before you show the answer. When the interesting part is a difference, show both sides before the difference.
 
+When the argument turns on a distinction the room may not know, two kinds of service, two treatments, the names will not carry it. Put the two side by side: what each is, how it is set up, what it costs, when it is used, with a picture of the difference itself (a branch that people travel to, a van that comes to them once a week). A figure already shown for another point rarely does this. Then say whether it matters: for which real decision, by how much, under which conditions. A choice the work rests on, three sites, one year, is treated the same way: why these comes before what is assumed about them.
+
+## The case for the study
+
+Background does two jobs, and they belong in different places. Some of it explains one result and goes beside that result (next section). Some of it is the reason the study exists: what earlier work found, what it leaves open, what this work adds. That part opens the talk as one block, because people judge the design by it.
+
+Make it a chain a listener could repeat: named earlier studies and how large an effect they found, the gap they share, what this study adds and what would change if it holds. One or two slides usually carry it. Three separate lists (literature, gaps, contributions) do not, and neither do general words about the field. A result borrowed from someone stands with its source right beside it, "Okafor 2021: a third of visits", so that the room sees who found what. One line of sources at the foot ties no number to its author, and your own tables and drawings need no source line.
+
+Evidence from elsewhere that the problem is real, a region that has lived through it, records of what went wrong, belongs to this block too, also when no result of yours is compared with it yet. To tell the two jobs apart, ask which result in the deck a slide helps to read. If you can name one, the slide goes beside it. If the answer is "none, it says why we do this", it opens the talk. Only when neither holds is it appendix material. A part of the study that has no results so far has nothing to stand beside, so its background is still the case for that part.
+
+When a study has parts defined against each other, a baseline and what is added to it, or two arms, say what every part is before showing results of any. And the thing in the world (who does what, with what, from where) comes before the model's bookkeeping (data sets, components, what is held fixed), which means little until people can picture what is being modelled.
+
 ## Give a result its surroundings
 
 A result with nothing beside it draws the question "so what?". Put next to it the piece of context that explains it, on the same slide or the one before. An overview at the start of the deck does not do that, since nobody remembers which part of it matters here. Say why the numbers differ, and what follows for the question of the talk.
 
-If you do not know why, do not write a guess on the slide. Look whether the data can tell, and otherwise tell the person you work for that it is open. A slide of background is worth its place when something later uses it.
+If you do not know why, do not write a guess on the slide. Look whether the data can tell, and otherwise tell the person you work for that it is open. A slide of background is worth its place when a later slide uses it, or when it is part of the case for the study.
 
 ## Choose
 
@@ -69,9 +85,11 @@ Keep it short. In a long deck people also need to know where they are, and a sma
 
 The step of the argument stands on the slide, in few words. If the presenter says the most important sentence and the slide does not have it, those who look later will miss it. What only helps when someone asks goes to the notes: settings, checks, sample sizes that do not change the reading, mapping to other studies. A wall of text loses people just as surely, also when it has been turned into a dense table.
 
-For a comparison, people need what was changed and what was kept. The full table of settings is for the team or the appendix. A plain list can be a plain list. Not every slide needs a picture.
+For a comparison, people need what was changed and what was kept. The full table of settings is for the team or the appendix. In a table of options, bring out the rows where there is a real choice and mute those that are the same in every case. A plain list can be a plain list. Not every slide needs a picture.
 
 Let the layout follow what the slide has to do. A contrast wants two halves with the same frame, a process wants an order, a single striking number wants space. Split a slide when people must understand A before they can look at B, or when the text gets small. Keep things together when they mean something only side by side. One layout for everything makes different ideas look alike.
+
+A slide speaks to the room, also when it exists because someone asked for it. A heading such as "Motivation from the meeting", a slide on what this version adds to the last one, or wording that answers the person who commented, all tell the story of the revision and not of the research.
 
 ## Limits
 
@@ -87,6 +105,8 @@ General modesty, such as "preliminary" or "to be interpreted with care", can go.
 ## The spoken part
 
 Write speech. One main point for each slide, what the picture does not say by itself, one number and the rest rounded. It should not reread the slide, answer objections nobody raised, or mention who asked for what. If the presenter also has to learn how a figure was made, put that under the spoken text as a separate part. When a slide changes, its text changes with it.
+
+The script puts words into the presenter's mouth, so every "we" in it has to be true of them. If the notes say the lead mentioned talks with outside experts, the presenter did not have those talks. Say whose remark it is, or leave it out.
 
 Mark beforehand which slides go first if time runs out, so that the main result and its limits are not what gets rushed. Write down the questions most likely to come and, for each, the worry behind it. "Why that year?" often means "would another year turn it round?". Prepare the answer to the worry.
 
@@ -106,13 +126,17 @@ A deck that has gone through many rounds holds decisions that are written nowher
 - Tell people everything you changed, the order included. A changed order that nobody mentioned gets noticed at the worst time.
 - A typo is simply fixed. A wish to redraw the chart while you are there is mentioned.
 
+When asked to rearrange, find out first what the newest slides are for and who asked for them. Slides added since the last meeting are often what the next meeting is about, and where the user put them may be deliberate. Where an old and a new slide overlap, the one made recently on request, or edited by hand, usually stays, and the older one is folded into it.
+
+An order is seldom the only one that can be defended. If yours turns on something you cannot know, such as whether the room wants the case for the study as a block at the front or each piece next to the result it serves, give your order, name the fork in a line or two, and say what the other order would look like. Keep the reordering apart from the proposals to drop or demote, so that each can be accepted alone. One confident order with half the slides gone is hard to correct.
+
 A comment shows where a listener stumbled. It does not say what to build. One slide for each comment makes a deck that answers comments. Ask which step they could not follow, and repair it there, which may be an earlier slide. Several comments often come from one gap. "Someone asked for it" is no reason to keep a slide, and it is no reason to pass over the comment either: say what you did not do, and why. When the lead has edited a slide by hand, that slide tells you best what they want.
 
 ## Before you hand it over
 
-- Read the titles in order once more. Is it still one story, and could any slide stand anywhere without being missed? For a .pptx, `scripts/deck_outline.py talk.pptx` prints them in show order with the words on each slide, and marks a slide without a title, a title used twice and a crowded slide.
+- Read the titles in order once more. Is it still one story, and could any slide stand anywhere without being missed? For a .pptx, `python3 scripts/deck_outline.py talk.pptx` prints them in show order with the words on each slide, and marks a slide without a title, a title used twice and a crowded slide. Where a deck has no title placeholders, as exported decks often do, it shows its best guess at each title and says that it is a guess.
 - Look at the slides as they will be shown. What is noticed first, and can the back row read it?
 - Does one quantity have one value and one name in the whole deck?
 - Would someone who never saw your conversation with the user understand every word?
 
-These are for you, not for the reply. In the reply, say what you opened or ran and what it showed (the rendered slides you looked at, the outline), and give the presenter one sentence on the intent of each new or changed slide, what you took out, and the questions to prepare for. The person who stands in front has to own the story, and a deck they have to read in order to know what it says is not finished.
+These are for you, not for the reply. In the reply, say what you opened or ran and what it showed (the rendered slides you looked at, the outline), and give the presenter the titles in their new order, one sentence on the intent of each new or changed slide, what you took out, and the questions to prepare for. The person who stands in front has to own the story, and a deck they have to read in order to know what it says is not finished.

@@ -11,6 +11,8 @@ The person who did the work knows far too much about the day. The difficulty is 
 
 What follows is what usually helps, with the reason. `references/examples.md` shows weak and better versions, for when you want to see one carried through.
 
+Paths such as `scripts/...` and `references/...` start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
+
 ## Use the team's form
 
 Section names, tone, links, figures and where the text goes are the team's business. Take them from the user's rules, or from the last few updates by this author and by colleagues. If there is nothing to go by, two parts will do: what was done and what comes next. Writing an update is not permission to send it.
@@ -19,7 +21,7 @@ Section names, tone, links, figures and where the text goes are the team's busin
 
 If the author has given you the points, write from those, and look further only where one is unclear or does not fit the results. Otherwise have the whole day in view before choosing, including the late hours. A piece of work that seemed minor may hold the result of the day, and work often goes on after the first draft.
 
-If something already sums up the day, such as a running log or session summaries, start from it. Check that it reaches the end of the day, covers every line of work and was written from what came out, not from what was planned. Then open the original records only where it is thin or contradicts itself, and for the results you are going to report. Where there is no such summary, go through the records themselves. For work done with Claude Code or Codex, `scripts/sessions.py messages --since today` lists what the author asked for through the day, in order and across projects, and `sessions.py list` shows which sessions there were, so that the late ones are not missed. Either way, note four things:
+If something already sums up the day, such as a running log or session summaries, start from it. Check that it reaches the end of the day, covers every line of work and was written from what came out, not from what was planned. Then open the original records only where it is thin or contradicts itself, and for the results you are going to report. Where there is no such summary, go through the records themselves. For work done with Claude Code or Codex, `python3 scripts/sessions.py messages --since today` lists what the author asked for through the day, in order and across projects, and `python3 scripts/sessions.py list` shows which sessions there were, so that the late ones are not missed. Either way, note four things:
 
 - what each piece of work was started for: a question from the lead, a problem that stood in the way, a next step promised earlier,
 - what came out, from the latest output. A plan, an early message or an earlier run may have been overtaken, and what was said about that run does not carry over to the new one,
@@ -41,6 +43,16 @@ Give the result and what it means for the question. The lead wants the author's 
 A number stays when the point is unclear without it. "Outages fall by four fifths" may be the point. Six values from a table are there to be looked up, and the link or the figure does that.
 
 Work with nothing to conclude yet usually needs no more than a line with its state. Unfinished is a fine state. Say which part of the result exists.
+
+## What each kind of work owes the reader
+
+The same question, what can the reader use, has a different answer for each kind of work.
+
+- **Reading.** A paper is not news because it was read. Say what was read for which task, what was learned and which document now holds it. Papers read for the same question share an item, since the reader follows the question and not the reading list.
+- **A review of a text, code or data.** Say what was looked at, where the remarks are, and what they make the team think or do differently. An account of the checklist that was gone through tells the reader none of that. Corrections of citations, layout, numbering and typing stay in the review itself.
+- **Building and repairing.** Say what was built or repaired and what state it is in now: whether it runs, and how far it was tried. Add a consequence only when something has to be run again or earlier results can no longer be used. A list of the bugs met on the way is the diary again.
+- **Runs and experiments.** Say which question was tested, whether the run finished, is still going or failed, and the result in a sentence. That holds most of all when the result overturns a claim or a decision the team is working with.
+- **A changed document or product.** Give the state it is in, how the new version differs from the last, and who did which part. The clerical steps of producing it give the reader nothing.
 
 ## Give room by what was learned
 
@@ -71,7 +83,7 @@ When the author finds it too thin, look again for real work nobody has heard abo
 
 ## Next steps
 
-Take them from where the work stands when the update goes out. An earlier plan may list something that is already running, or that someone has since decided. Each step names something that will exist when it is done, so that the reader can see where the project is heading and object in time.
+Take them from where the work stands when the update goes out. An earlier plan may list something that is already running, or that someone has since decided. Each step names something that will exist when it is done, so that the reader can see where the project is heading and object in time. Criteria for accepting a result, parameters to change and the order of debugging belong in a plan or a specification. In the update they hide where the project is going.
 
 ## Before handing over
 

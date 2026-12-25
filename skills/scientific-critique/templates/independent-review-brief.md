@@ -1,6 +1,8 @@
 # Independent review brief
 
-Two briefs to hand to a reviewer, who may be a colleague or a fresh assistant session. Use A to find out whether someone else arrives at the same reading. Use B to have a stated claim attacked. When you want both, send A first, since a reviewer who has seen the claim can no longer work blind. Fill the brackets, delete the lines that do not apply, and send the brief with the material and nothing else: the reviewer has none of your conversation. The same brief used each time makes two reviews comparable.
+Two briefs to hand to a reviewer (a colleague or a fresh assistant session). A finds out whether someone else arrives at the same reading, B has a stated claim attacked. When you want both, send A first, since a reviewer who has seen the claim can no longer work blind. Fill the brackets, delete the lines that do not apply, and send the brief with the material and nothing else: the reviewer has none of your conversation.
+
+Part B is adapted from the reviewer prompt of the `requesting-red-team-review` skill in K-Dense-AI/science-superpowers (MIT). Part A is ours.
 
 ## A. Blind re-derivation
 
@@ -12,7 +14,7 @@ You are asked to answer a question from the material below, on your own. I have 
 - Not shown to you: [my conclusion, my notes, earlier drafts]
 - What may still give my answer away: [file names, the choice of material, the order of columns]. If you notice such a hint, tell me.
 
-Please recompute the main numbers from the material, and do not take them from a summary. Write down your own reading before you open anything I send later.
+Please recompute the main numbers from the material, not from a summary. Write down your own reading before you open anything I send later.
 
 Send back:
 

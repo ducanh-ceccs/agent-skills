@@ -1,16 +1,16 @@
 # A complete check
 
-For when someone asks for a full check of an argument against material they supply, such as a proposal against its annexes or a conclusion against the reports it cites. An ordinary critique picks the one or two questions most able to bring the conclusion down. A complete check goes through everything the conclusion rests on, so that the reader can see what was covered and what was not.
+For when someone asks for a full check of an argument against material they supply, such as a proposal against its annexes or a conclusion against the reports it cites. An ordinary critique picks the one or two questions most able to bring the conclusion down. A complete check goes through everything the conclusion rests on, so that the reader can see what was covered and what was not. It tests the argument against this material and not against the world. If the material leans one way, for instance three reports from the same supplier, say so, because little will be found against the argument there.
 
-It tests the argument against this material and not against the world. If the material leans one way, for instance three reports from the same supplier, say so, because little will be found against the argument there.
+Adapted from the `devils-advocate` skill of daymade/claude-code-skills (MIT), whose steps it follows in shortened form. The example is ours.
 
 ## State the argument
 
-Write the conclusion and the reasoning that leads to it in a sentence or two. If it came as a long text, have your short version confirmed where you can. Otherwise mark it as your reading. A check of the wrong argument is wasted.
+Write the conclusion and the reasoning that leads to it in a sentence or two. If it came as a long text, have your short version confirmed where you can. Otherwise mark it as your reading, since a check of the wrong argument is wasted.
 
 ## List what it rests on
 
-There are two kinds. Stated assumptions are in the text. Unstated ones have to be true for the conclusion to follow, and nobody wrote them down. Most blind spots are of the second kind.
+Stated assumptions are in the text. Unstated ones have to be true for the conclusion to follow, and nobody wrote them down. Most blind spots are of the second kind.
 
 A food bank concludes that a second delivery day will halve its waiting list. Stated: demand stays as it is. Unstated: the people on the list can come on the new day, and there are volunteers for it.
 
@@ -18,7 +18,7 @@ If one assumption holds two statements that could come out differently ("there i
 
 ## Keep those that carry the conclusion
 
-Ask of each: if this failed, would the conclusion change? If not, move it to a short list at the end and do not search for it. When more remain than you can search well, take the heaviest and list the rest as not searched. Six searched with care tell more than fifteen skimmed.
+Ask of each: if this failed, would the conclusion change? If not, move it to a short list at the end and do not search for it. When more remain than you can search well, take the heaviest, search those with care and list the rest as not searched.
 
 ## Search the material, with two questions for each
 
@@ -35,7 +35,7 @@ Not found is not the same as holds. It means this material did not speak to the 
 
 ## Grade, then check the grading
 
-Grade each point by what it would do to the conclusion if it held, which is a different thing from how likely it is.
+Grade each point by what it would do to the conclusion if it held, not by how likely it is.
 
 | Grade | Meaning |
 |---|---|
@@ -43,7 +43,7 @@ Grade each point by what it would do to the conclusion if it held, which is a di
 | Moderate | it stands, with a clearly smaller size or a later date |
 | Minor | a correction at the edge |
 
-When most points come out as serious, put them in order against each other and grade again. A list in which everything is serious tells the reader nothing about where to start.
+When most points come out as serious, put them in order against each other and grade again, or the reader cannot tell where to start.
 
 ## Report
 

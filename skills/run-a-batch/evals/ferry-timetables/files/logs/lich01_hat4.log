@@ -1,0 +1,13 @@
+2026-03-12 08:00:20 worker4 start lich01_hat4 weeks=52
+2026-03-12 08:04:55 worker4 step 1/10 weeks_done=5
+2026-03-12 08:09:30 worker4 step 2/10 weeks_done=10
+2026-03-12 08:14:06 worker4 step 3/10 weeks_done=15
+2026-03-12 08:18:41 worker4 step 4/10 weeks_done=20
+2026-03-12 08:23:17 worker4 step 5/10 weeks_done=26
+2026-03-12 08:27:52 worker4 step 6/10 weeks_done=31
+2026-03-12 08:32:28 worker4 step 7/10 weeks_done=36
+2026-03-12 08:37:03 worker4 step 8/10 weeks_done=41
+2026-03-12 08:41:38 worker4 step 9/10 weeks_done=46
+2026-03-12 08:46:14 worker4 step 10/10 weeks_done=52
+2026-03-12 08:46:14 worker4 wrote results/lich01_hat4.csv rows=52
+2026-03-12 08:46:14 worker4 done lich01_hat4

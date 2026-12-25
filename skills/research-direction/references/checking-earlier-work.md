@@ -2,21 +2,32 @@
 
 For when you are about to say that a question has or has not been answered, and for when an idea is set aside. Memory of the literature is no search, and one phrase typed into two search boxes is one search. The aim is a search someone else could repeat, with its limits in view.
 
-## What to search for
+Adapted from `references/novelty.md` of the `light-idea` skill in Light0305/Light-Science (MIT). The search routes, the four bounded statements and the questions for the nearest work come from there, reordered and cut for this skill. The example and the direction card are ours.
 
-Break the idea into its parts first: the question, the thing studied and its conditions, the suspected reason or the method, and what an answer would add. The nearest work often shares none of your title words. It may ask the same question in other terms, or use the same mechanism on another subject.
+## Start from the sentence you want to write
 
-## Five routes
+The wording of a claim tends to run ahead of the search behind it, so settle first which of four statements you have earned.
 
-| Route | How to build the search | What it could overturn |
-|---|---|---|
-| The same question | the subject, the question and the method, each in the other words people use for it | "nobody has answered this" |
-| The same mechanism | the mechanism in general terms, with the field's own words and the name of your case taken out | "this is not a known effect under a new name" |
-| The neighbouring field | the terms another discipline uses for the same structure or process | "nothing outside our field covers it" |
-| Critiques and negative results | the claim or the method with words such as failure, replication, null result, comment | "the premise is sound and the effect is real" |
-| Who cites the nearest paper | its reference list, the later papers that cite it, corrections and newer versions | "the papers I started from are the current state" |
+- Not searched. This is an idea whose earlier work has not been checked, and it is presented as that.
+- Searched, cannot tell. What was covered is not enough to judge, and the gaps are named.
+- Overlap found. This work covers this part of the idea.
+- Different within what was searched. In these sources, on this date, by these routes, the idea differs in these ways, and something may still have been missed.
 
-Take the first route and at least one that comes at the idea through other concepts. A school that wants to study whether a later start improves attendance would also search sleep research on adolescents, which seldom uses the word "attendance". How far to go depends on how much rests on the answer. Stop when further searches no longer change the comparison, and say that this was why.
+"Nobody has done this" is not among them, since no search of this size can show it.
+
+## Where the nearest work hides
+
+It often shares none of your title words. Break the idea into its parts (the question, the thing studied and its conditions, the suspected reason or the method, what an answer would add) and ask of each who else would care about it, and under what name.
+
+A school wants to study whether a later start improves attendance. Each route tests a different belief:
+
+- The same question in the other words people use (absence, truancy, lateness, timetable) tests "nobody has answered this".
+- The mechanism with the name of the case taken out, here sleep in adolescents, which seldom uses the word "attendance". It tests whether this is a known effect under a new name.
+- Another field that looks at the same structure, here the research on early shifts at work. It tests "nothing outside our field covers it".
+- Critiques and negative results: the claim or the method with words such as failure, replication, null result, comment. They test whether the premise is sound and the effect real.
+- Outwards from the nearest paper: its reference list, the papers that cite it, corrections and newer versions. This tests whether the papers you started from are the current state.
+
+Take the first route and at least one that comes at the idea through other concepts. How far to go depends on how much rests on the answer. Stop when further searches no longer change the comparison, and say that this was why.
 
 For each search, note the date, where you searched, the words used, what came up and how far you read it. A search that found nothing still records what was looked at. A search that failed (a timeout, a login wall, no access to the full text) is a different thing from a search that came up empty, so write down which it was.
 
@@ -30,18 +41,7 @@ Choose the work that is truly closest, which may be neither the best known nor t
 
 A difference need not be a new method. A careful repeat, the conditions under which a known result fails, or a corrected measurement can be the contribution, named as what it is.
 
-## Say how far the search reached
-
-Report one of four states, with the sources, the date and the routes behind it:
-
-| State | What you can say |
-|---|---|
-| Not searched | this is an idea whose earlier work has not been checked |
-| Searched, cannot tell | what was covered is not enough to judge, and these are the gaps |
-| Overlap found | this work covers this part of the idea |
-| Different within what was searched | within these sources, on this date, by these routes, the idea differs in these ways, and something may still have been missed |
-
-The last state is weaker than "nobody has done this", which no search of this size can show. When the idea changes in substance, the old search belongs to the old idea, so search again. If the changed idea only renames the part that overlapped, it still overlaps.
+When the idea changes in substance, the old search belongs to the old idea, so search again. If the changed idea only renames the part that overlapped, it still overlaps.
 
 ## A direction card for an idea that is set aside
 

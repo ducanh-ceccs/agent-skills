@@ -37,12 +37,24 @@ Copied history. A resumed or forked Claude Code file repeats old rows with their
   pause longer than one second are taken as copied and are left out. `resume` shows copied messages,
   marked [copied], because the first request of a fork is among them.
 Not the person's words. Tool results, rows marked as meta, summaries of a compacted session, task
-  notifications and rows whose origin is not a person are left out. Wrapper blocks such as
-  <system-reminder>, hook output and command output are cut out of a message, and a slash command is
-  shown as "/name arguments". Pasted text stays, without its wrapper.
+  notifications, scheduled prompts and rows whose origin is not a person are left out. Wrapper blocks
+  such as <system-reminder>, hook output, command output and the project rules a tool sends along are
+  cut out of a message. What an editor puts in front of a request (open files, a selection) is cut too,
+  and files attached through a front end are named in "[attached: ...]". A block of the same shape
+  with a name this script does not know is cut and leaves "[name block left out]", since it may have
+  been the person's own text. Pasted text stays, without its wrapper, and nothing inside it is cut.
+Written by a program. A message that says in its first line that it was not sent by the user, the
+  report of a delegated task and a context handoff are left out of `list` and `messages` and counted on
+  the last lines. `resume` shows them, marked, because they steer the session. History that a front end
+  brought in from another session is treated as copied.
+The person's words in other rows. A slash command is shown as "/name arguments". Some versions keep
+  the words typed with a command in a separate row, and these are joined to the command. A reply to a
+  question the assistant asked with options is shown as "[chose, to the question: ...]" when it is one
+  of the options and "[answered, ...]" otherwise. The words of an option were written by the assistant.
 Secrets. A value after a name like token, secret, password, api key or Authorization, a Bearer value, a
-  password inside a URL, a private key block and strings shaped like well known tokens are printed as ***.
-Unreadable lines are counted and the count is printed on the last line. To stay fast on large files, a
+  cookie, a password inside a URL, a private key block and strings shaped like well known tokens are
+  printed as ***. Counts such as max_tokens=4096 are left readable.
+Unreadable lines are counted and the count is printed on the last lines. To stay fast on large files, a
   line that cannot hold a message is checked only for starting and ending like a JSON object.
 A file last written before --since is not opened.
 
@@ -50,15 +62,21 @@ Ends with status 0 when something was found, 1 when nothing matched (no message 
 session), 2 when it could not run (a time, pattern, zone or folder that cannot be used, or an id that
 fits several sessions). Only the standard library is used. Nothing is written except to standard output.
 
+All of the above is read from marks in the files: row types, flags, tags and times. The counts on the
+last lines say how much was left out for which reason.
+
 What it cannot tell you: whether a request was carried out, or carried out well. Whether a person typed
-a message: a session started by a script or by another agent has the same rows as one typed by hand. The
-entry point in `list` is the only hint, and --skip-entry or a --grep pattern can leave such sessions
-out. A tool call without a
-result means the session was interrupted there or is still running, and the file alone does not say
-which. A message typed while the assistant was busy and then withdrawn is not shown. The masking of
-secrets works on patterns, so it can miss a secret and can mask a harmless value. When the parent of a
-forked Codex session has been deleted, its early messages are in no file with their real time and are
-not listed.
+a message: a session started by a script or by another agent has the same rows as one typed by hand,
+and a front end can pass on text from a program in a form this script does not know. The entry point
+in `list` is the only hint, and --skip-entry or a --grep pattern can leave such sessions out. A person
+who writes a pair of wrapper tags in their own message loses the text between them. A tool call
+without a result means the session was interrupted there or is still running, and the file alone does
+not say which. A message typed while the assistant was busy and then withdrawn is not shown. A reason
+typed when refusing a tool call is not read. The masking of secrets works on patterns, so it can miss
+a secret and can mask a harmless value. The copied start of a forked Codex file is found by its timing,
+so a fork written slowly can show old messages as new, and a message sent within a second of the fork
+can be taken as copied. When the parent of a forked Codex session has been deleted, its early messages
+are in no file with their real time and are not listed.
 """
 from __future__ import annotations
 
@@ -73,18 +91,39 @@ from pathlib import Path
 WANTED = re.compile(r'"type"\s*:\s*"(?:user|assistant|attachment|session_meta|response_item|turn_aborted)"')
 HEAD_TIME = re.compile(r'\{\s*"timestamp"\s*:\s*"([^"]+)"')
 COPY_PAUSE = 1.0  # seconds; the copied start of a forked Codex file is written in one go
-KEPT_INSIDE = re.compile(r"<(pasted_content|send_user_message_question_reply)(?:\s[^>]*)?>(.*?)</\1>", re.S)
-WRAPPER = re.compile(r"<([a-z]+(?:[-_][a-z0-9]+)+|skill|image)(?:\s[^>]*)?>.*?</\1>", re.S)
-COMMAND = re.compile(r"<command-name>\s*(.*?)\s*</command-name>(?:\s*<command-args>\s*(.*?)\s*</command-args>)?", re.S)
-NAMES = r"api[_-]?key|apikey|secret|token|password|passwd|pwd|credential|private[_-]?key|access[_-]?key"
+KEPT_INSIDE = re.compile(r"<(pasted_content|send_user_message_question_reply)(?:\s[^>]*)?>(.*?)</\1(?:\s[^>]*)?>", re.S)
+WRAPPER = re.compile(r"<([a-z][a-z0-9]*(?:[-_][a-z0-9]+)+|skill|image)(?:\s[^>]*)?>(.*?)</\1\s*>", re.S)
+# Wrapper blocks that the tools and their front ends are known to write. A block with another name of the
+# same shape is cut as well, and a mark is left in its place, because it may have been the person's own text.
+KNOWN = frozenset("""system-reminder command-message command-name command-args local-command-stdout local-command-stderr
+    local-command-caveat bash-input bash-stdout bash-stderr task-notification ide_opened_file ide_selection
+    assistant_citations user-prompt-submit-hook environment_context user_instructions turn_aborted subagent_notification
+    codex_internal_context goal_context recommended_plugins cross-session-message agent-message teammate-message
+    fork-boilerplate t3_context skill image""".split())
+ATTACHED = re.compile(r"^name:[ \t]*(.+?)[ \t]*$", re.M)
+PROJECT_RULES = re.compile(r"\A# AGENTS\.md instructions[^\n]*\n+<INSTRUCTIONS>.*?(?:</INSTRUCTIONS>|\Z)", re.S)
+# A front end may put what it knows in front of the request: open files, a selection, attached files.
+PREAMBLE = re.compile(r"\A# (Context from my IDE setup|Selected text|Files mentioned by the user|Files pasted by the user"
+                      r"|Response annotations):.*?^## My request(?: for Codex)?:[ \t]*\n?", re.S | re.M)
+# Messages that say themselves that no person sent them, or that a front end writes for a program.
+APP = re.compile(r"\[[^\]\n]*\bnot the user\b[^\]\n]*\]|Delegated task node:|Context handoff \(")
+HISTORY = re.compile(r"\[Historical user;[^\]\n]*\]\s*")   # history brought in from another session
+COMMAND = re.compile(r"<command-name>\s*(.*?)\s*</command-name>", re.S)
+COMMAND_ARGS = re.compile(r"<command-args>\s*(.*?)\s*</command-args>", re.S)
+# "token" as a name of a secret, not as a unit of text: max_tokens=4096 and token_count: 12 stay readable.
+NAMES = (r"api[_-]?key|apikey|secret|token(?!s|[_-]?(?:count|limit|budget|usage))|password|passwd|passphrase|pwd|credential"
+         r"|private[_-]?key|access[_-]?key")
 SECRETS = [
     (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?(?:-----END [A-Z ]*PRIVATE KEY-----|\Z)", re.S), "-----BEGIN PRIVATE KEY----- ***"),
     (re.compile(r"(?i)\b(authorization[\"']?\s*[:=]\s*[\"']?)(?:(?:bearer|basic|token)\s+)?[^\s\"',;]+"), r"\1***"),
     (re.compile(r"(?i)\b(bearer\s+)[A-Za-z0-9._~+/=-]{8,}"), r"\1***"),
+    (re.compile(r"(?i)\b((?:set-)?cookie[\"']?\s*[:=]\s*)[^\n]+"), r"\1***"),
+    (re.compile(r"(?i)\b((?:password|passwd|passphrase)\s+(?:is|was)\s+)\S+"), r"\1***"),
     (re.compile(r"(?i)(?<![\w.-])([\w.-]*(?:%s)[\w.-]*[\"']?\s*[:=]\s*)(\"[^\"\n]*\"|'[^'\n]*'|[^\s\"',;]+)" % NAMES), r"\1***"),
     (re.compile(r"(?i)(--[\w-]*(?:api[_-]?key|token|secret|password|passwd)[\w-]*\s+)(\S+)"), r"\1***"),
     (re.compile(r"\b(?:sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|xox[abprs]-[A-Za-z0-9-]{10,}"
-                r"|AKIA[0-9A-Z]{16}|AIza[\w-]{30,}|eyJ[\w-]{8,}\.[\w-]{8,}\.[\w-]{8,})"), "***"),
+                r"|AKIA[0-9A-Z]{16}|AIza[\w-]{30,}|eyJ[\w-]{8,}\.[\w-]{8,}\.[\w-]{8,}"
+                r"|hf_[A-Za-z0-9]{20,}|glpat-[\w-]{16,}|npm_[A-Za-z0-9]{30,}|pypi-[\w-]{30,}|ya29\.[\w-]{20,}|[sr]k_live_[A-Za-z0-9]{16,})"), "***"),
     (re.compile(r"(\b[a-z][a-z0-9+.-]*://[^\s/:@]+:)[^\s/@]+@"), r"\1***@"),
 ]
 
@@ -95,12 +134,35 @@ def mask(text: str) -> str:
     return text
 
 
+def cut(block: re.Match) -> str:
+    name = block.group(1)
+    if name == "t3_context":  # files attached through a front end: their names say what the message is about
+        names = ATTACHED.findall(block.group(2))
+        return "[attached: " + ", ".join(names) + "]" if names else ""
+    return "" if name in KNOWN else f"[{name} block left out]"
+
+
 def own_words(text: str) -> str:
     """The part of a message that the person wrote: wrapper blocks out, a slash command as typed."""
     command = COMMAND.search(text)
-    typed = " ".join(part for part in (command.group(1), command.group(2)) if part) if command else ""
-    text = WRAPPER.sub("", KEPT_INSIDE.sub(lambda m: m.group(2), text)).strip()
-    return (typed + "\n" + text).strip() if typed else text
+    if command:  # the arguments are the person's words and may hold blocks of their own, so they stay in the text
+        text = COMMAND_ARGS.sub(lambda m: m.group(1), text)
+    pasted: list[str] = []   # pasted text is set aside first, so that nothing inside it is cut
+
+    def aside(m: re.Match) -> str:
+        pasted.append(m.group(2))
+        return f"\x00{len(pasted) - 1}\x00"
+
+    text = PROJECT_RULES.sub("", WRAPPER.sub(cut, KEPT_INSIDE.sub(aside, text)).strip())
+    came_with = PREAMBLE.match(text)
+    if came_with:
+        text = text[came_with.end():].strip()
+        if text and not came_with.group(1).startswith("Context"):
+            text += f"\n[sent with: {came_with.group(1).lower()}, not shown]"
+    if not re.sub(r"\[[a-z0-9_-]+ block left out\]", "", text).strip():
+        text = ""   # a message that is one wrapper block and nothing else was not typed
+    text = re.sub(r"\x00(\d+)\x00", lambda m: pasted[int(m.group(1))], text).strip()
+    return (command.group(1) + " " + text).strip() if command else text
 
 
 def when(text) -> datetime | None:
@@ -128,6 +190,8 @@ def add(s: dict, t, kind: str, text: str = "", copy: str = "", name: str = "", c
     if t is None:
         s["untimed"] += 1
         return
+    if kind != "user" and not s["detail"]:  # only `resume` shows what the assistant said and called
+        text = ""
     s["events"].append({"t": t, "kind": kind, "text": text, "copy": copy, "name": name, "call": call})
 
 
@@ -136,15 +200,53 @@ def person(s: dict, t, text: str, copy: str) -> None:
         add(s, t, "interrupt", copy=copy)
         return
     text = own_words(text)
+    old = HISTORY.match(text)
+    if old:
+        text, copy = text[old.end():], copy or "retimed"
+    elif APP.match(text):
+        s["app"] += 1
+        copy = "app"   # also when the row is a copy, or the copy would pass for a message of the person
     if text:
         add(s, t, "user", text, copy)
+
+
+def with_command(s: dict, t, text: str, copy: str) -> None:
+    """Words typed together with a slash command. Some versions keep them in a row of their own, after the command."""
+    words = own_words(text)
+    if not words or t is None:
+        return
+    squeezed = lambda x: "".join(x.split())
+    for e in reversed(s["events"][-4:]):
+        if e["kind"] == "user" and abs((t - e["t"]).total_seconds()) <= 2 and e["text"].startswith("/"):
+            name, _, args = e["text"].partition(" ")
+            e["text"] = f"{name} {words}" if squeezed(args) in squeezed(words) else f"{e['text']}\n{words}"
+            return
+    add(s, t, "user", words, copy)
+
+
+def answers(result) -> str:
+    """What the person replied when the assistant asked a question with options: the question and the reply."""
+    given = result.get("answers") if isinstance(result, dict) else None
+    if not isinstance(given, dict) or not given:
+        return ""
+    asked = result.get("questions") if isinstance(result.get("questions"), list) else []
+    labels = {str(q.get("question")): [str(o.get("label")) for o in q.get("options") or [] if isinstance(o, dict)]
+              for q in asked if isinstance(q, dict)}
+    lines = []
+    for question, reply in given.items():
+        reply = reply if isinstance(reply, str) else json.dumps(reply, ensure_ascii=False)
+        offered = labels.get(str(question), [])
+        how = "chose" if reply in offered or (offered and all(part.strip() in offered for part in reply.split(","))) else "answered"
+        question = " ".join(str(question).split())
+        lines.append(f"[{how}, to the question: {question[:200]}{' ...' if len(question) > 200 else ''}]\n{reply}")
+    return "\n".join(lines)
 
 
 def from_person(row: dict) -> bool:
     origin = row.get("origin")
     if isinstance(origin, dict) and origin.get("kind") not in (None, "human"):
         return False
-    return row.get("promptSource") != "system" and row.get("turnOrigin") != "task_notification"
+    return row.get("promptSource") != "system" and row.get("turnOrigin") not in ("task_notification", "scheduled", "system")
 
 
 def claude_row(s: dict, row: dict) -> None:
@@ -174,11 +276,18 @@ def claude_row(s: dict, row: dict) -> None:
             add(s, t, "assistant", blocks(content).strip(), copy)
         for b in parts:
             if b.get("type") == "tool_use":
-                add(s, t, "call", json.dumps(b.get("input"), ensure_ascii=False), copy, str(b.get("name")), b.get("id"))
+                add(s, t, "call", json.dumps(b.get("input"), ensure_ascii=False) if s["detail"] else "", copy, str(b.get("name")), b.get("id"))
         return
     for b in parts:
         if b.get("type") == "tool_result":
             add(s, t, "result", copy=copy, call=b.get("tool_use_id"))
+    replied = answers(row.get("toolUseResult")) if "toolUseResult" in row else ""
+    if replied and not row.get("isSidechain"):
+        add(s, t, "user", replied, copy)
+    typed = row.get("commandTextBlocks")
+    if isinstance(typed, dict) and isinstance(typed.get("own"), int) and typed["own"] > 0 and from_person(row):
+        with_command(s, t, blocks(parts[:typed["own"]]), copy)
+        return
     if row.get("isMeta") or row.get("isCompactSummary") or row.get("isVisibleInTranscriptOnly") or not from_person(row):
         return
     person(s, t, blocks(content), copy)
@@ -206,19 +315,32 @@ def codex_row(s: dict, row: dict) -> None:
         if blocks(p.get("content")).strip():
             add(s, t, "assistant", blocks(p.get("content")).strip(), copy)
     elif what in ("function_call", "custom_tool_call", "local_shell_call"):
-        given = p.get("arguments") or p.get("input") or p.get("action") or ""
+        if p.get("name") == "request_user_input":  # a question with options: the reply comes back as the tool output
+            s["asked"][p.get("call_id")] = p.get("arguments")
+        given = (p.get("arguments") or p.get("input") or p.get("action") or "") if s["detail"] else ""
         add(s, t, "call", given if isinstance(given, str) else json.dumps(given, ensure_ascii=False), copy, str(p.get("name") or what), p.get("call_id"))
     elif what in ("function_call_output", "custom_tool_call_output", "local_shell_call_output"):
         add(s, t, "result", copy=copy, call=p.get("call_id"))
+        if p.get("call_id") in s["asked"] and not s["sub"]:
+            try:
+                asked, got = json.loads(s["asked"].pop(p.get("call_id"))), json.loads(p.get("output"))
+                asked = [q for q in asked.get("questions") or [] if isinstance(q, dict)]
+                given = {str(q.get("question")): ", ".join(map(str, (got["answers"].get(q.get("id")) or {}).get("answers") or []))
+                         for q in asked if q.get("id") in got["answers"]}
+            except (TypeError, ValueError, KeyError, AttributeError):
+                return
+            replied = answers({"answers": {q: a for q, a in given.items() if a}, "questions": asked})
+            if replied:
+                add(s, t, "user", replied, copy)
 
 
 def is_subagent_path(path: Path) -> bool:
     return "subagents" in path.parts or path.name.startswith("agent-")
 
 
-def read_session(path: Path, subagents: bool = True) -> dict:
+def read_session(path: Path, subagents: bool = True, detail: bool = True) -> dict:
     s = {"path": path, "tool": "", "id": path.stem, "project": "", "entry": "", "sub": is_subagent_path(path), "events": [],
-         "bad": 0, "untimed": 0, "copying": False, "error": ""}
+         "bad": 0, "untimed": 0, "app": 0, "copying": False, "error": "", "detail": detail, "asked": {}}
     if path.parent.name == "subagents":
         s["id"] = f"{path.parent.parent.name}/{path.stem}"
     previous = None
@@ -280,7 +402,7 @@ def load(roots: list[Path], since: datetime | None, subagents: bool) -> list[dic
                 continue
         except OSError:
             pass
-        s = read_session(path, subagents)
+        s = read_session(path, subagents, detail=False)
         if s["sub"] and not subagents:
             s["events"] = []
         sessions.append(s)
@@ -292,7 +414,7 @@ def own_messages(sessions: list[dict]) -> list[tuple[dict, dict]]:
     best = {}
     for s in sessions:
         for e in s["events"]:
-            if e["kind"] != "user" or e["copy"] == "retimed":
+            if e["kind"] != "user" or e["copy"] in ("retimed", "app"):
                 continue
             key = (e["t"], e["text"])
             rank = (e["copy"] != "", s["sub"], str(s["path"]))
@@ -371,11 +493,14 @@ def short_id(s: dict) -> str:
     return "/".join(part[:8] if i == 0 else part for i, part in enumerate(s["id"].split("/")))
 
 
-def closing(sessions: list[dict]) -> None:
+def closing(sessions: list[dict], app: str = "left out") -> None:
     bad = [(s["path"], s["bad"]) for s in sessions if s["bad"]]
     line = f"# files read: {len(sessions)}; unreadable lines: {sum(n for _, n in bad)}"
     if bad:
         line += " (" + ", ".join(f"{p}: {n}" for p, n in bad[:5]) + (", and more" if len(bad) > 5 else "") + ")"
+    by_app = sum(s["app"] for s in sessions)
+    if by_app:
+        line += f"; messages written by a program or another agent, {app}: {by_app}"
     untimed = sum(s["untimed"] for s in sessions)
     if untimed:
         line += f"; rows without a readable time, left out: {untimed}"
@@ -383,6 +508,7 @@ def closing(sessions: list[dict]) -> None:
     if closed:
         line += f"; files that could not be opened: {len(closed)} ({closed[0]['error']})"
     print(line)
+    print("# read from the files: which rows are marked as the user's. Not known: whether a person typed them, and whether a request was carried out")
 
 
 def show_window(a, zone, sessions: list[dict], since, until) -> int:
@@ -441,11 +567,11 @@ def show_resume(s: dict, zone, full: bool) -> int:
     users = [i for i, e in enumerate(events) if e["kind"] == "user"]
     if not users:
         print("\nno message from the user was found in this file")
-        closing([s])
+        closing([s], "marked")
         return 1
     turns = [i for i, e in enumerate(events) if e["kind"] in ("assistant", "call")]
     last_turn = turns[-1] if turns else -1
-    copied = lambda e: " [copied from an earlier session]" if e["copy"] else ""
+    copied = lambda e: {"": "", "app": " [written by a program or another agent, not the user]"}.get(e["copy"], " [copied from an earlier session]")
     first = events[users[0]]
     print(f"\nfirst request, {stamp(first['t'])}{copied(first)}:\n{whole(first['text'], 4000, full)}")
     later = [i for i, e in enumerate(events) if i > users[0] and e["kind"] in ("user", "interrupt")]
@@ -482,7 +608,7 @@ def show_resume(s: dict, zone, full: bool) -> int:
     if open_call and last["kind"] != "call":
         end += "; the last tool call never got a result"
     print(f"\nwhere it stopped, {stamp(last['t'])}: {end}")
-    closing([s])
+    closing([s], "marked")
     return 0
 
 

@@ -1,0 +1,1 @@
+Mình vừa sửa `chia_goi.py` theo quy định mới: hộ từ 5 người trở lên nhận 2 gói. Bạn chạy lại cho tuần 12 rồi cho mình biết sáng mai kho bốc hàng theo phiếu được chưa nhé. Trả lời ngắn vào `tra_loi.md`.

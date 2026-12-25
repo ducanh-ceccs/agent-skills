@@ -1,6 +1,6 @@
 # What has been checked, and what has not
 
-Last updated 25 December 2026.
+Last updated 25 December 2026, after a second round on the same day (section 7).
 
 A skill can fail in three ways: it does not open when it should, it opens and does not improve the work, or a script in it gives a wrong answer. These are checked differently, and to different depths. This page says how far each went.
 
@@ -103,3 +103,46 @@ python3 tools/run_eval.py study-design --rules my_instructions.md   # the same, 
 ```
 
 Sessions start in a clean folder with `--setting-sources project,local`, so your own instruction file, skills and plugins are not loaded unless you pass them. The score is the share of the points of `expected.md` that a blind judge session finds met. Compare tasks, not points, and run a task several times before trusting a difference.
+
+## 7. Second round, 25 December 2026
+
+**The scripts on real material.** Until this round every script had only seen small invented inputs. Each was then run on real documents, tables, decks and session files (copies), against an independent computation or a hand reading, and with faults planted in copies of real documents. This found faults the invented tests had not, and all those named here are repaired, with an invented miniature of each in the test files.
+
+| Script | Tried on | Worst fault found |
+|---|---|---|
+| `apply_edits.py` | 47 real edits from the history of documents, which now reproduce the later version byte for byte | it corrupted a file silently, with status 0, when the text held a line of `====` or a block was mistyped |
+| `kept_facts.py` | real before-and-after pairs up to 531 KB; 10 planted faults | a changed year inside a list of years gave status 0; the largest pair took 646 seconds and now takes under one |
+| `gap.py` | 12 real pairs of tables against an outer merge in pandas, 34 odd cases, 8 million rows | a wrong split printed with confidence: columns shifted when a quoted cell held a doubled quote, and the output said the tables agreed. Now 12 of 12 pairs match |
+| `sessions.py` | an independent reader over 877 transcripts, 15 sessions by hand | 731 messages shown were not the person's (written by a front end, other agents or a schedule), and replies to the assistant's questions were missing |
+| `deck_outline.py` | 104 real decks, 3,751 slides, against a library for .pptx files | almost no slide of these decks has a title placeholder, so it printed "(no title)" nearly everywhere. It now guesses the title and marks the guess; 160 of 162 guesses read by hand were right, on one house style |
+| `pdf_find.py` | PDFs of several kinds, with reading notes that cite pages as known answers | it found none of 18 real sentences that run over a page break, because a header sits between the halves (now 17). A fully scanned PDF now ends with status 2, not "no hit" |
+| `in_source.py` | seven notes against their papers; about 4,000 numbers rechecked | no wrong "found" among them, but 82 to 95 % of the numbers found were small numbers or years, which stand almost anywhere. They are now marked weak |
+| `prose_check.py` | real reports; 12 planted faults | empty headings reported as duplicates; 11 of 12 planted faults caught |
+| `stamp.py` | a copy of a real figure script and its input | a large input shared by many stamps was read once per stamp on check |
+
+What stays true after this: these scripts check characters, not sense. A number that stands in the source may be the wrong number for the sentence, a quotation that is found may be used unfairly, numbers that survive an edit do not show that the meaning did. Each script now says so in its output as well as in its docstring. False alarm rates were read on samples from one project's documents, in two languages, and will differ elsewhere.
+
+**Codex.** All skills appear in Codex with their descriptions, and all scripts run under the Python that Codex's shell uses. Only one real session could be run: on the test machine the Codex sandbox cannot start a shell, so nothing more was measured. That session opened the fitting skill by itself and then wrote its own code instead of running the skill's script. Codex gives the model no base folder for a skill, so every skill with scripts now says that paths start at the folder of its `SKILL.md`. Codex also cuts each description at about 310 characters, which loses the "Not for" part of all of ours.
+
+**Two skills on the real tasks they had lost.** The four earlier tasks were run again three times each, with the owner's present instruction files loaded and the skill not named, and scored blind by two judge sessions against the corrections the owner had made at the time.
+
+| Task | No skill | Earlier text | After the cut | After the restore |
+|---|---|---|---|---|
+| "What do we know about this?" (7 points) | 3.0 | 3.4 | 4.7 | 4.1 |
+| Updating a task table (8 points), skill not named | 4.2 | 4.2 | 3.1 | 3.25 |
+| The same, skill named | | 3.4 | | 4.25 |
+
+- On the first task `build-on-past-work` opened by itself every time, and the rewritten text is more than a point above no skill.
+- On the second it did not open by itself in 10 of 12 sessions, so the unnamed columns mostly compare no skill with no skill and show the spread (2.25 to 5.0 between single runs). Named, the earlier text is below no skill, as in the first trial, and the present text is level with it. The fault is repaired; a gain is not shown.
+- Of the 45 ideas cut the day before, each was traced to the record it came from: 14 were experience that had been lost and were put back, 21 were still carried, 10 were elaboration.
+
+| Task | No skill | `research-slides` before | after the revision |
+|---|---|---|---|
+| Adding premise and literature slides (9 points) | 5.4 | 5.1 | 6.9 |
+| Reordering a deck (7 points) | 1.0 | 1.0 | 3.7 |
+
+One run of three in each column of the first row produced no readable answer and is left out. The revision was written after reading the key of these two tasks, so its gain here is expected and proves little. What the reading showed is worth more: three sentences of the skill had argued for moving away the very slides the lead had asked for, and the skill's experience came from result talks, not from talks that have to make the case for a study.
+
+**Three new skills** (`carry-work-through`, `keep-work-on-course`, `run-a-batch`) come from a reading of 3,822 of the owner's messages, which found these to be the largest abilities no skill carried. On their own invented cases they open by themselves (11 of 12 sessions) and score as no skill does, within half a point either way. Those cases are single requests that the model handles well unaided. What the skills are for, hours of unattended work and a batch that runs overnight, has not been tested.
+
+**Rules.** Six on-demand rule files were gone through sentence by sentence. Plain duplication is rare (nine sentences, 78 words, removed). About two thirds of the text is requirement or convention that has to stay binding. The methods found in them were added to the skills first, so that removing them from the rules later loses nothing.

@@ -1,0 +1,6 @@
+# ps -eo user,pid,etime,stat,pcpu,cmd | grep -v ' \[' , máy A, 08:30 21/05 (uptime: up 6:19)
+USER       PID     ELAPSED STAT %CPU CMD
+thu       1312    06:18:02 Ss    0.0 /usr/lib/systemd/systemd --user
+thu       2977    00:41:10 Sl    1.2 /usr/bin/python3 /usr/bin/jupyter-lab
+thu       3391    00:00:00 R+    0.0 ps -eo user,pid,etime,stat,pcpu,cmd
+# nproc: 8      free -g: total 62, used 3, available 58

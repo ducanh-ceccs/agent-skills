@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks of deck_outline.py on a small deck built here by hand. Run: python3 test_deck_outline.py"""
+"""Checks of deck_outline.py on small decks built here by hand. Run: python3 test_deck_outline.py"""
 from __future__ import annotations
 
 import subprocess
@@ -11,52 +11,139 @@ from pathlib import Path
 TOOL = Path(__file__).with_name("deck_outline.py")
 NS = ('xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" '
       'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
-      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"')
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+      'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"')
+RELS = '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+WIDE, HIGH = 9000, 5000
 
 
-def shape(text: str, kind: str | None = None) -> str:
+def shape(text: str, kind: str | None = None, at: tuple[int, int] | None = None, size: int | None = None) -> str:
+    """A shape with text. `text` may hold ready-made runs. `at` is its top left corner, `size` its type size."""
     ph = f'<p:ph type="{kind}"/>' if kind else ""
-    return f"<p:sp><p:nvSpPr><p:nvPr>{ph}</p:nvPr></p:nvSpPr><p:txBody><a:p><a:r><a:t>{text}</a:t></a:r></a:p></p:txBody></p:sp>"
+    place = f'<p:spPr><a:xfrm><a:off x="{at[0]}" y="{at[1]}"/><a:ext cx="1000" cy="300"/></a:xfrm></p:spPr>' if at else ""
+    points = f' sz="{size}"' if size else ""
+    run = text if text.startswith("<a:") else f"<a:r><a:rPr{points}/><a:t>{text}</a:t></a:r>"
+    return f"<p:sp><p:nvSpPr><p:nvPr>{ph}</p:nvPr></p:nvSpPr>{place}<p:txBody><a:p>{run}</a:p></p:txBody></p:sp>"
 
 
-def slide(title: str | None, body: str, hidden: bool = False) -> str:
-    inner = (shape(title, "title") if title else "") + shape(body)
+def frame(uri: str, inner: str = "") -> str:
+    return f'<p:graphicFrame><p:xfrm><a:off x="100" y="2000"/><a:ext cx="1000" cy="1000"/></p:xfrm><a:graphic><a:graphicData uri="{uri}">{inner}</a:graphicData></a:graphic></p:graphicFrame>'
+
+
+def slide(*parts: str, hidden: bool = False) -> str:
     show = ' show="0"' if hidden else ""
-    return f"<p:sld {NS}{show}><p:cSld><p:spTree>{inner}</p:spTree></p:cSld></p:sld>"
+    return f"<p:sld {NS}{show}><p:cSld><p:spTree>{''.join(parts)}</p:spTree></p:cSld></p:sld>"
 
 
-def build(path: Path) -> None:
-    slides = [slide("Late trains cluster on two lines", "Share of trains more than five minutes late, by line"),
-              slide(None, "A picture with no title"),
-              slide("Late trains cluster on two lines", "The same title again"),
-              slide("Why the two lines differ", " ".join(["word"] * 80)),
-              slide("Backup: data sources", "Timetable and gate counts", hidden=True)]
-    # The file order differs from the show order on purpose: the show order is what counts.
-    files = ["slide9.xml", "slide2.xml", "slide7.xml", "slide4.xml", "slide5.xml"]
+def build(path: Path, slides: list[str], files: list[str] | None = None, sized: bool = False, absolute: bool = False, section: int | None = None) -> None:
+    files = files or [f"slide{i + 1}.xml" for i in range(len(slides))]
+    size = f'<p:sldSz cx="{WIDE}" cy="{HIGH}"/>' if sized else ""
     with zipfile.ZipFile(path, "w") as z:
-        z.writestr("ppt/presentation.xml", f"<p:presentation {NS}><p:sldIdLst>" + "".join(f'<p:sldId id="{256 + i}" r:id="rId{i + 1}"/>' for i in range(5)) + "</p:sldIdLst></p:presentation>")
-        z.writestr("ppt/_rels/presentation.xml.rels", '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
-                   + "".join(f'<Relationship Id="rId{i + 1}" Type="slide" Target="slides/{f}"/>' for i, f in enumerate(files)) + "</Relationships>")
-        for f, s in zip(files, slides):
+        z.writestr("ppt/presentation.xml", f"<p:presentation {NS}><p:sldIdLst>" + "".join(f'<p:sldId id="{256 + i}" r:id="rId{i + 1}"/>' for i in range(len(slides))) + f"</p:sldIdLst>{size}</p:presentation>")
+        z.writestr("ppt/_rels/presentation.xml.rels", RELS + '<Relationship Id="rId99" Type="x/theme" Target="theme/theme1.xml"/>'
+                   + "".join(f'<Relationship Id="rId{i + 1}" Type="x/slide" Target="{"/ppt/" if absolute else ""}slides/{f}"/>' for i, f in enumerate(files)) + "</Relationships>")
+        for i, (f, s) in enumerate(zip(files, slides)):
             z.writestr(f"ppt/slides/{f}", s)
+            if section is not None:
+                layout = "head" if i == section else "plain"
+                z.writestr(f"ppt/slides/_rels/{f}.rels", RELS + f'<Relationship Id="rId1" Type="x/slideLayout" Target="../slideLayouts/{layout}.xml"/></Relationships>')
+        if section is not None:
+            z.writestr("ppt/slideLayouts/head.xml", f'<p:sldLayout {NS} type="secHead"/>')
+            z.writestr("ppt/slideLayouts/plain.xml", f'<p:sldLayout {NS} type="obj"/>')
+
+
+def run(*args: str) -> tuple[int, list[str], str]:
+    r = subprocess.run([sys.executable, str(TOOL), *args], capture_output=True, text=True)
+    return r.returncode, r.stdout.splitlines(), r.stderr
+
+
+def placeholders(d: Path) -> None:
+    """A deck with title placeholders: order, repeats, word limit, hidden, status."""
+    deck = d / "talk.pptx"
+    build(deck, [slide(shape("Late trains cluster on two lines", "title"), shape("Share of trains more than five minutes late, by line")),
+                 slide(shape("1 2 3")),
+                 slide(shape("Late trains cluster on two lines", "title"), shape("The same title again")),
+                 slide(shape("Why the two lines differ", "title"), shape(" ".join(["word"] * 80))),
+                 slide(shape("Backup: data sources", "title"), shape("Timetable and gate counts"), hidden=True)],
+          # The file order differs from the show order on purpose: the show order is what counts.
+          files=["slide9.xml", "slide2.xml", "slide7.xml", "slide4.xml", "slide5.xml"])
+    code, lines, err = run(str(deck))
+    assert code == 0, err
+    assert lines[0].startswith("  1  Late trains cluster on two lines") and "<-" not in lines[0], lines[0]
+    assert "(no title)" in lines[1] and "no title" in lines[1].split("<-")[1], lines[1]
+    assert "same title as slide 1" in lines[2], lines[2]
+    assert "[85 words]" in lines[3] and "over 60 words" in lines[3], lines[3]
+    assert lines[4].endswith("<- hidden"), lines[4]
+    assert "5 slides (1 hidden)" in lines[6] and "3 flagged" in lines[6], lines[6]
+    assert "4 from a title placeholder, 0 guessed, 1 not found" in lines[7], lines[7]
+    assert "Not checked" in lines[-1] and "whether the titles make an argument" in lines[-1], lines[-1]
+    code, lines, _ = run(str(deck), "--strict", "--max-words", "100")
+    assert code == 1 and "2 flagged" in lines[6], lines
+    code, _, err = run(__file__)
+    assert code != 0 and "not a readable .pptx" in err
+
+
+def text_boxes(d: Path) -> None:
+    """A deck without title placeholders, as a web editor exports it: the title is a guess and says so."""
+    label = shape("Clinic waiting times", at=(400, 100), size=1100)
+    deck = d / "exported.pptx"
+    build(deck, sized=True, absolute=True, section=5, slides=[
+        # 1: a small label above a headline in larger type: the headline is taken.
+        slide(label, shape("Waits are longest on Monday mornings", at=(400, 350), size=2200), shape("Median wait by weekday", at=(400, 3000), size=1200), shape("7", at=(300, 4800), size=900)),
+        # 2: the headline sits in a group, and a note is parked beside the slide.
+        slide('<p:grpSp><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="4000" cy="2000"/><a:chOff x="0" y="0"/><a:chExt cx="8000" cy="4000"/></a:xfrm></p:grpSpPr>'
+              + shape("Two nurses cover the early shift", at=(800, 200), size=2000) + "</p:grpSp>",
+              shape("Staff rota for spring", at=(400, 1500), size=1200), shape("reminder to self about the rota source", at=(WIDE + 50, 100), size=3000)),
+        # 3: an empty title placeholder, the words in a box, and a line break inside them.
+        slide(shape("", "title"), shape("<a:r><a:t>Evening clinics</a:t></a:r><a:br/><a:r><a:t>cut the queue</a:t></a:r>", at=(400, 300))),
+        # 4: one shape kept in two versions for older programs, a table and a chart.
+        slide(shape("Appointments kept, by month", "title"),
+              "<mc:AlternateContent><mc:Choice Requires=\"x\">" + shape("new form of the box") + "</mc:Choice><mc:Fallback>" + shape("old form of the box") + "</mc:Fallback></mc:AlternateContent>",
+              frame("http://schemas.openxmlformats.org/drawingml/2006/table", "<a:tbl><a:tr><a:tc><a:txBody><a:p><a:r><a:t>kept missed</a:t></a:r></a:p></a:txBody></a:tc></a:tr></a:tbl>"),
+              frame("http://schemas.openxmlformats.org/drawingml/2006/chart"), shape("12", "sldNum"), shape("draft", "ftr")),
+        # 5: a picture and nothing else.
+        slide("<p:pic><p:spPr/></p:pic>"),
+        # 6: a section header, and a subtitle placeholder that is not a title.
+        slide(shape("What we changed", "ctrTitle"), shape("in the second quarter", "subTitle")),
+    ])
+    code, lines, err = run(str(deck))
+    assert code == 0, err
+    assert lines[0].startswith("  1  (guess) Waits are longest on Monday mornings  [14 words]"), lines[0]
+    assert lines[1].startswith("  2  (guess) Two nurses cover the early shift  [10 words]") and "7 words off the slide, not counted" in lines[1], lines[1]
+    assert lines[2].startswith("  3  (guess) Evening clinics cut the queue  [5 words]"), lines[2]
+    assert lines[3].startswith("  4  Appointments kept, by month  [11 words]") and "chart, its words not counted" in lines[3], lines[3]
+    assert "(no title)  [0 words]" in lines[4] and "no title; picture and no text" in lines[4], lines[4]
+    assert lines[5].startswith("  6  What we changed  [7 words]") and lines[5].endswith("<- section header"), lines[5]
+    assert "6 slides, 47 words, 1 flagged." in lines[7], lines[7]
+    assert "2 from a title placeholder, 3 guessed, 1 not found" in lines[8], lines[8]
+    assert "A guess" in lines[9] and "can be wrong" in lines[9], lines[9]
+    # Without guessing, a slide with no title placeholder is flagged, as before.
+    code, lines, _ = run(str(deck), "--no-guess", "--strict")
+    assert code == 1 and "(no title)  [14 words]" in lines[0] and "4 flagged" in lines[7] and "0 guessed, 4 not found" in lines[8], lines
+    # When no place is stored, the first short text is the guess.
+    bare = d / "bare.pptx"
+    build(bare, [slide(shape("Food bank stock in March"), shape("Tins, rice and oil by week"))])
+    code, lines, _ = run(str(bare))
+    assert lines[0].startswith("  1  (guess) Food bank stock in March  [11 words]"), lines[0]
+    # A subtitle placeholder alone is not reported as a placeholder title.
+    build(bare, [slide(shape("School meals survey", "subTitle"))])
+    code, lines, _ = run(str(bare))
+    assert "(guess) School meals survey" in lines[0] and "0 from a title placeholder, 1 guessed" in lines[3], lines
+
+
+def unreadable(d: Path) -> None:
+    """An old binary file, or one behind a password, is named as such."""
+    old = d / "old.pptx"
+    old.write_bytes(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"\0" * 64)
+    code, _, err = run(str(old))
+    assert code == 1 and "old .ppt file or is protected by a password" in err, err
 
 
 def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
-        deck = Path(tmp) / "talk.pptx"
-        build(deck)
-        r = subprocess.run([sys.executable, str(TOOL), str(deck)], capture_output=True, text=True)
-        lines = r.stdout.splitlines()
-        assert r.returncode == 0, r.stderr
-        assert lines[0].startswith("  1  Late trains cluster on two lines") and "<-" not in lines[0], lines[0]
-        assert "(no title)" in lines[1] and "no title" in lines[1].split("<-")[1], lines[1]
-        assert "same title as slide 1" in lines[2], lines[2]
-        assert "[85 words]" in lines[3] and "over 60 words" in lines[3], lines[3]
-        assert "hidden" in lines[4] and "5 slides" in lines[-1] and "3 flagged" in lines[-1], lines[-1]
-        r = subprocess.run([sys.executable, str(TOOL), str(deck), "--strict", "--max-words", "100"], capture_output=True, text=True)
-        assert r.returncode == 1 and "2 flagged" in r.stdout, r.stdout
-        r = subprocess.run([sys.executable, str(TOOL), __file__], capture_output=True, text=True)
-        assert r.returncode != 0 and "not a readable .pptx" in r.stderr
+        placeholders(Path(tmp))
+        text_boxes(Path(tmp))
+        unreadable(Path(tmp))
     print("deck_outline.py: all checks passed")
 
 

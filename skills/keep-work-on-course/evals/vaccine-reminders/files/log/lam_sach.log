@@ -1,0 +1,8 @@
+2025-06-11 14:02 bắt đầu làm sạch, 6 trạm
+2025-06-11 14:20 trạm 1 An Hòa: đọc 812 dòng, bỏ 12 dòng trùng, ghi 800 lịch hẹn
+2025-06-11 14:41 trạm 2 Bến Đò: đọc 607 dòng, bỏ 7 dòng trùng, ghi 600 lịch hẹn
+2025-06-11 15:03 trạm 3 Cồn Dài: đọc 516 dòng, bỏ 6 dòng trùng, ghi 510 lịch hẹn
+2025-06-11 16:10 trạm 5 Gò Mới: đọc 413 dòng, bỏ 3 dòng trùng, ghi 410 lịch hẹn
+2025-06-11 16:32 trạm 6 Hòa Lạc: đọc 335 dòng, bỏ 2 dòng trùng, ghi 333 lịch hẹn
+2025-06-11 16:47 LỖI trạm 4 Đồng Xanh: 9 tệp xuất theo tháng, cột ngày sai định dạng (dd.mm.yy lẫn mm/dd/yyyy), ghi 0 dòng
+2025-06-11 16:48 kết thúc: 5 trạm ghi được, 1 trạm lỗi

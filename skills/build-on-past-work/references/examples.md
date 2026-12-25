@@ -108,3 +108,56 @@ Next step:          enter races 7 and 8 from the score sheets, then lay out the 
 ```
 
 The crew-name table was the session's own idea and is left where it is. The reply opens with the two missing races and the question about the caption.
+
+## The missing sheet (food bank)
+
+*Request:* "I have taken over the winter delivery plan from Marek. Is it ready to use?"
+
+The plan gives parcels per street and refers to a sheet of household counts. The sheet is not in the folder. A first draft reads: "Blocking fault: the household counts were never made, and no date is given for them."
+
+*Looking again.* The totals in the plan could only come from such counts, and one column is headed "households, October". So the counts existed, and their date is in hand. Why the sheet is not here is open: it may be kept somewhere else, Marek may have forgotten to pass it on, he may have held it back, or this copy may be older than the sheet.
+
+*The reply:* "The plan is complete on paper. In the copy I have it cannot be rebuilt or updated, because the household counts from October are not here."
+
+*To Marek, with the two other open points in the same note:* "I do not see the sheet with the household counts in the folder. Is it kept somewhere else, or is it not meant to be passed on?"
+
+He answers within the hour. The sheet holds names and addresses and stays on the office computer on purpose.
+
+The reply is plain about the consequence and leaves the cause open. "Never made" would have been wrong, and would have read as a reproach.
+
+## A handover for a second look (library opening hours)
+
+The assistant has compared loans per hour to see which morning a branch library could close. A colleague will look at it before the board meets.
+
+*First draft:* the day in order. The export failed twice and was started again. All checks passed. Monday morning is the one to close.
+
+*Better:*
+
+- What we want to know: which morning costs readers least.
+- Done: loans per hour for twelve months, in `loans_by_hour.csv`, made on 3 June.
+- Left: the school holidays have not been taken out.
+- Do not trust yet: August. The branch was shut for repairs for two weeks, and the counts are not corrected for it.
+- Only assumed: that loans at the self-service desk are in the export.
+- "I have a view on which morning, and I leave it out so that you can form your own. Ask me afterwards."
+
+The failed export mattered only that day and is gone. If the colleague only had to finish the table, the view would be in the note.
+
+## Context, not instructions (after-school club)
+
+*Request:* "Write a brief on the sign-up form, so that I can take it to another session."
+
+The assistant has spent the afternoon on why parents abandon the club's sign-up form halfway.
+
+*First draft:* nine numbered steps. Remove the second page, move the payment question to the end, test with five parents, report by Friday. It also states that the payment question is what drives parents away.
+
+The user: "Not that specific. I only want the other session to know where we are. I will go into the details there myself."
+
+*Better:*
+
+- What we want to find out: why about a third of parents stop before the form is sent.
+- Where it stands: counts per page for September are in `form_dropoff.csv`. Most stop on page two.
+- Fixed: the form stays on the school's platform (decided on 4 October, see the minutes of that day). Shortening the opening hours question was turned down, because the council needs it.
+- Not settled: the payment question as the cause is my guess. Nobody has tested it, and page two also holds the medical questions.
+- Already exists: a paper version from last year with its return rate, in the same folder.
+
+The second note has no steps. It says which decisions stand and where they are written, and it passes the guess on as a guess. Had the user asked for someone to finish the counts for October, the note would name the file to produce, what must not be changed, and what done looks like.

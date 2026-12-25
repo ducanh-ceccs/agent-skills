@@ -7,7 +7,7 @@ description: Get from a correction, a comment, a meeting or a repeated mistake t
 
 Somebody corrected something, and they would like not to have to do it again. That fails in two directions. One is to repair the spot and wait for the next remark. The other is to turn the remark into a law, so that the wording of the repair is copied everywhere, one more rule is written down, and some weeks later the work has a new fault that nobody can explain.
 
-What follows is what usually helps, with the reason. Rules in the user's own environment take precedence, above all on who may change a rule and where things are kept. A wrong digit is corrected, and that is the end of it. `references/examples.md` has worked cases.
+What follows is what usually helps, with the reason. Rules in the user's own environment take precedence, above all on who may change a rule and where things are kept. A wrong digit is corrected, and that is the end of it. `references/examples.md` has worked cases, and `references/from-guidance-to-work.md` is for direction that was given in a meeting.
 
 ## What does it cure?
 
@@ -29,6 +29,8 @@ There are three layers: what they said, the reason they gave, and the reason you
 
 So before a sentence becomes the ground for other work, go back to the moment. Who said it? Transcripts put names to the wrong voices. What came just before it? Was it a question, a thought spoken aloud, or an order? A summary is no source here, and a quotation that matches word for word does not show that the speaker, the reason or the force is right. Report these layers to the person who asked you. The text that others will work by should read plainly, without remarks on who said what and how sure you are, except where the doubt changes what they should do. And give what must not be missed a place of its own there, since a condition at the end of a paragraph is skimmed over.
 
+What a lead confirmed is narrower than what was said in their presence. Asking the team why a visitor finds an effect small is not finding it small. A colleague's "the lead wants" and a line in a note are readings by someone else. And when a person who was there tells you that something was said and your search of the transcript does not find it, doubt the search first, because transcripts drop words and people speak in other words than the note uses.
+
 "She wants it like this", from someone who was there, is a reading too, and usually a good one.
 
 ## What kind of sentence is it?
@@ -46,6 +48,16 @@ As far as its reason. Stated too narrowly, a lesson works once. Stated too widel
 Try it on two cases from somewhere else, one where it helps and one where it would do harm. The second gives you the condition, and the condition has to travel with the sentence. Most rules that seem to contradict each other are two sentences that lost theirs. If you cannot find a case where it would do harm, it is probably too general to guide anyone, like "be clear".
 
 How often something was said does not settle this. One remark about one chart can hold something that is true of all charts, and ten remarks can be about one project.
+
+Guidance given to a neighbouring project is in the same position. Its reason may hold for your work while its particulars do not. "Show what each case keeps fixed", said about another team's slides, applies wherever cases are compared. The cut-off that team was told to use belongs to their data. Carry the reason across and leave the particulars.
+
+## When the direction came in a meeting
+
+Spoken guidance is thinking aloud, at speed. Take it by what it was for. A wording the lead offered as an example is not a frame to keep. A word such as "the goal" belongs to the thing they were talking about at that moment, which may be the study and not the repair you are busy with. So read the passage again before you build on it, and the meetings after it, since an instruction about an earlier version may have been met or overtaken.
+
+The facts a lead leans on while reasoning, such as a date, what a regulation says or what an earlier result showed, are said from memory. Check those your work will rest on before they enter a text as fact, and write what you found yourself. Many leads count on this: the reasoning is theirs to offer, and finding the blind spot in it is the team's part.
+
+Guidance is also not yet a list of work, and it is not a rule. `references/from-guidance-to-work.md` goes through reading it by its substance, checking a premise in a way that respects the speaker, and getting from a direction to work in an order.
 
 ## When they say something else later
 

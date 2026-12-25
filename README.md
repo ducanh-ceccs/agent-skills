@@ -1,6 +1,6 @@
 # agent-skills
 
-Eighteen skills for doing research with an AI assistant and for the documents a research team writes every week. They work in Claude Code and Codex.
+Twenty-one skills for doing research with an AI assistant and for the documents a research team writes every week. They work in Claude Code and Codex.
 
 They hold what an assistant does not bring by itself: the judgement one team built up by being corrected, such as when a comparison can carry a claim, what counts as a finding, how far to change a text that belongs to someone else. Where a program does a job more reliably than reading, the skill ships a small script. Where a published skill already does a job well, this repository points to it and does not repeat it.
 
@@ -13,7 +13,7 @@ Each skill stands alone and can be installed by itself. There is no fixed order 
 | **Thinking about the research** | | |
 | `research-direction` | A question grows out of the results one happens to have, or every option on the table is the safe one | a way to check earlier work, a card for ideas set aside |
 | `study-design` | A comparison cannot carry the claim, or a value is borrowed without asking what it stood for | a design note to fill before the first code, with a table of rival explanations |
-| `learn-from-literature` | A paper is cited, and nothing is learned from how it asked, designed and showed | `pdf_find.py`: find a phrase in a PDF with its page |
+| `learn-from-literature` | A paper is cited, and nothing is learned from how it asked, designed and showed | `pdf_find.py`: find a phrase in PDFs or text files, with page or line. Notes on reading notes and the record of a review |
 | `scientific-critique` | A claim is accepted or attacked without checking, and one's own work is defended or given up by reflex | two briefs for an independent reviewer, a procedure for a complete check |
 | `findings-from-results` | Many numbers and charts, no understanding. "No difference" written without evidence | notes on exploring, and on what a calculation leaves open |
 | **Models, results and what was done before** | | |
@@ -21,6 +21,10 @@ Each skill stands alone and can be installed by itself. There is no fixed order 
 | `trace-a-difference` | Two results that should agree do not, or nobody knows where a number came from | `gap.py`: take the gap between two tables apart. `stamp.py`: record what a result was made from |
 | `build-on-past-work` | Work is done twice, or an old decision is silently reopened or silently obeyed | `sessions.py`: list past assistant sessions and show where one stopped |
 | `learn-from-feedback` | A correction is applied to one line, or grows into a rule nobody follows | |
+| **Working alone, and over a long time** | | |
+| `carry-work-through` | Work handed back half done or run past what was asked, and "done" said without a check that was at hand | worked cases |
+| `keep-work-on-course` | Long work that drifts from its question, forgets what the person said, and cannot say where it stands | worked cases |
+| `run-a-batch` | A batch of long computations whose true state nobody can tell: finished, dead, stuck, or run twice | `batch_status.py`: done, running, failed, missing, the rate and an estimate of the end |
 | **Showing and telling** | | |
 | `scientific-figures` | A figure is drawn to look finished before anyone has looked at the data with it | notes on uncertainty and diagrams |
 | `research-slides` | Slides that are a report cut into pages | `deck_outline.py`: the titles of a .pptx in order, with what stands out |
@@ -95,22 +99,24 @@ A skill is chosen by its description, and both tools may hide it.
 - **Codex** lists skills by name only since version 0.176. To show descriptions again, set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` and restart.
 - **Claude Code** gives the whole list about 1 % of the context. When many skills are installed, those used least keep only their name. Switch off skills you do not use, or raise `skillListingBudgetFraction` in `~/.claude/settings.json`. `/context` shows the size of the list after trimming, and a start with `--debug` logs a warning when something was cut.
 
-Naming the skill in the request works in either case. The descriptions of all eighteen take about 3,000 tokens at the start of a session.
+Naming the skill in the request works in either case. The descriptions of eighteen of them took about 3,000 tokens at the start of a session when measured.
 
 ## What has been checked
 
 In short, with the detail in [docs/verification.md](docs/verification.md):
 
-- **The scripts** each have a test file with invented inputs. `python3 tools/check_repo.py` runs them all and checks the form of every skill.
-- **Do the skills open when they should?** In 28 trial sessions with short requests that named no skill, a fitting skill of this set opened in 27.
-- **Do they improve the work?** Not shown beyond chance. In two small trials the answers written with a skill scored a little higher on average than those without, and the difference is of the size that two runs of the same set-up differ by. One skill scored clearly lower and was rewritten. On its two invented cases the rewrite does as well as the earlier text, and the earlier tasks have not been run again.
-- **Not checked:** Codex, models other than one, and the effect over weeks of real use.
+- **The scripts** each have a test file, and each was also run on real documents, tables, decks and session files against an independent computation or a hand reading. That found and repaired faults the invented tests had missed, among them a silent corruption and a wrong result printed with confidence. `python3 tools/check_repo.py` runs all tests and checks the form of every skill. The scripts check characters, not sense, and say so in their output.
+- **Do the skills open when they should?** In short requests that named no skill, a fitting skill of this set opened in 27 of 28 sessions in one trial and in 11 of 12 on the newest skills. One skill failed to open on a real task that plainly called for it.
+- **Do they improve the work?** Not shown beyond chance for most. On invented cases the model does nearly as well without a skill. On four real earlier tasks, one skill that had done harm no longer does and helps on one task, and one was revised with the answers in view. Three skills on long unattended work have not been tested on such work at all.
+- **Not checked:** Codex beyond one session, models other than one, and the effect over weeks of real use.
 
 Anyone can repeat the with-and-without comparison on the invented cases: `python3 tools/run_eval.py <skill>`.
 
 ## Where the ideas came from
 
 The skills are written from the team's own experience. More than sixty ideas come from published skills, restated in our own words and listed with their source and the place they are used in [docs/sources.md](docs/sources.md).
+
+The repository is under the MIT licence ([LICENSE](LICENSE)). Notices of adapted material are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## What stays out of this repository
 

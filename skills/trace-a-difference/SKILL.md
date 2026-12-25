@@ -9,6 +9,8 @@ When two numbers disagree, people want to know what is different between the two
 
 What follows is what usually helps, with the reason. Rules in the user's own environment about runs, permissions and records take precedence. `references/examples.md` has worked cases.
 
+Paths such as `scripts/...` and `references/...` start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
+
 ## Is it a difference at all?
 
 Open both sides. Many gaps end here, because the two are not the same quantity: another unit, period, denominator, coverage, or version of the file. Tell versions apart by something that stays put, such as a date, a commit or a checksum, since "current" and "final" move on to the next one. A summary, a note or somebody's memory tells you where to look. It does not replace opening the file.
@@ -27,7 +29,7 @@ Neither side is the reference just because it is older, newer or published. A ne
 
 ## Take the gap apart
 
-- **Compare the cases both sides have,** and say how many that is. Part of a gap in the total is often only a gap in coverage. For two tables, `scripts/gap.py old.csv new.csv --key site --value cost` prints this split: the cases only one side has, the change in the cases both have, the largest of those, and blanks apart, since a blank summed as zero looks like a change.
+- **Compare the cases both sides have,** and say how many that is. Part of a gap in the total is often only a gap in coverage. For two tables, `python3 scripts/gap.py old.csv new.csv --key site --value cost` prints this split: the cases only one side has, the change in the cases both have, the largest of those, and blanks apart, since a blank summed as zero looks like a change. It stops instead of guessing when a table cannot be read safely (a key that repeats, a row with a cell too many), and prints what it assumed about decimal signs and units.
 - **Go to the smallest unit.** One hour, one household, one cell of the grid. An average tells you that there is a gap, the parts tell you where. When a run is long, shrink it to the smallest one that still differs, and keep the one command that shows the gap on it, so that every later idea can be tried in seconds. When the two sides are two versions of the code, `git bisect` finds the change that did it.
 - **Find a pair that differs in one thing.** Or walk from one side to the other, one change at a time, and note the gap at each step. When changes interact, the order affects the shares, so say which order you used.
 - **Follow the quantity.** Water, money, people and energy go somewhere. Where the flow changes, the cause is near. In a chain of steps, count at each hand-over from raw data to result (rows, blanks, range, total) on both sides, and the first step where the counts part is where to look.
@@ -71,9 +73,9 @@ Then walk back link by link until you reach a measurement, a computation you can
 Let a machine write down what a machine can: the command, the inputs with their checksums, the state of the code, the time. Write by hand only what nobody could work out later from the files: what was set, removed or repaired and why, why this version was chosen, what it replaces, and what it must not be used for. A line each will do, beside the result.
 
 ```bash
-python scripts/stamp.py write fig.png fig.csv --input survey.csv --script plot.py --note "two sites removed by hand"
-python scripts/stamp.py check results/            # what has changed since?
-python scripts/stamp.py uses survey.csv --in .    # what was made from this?
+python3 scripts/stamp.py write fig.png fig.csv --input survey.csv --script plot.py --note "two sites removed by hand"
+python3 scripts/stamp.py check results/            # what has changed since?
+python3 scripts/stamp.py uses survey.csv --in .    # what was made from this?
 ```
 
 The script writes a small file beside the result and knows only the inputs it is told about. `check` ends with status 1 only when something has changed or gone since the stamp, so it can stand in front of a step that should not run on stale inputs. If the project already has a way of recording this, use that, and when stages are rerun often, a pipeline tool (Make, Snakemake, DVC) does more than stamps can.

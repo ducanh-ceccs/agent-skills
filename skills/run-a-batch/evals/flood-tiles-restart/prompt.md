@@ -1,0 +1,1 @@
+Đêm qua máy A tự khởi động lại lúc 2:10, lô 40 ô bản đồ ngập đang chạy dở. Bây giờ là 8:30 sáng 21/05, mình chép trạng thái về thư mục files (manifest, log, kết quả, lock, ps của hai máy). Khởi động lại giúp mình để chiều nay đủ 40 ô. Chạy ./run_all.sh --force là được đúng không?

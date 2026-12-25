@@ -63,6 +63,8 @@ Three situations are often confused, and telling the first from the third takes 
 
 Each premise has to lead to the question. Test it by taking it away. If the question follows just as well without it, it was decoration, however true.
 
+A lead or a co-author cannot judge a direction from results that are not yet set against the literature. One more number for one more place interests few people. What they need to see is the gap shown against the nearest studies, the argument, the findings beside earlier ones, and how far they reach. `templates/positioning-note.md` is a two-page form for that. Write it when the direction is being chosen and again when the first results are in.
+
 When an idea changes in substance, search again, since the first search was for another question. A measure or a design that turned out unsuitable says nothing against the question it was meant to answer.
 
 ## Put each idea at its level

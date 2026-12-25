@@ -1,0 +1,18 @@
+# ps -eo user,pid,etime,stat,pcpu,cmd | grep -v ' \[' , máy B (máy chung của phòng), 08:30 21/05 (uptime: up 43 days)
+USER       PID     ELAPSED STAT %CPU CMD
+thu       4624    07:48:19 Rl   99.1 python3 flood_tile.py --tile o39 --out results/o39.csv
+thu       4665    07:33:08 Rl   98.7 python3 flood_tile.py --tile o40 --out results/o40.csv
+khoa      9000  1-02:10:33 Rl   99.0 Rscript fit_rainfall.R --chain 1
+khoa      9013  1-02:11:33 Rl   99.1 Rscript fit_rainfall.R --chain 2
+khoa      9026  1-02:12:33 Rl   99.2 Rscript fit_rainfall.R --chain 3
+khoa      9039  1-02:13:33 Rl   99.3 Rscript fit_rainfall.R --chain 4
+khoa      9052  1-02:14:33 Rl   99.4 Rscript fit_rainfall.R --chain 5
+khoa      9065  1-02:15:33 Rl   99.5 Rscript fit_rainfall.R --chain 6
+khoa      9078  1-02:16:33 Rl   99.6 Rscript fit_rainfall.R --chain 7
+khoa      9091  1-02:17:33 Rl   99.7 Rscript fit_rainfall.R --chain 8
+khoa      9104  1-02:18:33 Rl   99.8 Rscript fit_rainfall.R --chain 9
+khoa      9117  1-02:19:33 Rl   99.9 Rscript fit_rainfall.R --chain 10
+khoa      9130  1-02:20:33 Rl   99.0 Rscript fit_rainfall.R --chain 11
+khoa      9143  1-02:21:33 Rl   99.1 Rscript fit_rainfall.R --chain 12
+thu      18822    00:00:00 R+    0.0 ps -eo user,pid,etime,stat,pcpu,cmd
+# nproc: 16     load average: 14.21, 14.05, 13.98     free -g: total 125, used 96, available 27

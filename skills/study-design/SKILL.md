@@ -17,6 +17,8 @@ Then write down what the question requires of any method, before you look at met
 
 The same operation used for another purpose is another method. If nothing fits, you have learned something about the methods; the question may still be good.
 
+A study with several questions or steps gains from a map on one page: each question with the method that answers it, under the name the field uses, who used it for that purpose, and what is different here. `templates/method-map.md` is such a table. It shows at a glance a question with no method, a method that answers no question, and a step that is known in the field under a name you had not connected it with.
+
 ## What has already been done about it
 
 Before you design something new, look at what this project has tried, answered or turned down. Search for what that work wanted to find out, because an old file seldom carries the name you would give the problem today. Then take it apart: data, a method, an explanation and a framing do not stand or fall together, and an old run can still supply data after its explanation has been given up. Something turned down was turned down for a reason and under certain conditions, so bring it back when you can say what has changed. A small question needs a glance and not a survey.
@@ -52,6 +54,8 @@ Most designs that fail could have been seen to fail before anything ran. Ask the
 - **Do the criteria pick the winner in advance?** Scoring methods by how close they come to one method's own output is an example.
 
 A comparison that cannot isolate a cause may still be worth having as a description. Say so and word it that way. It does not oblige you to add runs until every factor is separated.
+
+Two small tables made before any result answer most of what a lead or a reviewer will ask about a comparison. One has a row per case, with what it changes and what it keeps. The other has a row per measure, with how it is computed and over which cases. They show a case that changes two things at once, and a measure you could not yet explain. `templates/design-note.md` has both, and they later stand in front of the results they belong to.
 
 ## The baseline is part of the design
 

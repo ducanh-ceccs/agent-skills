@@ -1,0 +1,69 @@
+# Reading notes, and the record around a review
+
+For when what you read has to be of use later: to you in another session, to a co-author, or to someone who checks a claim months from now. A team that reads with an assistant can write hundreds of notes in a few weeks. Most of their value is decided by a few things that take a line each, and that are easy to leave out because the reader of today does not need them.
+
+All examples are invented.
+
+## What a note is for
+
+A good note lets a later reader do four things without opening the paper: understand what was asked and found, set it beside other papers, take a formula, an assumption or a dataset from it with confidence, and see what the paper did not do. Ask which of these the note in front of you will be used for, and write that part with care. A note that will only decide whether the paper deserves a closer reading can be ten lines.
+
+## Say how far you read, and why
+
+The same paper is read to three depths, and a note is honest only about the one it reached.
+
+| Reading | What it is for | What the note can carry |
+|---|---|---|
+| A look | deciding whether to read on | what the paper is about, its main claim as the authors state it, whether it bears on your question |
+| A reading for comparison | setting it beside other studies | the question, the setting, the design, the findings with their place in the paper, the limits the authors name |
+| A reading to rebuild | repeating or extending the method | all of that, and the equations, data, parameters and checks, held against the supplement or the code |
+
+Put at the top who read it (a person or a program), on which date, which version (preprint, journal, with or without the supplement), which parts, and for what purpose. Searching a paper for a phrase and reading the paragraph around the hit is not a reading of the paper. It can still be worth a note, and the note then says that this is what was done. A later reader who finds "the paper does not treat night shifts" needs to know whether someone read the methods or searched for "night".
+
+For the same reason keep three kinds of empty apart: the paper has no such part, the part was read and does not report it, and it was not looked for or a search found nothing. Only the second is a statement about the paper.
+
+Leave one more line for whether a person has checked the note. A note written by a program and read by nobody is a useful pointer and a weak source, and it looks the same as a checked one unless it says so.
+
+## Whose sentence is it
+
+Four kinds of sentence stand in a note, and they are worth telling apart wherever a reader could mix them up:
+
+- what the paper reports (a number, a set-up, a result), with the page, figure, table or equation;
+- what the authors claim or conclude from it, which may be wider than what they report;
+- what you make of it, including your view of why they did something and of what it means for your own work;
+- an idea of yours that the paper set off.
+
+The summary line and the research question deserve the authors' own statement, quoted or closely paraphrased, with its page. Your framing of what the paper is good for comes after it and under your name. The history of the field as the paper tells it is the authors' framing too, and has not been verified by your reading it there.
+
+Give a place only as precisely as you have it. A page number belongs in the note when you saw the page. If you worked from text without reliable pages, give the section, the figure or the table. If you had the abstract, say so, and do not describe a method you did not see. When the text, a table and the supplement of one paper disagree, write down both values with their places, since choosing one silently hands the reader a fact the paper does not contain.
+
+## One paper, one note
+
+Before you write, look whether a note exists, under the title, the identifier and the first author's name, because one paper often sits in a library in several files. If it does, read it first, open the paper only for what the note lacks, and add a dated part that says who read what this time. A second note on the same paper splits what is known about it, and the next reader finds one of the two.
+
+When an old sentence in the note turns out wrong, leave it where it is with a short mark that points to the dated correction. A reader who only reads the summary then meets the correction, and a reader who quoted the old sentence can see what happened to it.
+
+When several readers or helpers work in parallel, give each paper to one of them, and tell each which notes exist. Afterwards check that no paper has two.
+
+## The record around a review
+
+The prose of a review can be good while nobody can tell what it stands on. Four small records carry that, and they are kept while the work is done, because they cannot be rebuilt afterwards.
+
+**What was searched.** For each search: the date, where, the words, how many came up, and how many were looked at. A search that failed (no access, a time-out) is noted as failed, which is different from finding nothing. Without this, "the literature does not treat it" cannot be told from "one phrase in one search box".
+
+**What was found, sought and read.** Keep the counts apart: what the searches returned, what you tried to get in full, what you got, what you read and to which depth. Several reports of one study (a preprint, the article, a follow-up) are one study and are counted once. An identifier that resolves shows that a paper exists. It does not show that the paper supports the sentence it is cited for.
+
+**The study table.** One row per study, columns named by the scientific idea (what was held fixed, what varied, on what system, measured how). A cell is filled only from a paper that was opened, with the place it came from, by whoever opened it. A cell taken from another review, an abstract or memory is marked as that or left empty. An empty cell is information. A filled one that nobody can trace is the most expensive thing in a review, because it will be copied.
+
+**What could not be obtained.** For each paper, dataset or page: the reference, why it was wanted, which routes were tried, and what a person would have to do to get it. Keep these in one place. A review that leaves out the paper it could not get reads as if that paper did not matter.
+
+A municipal library asks whether longer opening hours raise the number of loans. The review finds eleven studies. Its record says that two searches were run in one catalogue on one day, that fourteen reports were sought and twelve obtained, that two of the twelve describe the same trial, that seven were read in full and four only in their methods and results, and that the one national study everybody cites sits behind a paywall and was not read. The reader of the review now knows what "most studies find a small rise" rests on, and what to fetch before deciding.
+
+## Would it work for a stranger, months later
+
+- Can they tell how far the paper was read, by whom, and in which version?
+- Can they find each important number again, at the place the note gives?
+- Can they tell the authors' statements from yours?
+- Does the note say what the paper did not do, and whether that was read or only not found?
+- Is there one note for this paper, with its corrections in view?
+- For a review: could they repeat the search, and do they know which papers are missing and why?

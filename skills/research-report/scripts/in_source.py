@@ -4,16 +4,19 @@ r"""Check that the quotations, numbers and identifiers of a document occur in it
     in_source.py report.md --source paper.pdf --source table.csv
     in_source.py note.tex --source interview.txt --what quotes --min-quote-words 6
     in_source.py report.md --source runs.csv --what ids,numbers --id-pattern 'RUN-\d+' --decimal-comma
+    in_source.py ghi_chu.md --source paper.pdf --decimal-comma document
     in_source.py report.md --source paper.pdf --what ids --id-pattern '(Table|Figure|Section) \d+(\.\d+)*'
 
-The document is Markdown, LaTeX or plain text. A source is text, Markdown, CSV, or a PDF when the
-program `pdftotext` (poppler) is on the path. Three kinds of items are taken from the document:
+The document is Markdown, LaTeX or plain text. A source is text, Markdown, CSV, or a PDF, read with the
+program `pdftotext` (poppler) or, when that is not on the path, with the Python library PyMuPDF if it is
+installed. Three kinds of items are taken from the document:
 
     quotes    text inside straight or curly double quotes, guillemets, LaTeX ``...'' or a block quote,
               with at least --min-quote-words words (default 4)
-    numbers   every number, except those in code, links, citation keys ([@lee2019], \cite{...}, [12],
-              the year after "et al."), heading and list numbers, numbers joined to letters before
-              them (CO2, RUN-12), and those inside a quotation or identifier that is checked anyway
+    numbers   every number, except those in code, HTML tags, links, citation keys ([@lee2019], \cite{...},
+              [12], the year after "et al."), dates written in full (2031-03-09, 09/03/2031), powers
+              (10^6, 1e6), heading and list numbers, numbers joined to letters (CO2, RUN-12, 5h30), and
+              those inside a quotation or identifier that is checked anyway
     ids       every match of --id-pattern, for run names, table numbers, section references and the like
 
 Each item gets one line with its line number in the document and one of three results:
@@ -22,22 +25,36 @@ Each item gets one line with its line number in the document and one of three re
     found after normalisation     found once differences of typesetting are set aside. The line names
                                   each difference that had to be set aside: whitespace and line breaks,
                                   hyphenation at a line end, quote style, dash style, ligatures,
-                                  invisible characters, capital letters, markup in the document,
-                                  punctuation at the ends, ellipsis standing for left-out words, words
-                                  in square brackets added by the writer, thousands separator, decimal
-                                  comma, minus sign style, trailing or leading zeros, rounding to the digits shown
+                                  invisible characters, raised or lowered digits, Unicode form or
+                                  place of a Vietnamese tone mark (hòa and hoà), capital letters,
+                                  markup in the document, punctuation at the ends, ellipsis standing
+                                  for left-out words, words in square brackets added by the writer, a
+                                  reference or footnote number joined to a word in the source, text
+                                  between the two halves at a page break (a header, footer or
+                                  footnote; the line shows that text), thousands separator, decimal
+                                  comma, minus sign style, trailing or leading zeros, rounding to the
+                                  digits shown
     not found                     with the nearest thing in the sources when there is one
 
-A found item names the source file, and the page for a PDF. The summary gives the count of each
-result for each kind and lists again every item that needed normalisation or was not found.
+A found item names the source file, and the page of the file for a PDF (often not the number printed
+on the page). The summary gives the count of each result for each kind and lists again every item that
+needed normalisation or was not found. A found number under 100 without decimals, or a year, is marked
+weak, and the summary counts the weak ones apart: in real notes most numbers are of this kind, and such
+a number stands in almost any source, so that finding it shows little.
 
 Numbers are compared by value. Without --decimal-comma, 1,234 is one thousand and 1.234 has three
-decimals. With it, in the document and in the sources alike, 1,234 has three decimals and 1.234 is
-one thousand. Forms that can be read only one way (3,5 or 1.234.567) are read that way in both modes.
+decimals. With it, 1,234 has three decimals and 1.234 is one thousand: in the document and in the
+sources alike, or with `--decimal-comma document` in the document only (a note with decimal commas
+about a paper with decimal points), or with `--decimal-comma sources` in the sources only. Forms that
+can be read only one way (3,5 or 1.234.567) are read that way in every mode.
 A number counts as rounded when a source number with more decimals rounds to the digits shown.
 
-Ends with status 0 when every item was found, 1 when at least one was not, 2 when a file cannot be
-read. Only the standard library is used, and `pdftotext` for PDFs.
+Ends with status 0 when every item was found, 1 when at least one was not, 2 when nothing could be
+checked: a file cannot be read, the document is empty, or no source has any text (a scanned PDF).
+Only the standard library is needed, and `pdftotext` or PyMuPDF for PDFs.
+
+What was checked is that the characters stand somewhere in the sources. Nothing about meaning was
+checked, and no result line confirms a statement of the document.
 
 What it cannot tell you: a number that occurs somewhere in the source may still be the wrong number
 for the sentence, and a short number such as 3 is found in almost any source. A quotation that is
@@ -45,7 +62,9 @@ found says nothing about whether the sentence around it reports the source fairl
 speaker and page. "Not found" in a PDF may be a fault of text extraction (a scan, two columns read
 out of order, a page header between two halves of a sentence), so open the page before you conclude.
 A number that was converted or rescaled (1.2 million for 1,234,567, or 45% for 0.45) and a quotation
-that was translated are reported as not found.
+that was translated are reported as not found. Text between quotation marks is not always a quotation
+from the source (a term, a title, your own wording), and such text is reported as not found too. A number
+written with spaces between groups of digits in the document (1 234 567) is read as three numbers.
 """
 from __future__ import annotations
 
@@ -56,6 +75,7 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal, InvalidOperation
 from functools import lru_cache
 from pathlib import Path
@@ -75,13 +95,24 @@ MARKUP = "markup in the document"
 ENDP = "punctuation at the ends"
 ELLIPSIS = "ellipsis standing for left-out words"
 INSERTED = "words in square brackets added by the writer"
-ORDER = [MARKUP, ENDP, CASE, INV, LIG, QUOTE, DASH, HYPH, WS]
-REPORT_ORDER = [WS, HYPH, QUOTE, DASH, LIG, INV, CASE, MARKUP, ENDP, ELLIPSIS, INSERTED]
+UNI = "Unicode form or place of a Vietnamese tone mark"
+SUP = "raised or lowered digits"
+REFMARK = "a reference or footnote number joined to a word in the source"
+PAGEGAP = "text between its two halves at a page break"
+ORDER = [MARKUP, ENDP, CASE, INV, LIG, SUP, UNI, QUOTE, DASH, HYPH, WS]
+REPORT_ORDER = [WS, HYPH, QUOTE, DASH, LIG, INV, SUP, UNI, CASE, MARKUP, ENDP, ELLIPSIS, INSERTED, REFMARK, PAGEGAP]
 QUOTE_KINDS = frozenset(ORDER)
 ID_KINDS = QUOTE_KINDS - {MARKUP, ENDP}
 
 LIG_MAP = str.maketrans({"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl", "\ufb05": "st", "\ufb06": "st"})
-QUOTE_MAP = str.maketrans({c: "'" for c in "\u2018\u2019\u201a\u201b\u2032\u2039\u203a"} | {c: '"' for c in "\u201c\u201d\u201e\u201f\u2033\u00ab\u00bb"})
+# Single and double marks become one sign, because a quotation inside a quotation is written with the other kind.
+QUOTE_MAP = str.maketrans({c: '"' for c in "'\u2018\u2019\u201a\u201b\u2032\u2039\u203a\u201c\u201d\u201e\u201f\u2033\u00ab\u00bb"})
+SUP_MAP = str.maketrans({c: str(i % 10) for i, c in enumerate("\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089")})
+# Vietnamese is written with the tone mark on either vowel of oa, oe and uy (hòa or hoà, thủy or thuỷ).
+TONE = {unicodedata.normalize("NFC", a + t) + b: a + unicodedata.normalize("NFC", b + t)
+        for x, y in ("oa", "oe", "uy") for a in (x, x.upper()) for b in (y, y.upper()) for t in "\u0300\u0301\u0303\u0309\u0323"}
+TONE_RX = re.compile("|".join(TONE))
+REF_DIGITS = r"(?:\d{1,3}(?:[,\u2013-]\d{1,3})*)?"
 DASH_MAP = str.maketrans({c: "-" for c in "\u2010\u2011\u2012\u2013\u2014\u2015\u2212"})
 INV_RE = re.compile("[\u00ad\u200b-\u200f\u2060\ufeff]")
 LINE_END_HYPHEN = re.compile(r"(?<=\w)[-\u00ad\u2010\u2011]\n\s*(?=(\S))")
@@ -100,8 +131,12 @@ def norm(text: str, kinds: frozenset, needle: bool = False) -> str:
         text = LINE_END_HYPHEN.sub(lambda m: M if m.group(1).islower() else "-", text)
     if INV in kinds:
         text = INV_RE.sub("", text)
+    if UNI in kinds:
+        text = TONE_RX.sub(lambda m: TONE[m.group()], unicodedata.normalize("NFC", text))
     if LIG in kinds:
         text = text.translate(LIG_MAP)
+    if SUP in kinds:
+        text = text.translate(SUP_MAP)
     if QUOTE in kinds:
         text = text.translate(QUOTE_MAP)
     if DASH in kinds:
@@ -118,30 +153,37 @@ def norm(text: str, kinds: frozenset, needle: bool = False) -> str:
 
 
 @lru_cache(maxsize=8192)
-def needle_rx(needle: str, hyph: bool) -> re.Pattern:
-    if not hyph:
+def needle_rx(needle: str, hyph: bool, loose: bool = False) -> re.Pattern:
+    if not hyph and not loose:
         return re.compile(re.escape(needle))
     # A hyphen of the document may be missing in the source text (some versions of pdftotext drop it at a
-    # line end), and a word of the document may carry a line-end hyphen in the source.
+    # line end), and a word of the document may carry a line-end hyphen in the source. With `loose`, a word
+    # of the source may also carry the number of a reference or footnote at its end ("outcomes40.").
     between = lambda i: 0 < i < len(needle) - 1 and needle[i - 1].isalpha() and needle[i + 1].isalpha()
-    parts = [f"[-{M}]?" if c == "-" and between(i) else re.escape(c) for i, c in enumerate(needle)]
-    return re.compile(f"{M}?".join(parts))
+    parts = []
+    for i, c in enumerate(needle):
+        part = f"[-{M}]?" if hyph and c == "-" and between(i) else re.escape(c)
+        if loose and c.isalpha() and i + 1 < len(needle) and not (needle[i + 1].isalnum() or needle[i + 1] in "-_'\""):
+            part += REF_DIGITS
+        parts.append(part)
+    return re.compile((f"{M}?" if hyph else "").join(parts))
 
 
 def wordy(c: str) -> bool:
     return c.isalnum() or c == "_" or c == M
 
 
-def find(hay: str, needle: str, pos: int = 0, hyph: bool = False) -> tuple[int, int] | None:
+def find(hay: str, needle: str, pos: int = 0, hyph: bool = False, loose: bool = False) -> tuple[int, int] | None:
     """First place at or after `pos` where the needle stands as whole words."""
     if not needle:
         return None
-    for m in needle_rx(needle, hyph).finditer(hay, pos):
+    for m in needle_rx(needle, hyph, loose).finditer(hay, pos):
         s, e = m.span()
         if wordy(needle[0]) and s > 0 and wordy(hay[s - 1]):
             continue
         if wordy(needle[-1]) and e < len(hay) and wordy(hay[e]):
-            continue
+            if not (loose and needle[-1].isalpha() and re.match(r"\d{1,3}(?:[,\u2013-]\d{1,3})*(?!\w)", hay[e:e + 12])):
+                continue
         return s, e
     return None
 
@@ -165,11 +207,20 @@ def read_text(path: Path) -> str:
 
 
 def pdf_pages(path: Path) -> list[str]:
-    if not shutil.which("pdftotext"):
-        stop(f"{path}: reading a PDF needs the program pdftotext (poppler), which is not on the path. "
-             "Install poppler, or turn the PDF into text yourself and give that file as the source.")
     if not path.is_file():
         stop(f"{path}: cannot be read (no such file)")
+    if not shutil.which("pdftotext"):
+        try:  # the PyMuPDF library stands in when it is installed; it is never required
+            import fitz
+            with fitz.open(str(path)) as doc:
+                pages = [page.get_text() for page in doc]
+        except ImportError:
+            stop(f"{path}: reading a PDF needs the program pdftotext (poppler), which is not on the path. "
+                 "Install poppler, or turn the PDF into text yourself and give that file as the source.")
+        except Exception as e:
+            stop(f"{path}: PyMuPDF could not read it ({str(e)[:200]})")
+        print(f"note: pdftotext is not on the path, so {path.name} was read with PyMuPDF", file=sys.stderr)
+        return pages
     r = subprocess.run(["pdftotext", "-enc", "UTF-8", str(path), "-"], capture_output=True)
     if r.returncode != 0:
         stop(f"{path}: pdftotext could not read it ({r.stderr.decode('utf-8', 'replace').strip()[:200] or 'no message'})")
@@ -240,10 +291,10 @@ class Source:
             self._joined[key] = ("".join(parts), starts)
         return self._joined[key]
 
-    def locate(self, text: str, universe: frozenset) -> tuple[int, int, list[str]] | None:
+    def locate(self, text: str, universe: frozenset, loose: bool = False) -> tuple[int, int, list[str]] | None:
         """Pages on which the text stands, and the differences that had to be set aside to find it."""
         hay, starts = self.joined(universe)
-        hit = find(hay, norm(text, universe, True), 0, HYPH in universe)
+        hit = find(hay, norm(text, universe, True), 0, HYPH in universe, loose)
         if not hit:
             return None
         p1 = bisect.bisect_right(starts, hit[0]) - 1
@@ -254,9 +305,9 @@ class Source:
                 continue
             trial = frozenset(kinds - {k})
             local, _ = self.joined(trial, p1, p2 + 1)
-            if find(local, norm(text, trial, True), 0, HYPH in trial):
+            if find(local, norm(text, trial, True), 0, HYPH in trial, loose):
                 kinds = set(trial)
-        return p1, p2, [k for k in REPORT_ORDER if k in kinds]
+        return p1, p2, [k for k in REPORT_ORDER if k in kinds] + ([REFMARK] if loose else [])
 
 
 # ------------------------------------------------------------------ quotations and identifiers
@@ -277,8 +328,47 @@ def check_text(text: str, sources: list[Source], universe: frozenset) -> dict:
         src, (p1, p2, kinds) = best
         return {"status": "norm" if kinds else "exact", "why": kinds, "where": src.where(p1, p2), "note": ""}
     if universe is QUOTE_KINDS:
-        return in_pieces(text, sources) or {"status": "missing", "why": [], "where": "", "note": nearest(text, sources)}
+        return (in_pieces(text, sources) or with_ref_numbers(text, sources) or over_page_break(text, sources)
+                or {"status": "missing", "why": [], "where": "", "note": nearest(text, sources)})
     return {"status": "missing", "why": [], "where": "", "note": ""}
+
+
+def with_ref_numbers(text: str, sources: list[Source]) -> dict | None:
+    """A quotation whose words carry, in the source, the number of a reference or footnote ("outcomes40.")."""
+    for src in sources:
+        got = src.locate(text, QUOTE_KINDS, loose=True)
+        if got:
+            return {"status": "norm", "why": got[2], "where": src.where(got[0], got[1]), "note": ""}
+    return None
+
+
+def over_page_break(text: str, sources: list[Source]) -> dict | None:
+    """A quotation that stands in two halves, at the foot of one page and the head of the next, with a
+    running header, a page number or a footnote between them in the text of the PDF."""
+    words = norm(text, QUOTE_KINDS, True).split(" ")
+    if len(words) < 5:
+        return None
+    for src in sources:
+        if not src.paged:
+            continue
+        hay, starts = src.joined(QUOTE_KINDS)
+        for k in range(2, len(words) - 1):  # at least two words on each side
+            first, second, pos = " ".join(words[:k]), " ".join(words[k:]), 0
+            while True:
+                a = find(hay, first, pos, True, True)
+                if not a:
+                    break
+                pos = a[0] + 1
+                i = bisect.bisect_left(starts, a[1], 1)
+                if i < len(starts) and starts[i] - a[1] <= 800:
+                    b = find(hay, second, starts[i], True, True)
+                    if b and b[0] - starts[i] <= 400:
+                        gap = hay[a[1]:b[0]].replace(M, "").strip()
+                        p1 = bisect.bisect_right(starts, a[0]) - 1
+                        p2 = bisect.bisect_right(starts, b[1] - 1) - 1
+                        note = f'between the halves the source text has "{gap if len(gap) <= 90 else gap[:45] + " ... " + gap[-40:]}"; check that this is only a header, footer or footnote'
+                        return {"status": "norm", "why": [PAGEGAP], "where": src.where(p1, p2), "note": note}
+    return None
 
 
 def in_pieces(text: str, sources: list[Source]) -> dict | None:
@@ -316,6 +406,8 @@ def in_pieces(text: str, sources: list[Source]) -> dict | None:
             kinds |= set(got[2]) if got else set()
         gaps = [len(re.findall(r"\w+", hay[a[1]:b[0]].replace(M, ""))) for a, b in zip(best, best[1:])]
         note = "words left out or replaced between the parts: " + ", ".join(map(str, gaps)) if gaps else ""
+        if p1 != p2 or any(g > 60 for g in gaps):
+            note += "; the parts stand far apart, so check that they belong to one passage"
         return {"status": "norm", "why": [k for k in REPORT_ORDER if k in kinds], "where": src.where(p1, p2), "note": note}
     return None
 
@@ -355,7 +447,7 @@ def blank(text: str, rx: re.Pattern, group: int = 0) -> str:
 
 
 CODE = [re.compile(r"(?ms)^[ \t]*(```|~~~).*?^[ \t]*\1[^\n]*$"), re.compile(r"`[^`\n]+`"), re.compile(r"(?s)<!--.*?-->"),
-        re.compile(r"(?s)\A---\n.*?\n(?:---|\.\.\.)[ \t]*\n")]
+        re.compile(r"(?s)\A---\n.*?\n(?:---|\.\.\.)[ \t]*\n"), re.compile(r"</?[A-Za-z][^<>\n]*>")]
 TEX_CODE = [re.compile(r"(?s)\A.*?\\begin\{document\}"), re.compile(r"(?m)(?<!\\)%.*$"),
             re.compile(r"(?s)\\begin\{(verbatim|lstlisting|minted)\}.*?\\end\{\1\}"), re.compile(r"\\verb(\S).*?\1")]
 BLOCK_QUOTE = re.compile(r"(?m)(?:^[ \t]*>.*(?:\n|\Z))+")
@@ -390,7 +482,7 @@ def quotations(text: str, tex: bool, min_words: int) -> tuple[list[tuple[int, in
 # ------------------------------------------------------------------ numbers
 
 THIN = "\u00a0\u202f\u2009"
-NUM = re.compile(r"(?<![\w.,])(?<![^\W\d_]-)(?:\d{1,3}(?P<g>[,.%s])\d{3}(?:(?P=g)\d{3})*(?:(?!(?P=g))[.,]\d+)?|\d+(?:[.,]\d+)?)(?![.,]?\d)" % THIN)
+NUM = re.compile(r"(?<![\w.,])(?<![^\W\d_]-)(?:\d{1,3}(?P<g>[,.%s])\d{3}(?:(?P=g)\d{3})*(?:(?!(?P=g))[.,]\d+)?|\d+(?:[.,]\d+)?)(?![.,]?\d)(?![^\W\d_]+\d)" % THIN)
 SPACED = re.compile(r"(?<![\w.,])\d{1,3}(?: \d{3})+(?:[.,]\d+)?(?![.,]?\d)")
 MINUS = "-\u2212\u2013"
 NOT_NUMBERS = [
@@ -401,6 +493,8 @@ NOT_NUMBERS = [
     re.compile(r"et al\.?,?\s*\(?(?:1[89]|20)\d{2}[a-z]?"),
     re.compile(r"\\(?:[A-Za-z]*cite[A-Za-z]*|[A-Za-z]*ref|label|url|href|input|include|includegraphics|bibliography|bibitem)\*?(?:\[[^\]\n]*\])*\{[^}\n]*\}"),
     re.compile(r"(?m)^[ \t]*(?:>[ \t]*)*\d{1,3}[.)](?=[ \t])"),  # number of a list item
+    re.compile(r"(?<![\w.,/-])(?:\d{4}-\d{2}-\d{2}|\d{1,2}([/.-])\d{1,2}\1\d{4}|\d{1,2}/\d{4})(?![\w/-])"),  # a date
+    re.compile(r"(?<![\w.,])\d+(?:[.,]\d+)?(?:\s?(?:\^|\*\*)\s?[-\u2212]?\d+|[eE][-+\u2212]?\d+)(?!\w)"),  # 10^6, 1e6
 ]
 HEADING = [re.compile(r"(?m)^#{1,6}[ \t]+((?:[A-Z]\.)?\d+(?:\.\d+)*\.?)(?=[ \t])"),
            re.compile(r"(?:\A|\n[ \t]*\n)[ \t]*(\d+(?:\.\d+)+\.?)(?=[ \t]+[A-Z][^\n]{0,70}(?:\n[ \t]*\n|\n?\Z))"),
@@ -473,7 +567,7 @@ class NumberIndex:
         self.floats = [d[0] for d in decimals]
         self.decimals = [d[2] for d in decimals]
 
-    def check(self, x: Num, comma: bool) -> dict:
+    def check(self, x: Num) -> dict:
         same = self.by_value.get(x.value)
         if same:
             why, c = min(((differences(x, c), c) for c in same), key=lambda t: len(t[0]))
@@ -496,13 +590,13 @@ class NumberIndex:
         if x.value and -x.value in self.by_value:
             c = self.by_value[-x.value][0]
             hints.append(f'the source has "{c.shown}" in {c.where}, with the other sign')
-        flag = "without --decimal-comma" if comma else "with --decimal-comma"
-        if x.other is not None and x.other in self.by_value:
-            c = self.by_value[x.other][0]
-            hints.append(f'read {flag} it is {x.other}, and the source has "{c.shown}" in {c.where}')
         if x.value in self.by_other:
             c = self.by_other[x.value]
-            hints.append(f'the source has "{c.shown}" in {c.where}, which is this value only {flag}')
+            hints.append(f'the source has "{c.shown}" in {c.where}, which is this value only when its comma or point is read the '
+                         "other way; if document and sources write numbers differently, see --decimal-comma document or sources")
+        elif x.other is not None and x.other in self.by_value:
+            c = self.by_value[x.other][0]
+            hints.append(f'read the other way the number of the document is {x.other}, and the source has "{c.shown}" in {c.where}')
         return {"status": "missing", "why": [], "where": "", "note": "; ".join(hints)}
 
 
@@ -532,11 +626,12 @@ def short(text: str, width: int = 64) -> str:
 def line_of(item: dict) -> str:
     shown = f'"{short(item["text"])}"' if item["kind"] == "quote" else item["text"]
     head = f'  line {item["line"]:<5} {item["kind"]:<7} {shown}'
+    weak = "  (weak: so short a number, or a year, stands in almost any source)" if item.get("weak") else ""
     if item["status"] == "exact":
-        return f'{head}  found as written in {item["where"]}'
+        return f'{head}  found as written in {item["where"]}{weak}'
     if item["status"] == "norm":
         tail = f'; {item["note"]}' if item["note"] else ""
-        return f'{head}  found after normalisation ({", ".join(item["why"])}) in {item["where"]}{tail}'
+        return f'{head}  found after normalisation ({", ".join(item["why"])}) in {item["where"]}{tail}{weak}'
     return f"{head}  NOT FOUND" + (f' ({item["note"]})' if item["note"] else "")
 
 
@@ -546,7 +641,9 @@ def main() -> int:
     ap.add_argument("--source", action="append", required=True, metavar="FILE", help="text, Markdown, CSV or PDF; repeat for more sources")
     ap.add_argument("--what", default=None, help="comma-separated: quotes, numbers, ids (default: quotes,numbers, and ids when --id-pattern is given)")
     ap.add_argument("--id-pattern", metavar="REGEX", help="regular expression whose matches in the document are identifiers to look up")
-    ap.add_argument("--decimal-comma", action="store_true", help="read 1,234 as 1.234 and 1.234 as one thousand, in document and sources")
+    ap.add_argument("--decimal-comma", nargs="?", const="both", default="", choices=["both", "document", "sources"], metavar="WHERE",
+                    help="read 1,234 as 1.234 and 1.234 as one thousand: in document and sources (no value, or both), "
+                         "in the document only (document), or in the sources only (sources)")
     ap.add_argument("--min-quote-words", type=int, default=4, metavar="N", help="shortest quotation to check (default 4)")
     a = ap.parse_args()
 
@@ -563,9 +660,16 @@ def main() -> int:
             stop(f"--id-pattern is not a regular expression: {e}")
 
     doc_path = Path(a.document)
-    raw = read_text(doc_path)
+    raw = read_text(doc_path).replace("\r\n", "\n")
+    if not raw.strip():
+        stop(f"{doc_path}: the document has no text, so nothing could be checked")
     tex = doc_path.suffix.lower() == ".tex"
     sources = [Source(p) for p in a.source]
+    textless = [s.path.name for s in sources if not any(p.strip() for p in s.pages)]
+    if len(textless) == len(sources):
+        stop(f"no source has any text ({', '.join(textless)}), so nothing could be checked. "
+             "A scanned PDF needs OCR first. This is not the same as items that were looked for and not found.")
+    comma_doc, comma_src = a.decimal_comma in ("both", "document"), a.decimal_comma in ("both", "sources")
     if len({s.name for s in sources}) < len(sources):
         for s in sources:
             s.name = str(s.path)
@@ -594,23 +698,26 @@ def main() -> int:
                 items.append({"line": line(m.start()), "kind": "id", "text": m.group(), **check_text(m.group(), sources, ID_KINDS)})
 
     if "numbers" in what:
-        total = len(numbers(raw, a.decimal_comma))
+        total = len(numbers(raw, comma_doc))
         masked = text
         for rx in NOT_NUMBERS:
             masked = blank(masked, rx)
         for rx in HEADING:
             masked = blank(masked, rx, 1)
-        skipped = total - len(numbers(masked, a.decimal_comma))
+        skipped = total - len(numbers(masked, comma_doc))
         spans = ([(s, e) for s, e, _ in quoted] if "quotes" in what else []) + id_spans
-        index = NumberIndex(sources, a.decimal_comma)
+        index = NumberIndex(sources, comma_src)
         inside = 0
-        for n in numbers(masked, a.decimal_comma):
+        for n in numbers(masked, comma_doc):
             if any(s <= n.pos < e for s, e in spans):
                 inside += 1
                 continue
-            items.append({"line": line(n.pos), "kind": "number", "text": n.shown, **index.check(n, a.decimal_comma)})
+            weak = not n.decimals and (abs(n.value) < 100 or (1900 <= abs(n.value) <= 2099 and not n.group))
+            items.append({"line": line(n.pos), "kind": "number", "text": n.shown, "weak": weak, **index.check(n)})
         if skipped:
-            notes.append(f"numbers in code, links, citation keys, heading and list numbers, not checked: {skipped}")
+            notes.append(f"numbers in code, HTML tags, links, citation keys, dates, powers, heading and list numbers, not checked: {skipped}")
+        if textless:
+            notes.append(f"a source without any text, in which nothing could be found: {', '.join(textless)}")
         if inside:
             notes.append(f"numbers inside a quotation or identifier, checked with it: {inside}")
 
@@ -629,10 +736,15 @@ def main() -> int:
         count = lambda status: sum(it["status"] == status for it in mine)
         if mine:
             print(f"  {w:<8} {len(mine)}: {count('exact')} found as written, {count('norm')} found after normalisation, {count('missing')} not found")
+            weak = sum(bool(it.get("weak")) and it["status"] != "missing" for it in mine)
+            if weak:
+                strong = len(mine) - count("missing") - weak
+                print(f"           of the numbers found, {weak} are weak (under 100 without decimals, or a year) and {strong} are not; "
+                      "a weak one stands in almost any source, so finding it shows little")
         else:
             print(f"  {w:<8} 0: none were taken from the document, so none were checked")
     for title, status in (("Needed normalisation", "norm"), ("Not found", "missing")):
-        rows = [it for it in items if it["status"] == status]
+        rows = [it for it in items if it["status"] == status and not (status == "norm" and it.get("weak"))]
         print(f"\n{title}: {len(rows)}")
         for it in rows:
             print(line_of(it))
@@ -640,6 +752,8 @@ def main() -> int:
         print("\nNotes")
         for n in notes:
             print(f"  {n}")
+    print("\nChecked: that these characters stand somewhere in the sources. Not checked: that a number is the one "
+          "for its sentence, that a quotation is used fairly or given to the right speaker and page, or that anything means the same.")
     return 1 if any(it["status"] == "missing" for it in items) else 0
 
 

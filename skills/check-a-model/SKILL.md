@@ -13,6 +13,8 @@ What follows is what usually helps, with the reason. A small change to a model y
 
 Be able to say in plain words what happens between the input and the output. Where the documentation is silent or may be out of date, read the code or give the tool a tiny case whose answer you know. Notes tell you where to look. A note by you or by an earlier AI session does not show what the tool does, however official the folder looks, and three notes copied from one are one note. Whether something was a decision or a mistake is shown by a record from the time it was decided.
 
+**In a model built by others, say whose behaviour it is.** Between a published tool and your result there are usually three layers: the tool as its authors designed it, the settings and inputs you gave it, and the code your own side put around it. Something that looks wrong can sit in any of them, and each calls for different words. A design choice of the tool, such as working in whole hours or serving the oldest order first, is a property to state, and a limit of the study if the question depends on it. A setting or an input of yours is a choice to defend or to change. Only what is left is a fault, and then say in whose code. Find out by reading the documentation and the code of the version that ran, which may be neither the newest one nor the one a note describes. Where the code is open, "I have not read it" is no answer to "does it do this?". Before you write a way around something, look whether the tool has its own mechanism for it. And keep a short list of what your side added or altered, each with its reason, beside the tool's own behaviour. An adaptation nobody announced will be read as the published method.
+
 **Every slot has a definition.** Before filling one, find out what it includes, what the model adds by itself, and at which height, scale and period it applies. Begin with those that go straight into the result and those that can be read in more than one way. A slot that asks for hours of work, filled with six weeks that include waiting for a crew, counts the waiting twice, because the model adds its own. The same name in two models can stand for two quantities. A limit taken over from an earlier model may have been a physical limit, a rule, or only a shortcut, so find out which before you keep it. An assumption taken over raises two questions: was it reasonable in the model it comes from, and what does it do in yours?
 
 **Inputs that occur together in reality belong together.** Demand of one year on the weather of another makes a case that never existed. That is acceptable when the link between the two does not matter for the answer, or when an invented case is what you want. Say which it is.
@@ -73,6 +75,7 @@ A model with a known fault can still serve for questions the fault does not touc
 ## Before you say that it works
 
 - What did you open yourself, and what do you only believe because of code, names or notes?
+- For each thing you call an error or a finding: is it the tool's own design, a setting or addition of ours, or a fault, and at which version did you read that?
 - Which behaviour did you expect beforehand, and did it appear without having been put in?
 - Does the winning option do its job?
 - Where do missing values go, and which steps of the real job are not in the model?

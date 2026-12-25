@@ -86,7 +86,7 @@ Recognise a decision by what it settles, not by its phrasing. Often you can name
 
 With a long recording, take notes section by section, and collect tasks from the whole meeting, since the closing recap often names only some of them. `references/long-recordings.md` goes further, for a recording of more than about an hour and a half or one where much hangs on the minutes. If someone asked for a change that you cannot identify, such as "fix that slide", leave a visible gap for the person responsible to fill.
 
-If speakers are not labelled, name one only where the content makes it plain. For a long or important recording, ask whether they can be labelled at the source. If a key phrase is garbled, keep it as uncertain and do not smooth it into a fact. Say which parts of the recording were missing.
+If speakers are not labelled, name one only where the content makes it plain. Work out where one turn ends and the next begins from the transcript itself: forms of address, the question that opens a turn, a change of topic. The blocks of an automatic summary follow topics and are not turns. For a long or important recording, ask whether they can be labelled at the source. If a key phrase is garbled, keep it as uncertain and do not smooth it into a fact. Say which parts of the recording were missing.
 
 ### To-dos
 

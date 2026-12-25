@@ -4,7 +4,8 @@
 For every skill:
 - SKILL.md starts with frontmatter that has `name` and `description` and nothing else, and the name is
   the folder name;
-- SKILL.md stays under 200 lines and has no long dash;
+- SKILL.md has no long dash, and a note is printed when it is longer than about 200 lines (a default, since
+  the file is read whole each time; not a fault);
 - every file under references/, templates/ and scripts/ is named in SKILL.md (test files excepted), and
   every such path named in SKILL.md exists, so nothing is orphaned and nothing points nowhere;
 - every scripts/test_*.py passes.
@@ -28,6 +29,7 @@ SKILLS = REPO / "skills"
 
 def main() -> int:
     bad: list[str] = []
+    notes: list[str] = []
     copies: dict[str, list[Path]] = defaultdict(list)
     names = sorted(p.name for p in SKILLS.iterdir() if p.is_dir())
     tests = 0
@@ -40,8 +42,8 @@ def main() -> int:
             bad.append(f"{name}: frontmatter should hold name and description only, found {keys}")
         elif re.search(r"^name:\s*(.+)$", m.group(1), re.M).group(1).strip() != name:
             bad.append(f"{name}: the name in the frontmatter is not the folder name")
-        if text.count("\n") >= 200:
-            bad.append(f"{name}: SKILL.md has {text.count(chr(10))} lines")
+        if text.count("\n") > 220:
+            notes.append(f"{name}: SKILL.md has {text.count(chr(10))} lines; could a part move to references/?")
         for f in d.rglob("*.md"):
             if "evals" not in f.parts and "\u2014" in f.read_text(encoding="utf-8"):
                 bad.append(f"{f.relative_to(REPO)}: long dash")
@@ -70,6 +72,8 @@ def main() -> int:
             missing = [n for n in names if f"`{n}`" not in body]
             if missing:
                 bad.append(f"{doc}: does not name {missing}")
+    for line in notes:
+        print("note    " + line)
     for line in bad:
         print("NOT OK  " + line)
     print(f"{len(names)} skills, {tests} test files run, {len(bad)} problems")

@@ -11,6 +11,8 @@ It goes wrong in two ways. One is to improve everything: forty sentences read be
 
 What follows is what usually helps, with the reason. A typo needs none of it. Rules in the user's own environment about permission, tracked changes and publishing take precedence. `references/examples.md` has weak and better versions, for when you want to see one carried through.
 
+Paths such as `scripts/...` and `references/...` start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
+
 ## Find out what you were invited to do
 
 - **Whose text is it, and who decides?** The person asking may be neither the author nor the one who approves. Leave alone the parts somebody else is still writing.
@@ -72,11 +74,11 @@ Before writing the answer, be able to say what is being asked, what is wrong if 
 ## Before you hand it over
 
 - Can you point to the request, requirement or error behind each change? Which ones are there only because you like them better?
-- Does any changed sentence claim more, less or something else than before? `scripts/kept_facts.py before after` lists the numbers, citations and negations that are no longer the same in the two versions (Markdown, LaTeX, text, .docx). It shows where to look first. A clean result does not show that the meaning survived.
+- Does any changed sentence claim more, less or something else than before? `python3 scripts/kept_facts.py before after` lists the numbers, citations and negations that are no longer the same in the two versions (Markdown, LaTeX, text, .docx). It shows where to look first. A clean result does not show that the meaning survived.
 - Would the author still recognise their own argument and arrangement?
 - Did you say plainly what is wrong, also where the author is senior?
 - Does the paragraph around each change still read as one piece?
 
-When you apply many replacements at once, `scripts/apply_edits.py` takes them as a list and writes nothing unless each one fits exactly as often as expected, which catches the replacement that matched nothing and the one that also hit a place nobody looked at.
+When you apply many replacements at once, `python3 scripts/apply_edits.py` takes them as a list and writes nothing unless each one fits exactly as often as expected, which catches the replacement that matched nothing and the one that also hit a place nobody looked at.
 
 These questions are for you. In your reply, say which of these checks you ran and what they returned, and give the number and kind of changes, the few that affect meaning first, and what you saw and did not touch.

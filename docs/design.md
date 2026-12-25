@@ -21,12 +21,12 @@ Three consequences follow, and the trials in [verification.md](verification.md) 
 
 - **It stands alone.** It works where none of our rules exist, names no other skill of this set as a requirement, and can be installed by itself.
 - **Judgement with its reason.** A step says what it is for and when it applies. Words such as "always" and "never" are kept for the few things without exception, because an assistant follows an absolute into the cases where it is wrong.
-- **Short.** `SKILL.md` under 200 lines, frontmatter with `name` and `description` only. What is needed at one step goes into `references/` and is named at that step. One published collection reports in its own notes that it grew a rule for every fault it met, nearly doubled in six weeks and had to be rolled back. This limit is meant to avoid that.
+- **Short by default.** `SKILL.md` is read whole every time the skill opens, so it holds the moves that change the outcome and stays near 200 lines. This is a default with a reason and not a limit: what is needed at one step goes into `references/` and is named at that step, and a skill is not cut below what the work needs. When one skill was shortened by a third, each removed idea was traced back to the experience it came from, and those that carried real experience were put back. One published collection reports in its own notes that it grew a rule for every fault it met, nearly doubled in six weeks and had to be rolled back, which is the other way to get it wrong.
 - **The description decides whether it opens.** It names the situations and the words people use ("why did this change?", "is that a reason?"), and says what the skill is not for.
 - **English text, output in the user's language.**
 - **Invented examples** from varied fields. No names, paths, numbers or findings of a real project.
 - **A hand-over that can be checked.** Where a skill has something to open or run, its last section asks the reply to say what was opened or run and what it showed.
-- **Borrowed ideas are restated and credited** in [sources.md](sources.md). Published text and code are not copied in. Where a published tool does the job, the README names it.
+- **Borrowed ideas are restated and credited** in [sources.md](sources.md). Published sentences and code are not copied in. A file that follows the structure of a published source closely says so near its top, and the source's licence notice goes into `THIRD_PARTY_NOTICES.md`. Where a published tool does the job, the README names it.
 
 ## When a script belongs in a skill
 
@@ -36,11 +36,11 @@ A script is worth having even where the assistant usually gets the same answer w
 
 What stays out of a skill: code for one project's data formats (it belongs in that project), checks that should run on every file whether or not anyone asks (a hook or a test in the project), and anything a mature tool already does (the README points to it).
 
-Each script here uses only the standard library, starts with a docstring that ends by saying what it cannot tell you, returns a status code that means something, and has a `test_<name>.py` beside it with invented inputs.
+Each script here uses the standard library by default, so that it runs on any machine without set-up. It may call an installed program or library when that is clearly better (`pdftotext` for PDFs is one), and then says plainly what is missing when it is not there. Each starts with a docstring that ends by saying what it cannot tell you, returns a status code that means something, and has a `test_<name>.py` beside it with invented inputs.
 
 ## Changing or adding
 
-1. Watch the fault happen without the new text first, on a real or invented task. If it does not appear, the text may not be needed.
+1. Where a change answers a fault, watch the fault happen without the new text first, on a real or invented task. If it does not appear, the text may not be needed. This is a check against adding words that do nothing, not a condition for writing down experience: what a person has learned over years belongs in a skill before an assistant has failed at it in front of you.
 2. Look for what can go before adding. Ask which existing sentence was meant to cover the case and why it did not.
 3. Put the change at the step where it is needed, with its reason.
 4. Run `python3 tools/check_repo.py`.

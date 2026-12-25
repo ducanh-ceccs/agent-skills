@@ -14,13 +14,32 @@ The record goes to <name>.provenance.json beside the result, under the key "stam
 that name (run.csv and run.png) share the file: the newest stamp is under "stamp", and the stamps of the
 other results stay under "earlier", each with its own inputs. Other keys in an existing file are kept.
 
-`check` ends with status 1 only when something changed or is gone since the stamp was written. What the
-stamp could not vouch for from the start (no script recorded, code not committed, a large file compared by
-size and date) is printed as a note and leaves the status at 0, so the status can serve as a gate. Only the standard library is used. No user or machine name is stored, and values
-of arguments called key, token, secret or password are masked in the recorded command.
+What is compared. `check` reads every declared file again and compares its checksum with the recorded
+one. Above --limit bytes (2 GB unless set) no checksum is taken, only size and modification time, and the
+output says so. For the script it also shows what git said when the stamp was written: the commit, whether
+the script differed from it, and which other tracked code files were changed (files git does not track
+are not listed). The last line of `check` counts what was compared and how.
 
-A stamp says which files were declared and what they contained. It cannot know about a file that was
-read and not declared, and it does not show that the result is right.
+Status. `check` ends with 1 when something changed, is not found or a stamp file cannot be read, and with
+0 otherwise. What the stamp could not vouch for from the start (no script recorded, code not committed,
+git not available, a large file compared by size and date) is printed as a note and leaves the status at
+0, so the status can serve as a gate. `uses` ends with 1 when no stamped result names the file.
+
+Paths. The stamp sits beside the result under the name the result was given, so a link is stamped as the
+link. Inputs are recorded relative to the stamp, so a folder that is moved together with its inputs still
+checks. An input far outside the folder (more than six levels up) is recorded with its full path. When
+only the results are moved, the inputs are reported as not found, which is not the same as deleted.
+A folder cannot be stamped as a result: stamp the files in it.
+
+Only the standard library is used. No user or machine name is stored, though a full path may hold one.
+In the recorded command, values after a name that contains key, token, secret or password (--name value,
+--name=value, NAME=value) and a password inside a URL are masked. A short flag such as -p is not
+recognised, so leave real secrets out of --command.
+
+What it cannot tell you: a stamp says which files were declared and what they contained. It cannot know
+about a file that was read and not declared, a module the script imports, or a setting taken from the
+environment. A stamp that still holds shows that the declared files are unchanged, not that the result is
+right, and a changed input does not show that the result would differ.
 """
 from __future__ import annotations
 
@@ -31,13 +50,33 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 from datetime import datetime
 from importlib import metadata
 from pathlib import Path
 
 SUFFIX = ".provenance.json"
 HAND = ("note", "why", "replaces", "not_for")
-SECRET = re.compile(r"(?i)(--?[\w-]*(?:key|token|secret|password|passwd)[\w-]*[= ])(\S+)")
+WORDS = r"(?:key|token|secret|password|passwd|pwd)"
+SECRETS = [
+    (re.compile(r"(?i)(--?[\w-]*%s[\w-]*[= ])(\S+)" % WORDS), r"\1***"),          # --api-key v, --token=v
+    (re.compile(r"(?i)(?<![\w-])(\w*%s\w*=)(\S+)" % WORDS), r"\1***"),            # API_KEY=v before a command
+    (re.compile(r"(\b[a-z][a-z0-9+.-]*://[^\s/:@]+:)[^\s/@]+@"), r"\1***@"),       # scheme://user:v@host
+]
+COUNT = {"checksum": 0, "date": 0}
+SEEN: dict[tuple, str] = {}
+
+
+def masked(command: str) -> str:
+    for pattern, put in SECRETS:
+        command = pattern.sub(put, command)
+    return command
+
+
+def named(path) -> Path:
+    """The full path under the name given: the folder is resolved, a link in the last place is kept."""
+    p = Path(path)
+    return p.parent.resolve() / p.name if p.name else p.resolve()
 
 
 def sidecar(path: Path) -> Path:
@@ -48,12 +87,16 @@ def fingerprint(path: Path, limit: float) -> dict:
     """Checksum of a file. Above the limit, size and modification time only, and say so."""
     st = path.stat()
     if limit and st.st_size > limit:
-        return {"size": st.st_size, "mtime": int(st.st_mtime), "sha256": None}
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
-            h.update(block)
-    return {"size": st.st_size, "sha256": h.hexdigest()}
+        return {"size": st.st_size, "mtime": int(st.st_mtime), "mtime_ns": st.st_mtime_ns, "sha256": None}
+    # Several stamps often name the same input, so within one run an unchanged file is read once.
+    key = (str(path.resolve()), st.st_size, st.st_mtime_ns)
+    if key not in SEEN:
+        h = hashlib.sha256()
+        with path.open("rb") as f:
+            for block in iter(lambda: f.read(1 << 20), b""):
+                h.update(block)
+        SEEN[key] = h.hexdigest()
+    return {"size": st.st_size, "sha256": SEEN[key]}
 
 
 def git(where: Path, *args: str) -> str | None:
@@ -66,10 +109,16 @@ def git(where: Path, *args: str) -> str | None:
 
 def code_state(script: Path) -> dict:
     """The commit the script belongs to, and whether the script on disk is what was committed."""
+    script = script.resolve()
+    if git(script.parent, "--version") is None:
+        return {"commit": None, "reason": "git could not be run, so the state of the code is not known"}
     top = git(script.parent, "rev-parse", "--show-toplevel")
     if not top:
         return {"commit": None, "reason": "script is not in a git repository"}
-    rel = script.relative_to(top)
+    try:
+        rel = script.relative_to(Path(top).resolve())
+    except ValueError:
+        return {"commit": None, "reason": "git names a folder that does not hold the script"}
     commit = git(script.parent, "rev-parse", "HEAD")
     if git(Path(top), "ls-files", "--error-unmatch", str(rel)) is None:
         state = "not committed"
@@ -78,9 +127,15 @@ def code_state(script: Path) -> dict:
     else:
         state = "as committed"
     # Modules the script imports may be edited too, so list the other changed code files.
-    changed = git(Path(top), "status", "--porcelain", "--untracked-files=no") or ""
+    # With -z names come as they are (no quotes around spaces or accents), and a rename adds its old name.
+    fields = (git(Path(top), "status", "--porcelain", "-z", "--untracked-files=no") or "").split("\0")
     code = (".py", ".jl", ".r", ".R", ".m", ".sh", ".ipynb", ".do", ".sql")
-    others = [line[3:] for line in changed.splitlines() if line.endswith(code) and line[3:] != str(rel)]
+    others, i = [], 0
+    while i < len(fields):
+        entry = fields[i]
+        i += 2 if entry[:2].strip() and ("R" in entry[:2] or "C" in entry[:2]) else 1
+        if len(entry) > 3 and entry.endswith(code) and entry[3:] != str(rel):
+            others.append(entry[3:])
     return {"commit": commit, "script_state": state, "other_changed_code": others}
 
 
@@ -93,7 +148,7 @@ def packages() -> dict:
 
 def locate(path: str, base: Path) -> str:
     """Relative to the sidecar where possible, so that a folder can be moved as a whole."""
-    p = Path(path).resolve()
+    p = named(path)
     try:
         return str(p.relative_to(base))
     except ValueError:
@@ -113,26 +168,34 @@ def stamp(outputs, inputs=(), script=None, command=None, limit=2e9, **hand) -> l
         command = command or " ".join([Path(sys.executable).name, *sys.argv])
     missing = [str(p) for p in [*outputs, *inputs, *([script] if script else [])] if not Path(p).is_file()]
     if missing:
-        raise FileNotFoundError("nothing written, these are not files: " + ", ".join(missing))
+        folders = " (a folder cannot be stamped or declared, name the files in it)" if any(Path(p).is_dir() for p in missing) else ""
+        raise FileNotFoundError("nothing written, these are not files: " + ", ".join(missing) + folders)
+    circular = sorted({str(o) for o in outputs for i in inputs if Path(o).resolve() == Path(i).resolve()})
+    if circular:
+        raise ValueError("nothing written, a result is named as its own input: " + ", ".join(circular)
+                         + ". Its content before the run is no longer there to record. Keep the earlier file under another name and declare that.")
 
     groups: dict[Path, list[Path]] = {}
     for o in outputs:
-        groups.setdefault(sidecar(Path(o).resolve()), []).append(Path(o).resolve())
+        groups.setdefault(sidecar(named(o)), []).append(named(o))
     shared = {p: fingerprint(Path(p), limit) for p in map(str, inputs)}
     written = []
     for side, outs in groups.items():
-        block = {"made_at": datetime.now().astimezone().isoformat(timespec="seconds"), "command": SECRET.sub(r"\1***", command) if command else None}
+        block = {"made_at": datetime.now().astimezone().isoformat(timespec="seconds"), "command": masked(command) if command else None}
         if script:
-            s = Path(script).resolve()
+            s = named(script)
             block["script"] = {"path": locate(str(s), side.parent), **fingerprint(s, limit), **code_state(s)}
         block["inputs"] = [{"path": locate(p, side.parent), **fp} for p, fp in shared.items()]
         block["outputs"] = [{"path": o.name, **fingerprint(o, limit)} for o in outs]
         if not from_cli:  # the versions seen here belong to this process, so not to a script named by hand
             block["python"], block["packages"] = sys.version.split()[0], packages()
         block.update({k: v for k, v in hand.items() if v})
-        record = json.loads(side.read_text()) if side.exists() else {}
+        try:
+            record = json.loads(side.read_text()) if side.exists() else {}
+        except ValueError:
+            record = None
         if not isinstance(record, dict):
-            raise ValueError(f"{side} holds something else, left as it is")
+            raise ValueError(f"{side} exists and holds something else, left as it is. Move it away to stamp this result.")
         # Results that share the sidecar and are not stamped again now keep their own stamp, inputs included.
         names = {o["path"] for o in block["outputs"]}
         earlier = []
@@ -166,22 +229,41 @@ NOTE = "note: "
 
 def compare(rec: dict, base: Path, what: str) -> list[str]:
     p = base / rec["path"]
+    if not p.exists():  # the same name may be written with composed or decomposed accents on another disk
+        p = next((q for q in (base / unicodedata.normalize(f, rec["path"]) for f in ("NFC", "NFD")) if q.exists()), p)
     if not p.exists():
-        return [f"{what} is gone: {rec['path']}"]
+        outside = os.path.isabs(rec["path"]) or rec["path"].startswith("..")
+        where = " (it lies outside the stamped folder: deleted, or the folder was moved without it)" if outside and what != "result" else ""
+        return [f"{what} is not found: {rec['path']}{where}"]
+    if not p.is_file():
+        return [f"{what} is no longer a file: {rec['path']}"]
     if rec.get("sha256"):
+        COUNT["checksum"] += 1
         same = fingerprint(p, 0)["sha256"] == rec["sha256"]
         return [] if same else [f"{what} has changed: {rec['path']}"]
+    COUNT["date"] += 1
     st = p.stat()
-    if (st.st_size, int(st.st_mtime)) != (rec["size"], rec.get("mtime")):
-        return [f"{what} has another size or date: {rec['path']}"]
+    then = (rec["size"], rec["mtime_ns"]) if rec.get("mtime_ns") else (rec["size"], rec.get("mtime"))
+    if (st.st_size, st.st_mtime_ns if rec.get("mtime_ns") else int(st.st_mtime)) != then:
+        return [f"{what} has another size or date (content not compared): {rec['path']}"]
     return [f"{NOTE}{what} compared by size and date only: {rec['path']}"]
 
 
 def check(side: Path) -> list[str]:
     """What no longer holds, and notes (marked as such) on what the stamp could not vouch for."""
-    found = blocks(json.loads(side.read_text()))
+    try:
+        found = blocks(json.loads(side.read_text()))
+    except (OSError, ValueError):
+        return ["cannot be read as a stamp (not valid JSON), so nothing was compared"]
     if not found:
         return ["no stamp in this file"]
+    try:
+        return compare_blocks(found, side)
+    except (KeyError, TypeError, AttributeError):
+        return ["cannot be read as a stamp (fields are missing or of another kind), so not everything was compared"]
+
+
+def compare_blocks(found: list[dict], side: Path) -> list[str]:
     out = []
     for block in found:
         for o in block["outputs"]:
@@ -197,6 +279,8 @@ def check(side: Path) -> list[str]:
             out.append(f"{NOTE}no script recorded for {names}")
         else:
             out += compare(s, side.parent, "script")
+            if not s.get("commit"):
+                out.append(f"{NOTE}{s.get('reason') or 'no commit recorded for the script'}")
             if s.get("script_state") and s["script_state"] != "as committed":
                 out.append(f"{NOTE}script was {s['script_state']} when {names} was made")
             if s.get("other_changed_code"):
@@ -243,21 +327,30 @@ def main() -> int:
                 print(f"{t}: no stamps here")
                 bad = 1
             for side in found:
-                said = check(side) if side.exists() else ["no stamp"]
+                said = check(side) if side.exists() else ["no stamp was written for this"]
                 bad |= any(not s.startswith(NOTE) for s in said)
                 print(f"{side}: " + ("; ".join(said) if said else "as recorded"))
+        print(f"compared with the record: {COUNT['checksum']} files by checksum, {COUNT['date']} by size and date only. "
+              "Not compared: anything read without being declared. An unchanged file says nothing about whether the result is right.")
         return int(bad)
-    target = Path(a.file).resolve()
+    same = lambda p: unicodedata.normalize("NFC", str(p))
+    target, hits, unread = same(Path(a.file).resolve()), 0, []
     for side in sidecars(Path(a.folder)):
         try:
             found = blocks(json.loads(side.read_text()))
-        except json.JSONDecodeError:
-            continue
-        for block in found:
-            used = [*block.get("inputs", []), *([block["script"]] if block.get("script") else [])]
-            if any((side.parent / i["path"]).resolve() == target for i in used):
-                print(side.parent / ", ".join(o["path"] for o in block["outputs"]))
-    return 0
+            for block in found:
+                used = [*block.get("inputs", []), *([block["script"]] if block.get("script") else [])]
+                if any(same((side.parent / i["path"]).resolve()) == target for i in used):
+                    for o in block["outputs"]:
+                        print(side.parent / o["path"])
+                        hits += 1
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            unread.append(str(side))
+    if unread:
+        print(f"stamp files that could not be read and were left out: {len(unread)} ({', '.join(unread[:5])})", file=sys.stderr)
+    if not hits:
+        print(f"no stamped result under {a.folder} names {a.file} as input or script. A result that read it without declaring it would not be found.", file=sys.stderr)
+    return 0 if hits else 1
 
 
 if __name__ == "__main__":

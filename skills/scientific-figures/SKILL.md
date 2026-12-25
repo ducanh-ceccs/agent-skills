@@ -65,15 +65,21 @@ Say first what a viewer will notice: "in dry years the points gather in one corn
 
 **Sentence, table or figure?** After reading the sentence, does the figure let someone understand, check or remember more? Seeing a regularity with one's own eyes counts, and so does being quick to take in for someone busy. Two numbers seldom need a chart.
 
-**What does it add to the figures you have?** Look at what the project already has. The same result in another chart type is still the same result, and people who know the work notice at once and have to read it all again. Add to the existing figure, or replace it when the new one is clearly better.
+**What does it add to the figures you have?** Look at what the project already has. The same result in another chart type is still the same result, and people who know the work notice at once and have to read it all again. Add to the existing figure, or replace it when the new one is clearly better. Keep one version of each point, the one that can be read more accurately. When a figure that exists already, in the project or in a paper, fits and only what is to be read from it differs, keep its form and change the legend, because people who know the form find the new reading faster there than in a new layout.
 
 **Give each panel a job.** Cover it. What does the viewer lose? If nothing, take it out. Panels that answer the same question usually belong in one frame. Those that answer different questions are clearer apart, with the same layout.
 
+**Let one message lead.** A figure can hold a great deal as long as the viewer knows where to start. Further dimensions that mean something can lie behind the first message, for the reader who goes on looking. One or a few cases can carry the story while the others stay as a band or as faint lines. Two messages of equal weight are two panels or two figures. The same goes for the set: a few figures that each show something are worth more than many that fill the page.
+
 **Full, and still readable.** "Too much in it" and "too plain" are both real complaints, and removing data is seldom the cure for the first. Rearranging usually is: another order, a shared axis, labels on the lines, a narrow panel beside a large one. To draw attention to a part, mark it and leave the rest visible. Give numbers as many digits as it takes to tell the values apart, and no more. If a cut-off drops small items, say so.
+
+Before settling on a plain figure, ask whether one more dimension would carry meaning: a second factor, the spread, the state things were in, a reference case. If it does, give it a panel or an encoding of its own. That a column exists in the data is no reason to draw it. A third axis earns its place only when it carries a further variable, since depth drawn for effect makes every value harder to read off.
+
+When it is too crowded, look first for ink that says nothing new. Labels on single points repeat what position, colour or size already say. Background that is not the subject competes with it, so take it out. Where two dimensions share a frame, give one to colour and the other to shape, so that neither has to be worked out from a mixed legend. A stack whose middle parts start at a different height in every bar is often clearer as separate lines. Large values that are hard to read off bars are often clearer as an index the reader already decides by, such as a share of the total.
 
 ## Learn from other people's figures
 
-A published figure is good because it answers its question. If yours is the same kind of question, take over how it answers it and name the source. If only the shape is alike, it is your own design, so credit a distinctive layout as a layout and no more. When you show somebody else's figure, open it and read its axes first, and say for which case it holds and what its authors concluded. If someone names one figure as the model, stay close to it and ask before departing.
+A published figure is good because it answers its question. That it looks good, or stood in a well-known journal, is no reason to take it over. If yours is the same kind of question, take over how it answers it and name the source. If only the shape is alike, it is your own design, so credit a distinctive layout as a layout and no more. When you show somebody else's figure, open it and read its axes first, and say for which case it holds and what its authors concluded. If someone names one figure as the model, stay close to it and ask before departing.
 
 ## Drafts and reactions
 
@@ -81,17 +87,17 @@ It is hard to know a good figure before seeing it. Where you cannot tell which v
 
 Read a reaction for what it says. A suggestion is a candidate. A request for a certain form is a request: draw it, and say in a sentence if it misleads or if you know a better one. A complaint says what is wrong, not what to do instead. If one figure has a fault, check the others for it. Before you change a figure people already know, note what has to stay, and afterwards see that nothing else moved.
 
-A figure that has been agreed on stays in use. A mistake in it reopens it at once. If you have a clearly better one, show it beside the old one and let them choose.
+A figure that has been agreed on stays in use. A mistake in it reopens it at once. If you have a clearly better one, show it beside the old one and let them choose. When a set of runs is repeated on new data or new cases, draw it in the frames of the earlier set, so that readers can hold old and new side by side.
 
 ## In a text, and for whom
 
 A figure in a paper is one link of an argument, and most late faults sit in the joints: a caption that describes an earlier version, an axis label that names another quantity, two figures drawn from two samples, a sentence that claims more than the picture. When one of them changes, go round the others.
 
-For a lead in a meeting, show the basic result first, graspable in seconds. In a report the figure and its caption stand alone. Results of a scenario or a model are easily read as a forecast, so say on the figure what they are. For anyone outside the work, leave out its traces, such as file names, version marks and notes to yourself. The source stays findable, and so does any condition without which the message would be false.
+For a lead in a meeting, show the basic result first, graspable in seconds. In a report the figure and its caption stand alone, and so does the legend, which has to be readable with nobody there to explain it. Results of a scenario or a model are easily read as a forecast, so say on the figure what they are. For anyone outside the work, leave out its traces, such as file names, version marks and notes to yourself. The source stays findable, and so does any condition without which the message would be false.
 
 ## Before you hand it over
 
-Look at the finished picture itself, in the file the reader will open and at the size it will be used, as someone who has not seen the work. A font that is missing gets replaced without a message, and accented letters often show it first. What do they notice first, and is that the point? What looks odd, and did you go to the records? What is one mark, and what is the band?
+Look at the finished picture itself, in the file the reader will open and at the size it will be used, as someone who has not seen the work. A font that is missing gets replaced without a message, and accented letters often show it first. What do they notice first, and is that the point? If the point is not plain, or the eye goes to another pattern first, change the form or the encoding, since more arrows on the picture or a longer caption seldom repair it. A figure that needs a paragraph before it can be read usually has the wrong encoding. What looks odd, and did you go to the records? What is one mark, and what is the band?
 
 Before that look, let a program find what the eye skips: text on text or off the page, letters too small at the printed size, a font that was replaced (`pdffonts figure.pdf` lists what was really embedded), a number printed on the figure that is not the one in the data. Plotting skills ship such checks, and the README of this repository names some that were tried. They cannot tell whether anyone understands the figure, so they come before the look and do not replace it.
 

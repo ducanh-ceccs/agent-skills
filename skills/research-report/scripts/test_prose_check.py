@@ -65,7 +65,7 @@ def main() -> None:
         assert "link to a file that is not there: notes/method.md" in out and "map.png" not in out.split("words by section")[0], out
         assert "bad.md:8: placeholder left: TBD" in out and "bad.md:14: placeholder left: N/A" in out, out
         assert "bad.md:13: table row has 2 cells, the header has 3" in out and "bad.md:14: table row" not in out, out   # an escaped bar is not a cell
-        assert "bad.md:20: same heading as line 5: Method" in out, out
+        assert "bad.md:20: same heading as line 5, under the same parent heading: Method" in out, out
         assert "TODO" not in out.split("words by section")[0], out
 
         code, out = run("good.md", cwd=d)
@@ -84,6 +84,49 @@ def main() -> None:
         assert code == 1, out
         code, out = run("missing.md", cwd=d)
         assert code == 2, out
+
+        def check(name, text, *args):
+            (d / name).write_text(text, encoding="utf-8")
+            return run(name, *args, cwd=d)
+
+        # A long dash in an HTML comment or in the front matter is not prose; a leftover there is still named.
+        code, out = check("meta.md", "---\ntitle: Bus \u2014 lines\nstatus: TBD\n---\n# Lines\n\n<!-- made by a tool \u2014 do not edit\nTODO check -->\nText.\n")
+        assert code == 1 and "not wanted" not in out, out
+        assert "meta.md:3: placeholder left in the front matter: TBD" in out and "meta.md:8: placeholder left in an HTML comment: TODO" in out, out
+        # A heading without text is named as such, not as a twin of the other empty ones.
+        code, out = check("empty_head.md", "# Lines\n\n## \n\ntext\n\n## \n\ntext\n")
+        assert out.count(": heading without text") == 2 and "same heading" not in out, out
+        # The same heading under two parents is told apart from the same heading twice under one.
+        code, out = check("twins.md", "# North\n\n## Method\n\nx\n\n# South\n\n## Method\n\nx\n\n## Method\n\nx\n")
+        assert "twins.md:9: same heading as line 3, under another parent heading: Method" in out, out
+        assert "twins.md:13: same heading as line 9, under the same parent heading" in out, out
+        code, out = check("twins2.md", "# North\n\n## Method\n\nx\n\n## Method\n\nx\n")
+        assert "twins2.md:7: same heading as line 3, under the same parent heading: Method" in out, out
+        # A bar inside a formula or an escaped dollar sign is not a cell border; a real extra cell still is.
+        code, out = check("cells.md", "| a | b |\n|---|---|\n| $p|q$ | 1 |\n| costs \\$5 | and \\$6 |\n| $5 | or $6 |\n| one | two | three |\n")
+        assert out.count("table row has") == 1 and "cells.md:6: table row has 3 cells, the header has 2" in out, out
+        code, out = check("dashes.md", "| a | b | c |\n|---|---|\n| 1 | 2 | 3 |\n")
+        assert "dashes.md:2: the line of dashes under the table header has 2 cells, the header has 3" in out, out
+        # A fence of four marks is not closed by a fence of three inside it.
+        code, out = check("fence.md", "# Lines\n\n````md\n```\n# inside \u2014 TBD\n```\n````\n\nText.\n")
+        assert code == 0, out
+        # Links in angle brackets, reference definitions and HTML sources are checked too.
+        code, out = check("links.md", "# L\n\n![m](<no such/map one.png>) and [r]\n\n[r]: no_such_ref.md\n<img src=\"no_such.png\">\n")
+        assert out.count("link to a file that is not there") == 3, out
+        # A heading underlined with === is a heading: it is counted, and --section finds it.
+        code, out = check("under.md", "Stops\n=====\n\nten words here\n\nFares\n-----\n\ntwo words\n")
+        assert "       3  Stops" in out and "       2  Fares" in out, out
+        code, out = run("under.md", "--section", "fares", cwd=d)
+        assert code == 0 and out.startswith("Fares\n-----") and "Stops" not in out, out
+        # --section takes the exact heading before one that only contains the text, and refuses to guess between several.
+        (d / "sec.md").write_text("# Method\n\na\n\n# Methods in detail\n\nb\n\n# Results one\n\nc\n\n# Results two\n\nd\n", encoding="utf-8")
+        code, out = run("sec.md", "--section", "method", cwd=d)
+        assert code == 0 and out.strip() == "# Method\n\na", out
+        code, out = run("sec.md", "--section", "results", cwd=d)
+        assert code == 1 and "2 headings fit 'results', so none was printed" in out and "line 9: # Results one" in out, out
+        # An empty file is a finding, not a clean result.
+        code, out = check("void.md", "\n")
+        assert code == 1 and "the file has no text" in out, out
     print("prose_check.py: all checks passed")
 
 

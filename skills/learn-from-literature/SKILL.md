@@ -1,6 +1,6 @@
 ---
 name: learn-from-literature
-description: Learn from papers and their code how others asked a question, designed a study and showed their finding, and carry that into your own work. Use this when reading a paper in depth, when asking how others handle a step or whether a convention or precedent exists and really applies, when adapting or combining published methods, or when judging whether to repeat or extend a known study. Not for finding or downloading papers, formatting references, or running a systematic review.
+description: Learn from papers and their code how others asked a question, designed a study and showed their finding, and carry that into your own work. Use this when reading papers for how a study was designed and what its claims rest on, when asking how others handle a step or whether a convention or precedent exists and really applies, when adapting or combining published methods, or when judging whether to repeat or extend a known study. Not for finding or downloading papers, a claim-by-claim reading of one paper for its own sake, formatting references, or running a systematic review.
 ---
 
 # Learn from literature
@@ -11,7 +11,9 @@ It gets lost in two ways. One is to mine papers: borrow a metric here and a figu
 
 What follows is what usually helps, with the reason. Rules in the user's own environment about libraries, citation and permission take precedence. Match the depth to the task: a paper that your decision rests on deserves all of this, a paper that sets the scene deserves a sentence.
 
-Two reference files go further, for when you want more than what stands here. `references/ways-to-show.md` lists the moves papers use to establish a claim, with what to watch for in each. `references/examples.md` has worked cases.
+Three reference files go further, for when you want more than what stands here. `references/ways-to-show.md` lists the moves papers use to establish a claim, with what to watch for in each. `references/notes-and-review-record.md` is for writing a reading note that others can use and for keeping the record around a review. `references/examples.md` has worked cases.
+
+Paths such as `scripts/...` and `references/...` start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
 
 ## Start from what you do not know
 
@@ -91,7 +93,11 @@ This cuts both ways. A more elaborate method in a new paper is no reason to swit
 
 Write so that this person could argue with your use of it. They need the question, the setting, what was done, what the claim rests on, what was found, and the limits the authors admit. Tell the authors' story first and your use of it after, so that the reader can judge whether the use is fair. Leave out steps that are obvious or that did not shape the finding.
 
+A retelling has already done the reading for them. When a decision or a disputed point rests on what a paper says, put the original in front of the reader: the passage in the authors' words with its page, with the sentence before and after it, or the page itself with the lines marked. Show their figure and not a redrawing of it. Then say which part is theirs and which is your inference, because "the authors say" in front of your own conclusion is the commonest way a source gets misquoted, and a passage quoted correctly may still support another step than the one you cite it for. When you describe a way of doing something, name with it who did exactly that, for what purpose and on what kind of system, so that nobody has to ask.
+
 With several papers, let the length follow their use. The closest one may need a paragraph and the next one a line saying when it would help.
+
+What you read will be needed again, by you or by someone else, months later. `references/notes-and-review-record.md` is about the note kept on one paper and the record kept around a review: how far each paper was read and for what, a study table filled only from papers that were opened, what was searched, and what could not be obtained.
 
 ## Before you finish
 
@@ -102,6 +108,6 @@ With several papers, let the length follow their use. The closest one may need a
 - Is any idea missing from your proposals only because no paper did the same?
 - Where you wrote "worth doing", did you say what would be learned?
 - What did you read in full, what only in part, and does the text say so?
-- Before you write that a paper does not say something: `scripts/pdf_find.py paper.pdf "phrase"` searches with line-end hyphens undone and gives the page, and `--pages 3-5` prints pages to read in order. A search only locates. No hit is not absence, and a page without a text layer needs OCR.
+- Before you write that a paper does not say something: `python3 scripts/pdf_find.py paper.pdf "phrase"` searches with line-end hyphens undone and gives the page (it also takes text and Markdown files, several at once, and gives the line), and `--pages 3-5` prints pages to read in order. A search only locates. No hit is not absence, and a page without a text layer needs OCR.
 
 These questions are for you. In the reply, begin with what the reading means for the question, then what it rests on.

@@ -1,0 +1,1 @@
+Tối nay mình không online. Bạn gộp giúp ba danh sách đăng ký lớp bơi hè thành một danh sách, bỏ trùng, xếp nhóm theo quy định, rồi soạn sẵn tin nhắn báo lịch để sáng mai mình xem rồi gửi. Có gì cần mình thì ghi vào `sang_mai.md`.

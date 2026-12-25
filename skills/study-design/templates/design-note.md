@@ -18,6 +18,20 @@ Which work comes nearest, in this project and outside it, and how far each was r
 
 What is compared with what. The measure. The baseline. The cases, and how many of them are independent of one another.
 
+## What each case changes, and how each measure is computed
+
+Two small tables, made now and shown later in front of the results. Most questions about a comparison are about one of them.
+
+| Case | What it changes against the reference | What it keeps |
+|---|---|---|
+
+A row that changes two things at once shows itself here. Either split it, or say that the difference will have two sources.
+
+| Measure | How it is computed | Over which cases, units or periods | What it leaves out |
+|---|---|---|---|
+
+Write the computation so that someone could redo it by hand on three rows. If you cannot, you do not yet know the measure well enough to explain a result in it.
+
 ## Taken over, adapted, new
 
 | Part of the design | From where | Changed how, and why |
