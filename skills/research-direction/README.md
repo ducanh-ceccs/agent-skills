@@ -27,11 +27,11 @@ Ask an assistant for a research question while your results lie on the table, an
 
 ## Install and call
 
-Copy or link this folder alone:
+From the folder of the repository, for this skill alone:
 
 ```
-cp -r research-direction ~/.claude/skills/        # Claude Code
-cp -r research-direction ~/.codex/skills/         # Codex
+mkdir -p ~/.claude/skills && cp -r skills/research-direction ~/.claude/skills/      # Claude Code
+mkdir -p ~/.codex/skills && cp -r skills/research-direction ~/.codex/skills/        # Codex
 ```
 
 It opens by itself on requests such as "what should I study next?", "is this new?" or "which framing should the paper take?". By name: `/research-direction` in Claude Code, `$research-direction` in Codex.
@@ -60,9 +60,9 @@ The question had been in the student's own notebook for months, below the result
 | `templates/positioning-note.md` | two pages that show a lead or a funder where a study stands beside earlier work |
 | `references/positioning-note-filled.md` | such a note filled in for an invented study, with the weak entry one often sees beside the better one |
 | `references/examples.md` | seven worked cases from several fields |
-| `evals/` | one exercise with the answer a good assistant would give |
+| `evals/` | one exercise (in Vietnamese), with a list in English of what a good answer does |
 
-There is no script. What goes wrong here is judgement, and a program that scored ideas would hide the reasons, which are the only part worth having.
+There is no script: a program that scored ideas would hide the reasons, which are the only part worth having.
 
 The card for an idea that is set aside is small and earns its keep: without it a new session proposes the same idea again as new. It holds the strongest objection and what would bring the idea back.
 

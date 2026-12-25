@@ -22,14 +22,14 @@ scenarios that were meant to differ do so: `findings-from-results`. A program th
 ## Install and call
 
 Copy or link this folder alone to `~/.claude/skills/trace-a-difference` or `~/.codex/skills/trace-a-difference`. It opens by itself, or with
-`/trace-a-difference` in Claude Code and `$trace-a-difference` in Codex. The scripts work without an assistant.
+`/trace-a-difference` in Claude Code and `$trace-a-difference` in Codex.
 
 ## What is in it
 
-**`scripts/gap.py`** compares two tables. Two files are enough, there is nothing to configure:
+**`scripts/gap.py`** compares two tables. Two files are enough:
 
 ```text
-$ python3 scripts/gap.py riders_v1.csv riders_v2.csv
+$ cd evals/bus-counts/files && python3 ../../../scripts/gap.py luot_khach_v1.csv luot_khach_v2.csv
 key, found by trying: line (--key sets it)
 read as a wide table: 12 columns hold one quantity (month_1, month_2, month_3 ... month_12), so a case is a row and a column
 total: old 7,062,700, new 6,336,200, gap (new - old) -726,500
@@ -43,11 +43,12 @@ change of the cases in both, by line:
   T1                             -104,500   (12 cases)
 ```
 
-(shortened, column names translated). The colleague had said that version 2 no longer counts transfers twice. That can be, and would
+(shortened; the files are in Vietnamese, and the names are translated here). The colleague had said that version 2 no longer counts transfers twice. That can be, and would
 explain a drop of about 6 % on most lines. The two empty months of line T3 are a different matter, T3 loses more than the others in every
 month, and the new line T6 hides part of the drop.
 
-With several different columns it prints one line per column and proposes the command that takes the worst one apart. It reads decimal
+With several different columns it prints one line per column and proposes the command that takes the worst one apart. For rates and percentages
+read the line `new / old`; the totals add up what cannot be added. It reads decimal
 commas, units and thousands separators when the file leaves no doubt, and stops when it does.
 
 **`scripts/stamp.py`** writes down what a result was made from, and later says what has changed since:

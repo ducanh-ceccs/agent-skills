@@ -1,10 +1,10 @@
 # agent-skills
 
-Twenty-one skills for doing research with an AI assistant and for the documents a research team writes every week. They work in Claude Code and Codex.
+Twenty-one skills for doing research with an AI assistant and for the documents a research team writes every week. A skill is a folder with a text that the assistant reads when a task calls for it, here with small programs, templates and worked cases beside it. They work in Claude Code and Codex.
 
-They hold what an assistant does not bring by itself: the judgement one team built up by being corrected, such as when a comparison can carry a claim, what counts as a finding, how far to change a text that belongs to someone else. Around the judgement stand the things that make it usable: scripts for what a program does better than reading, worked cases with their files, templates, sample figures and a sample deck. Where a published tool already does a job well, this repository points to it.
+The texts hold the judgement one team built up by being corrected, such as when a comparison can carry a claim, what counts as a finding, how far to change a text that belongs to someone else. On short, clear questions a strong model does nearly as well alone; [what has been checked](#what-has-been-checked) says where they helped. Where a published tool already does a job well, this repository points to it.
 
-Each skill stands alone and can be installed by itself. There is no fixed order and no skill calls another.
+Each skill stands alone, and the programs also run without an assistant. To try one before installing anything, give `python3 skills/trace-a-difference/scripts/gap.py old.csv new.csv` two versions of a table of yours.
 
 ![Nine pairs like this one are in the figure gallery: the same data drawn so that nothing shows, and drawn so that it does](skills/scientific-figures/assets/gallery/paired.png)
 
@@ -44,10 +44,9 @@ Each name leads to the skill's own page, with an example, its parts, how far it 
 ## How the parts fit
 
 - `SKILL.md` is read by the assistant when the task calls for it. It holds judgement: what to ask, when, and why.
-- `README.md` is for you: what the skill is for, an example, its parts, its limits.
 - `references/` are opened at one step. `templates/` are filled in. `examples/` and `assets/` show one case whole.
 - `scripts/` do what a program does better than reading. Each says in its first lines what it cannot tell, and has a test beside it.
-- `evals/` are invented cases with the answer a good assistant would give. `tools/run_eval.py` runs them with and without the skill.
+- `evals/` are invented cases, each with a list of what a good answer does. Of the 54 requests 39 are in Vietnamese, the team's language; the lists are in English. `tools/run_eval.py` runs them with and without the skill.
 
 The skills do not depend on an instruction file of yours. If you keep one, let it hold what applies everywhere (what the assistant may do, how sure a claim has to be) and leave the how-to here, where it costs context only when it is used. [docs/design.md](docs/design.md) says how the skills are written and how to change them.
 
@@ -76,11 +75,13 @@ For five skills there are close alternatives, worth a look if they fit your work
 
 ## Install, update, adapt
 
-Link the skill folders you want into the skills folder of the tool:
+Link the skill folders you want into the skills folder of the tool. Name them in the second line, or write `$(ls skills)` for all:
 
 ```bash
 git clone https://github.com/ducanh-ceccs/agent-skills && cd agent-skills
-for s in skills/*/; do n=$(basename "$s"); ln -s "$PWD/skills/$n" ~/.claude/skills/$n; ln -s "$PWD/skills/$n" ~/.codex/skills/$n; done
+for n in study-design scientific-critique; do
+  for d in ~/.claude/skills ~/.codex/skills; do mkdir -p "$d"; ln -sfn "$PWD/skills/$n" "$d/$n"; done
+done
 ```
 
 To update, `git pull`. The links follow. To use one skill only, link or copy that folder; every script and example it needs is inside. `python3 tools/check_repo.py` proves this by copying each folder alone into an empty directory and running its tests there.
@@ -98,10 +99,10 @@ To adapt a skill to another team, change these places first:
 
 A skill is chosen by its description, and both tools may hide it.
 
-- **Codex** lists skills by name only since version 0.176. To show descriptions again, set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` and restart.
+- **Codex** lists skills by name only since version 0.176. To show descriptions again, set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` and restart. `codex debug prompt-input x` prints what the model gets to see, without calling it. The Codex manual now names `~/.agents/skills` as the folder for skills; version 0.180 reads both.
 - **Claude Code** gives the whole list about 1 % of the context. When many skills are installed, those used least keep only their name. Switch off skills you do not use, or raise `skillListingBudgetFraction` in `~/.claude/settings.json`. `/context` shows the size of the list after trimming, and a start with `--debug` logs a warning when something was cut.
 
-Naming the skill in the request works in either case. The descriptions here are kept under 300 characters, because Codex cuts each one at about 310 when many skills are installed.
+Naming the skill in the request works in either case.
 
 ## What has been checked
 
@@ -111,8 +112,6 @@ In short, with the numbers in [docs/verification.md](docs/verification.md) and i
 - **Do the skills open when they should?** In 19 of 21 short everyday requests that named no skill, the fitting one opened, with some sixty other skills installed. The other two were questions the assistant answered at once. The exception is `carry-work-through`: a long job did not open it in 9 of 9 tries, until one line in the instruction file named it (then 6 of 6). The line is in [docs/verification.md](docs/verification.md).
 - **Do they improve the work?** On small, clear requests, mostly not measurably: a strong model does nearly as well without them. Where a difference showed, it was in long work over several sessions (wishes said once were kept), in two real slide tasks, and in the checks that a person or a model would otherwise skip.
 - **Do they capture the person they came from?** A blind test says: not enough to predict their reactions. See [learn-from-feedback](skills/learn-from-feedback/README.md).
-
-Anyone can repeat the with-and-without comparison: `python3 tools/run_eval.py <skill>`.
 
 ## Where the ideas came from
 

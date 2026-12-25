@@ -49,7 +49,7 @@ Each script here uses the standard library by default, so that it runs on any ma
 2. Look for what can go before adding. Ask which existing sentence was meant to cover the case and why it did not.
 3. Put the change at the step where it is needed, with its reason.
 4. Run `python3 tools/check_repo.py`.
-5. Run the skill's cases with `python3 tools/run_eval.py <skill> --reps 2`, and add a case when the change is about something no case covers. A case is a folder under `evals/` with `prompt.md` (the request as a person would write it), `files/` and `expected.md` (what a good answer does, written before any answer exists).
+5. Run the skill's cases with `python3 tools/run_eval.py <skill> --reps 2` (it starts Claude Code sessions, which cost money or quota), and add a case when the change is about something no case covers. A case is a folder under `evals/` with `prompt.md` (the request as a person would write it), `files/` and `expected.md` (what a good answer does, written before any answer exists).
 6. Correct the skill's `README.md` and, if a number changed, [verification.md](verification.md). Both are edited in place and say what holds now.
 
 ## Layout

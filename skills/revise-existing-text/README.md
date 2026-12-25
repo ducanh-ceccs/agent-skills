@@ -10,7 +10,7 @@ The skill makes the assistant settle first whose text it is, what stage it is in
 
 ## An example
 
-A colleague writes that a table has been corrected and asks for the new numbers to be put into a finished section, "please don't rewrite". The old text said "the difference was largest on geriatric wards", "in all three groups the rate was lower with mats" and "most falls happened at night, 58 %". This is the beginning of the reply of a session with the skill, shortened:
+A colleague writes that a table has been corrected and asks for the new numbers to be put into a finished section, "please don't rewrite". The old text said "the difference was largest on geriatric wards", "in all three groups the rate was lower with mats" and "most falls happened at night, 58 %". The files are in `evals/new-numbers/files`. This is the beginning of the reply of a session with the skill, shortened:
 
 > I've put all the new numbers into `results_new.md`, but **numbers alone were not enough**. Several sentences said the opposite of the new table, so I changed as few words as I could there. Please don't send it as "only the numbers changed", because Hamid approved conclusions that no longer hold.
 >
@@ -21,7 +21,7 @@ The same model without the skill found the same faults. It left the false senten
 
 ## Install and call
 
-Copy or link this folder to `~/.claude/skills/revise-existing-text` (Claude Code) or `~/.codex/skills/revise-existing-text` (Codex). It needs nothing else from this repository. It opens by itself on requests such as "the proofs are here", "apply her comments" or "update the numbers in section 4". By name: `/revise-existing-text` or `$revise-existing-text`.
+Copy or link this folder to `~/.claude/skills/revise-existing-text` (Claude Code) or `~/.codex/skills/revise-existing-text` (Codex). It opens by itself on requests such as "the proofs are here", "apply her comments" or "update the numbers in section 4". By name: `/revise-existing-text` or `$revise-existing-text`.
 
 ## What is in it
 

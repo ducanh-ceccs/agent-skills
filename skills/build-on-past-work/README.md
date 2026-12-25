@@ -26,12 +26,14 @@ What changes when it is used: proposals are held against the record before you s
 
 ## Install
 
-Copy or link this folder alone:
+From the folder of the repository, for this skill alone:
 
 ```
-cp -r build-on-past-work ~/.claude/skills/      # Claude Code
-cp -r build-on-past-work ~/.codex/skills/       # Codex
+mkdir -p ~/.claude/skills && cp -r skills/build-on-past-work ~/.claude/skills/      # Claude Code
+mkdir -p ~/.codex/skills && cp -r skills/build-on-past-work ~/.codex/skills/        # Codex
 ```
+
+The commands on this page start in the folder of the skill.
 
 It opens by itself on requests like those above. By name: `/build-on-past-work` in Claude Code, `$build-on-past-work` in Codex.
 
@@ -46,7 +48,7 @@ It opens by itself on requests like those above. By name: `/build-on-past-work` 
 
 ## The script
 
-`scripts/sessions.py` reads the session files that Claude Code and Codex keep on your machine and prints your own messages, without tool output and without text that programs added. An invented session, shortened:
+`scripts/sessions.py` reads the session files that Claude Code and Codex keep on your machine and prints your own messages, without tool output and without text that programs added. An invented session, shortened (`list` shows yours):
 
 ```
 $ python3 scripts/sessions.py resume 5e1c0f3a
@@ -69,7 +71,7 @@ last tool call, 2025-05-06 08:15: Bash {"command": "python3 crews.py"}
 
 Values that look like passwords or keys are printed as `***`. It only reads, and nothing leaves the machine. It cannot tell whether a request was carried out; look at the files for that.
 
-The other parts are `SKILL.md` with the judgement, `references/examples.md` with worked cases from invented projects, and `scripts/test_sessions.py`. It needs Python 3.9 or later and no packages. The rest works without session files, for instance in a folder that a colleague left you.
+The other parts are `SKILL.md` with the judgement, `references/examples.md` with worked cases from invented projects, and three exercises in `evals/` (in Vietnamese). It needs Python 3.9 or later and no packages. The rest works without session files, for instance in a folder that a colleague left you.
 
 ## Where it comes from, and how far it was tested
 
@@ -84,4 +86,4 @@ A strong model does much of this unaided. The gain to expect is in long projects
 
 ## Using it elsewhere
 
-Nothing in it is tied to a field. What does belong to you, such as where decisions are kept and which list is the main one, goes into your project's instruction file.
+What does belong to you, such as where decisions are kept and which list is the main one, goes into your project's instruction file.

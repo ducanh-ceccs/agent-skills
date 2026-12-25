@@ -42,7 +42,7 @@ A new reason is a good ground for a new value. A result that did not come out as
 
 ## Telling others
 
-Say what you changed, where each number comes from and for which place it was measured, and cover the rest in one sentence. If a number needs three sentences of excuse, find a better one or leave it out of the table. Prepare the two questions that will surely come: why not the local number, and why this source.
+Say what you changed, where each number comes from and for which place it was measured, and cover the rest in one sentence. If a number needs a long excuse, find a better one or leave it out of the table. Be ready for what people ask first, which is often why it is not the local number and why this source.
 
 ## A worked case (food left on school plates, invented)
 

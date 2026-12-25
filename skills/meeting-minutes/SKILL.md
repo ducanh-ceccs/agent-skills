@@ -21,7 +21,7 @@ Sections, order, colours and whether names appear are the team's business. Take 
 
 ### Start from the last meeting
 
-First list what was asked for last time, in the to-dos and in passing, and say for each how far it got and where the result is. The person who asked looks for this before anything new, and a draft built only from the week's work leaves it out without noticing. The three outcomes go to different places: finished work is an update, work that is under way is a line with its state, and a request nobody started is said openly.
+First list what was asked for last time, in the to-dos, in passing and as questions nobody could answer, and say for each how far it got and where the result is. The person who asked looks for this before anything new, and a draft built only from the week's work leaves it out without noticing. The three outcomes go to different places: finished work is an update, work that is under way is a line with its state, and a request nobody started is said openly.
 
 An answer to a small question from last time stays in that list. It becomes a point for discussion only when it changes something. An item the last meeting did not reach is carried over with a link, not pasted again.
 
@@ -36,17 +36,17 @@ A plan or an assumption that others should challenge, a choice the group has to 
 
 Know what you want from the room: to explain, to challenge, to unblock or to choose. A better reading of a result, or one thing to check, is a full outcome. So do not turn a result into a choice to make it look fit for discussion. A result that is only read out, with nothing in it to work through, is an update.
 
-An item normally brings something new and something to look at. An early idea can come without results if it says what is known and why it deserves time now. An old topic comes back when there is new evidence or when something now depends on it. Do not cut a real question just to keep the list short.
+An item normally brings something new and something to look at. An early idea can come without results of your own when it brings what others have found and says why it deserves time now. An old topic comes back when there is new evidence or when something now depends on it. Do not cut a real question just to keep the list short.
 
 ### Write each item so that people can take part
 
-Give what the item needs out of these: the question, what was tried, what came out, how you read it, what earlier work says, and what it changes. Two lines that skip what was tried are too little; a pasted report is too much. Derivations and full tables go to a linked document. A figure has to show the very thing under discussion.
+Give what the item needs out of these: the question, what was tried, what came out, how you read it, what earlier work says, and what it changes. Two lines that skip what was tried are too little; a pasted report is too much. Derivations and full tables go to a linked document. A figure has to show the very thing under discussion. A whole set of charts comes in groups, with what to look for in each, so that people can go through it beforehand.
 
 When an item rests on an argument, write it in the order in which someone would have to agree: what is known, what you therefore expected, what was run to see, what came out. Then there is a simple test. If every line is true, the conclusion follows, and whoever disagrees can say which line. The same facts sorted into boxes such as "tried", "results" and "figures" give nobody a line to point at, and the talk goes back and forth to find out what was assumed. An assistant's draft tends to come out in such boxes and looks finished, so ask the author to write this chain, or at least to go through it line by line; they are the one who will be asked. A count, a status or a single comparison needs no chain.
 
 ### Bring a position
 
-Where the question is what a result means, give your present reading, what supports it and what else could explain it. Where there is a choice, give the options the team could really take, what each gains and costs, which one you would take and why. Keep them inside the item they belong to. With no view yet, or no way past an obstacle, say what you tried and what is missing; finding the way can be what the discussion is for.
+Where the question is what a result means, give your present reading, what supports it and what else could explain it. Where there is a choice, say why it has to be made now, give the options the team could really take, what each gains, costs and sets in motion, and which one you would take and why. Then read the item as somebody who knows nothing else: could you choose from this? Results with "decision needed" written below them can only be nodded through. Write out only the choices that are really open, inside the result they belong to, or the options crowd out the findings they are about. With no view yet, or no way past an obstacle, say what you tried and what is missing; finding the way can be what the discussion is for.
 
 A bare question hands the work to people who know the material less well than you do. Ask what they can answer from what they know and what you show them. "How do other studies handle this, and would a journal accept our way?" is work for you before the meeting. "Which of these two would you defend in front of a reviewer?" is a question for the room.
 
@@ -58,12 +58,12 @@ Leave out an option nobody would choose, except when it is the present way or th
 
 People act on these words, so each needs grounds.
 
-- **Obstacle or blocker.** Something more work by the same people would not remove: a choice nobody has made, two results that disagree, access or data someone else holds. Work not yet done is a to-do, and raising it asks the lead to finish your part. A difficulty that your own set-up created and that you can settle yourselves is not one either, and neither is a result that moved the way it should have after a known change. Look for obstacles actively, starting with results that contradict each other and steps that depend on an unmade choice. If you find none, tell the user, not the minutes, where you looked. There is no fixed place for them: in the item they affect, on their own or in a short table, whichever is easiest to follow and to solve. Tell each one once.
+- **Obstacle or blocker.** Something more work by the same people would not remove: a choice nobody has made, two results that disagree, access or data someone else holds. Work not yet done is a to-do, and raising it asks the lead to finish your part. A difficulty that your own set-up created and that you can settle yourselves is not one either, and neither is a result that moved the way it should have after a known change. Look for obstacles actively, starting with results that contradict each other and steps that depend on an unmade choice. If you find none, tell the user, not the minutes, where you looked. There is no fixed place for them: in the item they affect, on their own or in a short table, whichever is easiest to follow and to solve. Tell each one once. One that a message can clear today does not wait for the meeting.
 - **Decision.** Recorded only when the people entitled to make it have said so. A proposal, a default in the code or a colleague's remark is not one.
 
 ### Keep updates short, and show progress
 
-The update list shows what is finished since the last meeting, one short item each, with a link to the thing produced. Compare it with the previous minutes and cut what they already told. For work that runs over weeks, state only what moved. When the result is the news, give its main point in a few words and leave the figures and the reasoning to the discussion or the linked document.
+The update list shows what is finished since the last meeting, one short item each, with a link to the thing produced. Compare it with the previous minutes and cut what they already told, except what has turned out wrong, which is corrected here in a line. Several changes of one kind fit into one small table. For work that runs over weeks, state only what moved. When the result is the news, give its main point in a few words and leave the figures and the reasoning to the discussion or the linked document.
 
 Then go the other way and look through everything that came out in the period, colleagues' updates included, so that no new result is missing. One worth working through goes to the discussion, and so, usually, does one that overturns something already reported. The rest stays here, where people will notice it.
 
@@ -73,18 +73,18 @@ Let the wording show what was measured, what is the team's reading, and which ca
 
 ## Merging several people's versions
 
-Cover everyone's work, in the form the team uses and not in the form of whoever wrote first. Leave alone any text a colleague is still writing. Sort overlaps into two kinds:
+Cover everyone's work, in the form the team uses and not in the form of whoever wrote first. List what each version holds before you choose the frame, because whatever does not fit the first one's frame ends up as half a sentence in it. Leave alone any text a colleague is still writing. Sort overlaps into two kinds:
 
 - the same topic told twice, which you merge;
-- real disagreement. Two people who will present together settle it between them first, since the meeting with the lead is an expensive place to find out that they used different versions. What is still open after that goes on the page as a disagreement, with what each side implies. A version that was checked against its source beats one that was not.
+- real disagreement, which is of two kinds. Different data, versions or numbers are settled by the two people themselves before the meeting, since the meeting with the lead is an expensive place to find out about them; the version that was checked against its source counts for more. A difference in judgement, such as how much a finding is worth or whether a test is needed, can be the best item on the page. Say first what both agree on, then set the two ways side by side, each with its strongest argument, its weak point and what choosing it would mean, and end with one question for the room. Deciding is then what the discussion does. Let each author read their own side first, since somebody else's best argument is easily got wrong. A leaning is hardly yours to write there, since the authors differ, and as the document is the team's, names beside the two ways are seldom needed.
 
 Raise an apparent error with its author. Do not correct it silently in the shared copy.
 
 ## After the meeting
 
-**Start from what people wrote down in the room.** A transcript gives every sentence the same weight. Notes taken by hand and lines typed on the shared page show what mattered to those who were there, and sometimes what was on the screen. Take them as the frame, keep what the lead typed as it stands, and use the transcript to fill in and to check. A point in someone's notes that you cannot find in the transcript stays in, with its source: recordings have holes, and that person was there.
+**Start from what people wrote down in the room.** A transcript gives every sentence the same weight. Notes taken by hand and lines typed on the shared page show what mattered to those who were there. Take them as the frame, keep what the lead typed as it stands, and use the transcript to fill in and to check. Where nobody took notes, the agenda or the slides that were on the screen are the frame: put each remark beside the page it was about, since "change this one" means nothing without it, and list the remarks you could not place. A point in someone's notes that you cannot find in the transcript stays in, with its source: recordings have holes, and that person was there.
 
-**Organise by issue, not by who spoke when.** Bring together points on one issue that were scattered through the talk, and keep unrelated points apart, also when they were said in one breath. To shorten, take out who asked and who answered, and what was dealt with on the spot. Do not take out points. Then hold the short version against the long one, because this is the step at which commitments get lost.
+**Organise by issue, not by who spoke when.** Bring together points on one issue that were scattered through the talk, and keep unrelated points apart, also when they were said in one breath. To shorten, take out who asked and who answered, and what was dealt with on the spot. Do not take out points. A question that was put and stayed without an answer is a point: keep it in its own words, because whoever asked will look for exactly that question next time. What an axis shows, cleared up at once, is none. Then hold the short version against the long one, because this is the step at which commitments get lost.
 
 Keep visibly separate:
 
@@ -95,17 +95,21 @@ Keep visibly separate:
 
 Some items end in a shared reading and no decision. Record what was understood, and do not turn it into a decision.
 
-A decision is recognised by what it settles, not by its wording. A firm instruction in casual speech counts, and so does a short "yes" that closes a question; a passing "maybe we should try" does not. When unsure, list it as open. Look whether it was changed or withdrawn later in the meeting, and record the final state, with the change only when its reason will matter.
+A decision is recognised by what it settles, not by its wording. A firm instruction in casual speech counts, and so does a short "yes" to somebody who asked for exactly this choice. An "ok" that only says "I heard you" does not, and neither does a passing "maybe we should try". When unsure, list it as open. Look whether it was changed or withdrawn later in the meeting, and record the final state, with the change only when its reason will matter.
 
 What someone states as a fact in a meeting is a statement. Before a task or a text rests on it, check it against the source, and note beside it when the two disagree.
 
 If someone asked for a change that you cannot identify, such as "fix that slide", leave a visible gap for the person responsible. If speakers are not labelled, or the labels jump, name one only where the content makes it plain. A garbled name or number stays marked as uncertain; do not smooth it into a fact. Say which parts of the meeting the recording lacks.
 
-**For a recording longer than about an hour and a half, or whenever much hangs on the minutes,** read `references/long-recordings.md`. The way there is to note piece by piece, in a file beside the transcript, with the line or time of each point. That makes a check possible which no careful reading can replace: `python3 scripts/transcript_gaps.py notes.md transcript.txt --show 3` lists the stretches of the recording that no note points to. Read those before you write the minutes.
+**For a recording too long to keep in view while you write, or whenever much hangs on the minutes,** read `references/long-recordings.md`. The way there is to note piece by piece, in a file beside the transcript, with the line or time of each point. That makes a check possible which no careful reading can replace: `python3 scripts/transcript_gaps.py notes.md transcript.txt --show 3` lists the stretches of the recording that no note points to. Read those before you write the minutes.
 
 ### To-dos
 
 A to-do is something somebody will do, and one can tell when it is done. State the result wanted and leave the steps to the person doing it. Pieces of one task are one line. Principles, reminders and conditions that nobody has to act on are not tasks; offer to add them to the team's conventions. Small requests dealt with on the spot need no line, and a regular duty that somebody took on is recorded with that person. Whoever owns a task must be findable, in the line or in the team's tracker. The person who raised a point is not automatically its owner; if nobody took it, say so.
+
+## When somebody presents from it
+
+The minutes are the route through the meeting and not its content. A script that reads them out tells people what they read faster by themselves, and the work behind the links never gets shown. Follow the order of the meeting. For each step give the place in the minutes, the document to open and at which heading or figure, what to point at, what to say, and whether the room talks now or you go on. Set the questions a step is likely to raise right beside it, marked off, each with its answer and the place that proves it. In a list at the end nobody finds them in time. Count the spoken part at the speed at which this person really talks, and say how much of the slot is left for the others.
 
 ## Wording
 

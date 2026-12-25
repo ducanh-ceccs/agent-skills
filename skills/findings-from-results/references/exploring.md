@@ -1,20 +1,20 @@
 # Exploring results
 
-For when results or a dataset have arrived and nobody has the sentence to write yet. Exploring means asking the results something, and letting the answer decide what to ask next. It fails in two directions. One is the sweep: every column against every measure, forty charts, and nobody has read them. The other is the single cut: the first view gets drawn, the question gets answered from it, and the turn that would have shown something waits until another person asks for it. There is a simple sign of a sweep. If you could shuffle the analyses and lose nothing, none of them grew out of another.
+For when results or a dataset have arrived and nobody has the sentence to write yet. Exploring means asking the results something, and letting the answer decide what to ask next. It fails in two directions. One is the sweep: every column against every measure, forty charts, and nobody has read them. The other is the single cut: the first view gets drawn, the question gets answered from it, and the turn that would have shown something waits until another person asks for it. Going wide is a fair first round when a second one follows, in which somebody reads all of it, sets aside what only comes from the choice of cases or settings, and picks. If you could shuffle the analyses and lose nothing, that second round has not happened yet.
 
 This is a set of ways to look, and few datasets need all of them. Worked cases are at the end.
 
 ## Know what you are holding
 
-Before the first pattern, find out what one row stands for, in which unit and period, and which cases are there and which are not. Count the cases that are independent of one another: ten thousand hours from three winters are three winters when the question is about winters. Ask what was put in by hand, such as a monthly profile, a rule or a step in an input, because it will come out again looking like a discovery.
+Before the first pattern, find out what one row stands for, in which unit and period, and which cases are there and which are not. Count the cases that are independent of one another: ten thousand hours from three winters are three winters when the question is about winters. Ask what was put in by hand, such as a monthly profile, a rule or a step in an input, because it will come out again looking like a discovery. Write down along which directions a result can differ here (which unit, when, where, under which setting). That list is shorter than any list of charts, and it shows the direction nobody has looked along.
 
-Then follow one or two cases from beginning to end in their smallest unit: one patient's stay, one day at one station. Averages make more sense after that, and errors show early. If what you follow is a model and it does something you cannot account for, settle first whether the model does what you think. That is a job of its own, and no pattern is worth reading before it is done.
+Then follow a few cases from beginning to end in their smallest unit: one patient's stay, one day at one station. Averages make more sense after that, and errors show early. If what you follow is a model and it does something you cannot account for, settle first whether the model does what you think. That is a job of its own, and no pattern is worth reading before it is done.
 
 ## Shape first, then size
 
 Ask where, when, for how long and in what form before you ask how much. Two clinics can lose the same number of hours, one in a few long breakdowns and the other a little every morning. They need different remedies, and the total cannot tell them apart.
 
-A total that stays put is no sign that nothing happened. Parts may have moved against each other, or the same amount may have moved to another place or season. Split it into the parts it is made of before you cut it by whatever column is at hand. A rate has two ways to move: something changed inside the groups, or the groups changed their share. A school's average mark can fall while every class improves, because the weakest class doubled in size.
+A total that stays put is no sign that nothing happened. Parts may have moved against each other, or the same amount may have moved to another place or season. Split it into the parts it is made of before you cut it by whatever column is at hand. A rate has two ways to move: something changed inside the groups, or the groups changed their share. A school's average mark can fall while every class improves, because the weakest class doubled in size. An average over cases that were hit and cases that were not has two as well: how many were hit, and how badly. "Theft costs a shop little on average" may mean a little everywhere or a great deal in a few shops.
 
 When the question is how much, the size is the answer, and the shape tells you whether one number is a fair summary.
 
@@ -60,6 +60,7 @@ This is the step most often left to someone else. After each view, say in a sent
 | no change | In which part could it be hidden? Could this view have shown a change at all? |
 | everything gathered in one season, place or group | What else is special there? Does it stay when the cut moves? What does an input do there? |
 | one case against the others | What does it have that they lack? |
+| when something mostly happens | What is lost at that moment? The same failure costs more in the best month than in the worst, and the two calendars need not agree. |
 | exactly what you expected | Was it put in? What would have surprised you, and is there a trace of that? |
 | a cause that fits | What else would it bring about, and is that there? |
 | something nobody can explain | What is the smallest piece of data in which it shows? |
@@ -70,13 +71,13 @@ Plots at this stage are for you: many, quick, on the same scales so that they ca
 
 ## Bring it together, and stop
 
-When two or three views say the same thing, say that thing. A fourth will not say it better. Go back over what you have and ask how many different things it tells you. Thirty analyses may hold three. Do this before adding more, since gathering also shows which strong sentence has nothing under it. Be fair in the other direction too: what was new stays new, though it came in an untidy pile.
+When several views say the same thing, say that thing. Another one will not say it better. Go back over what you have and ask how many different things it tells you, which is usually far fewer than there are analyses. Do this before adding more, since gathering also shows which strong sentence has nothing under it. Be fair in the other direction too: what was new stays new, though it came in an untidy pile.
 
 Stop when the next cut could not change the sentence, or when a different kind of evidence is needed.
 
 ## Tell what you saw
 
-Begin with what is going on, in a sentence or two. Then the one or two views that show it best, what does not fit, and the question you would ask next. Say that it came from looking around, and what else you looked at, including what came to nothing. If you tried many cuts and show the most striking one, say how many there were, because the most striking of many looks stronger than it is. A strong conclusion needs a further test, on something that did not suggest it.
+Begin with what is going on, in a sentence or two. Then the views that show it best, what does not fit, and the question you would ask next. Say that it came from looking around, and what else you looked at, including what came to nothing. If you tried many cuts and show the most striking one, say how many there were, because the most striking of many looks stronger than it is. A strong conclusion needs a further test, on something that did not suggest it.
 
 A few lines of record are enough: what was looked at, what was seen, what led nowhere.
 

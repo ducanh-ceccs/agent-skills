@@ -25,7 +25,7 @@ Copy or link this folder to `~/.claude/skills/research-manuscript` (Claude Code)
 It also works without the skill, on Word, LaTeX, Markdown and tables in CSV:
 
 ```
-$ python3 scripts/consistency.py paper.md table1.csv --names "fountain|refill station|water point"
+$ cd evals/last-check/files && python3 ../../../scripts/consistency.py paper.md table1.csv --names "fountain|refill station|water point"
 
 counts of the same thing that differ [counts]: 2
   pool: 14 (2 times), 15 (1 time)
@@ -41,7 +41,7 @@ abbreviations [abbreviations]: 1
   RR is used before it is written out (paper.md)
 ```
 
-This is the invented case in `evals/last-check`, shortened. The other checks look for one value in two precisions, two spellings of a word, figures nobody mentions and mentions without a figure, gaps in the numbering, marks such as [CITE], and sentences that stand twice. `--help` lists them with their limits. It ends with status 1 when there is something to look at, so it can sit in a build.
+The paper is invented and the output shortened. The other checks look for one value in two precisions, two spellings of a word, figures nobody mentions and mentions without a figure, gaps in the numbering, marks such as [CITE], and sentences that stand twice. `--help` lists them with their limits. It ends with status 1 when there is something to look at, so it can sit in a build.
 
 It points at places and does not judge them. Two counts are often counts of two things. It does not see a wrong unit, a number in the text that differs from its table, or a sentence that says the opposite of another one.
 

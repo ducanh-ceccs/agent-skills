@@ -1,6 +1,6 @@
 ---
 name: research-slides
-description: Build or rework a research talk: storyline, order, titles, what is cut, shown or said. For a check-in, results talk, conference, defence or class, slides that feel disconnected or like a report, "is this slide needed?", a script, or a deck others worked on. Not for one figure.
+description: Build or rework a research talk, its storyline, order, titles, what is cut, shown or said. For a check-in, results talk, conference, defence or class, slides that feel disconnected or like a report, "is this slide needed?", a script, or a deck others worked on. Not for one figure.
 ---
 
 # Research slides
@@ -27,23 +27,23 @@ The same work makes different decks, because people leave with different things.
 
 | Occasion | They should leave able to | What tends to spoil it |
 |---|---|---|
-| Regular check-in with a lead | see what is new and decide what is open | starting from the beginning again, old slides redrawn |
+| Regular check-in with a lead | discuss what is new and clear what is in the way | starting from the beginning again, old slides redrawn |
 | Meeting that decides | choose, knowing the gain, the price and what is not known yet | the request appearing only at the end, a condition said once and forgotten by the time they vote |
 | Results talk | believe a few findings and see why they come out so | run status, internal names, every result at equal volume |
 | Conference | remember one idea and how far it holds | abbreviations, several messages, no word on limits |
 | Class | do something they could not do before | cards, definitions and sources, and nothing to try |
 
-These are examples, and a real occasion often mixes them. If you do not know who is coming, how long there is, or whether the deck will be read later without a speaker, ask, or choose and say what you chose. People who are there to decide should hear in the first minutes what they are asked, and see the condition again beside the request. An internal deck may show work in progress, choices with their reasons, and doubts, with a date on them. In the other rooms these are noise.
+A real occasion often mixes them. If you do not know who is coming, how long there is, or whether the deck will be read later without a speaker, ask, or choose and say what you chose. People who are there to decide should hear in the first minutes what they are asked, and see the condition again beside the request. An internal deck may show work in progress, choices with their reasons, and doubts, with a date on them. In the other rooms these are noise.
 
-At a check-in, what is new and what has to be decided comes first. The framing an outside room needs can be skipped with people who have heard it. What the lead asked for last time should be easy to find, since that is what they look for. Slides they have seen pass quickly, with a stop where something changed.
+At a check-in, new results and what blocks the work come first. Not every point needs a decision. The framing an outside room needs can be skipped with people who have heard it. What the lead asked for last time should be easy to find, since that is what they look for. Slides they have seen pass quickly, with a stop where something changed.
 
 ## Find the line of thought first
 
-Write it in sentences, one for each step, before touching slides. Each sentence should need the one before it. For a long or important deck, agree on this text first. It is much cheaper to argue about than thirty slides. `templates/storyline.md` gives it a form: after this slide they also know that..., and which later slide needs it.
+Write it in sentences, one for each step, before touching slides. Each sentence should need the one before it. For a long or important deck, agree on this text first. It is much cheaper to argue about than thirty slides, and the order stays in the hands of the person who will stand in front. `templates/storyline.md` gives it a form: after this slide they also know that..., and which later slide needs it.
 
 Once the deck exists, copy out all titles and read them as one paragraph. Where the reading stumbles, the argument usually stumbles as well: two slides say the same thing, one belongs earlier, one serves nothing that follows. Merge, move or drop. Rewording the title comes last, because it can hide the break. Reading slide by slide will not show this, however careful the check.
 
-Titles that run smoothly are not proof. Say the talk aloud, too. If you have to invent a sentence to get from one slide to the next, the two are not connected yet.
+Say the talk aloud, too. If you have to invent a sentence to get from one slide to the next, the two are not connected yet.
 
 A chain has a weakness: whoever misses one link has lost the rest, and in a long talk everyone misses one. So come back to the question. After each finding, one sentence on what stands now and what is still open lets people get on again.
 
@@ -68,14 +68,14 @@ Background does two jobs, and they belong in different places. Some of it explai
 How much of the second kind is needed depends on who is there.
 
 - *They asked for the work, or saw it last week.* A sentence, or nothing.
-- *They know the field and judge whether this is worth doing or new*, as a lead looking at a design does, or a committee. A chain they could repeat: named earlier studies and what they found, the gap these share, what this study adds, what would change if it holds. One or two slides usually do.
+- *They know the field and judge whether this is worth doing or new*, as a lead looking at a design does, or a committee. A chain they could repeat: named earlier studies and what they found, the gap these share, what this study adds, what would change if it holds. It can be short.
 - *They come from outside and do not see a problem yet.* The problem itself, in one concrete case, before any literature. Earlier work is credited where you use it. This can take several slides, as long as each answers the question the one before it raises.
 
 A list of prior work loses all three rooms, and so do three lists (literature, gaps, contributions) and general words about the field.
 
 To test a background slide, take it out and read its two neighbours aloud. If a listener would now ask something ("why would a storm change the running costs?"), that question is the slide's job. Keep it, let the title answer the question, and cut what does not help to answer it. It is a step of the argument and should not be dressed as a finding. If nobody would ask anything, it can go. Evidence from elsewhere that the trouble is real earns its room in the same way, when these listeners doubt it.
 
-Openings grow, because every round adds a slide and none leaves. One well-known guide gives the motivation a fifth of a research talk. If the first result comes much later than that, look which of these slides the room would miss.
+Openings grow, because every round adds a slide and none leaves. Count what comes before the first result, separately for the reason of the study and for how it was done, and ask of each slide whether this room would miss it.
 
 A result borrowed from someone stands with the name right beside it, "Okafor 2021: a third of visits". The full reference can stand small at the foot or on the last slide. A row of names at the foot, tied to nothing above, does not tell who found what, and what you made yourself needs no source line.
 
@@ -83,7 +83,7 @@ When a study has parts defined against each other, a baseline and what is added 
 
 ## Give a result its surroundings
 
-A result with nothing beside it draws the question "so what?". Put next to it the piece of context that explains it, on the same slide or the one before. An overview at the start of a long deck does not do that, since nobody remembers which part of it matters here. Say why the numbers differ, and what follows for the question of the talk.
+A result with nothing beside it draws the question "so what?". Put next to it the piece of context that explains it, on the same slide or the one before. An overview at the start of a long deck does not do that, since nobody remembers which part of it matters here. Say why the numbers differ, and what follows for the question of the talk. And tell people what counts as large: four minutes says nothing to a room that does not know whether two is good.
 
 If you do not know why, do not write a guess on the slide. Look whether the data can tell, and otherwise tell the person you work for that it is open.
 
@@ -93,9 +93,9 @@ Everything shown at the same volume means nothing stands out. Pick the few findi
 
 A number of slides is a ceiling that forces the choice. It is not a quota to fill, and it is no reason to throw out work that people have settled.
 
-Before adding a slide, finish this sentence: "after it, they also know that ...". If you cannot, it replaces an existing slide or it is not needed. The same numbers in another chart are the same result. When someone says there is nothing new or that it is not insightful, they are seldom asking for another chart. Look for the question a listener would still have, and for a comparison that answers it with the data at hand. If there is none by this afternoon, say so, and go deeper into one result you already have.
+Before adding a slide, finish this sentence: "after it, they also know that ...". If you cannot, it replaces an existing slide or it is not needed. The same numbers in another chart are the same result. When someone says there is nothing new or that it is not insightful, find out which of two things is missing. The view may hide what is in the data; then go back to the single cases and draw those. Or there is no finding yet; then look for the question a listener would still have, and for a comparison that answers it with the data at hand. If there is none by this afternoon, say so, and go deeper into one result you already have.
 
-While you are choosing a figure, several versions side by side are useful. That is a workbench, and only the chosen one goes into the talk.
+A deck in which you collect every result so as to see what the finding is, or several versions of a figure side by side, is a workbench. Keep it apart, and take into the talk only what was chosen from it.
 
 ## Titles
 
@@ -107,7 +107,7 @@ Keep it short. In a long deck people also need to know where they are, and a sma
 
 The step of the argument stands on the slide, in few words. If the presenter says the most important sentence and the slide does not have it, those who look later will miss it. What only helps when someone asks goes to the notes: settings, checks, sample sizes that do not change the reading, mapping to other studies. A wall of text loses people just as surely, also when it has been turned into a dense table.
 
-For a comparison, people need what was changed and what was kept. The full table of settings is for the team or the appendix. In a table that serves a decision, bring out the rows where there is a real choice and mute those that are the same in every case (a table for looking things up keeps them all). A plain list can be a plain list, and not every slide needs a picture. But when the presenter needs minutes of talking for something others have drawn, a machine, a kind of curve, the picture is missing.
+For a comparison, people need what was changed and what was kept. The full table of settings is for the team or the appendix. In a table that serves a decision, bring out the rows where there is a real choice and mute those that are the same in every case (a table for looking things up keeps them all). Not every slide needs a picture. But when the presenter needs minutes of talking for something others have drawn, a machine, a kind of curve, the picture is missing.
 
 Let the layout follow what the slide has to do. A contrast wants two halves with the same frame, a process wants an order, a single striking number wants space. Split a slide when people must understand A before they can look at B, or when the text gets small. Keep things together when they mean something only side by side. One layout for everything makes different ideas look alike.
 
@@ -130,9 +130,9 @@ Write speech. One main point for each slide, what the picture does not say by it
 
 The script puts words into the presenter's mouth, so every "we" in it has to be true of them. If the notes say the lead talked with outside experts, the presenter did not.
 
-When the deck is longer than the time, mark which slides will be shown and which go first if time runs out, so that the main result and its limits are not what gets rushed. Write down the questions most likely to come and, for each, the worry behind it. "Why that year?" often means "would another year turn it round?". Prepare the answer to the worry.
+When the deck is longer than the time, mark which slides will be shown and which go first if time runs out, so that the main result and its limits are not what gets rushed. Write down the questions most likely to come and what else each could lead to. "Why that year?" has an answer of its own, and the next question may be whether another year would turn the result round. Prepare both.
 
-A script that sounds natural from one slide to the next is the best sign that the story holds. Polishing the sentences does not make it hold.
+A script that sounds natural from one slide to the next is the best sign that the story holds.
 
 ## For a class
 
@@ -140,7 +140,7 @@ Decide what they should be able to do at the end, and work back. One example tha
 
 ## Changing a deck that is alive
 
-A deck that has gone through many rounds holds decisions that are written nowhere. Before changing a part, find out who has touched it and why it looks as it does. Then make the smallest change that does the job. Tidying usually means merging, hiding and moving. Building a cleaner deck from the start throws away what others have settled.
+A deck that has gone through many rounds holds decisions that are written nowhere. Before changing a part, find out who has touched it and why it looks as it does. Then make the smallest change that does the job. Tidying usually means merging, hiding and moving. Building a cleaner deck from the start throws away what others have settled. It is right when the results underneath have been replaced or the person asks for a new structure, and then go through the old deck to see what has to come along.
 
 - If you remove or replace a slide, see what only that slide gave: a definition, a condition, comments attached to it.
 - After any move, follow what pointed to it: lead-in sentences, numbers, the outline, the conclusion, the script.
@@ -160,7 +160,7 @@ When asked to rearrange, find out which slides people have a stake in: asked for
 
 If your order turns on something you cannot know, such as whether the room still doubts the problem, give your order, name the fork in a line or two, and say what the other order would look like. Keep the reordering apart from proposals to drop, so that each can be accepted alone.
 
-A comment shows where a listener stumbled. It does not say what to build. One slide for each comment makes a deck that answers comments. Ask which step they could not follow, and repair it there, which may be an earlier slide. Several comments often come from one gap. "Someone asked for it" is no reason to keep a slide, and it is no reason to pass over the comment either: say what you did not do, and why. When the lead has edited a slide by hand, that slide tells you best what they want.
+A comment that asks for something definite, a chart before the difference, this block at the front, is a request: do it, or say why not. One that says "confusing" or "why?" shows where a listener stumbled and not what to build. One slide for each of those makes a deck that answers comments. Ask which step they could not follow, and repair it there, which may be an earlier slide. Several comments often come from one gap. "Someone asked for it" is no reason to keep a slide, and it is no reason to pass over the comment either: say what you did not do, and why. What the lead has edited by hand shows best what they want, for the part they touched. If they went over the titles, the text below is still open.
 
 ## Before you hand it over
 

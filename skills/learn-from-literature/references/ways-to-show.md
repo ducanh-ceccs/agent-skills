@@ -2,13 +2,13 @@
 
 Moves that papers use to get from results to a claim a critic accepts. Use the list to recognise what a paper did, or to look for a move that answers your question. Many good papers use one. All examples are invented.
 
-An answer to "why" needs something that could have gone against it, such as a controlled change, a prediction, or traces that a rival explanation would not have left. Drawing the same pattern in another way will not supply it.
+An answer to "why" needs something that could have gone against it, such as a controlled change, a prediction (a good argument can supply one before anything is run), or traces that a rival explanation would not have left. Drawing the same pattern in another way will not supply it.
 
 | To show that | A common move | Watch for |
 |---|---|---|
 | a difference is not just a different starting level | bring the cases to the same level first, then compare what remains | say which level, because equal cost, equal size and equal outcome answer different questions; the adjustment itself changes the case |
 | X changes the outcome | change only X, and compare with what happens without the change | what would have changed anyway, and what else moves when X moves |
-| two factors reinforce each other or only add up | change each alone, then both | four corners show whether they interact, not the shape in between; whether two effects "only add up" depends on the scale, so name it |
+| several factors reinforce each other, replace each other or only add up | change each alone, then all together, and set the sum of the single effects beside the joint one | four corners show whether they interact, not the shape in between; whether two effects "only add up" depends on the scale, so name it |
 | there is a threshold or a saturation point | many levels of one factor, closer together where the bend is expected | too few levels turn a curve into a line |
 | a detail of the model matters | start from the full version and remove one detail at a time | the order of removal can change the answer |
 | who or what is responsible for a total | split the total into parts | the split is a convention; check it by improving each part and seeing whether the order stays |

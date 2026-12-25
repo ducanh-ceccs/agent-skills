@@ -28,12 +28,14 @@ It was made for studies that work with models, simulations and data that already
 
 ## Install and call
 
-Copy or link this folder alone:
+From the folder of the repository, for this skill alone:
 
 ```
-cp -r study-design ~/.claude/skills/        # Claude Code
-cp -r study-design ~/.codex/skills/         # Codex
+mkdir -p ~/.claude/skills && cp -r skills/study-design ~/.claude/skills/      # Claude Code
+mkdir -p ~/.codex/skills && cp -r skills/study-design ~/.codex/skills/        # Codex
 ```
+
+The commands on this page start in the folder of the skill.
 
 It opens by itself on requests such as "which value do I use here?", "do we need more runs?" or "can this comparison show it?". By name: `/study-design` in Claude Code, `$study-design` in Codex.
 
@@ -61,9 +63,9 @@ The score multiplies three ratings from 1 to 5. From the answer (a real run, sho
 | `templates/design-note.md`, `references/design-note-filled.md` | a note to fill before the first code, and one filled in, with the weak entry beside the better one |
 | `templates/method-map.md` | one page for a study with several questions: which method answers which, and who used it for that |
 | `scripts/try_measure.py`, `templates/measure_to_try.py` | the tests for a measure, and a complete example to start from |
-| `evals/` | four exercises with the answer a good assistant would give |
+| `evals/` | four exercises (in Vietnamese), with a list in English of what a good answer does |
 
-**`try_measure.py`** tries a measure on thousands of cases and prints the simplest one on which it goes the wrong way. The example has a helpline that promises no wait beyond 20 minutes, and three ways to say how badly a day broke the promise:
+**`try_measure.py`** tries a measure on thousands of cases and prints the simplest one on which it goes the wrong way. The example has a helpline that promises no wait beyond 20 minutes, and three ways to say how badly a day broke the promise. A part of the output:
 
 ```
 $ python3 scripts/try_measure.py templates/measure_to_try.py
@@ -99,4 +101,4 @@ Not tried: studies with people or animals, for which the tools named above are m
 
 ## Adapting it
 
-The examples are invented; your own designs that failed teach more. `templates/design-note.md` is meant to be cut to what your team really reads. If your team has fixed conventions (a baseline, a set of years, a threshold), keep them in your own instruction file and leave the skill as it is.
+`templates/design-note.md` is meant to be cut to what your team really reads. If your team has fixed conventions (a baseline, a set of years, a threshold), keep them in your own instruction file and leave the skill as it is.

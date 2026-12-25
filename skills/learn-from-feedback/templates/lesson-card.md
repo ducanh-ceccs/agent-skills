@@ -1,6 +1,6 @@
 # Lesson card
 
-For a lesson that can be read in two ways, that is stated more widely than it was said, or that much will rest on. Send three to five at a time. Copy the form, delete the example.
+For a lesson that can be read in two ways, that is stated more widely than it was said, or that much will rest on. Send a few at a time. Copy the form, delete the example.
 
 ---
 

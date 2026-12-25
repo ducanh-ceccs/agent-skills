@@ -1,8 +1,8 @@
 # Where the ideas came from
 
-The skills are written from one team's experience. The sources below contributed ideas, which were restated in our own words. No sentence was copied word for word. Each skill's `README.md` says which of them matter most for it.
+The skills are written from one team's experience. The sources below contributed ideas, restated in our own words, with no sentence copied. Some skills name in their `README.md` the sources that matter most; for the others this table is the only record.
 
-Three files go further than an idea and follow a published source closely: `research-direction/references/checking-earlier-work.md`, part B of `scientific-critique/templates/independent-review-brief.md`, and the way `scientific-figures/scripts/figure_check.py` runs a plotting script. Each names its source. The licence notices of those sources, and two shorter passages they also cover, are in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+Three files go further than an idea and follow a published source closely: `research-direction/references/checking-earlier-work.md`, part B of `scientific-critique/templates/independent-review-brief.md`, and the way `scientific-figures/scripts/figure_check.py` runs a plotting script. Each names its source. The licence notices of those sources, and two shorter passages they also cover, are in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). The skill folders hold no copy of it or of the licence, so whoever passes on a single folder sends both files along.
 
 The parts used are under the MIT licence unless the table says otherwise. The licence of each source was read in its licence file, except where a row says how it is known. "Idea only" marks a source with no licence, or with one that does not fit this repository.
 

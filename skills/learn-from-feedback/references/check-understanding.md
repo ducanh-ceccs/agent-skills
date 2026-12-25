@@ -8,8 +8,8 @@ What you want to know in the end is whether the reason was understood well enoug
 |---|---|---|
 | Question | Is this lesson what you meant? | Which of these lessons are too wide, too weak or missing? |
 | Who answers | the person, in a line per card | past reactions, without troubling the person |
-| Worth it for | three to five lessons that much will rest on | a guide or a set of skills others will work by |
-| Cost | a few minutes of theirs | an hour of reading and four or more model sessions |
+| Worth it for | the few lessons that much will rest on | a guide or a set of skills others will work by |
+| Cost | a few minutes of theirs | reading every moment yourself, and several model sessions |
 | Weakness | people nod at a good sentence | many reactions have nothing to do with the lessons |
 
 ## Cards
@@ -20,7 +20,7 @@ What you want to know in the end is whether the reason was understood well enoug
 - **The case where it must not be applied** shows that you hold the condition. If you cannot find one, the lesson is a slogan.
 - **The prediction** is about something that has not come up, and names what they would do and why. Before you use one, ask what somebody would predict who knows only the literal words, and what somebody would predict who has never met this person. If all three agree, a yes confirms nothing. Look for the case where they part.
 
-**When the lesson is about making something, show the thing.** Do three or four pieces they have not touched, choose them where the lesson could be read in two ways, and put the deciding reason in one line under each: "No question here, because the hem says enough." They judge the pieces faster than any statement about them, and the line under each tells them whether you got there by their reason or by luck. The card is for lessons that cannot be shown like this, such as how to choose or when to stop.
+**When the lesson is about making something, show the thing.** Do a few pieces they have not touched, choose them where the lesson could be read in two ways, and put the deciding reason in one line under each: "No question here, because the hem says enough." They judge the pieces faster than any statement about them, and the line under each tells them whether you got there by their reason or by luck. The card is for lessons that cannot be shown like this, such as how to choose or when to stop.
 
 Ask for one line back: "yes", or "no, because ...". The "because" is worth more than the yes, and it goes into the card in place of what it corrects. Do not send cards for what is plain. A person who gets ten of them will approve ten.
 
@@ -46,7 +46,7 @@ Ask for one line back: "yes", or "no, because ...". The "because" is worth more 
 
 **What a poor result means.** That the lessons do not foretell this person's reactions, which is no fault by itself. Much of a reaction comes from things only the person knew that day. Whether the lessons improve the work is the question that counts, and it needs another test: a task they were not drawn from, done with and without them, and judged by what the work had to achieve.
 
-**Look also for what speaks against.** For each lesson, search the same record for moments where the person did or approved the opposite. Half an hour of that finds the missing condition sooner than ten more examples that agree.
+**Look also for what speaks against.** For each lesson, search the same record for moments where the person did or approved the opposite. That finds the missing condition sooner than more examples that agree.
 
 ## What happened when it was tried
 

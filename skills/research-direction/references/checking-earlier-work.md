@@ -27,7 +27,7 @@ A school wants to study whether a later start improves attendance. Each route te
 - Critiques and negative results: the claim or the method with words such as failure, replication, null result, comment. They test whether the premise is sound and the effect real.
 - Outwards from the nearest paper: its reference list, the papers that cite it, corrections and newer versions. This tests whether the papers you started from are the current state.
 
-Take the first route and at least one that comes at the idea through other concepts. How far to go depends on how much rests on the answer. Stop when further searches no longer change the comparison, and say that this was why.
+Take the first route and at least one that comes at the idea through other concepts. How far to go depends on how much rests on the answer. For choosing between two ideas, stop when further searches no longer change the comparison, and say that this was why. A paper built on a gap needs more, because it will be judged by somebody who has worked on the matter for years: go through the main outlets of the field, at least by title, until such a reader could not surprise you.
 
 For each search, note the date, where you searched, the words used, what came up and how far you read it. A search that found nothing still records what was looked at. A search that failed (a timeout, a login wall, no access to the full text) is a different thing from a search that came up empty, so write down which it was.
 

@@ -19,23 +19,23 @@ Something else fits better for one figure (`scientific-figures`), for a written 
 
 ## Install and call
 
-Copy or link this folder alone:
+From the folder of the repository, for this skill alone:
 
 ```
-cp -r research-slides ~/.claude/skills/          # Claude Code
-cp -r research-slides ~/.codex/skills/           # Codex
+mkdir -p ~/.claude/skills && cp -r skills/research-slides ~/.claude/skills/      # Claude Code
+mkdir -p ~/.codex/skills && cp -r skills/research-slides ~/.codex/skills/        # Codex
 ```
 
-It opens by itself when a request is about a talk or a deck. To call it by name: `/research-slides` in Claude Code, `$research-slides` in Codex.
+The commands on this page start in the folder of the skill. It opens by itself when a request is about a talk or a deck. By name: `/research-slides` in Claude Code, `$research-slides` in Codex.
 
 ## What a request and an answer look like
 
-Request (the deck is invented, and shipped as `evals/moved-slides`): "I moved two slides, on weight and on starving in the hive, up behind slide 9. Is the story still fine? Do not change the deck."
+Request (translated; the invented deck is in `evals/moved-slides/files`, and `truoc` means before): "I moved two slides, on weight and on starving in the hive, up behind slide 9. Is the story still fine? Do not change the deck."
 
 What the bundled comparison prints for it, shortened:
 
 ```
-$ python3 scripts/compare_decks.py truoc.pptx deck.pptx
+$ python3 scripts/compare_decks.py evals/moved-slides/files/truoc.pptx evals/moved-slides/files/deck.pptx
 MOVED (shown slides, the fewest that explain the new order)
   14 -> 10  Colonies that will die stop losing weight two weeks before
   15 -> 11  They starve with food in the hive, because the cluster is too small to reach it
@@ -64,13 +64,13 @@ The titles alone read smoothly in the new order, which is why such things are fo
 | `scripts/deck_outline.py` | `python3 scripts/deck_outline.py talk.pptx`: titles in show order with word counts, missing and repeated titles. `--shown` leaves out hidden slides, `--terms "dwell time,ward B"` says where the room first meets a word |
 | `scripts/compare_decks.py` | `python3 scripts/compare_decks.py before.pptx after.pptx`: what moved, went, came or was reworded, what only the dropped slides held, which sentences now point to the wrong slide |
 
-Both scripts read .pptx and the .tex source of Beamer talks, change nothing, and say at the end what they did not check. `--strict` gives status 1 when something needs a look.
+Both scripts read .pptx and the .tex source of Beamer talks and change nothing. The comparison looks at words: a number that changed on a slide, 3,400 to 3,900, is not reported.
 
 ## What it needs
 
 Python 3.9 or later, nothing else, for the two scripts. Rebuilding the sample decks needs python-pptx, and LibreOffice with `pdftoppm` for the contact sheets.
 
-It goes well with a tool that makes the file: the `pptx` skill of Anthropic's document skills for building and checking .pptx files, or a Beamer skill for LaTeX. For pixel differences between two versions of a deck there are visual comparison tools, and `compare_decks.py` does not replace them. The published `academic-pptx` skill (Gabberflast, MIT) has compact rules for type sizes, citations and timing. It gives one fixed order of sections, which this skill does not.
+It goes well with a tool that makes the file: the `pptx` skill of Anthropic's document skills for building and checking .pptx files, or a Beamer skill for LaTeX. The published `academic-pptx` skill (Gabberflast, MIT) has compact rules for type sizes, citations and timing. It gives one fixed order of sections, which this skill does not.
 
 ## Where it comes from, and how far it was tested
 

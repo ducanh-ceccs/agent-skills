@@ -27,12 +27,14 @@ Use it to challenge an analysis, a plan or an argument, to judge a comment from 
 
 ## Install and call
 
-Copy or link this folder alone:
+From the folder of the repository, for this skill alone:
 
 ```
-cp -r scientific-critique ~/.claude/skills/        # Claude Code
-cp -r scientific-critique ~/.codex/skills/         # Codex
+mkdir -p ~/.claude/skills && cp -r skills/scientific-critique ~/.claude/skills/      # Claude Code
+mkdir -p ~/.codex/skills && cp -r skills/scientific-critique ~/.codex/skills/        # Codex
 ```
+
+The commands on this page start in the folder of the skill.
 
 It opens by itself on requests such as "is this sound?" or "are you sure?" when there is something to look at. To call it by name, type `/scientific-critique` in Claude Code or `$scientific-critique` in Codex. A bare "are you sure?" in the middle of other work often does not look like a call for a skill, so name it there.
 
@@ -59,7 +61,7 @@ From the answer (a real run, shortened):
 | `references/going-through-a-whole-piece.md` | how to check a complete report so that nobody has to ask four times |
 | `templates/independent-review-brief.md` | two briefs to hand to a colleague or a fresh session: one to answer the question without knowing your answer, one to attack a stated claim |
 | `scripts/odd_places.py` | goes through every series of a table for places that do not look right |
-| `evals/` | four exercises with files, and a scorer |
+| `evals/` | four exercises with files (`tutoring-scores` in Vietnamese), and a scorer |
 
 **`odd_places.py`** looks at each shop, patient or station in a table by itself and lists what averages hide:
 
@@ -77,7 +79,7 @@ STEP   What changed there in the inputs or in the counting?
 Questions, not faults. Look first at the ones your conclusion rests on.
 ```
 
-The step is the ticket machine at work, and the repetition is the fault. The script cannot tell one from the other; you can. It knows eight signs (same, zero, flat, step, no return, edge, blank, twice) and misses everything that is wrong in a smooth way, such as a unit or a denominator.
+The step is the ticket machine at work, and the repetition is the fault. The script cannot tell one from the other; you can. It knows eight signs (same, zero, flat, step, no return, edge, blank, twice) and misses everything that is wrong in a smooth way, such as a unit or a denominator. It lists a step only when at least a quarter of the series take it together, and zeros only when they fill about a twelfth of a series: one shop that drops by 40 % passes unseen.
 
 **The exercises** are for people as much as for assistants. Each is a one-page report with its data. In three of them one fault brings the claim down, and it shows only to someone who opens the data or the second file. In one nothing is wrong. Read `prompt.md` and `files/`, write your comments, then:
 
@@ -95,7 +97,7 @@ Nothing for the text and the briefs. The scripts run on Python 3.8 or newer with
 
 The questions, and the habit of picturing first what ought to be there, come from how one research team questioned its own results and those of AI assistants over several months. Ideas from a few published skills and two openly published guides were added; they are named in the files and in the repository's `docs/sources.md`.
 
-- **On real tables.** `odd_places.py` was run on copies of seven real tables. It found series that were another series times a constant, two that were identical, a jump at the turn of a month that came from the way the input was given, gaps of years, and long stretches of zeros. On a table with a planted jump it named the exact day. In 600 tables of invented noise, random walks and yearly waves it listed something in one. Sixty series of 8,760 rows take about eight seconds.
+- **On real tables.** `odd_places.py` was run on copies of seven real tables. It found series that were another series times a constant, two that were identical, a jump at the turn of a month that came from the way the input was given, gaps of years, and long stretches of zeros. In 600 tables of invented noise, random walks and yearly waves it listed something in one.
 - **On an assistant.** In a trial of an earlier version on two real tasks the answers with the skill met 10.5 of 15 points of the corrections made at the time, without it 9.5. Two of the exercises here were run once with and once without the present skill. All four answers found the point that decides and put it first, and none invented a fault. So a strong model does these unaided, and a gain is not shown. With the skill both answers ended with what had not been looked at.
 - **Never tried:** `missed-lessons` on a model, long documents, and whether the skill helps in the middle of a conversation, where doubt is usually voiced.
 

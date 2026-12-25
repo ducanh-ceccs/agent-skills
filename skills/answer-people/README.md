@@ -25,16 +25,18 @@ What changes when it is used: first the question of what they will do with the a
 
 It writes drafts. It never sends anything.
 
-**Why it is not one skill with `explain-clearly`.** Both begin with what the other person lacks. After that they part. Here the other person is absent, the thread and what was sent earlier have to be searched, somebody's word is given, and the product is a file that leaves the house. There the other person is in the conversation, can say "I don't follow", and the product is their understanding. When the user has to understand a matter before they can reply, both are of use, one after the other.
+The line to `explain-clearly`: there the other person is in the conversation and can say "I don't follow". Here they are absent, somebody's word is given, and the product is a message that leaves the house. When you have to understand a matter before you can reply, use one after the other.
 
 ## Install
 
+From the folder of the repository, for this skill alone:
+
 ```
-cp -r answer-people ~/.claude/skills/      # Claude Code
-cp -r answer-people ~/.codex/skills/       # Codex
+mkdir -p ~/.claude/skills && cp -r skills/answer-people ~/.claude/skills/      # Claude Code
+mkdir -p ~/.codex/skills && cp -r skills/answer-people ~/.codex/skills/        # Codex
 ```
 
-By name: `/answer-people` in Claude Code, `$answer-people` in Codex.
+The commands on this page start in the folder of the skill. By name: `/answer-people` in Claude Code, `$answer-people` in Codex.
 
 ## An example
 
@@ -68,7 +70,7 @@ This binds the sender. True, and yours to say?
 | `templates/two-layers.md` | the note for the sender, and a table for several comments at once |
 | `scripts/check_message.py` | places only you can open, files named without a link, sentences that bind you (English and Vietnamese), codes the reader has not used (`--theirs`), numbers that differ from what they were told before (`--sent`) |
 | `scripts/test_check_message.py` | its tests |
-| `evals/` | two invented cases with the points a good answer meets |
+| `evals/` | two exercises (in Vietnamese), with a list in English of what a good answer does |
 
 ## What it needs
 

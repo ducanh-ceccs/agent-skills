@@ -32,6 +32,7 @@ The purpose decides the opening, the depth and what can go. Some common kinds, a
 | Literature synthesis | which approaches exist, why they differ, which to use | one paragraph per paper |
 | Public or handover version | to understand and reuse it without knowing the history | keeping the diary, the internal names and the loose ends |
 | Reply to comments | how each point was handled and where to see it | answering a nearby question, or mixing in internal notes |
+| Full record that other texts are cut from | every result with its conditions and how it was got, and the background once | being shortened like a message, so that the next text has to be researched again |
 
 ## Find the argument before the outline
 
@@ -43,15 +44,15 @@ Read a long source in passages, and put what matters under its question before y
 - Supply the step between two facts yourself. If the reader has to supply it, the synthesis has not been done. Say that the step is yours, and word it only as firmly as the facts allow.
 - Keep apart what a source measured, what its authors concluded, and what you infer from it. A number taken from a source does not bring the authors' conclusion with it, and your inference must not read as theirs.
 - A row of statements with one supporting paper each is not yet an argument. Each step has to lead to the next.
-- Many analyses often hold a few points. Thirty sections, one for each analysis with its own figure, may come down to four findings once you ask what they say together, and each finding then rests on several results and not on one. This is where most of the work of a results report lies, and it cannot be done by shortening the thirty.
+- Many analyses often hold far fewer points. Sections that each tell one analysis with its own figure may come down to a handful of findings once you ask what they say together, and each finding then rests on several results and not on one. This is where most of the work of a results report lies, and shortening the sections does not do it.
 
 ## Order it so that the reasoning shows
 
-**When the document argues for a choice,** open with what the present way cannot do and the evidence for it. Say what would happen to the conclusions if nothing were changed, and show the weakness with evidence from outside your own case where there is any. That the numbers move is no reason in itself, because any change moves them. That an option is already built, or comes with the tool, is a practical reason and should be given as one.
+**When the document argues for a choice,** say in a sentence what the method is there for, then what the present way cannot do, with the evidence. Say what would happen to the conclusions if nothing were changed, and show the weakness with evidence from outside your own case where there is any. That the numbers move is no reason in itself, because any change moves them. That an option is already built, or comes with the tool, is a practical reason and should be given as one.
 
 Turn the weakness into the requirements a better way must meet. Compare the options against those requirements, choose, and judge your own result against the same list, including where it falls short and what it takes away from something else. The requirements tie the sections together: without them the options are a catalogue and the result has nothing to be measured by. Take them from the problem. If they are written to fit the option you already like, the comparison is for show. When the reader already agrees that something must change, one paragraph on the weakness is enough, and the room goes to the options.
 
-**When it reports results,** the answer usually comes first, then the evidence, then the limits that change how to read it and what follows.
+**When it reports results,** the order follows from what the reader has to do with them. Somebody who asked a question gets the answer first, then the evidence, then the limits that change how to read it and what follows. Somebody who has to test or approve a finding is better led forwards: the aim, what is known, what one would therefore expect, what was run to see, what came out, what you take from it. Given the conclusion first, they have to work their way back to find what it stands on. When both kinds read it, the answer goes on top in a line or two and the chain follows.
 
 **When it compares versions,** begin with the statements the reader has already made from the old one, and say for each whether it holds, changed and why, or cannot be told yet and what would tell. How far the numbers moved comes after that and only as far as it matters. Then separate what changed in the inputs, in the method and in the results, and say which differences can be traced to a cause and which only occurred together. If the reader is the one who has to approve the new version, or will compute with it, the numbers themselves are what they need, in a table.
 
@@ -83,7 +84,7 @@ Dropping a point that the argument or the reader needs is not shortening. Do it 
 
 Squeezing fails in the other direction. Every point is still there, in clipped phrases that only the author can unfold. Each point that stays keeps its purpose, what was found and what follows. If that needs two more lines, the lines are worth it.
 
-Let sections differ in length with what they carry. A set of sections with the same shape and size usually means that the shape was filled in, not that the content asked for it. The same goes for a chain of "first, second, third" where the points are no sequence.
+Let sections differ in length with what they carry. A set of sections with the same shape and size usually means that the shape was filled in, not that the content asked for it. It is different where readers compare the parts, such as options or findings of equal standing. There the same order in each helps, and a heading with nothing under it is left out. The same goes for a chain of "first, second, third" where the points are no sequence.
 
 ## One piece of work, several documents
 

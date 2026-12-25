@@ -1,6 +1,6 @@
 ---
 name: study-design
-description: Decide how to answer a research question: what to compare, which method, measure, baseline, values and runs, how much detail. For planning an analysis or simulation, "which value do I use?", "can we borrow this number?", "do we need more runs?", a new metric. Not for sample size.
+description: Decide how to answer a research question, that is what to compare, which method, measure, baseline, values and runs, how much detail. For planning an analysis or simulation, "which value do I use?", "can we borrow this number?", "do we need more runs?", a new metric. Not for sample size.
 ---
 
 # Study design
@@ -25,7 +25,7 @@ A study with several questions or steps gains from a map on one page: each quest
 
 Before you design something new, look at what this project has tried, answered or turned down. Search for what that work wanted to find out, because an old file seldom carries the name you would give the problem today. Then take it apart: data, a method, an explanation and a framing do not stand or fall together, and an old run can still supply data after its explanation has been given up. Something turned down was turned down for a reason and under certain conditions, so bring it back when you can say what has changed. A small question needs a glance and not a survey.
 
-When a result hangs on a reference point that nothing in the model or a source supplies, leaving the analysis out is one of the options. Put it on the table beside the repairs, since people who are only offered repairs will repair.
+When a result hangs on a reference point that nothing in the model or a source supplies, offer to leave the analysis out, beside the repairs.
 
 ## Simple enough
 
@@ -39,7 +39,7 @@ When a design feels tangled, name the one thing you are worried about and look f
 
 That a more realistic version exists is no reason to switch to it, and "good enough" is none until you have said for what. When your own estimate shows that a part is small, draw a consequence from it, and do not let the percentage draw it for you. A ranking of two close options can turn on half a percent, while ten percent of a total nobody uses can rest. Ask what the question turns on, how the part compares with the uncertainty of the result, whether it always pushes the same way, and what it means for those it falls on. Then recommend leaving it out, bounding it or modelling it, and say which of these decided. "It would be correct in principle" is no reason by itself, and neither is "it is only two percent".
 
-When a cheap model and an expensive one stand side by side, the expensive one earns its place with what the cheap one cannot show. Then ask what that result moves with. A figure that follows one input nearly one to one is that input read back, and the part worth telling is how the model turns the one into the other. Where both give the same, the expensive one has checked the cheap one, which is a line in the methods.
+When a cheap model and an expensive one stand side by side, the expensive one earns its place with what the cheap one cannot show. Then ask what that result moves with. A figure that follows one input nearly one to one is that input read back, and the part worth telling is how the model turns the one into the other. Where both give the same, the expensive one has checked the cheap one, and the claim stands on more.
 
 ## Reasons that only sound like reasons
 
@@ -49,19 +49,21 @@ A precedent is different. It is evidence when its purpose and conditions are clo
 
 ## Try to break the comparison on paper
 
-Most designs that fail could have been seen to fail before anything ran. Ask the questions that threaten this one:
+Many designs that fail could have been seen to fail before anything ran. Ask the questions that threaten this one:
 
 - **Put something else in its place.** If the same procedure would give the same result for any similar thing, it shows nothing particular about this one.
 - **Where would the rival explanation give the same result?** Runs in that place teach nothing, however clean they are. Look for the case, the quantity or the period in which the two part.
-- **What else moves?** If it moves because of what you changed, as when a model is solved again around a new tax, it is part of the effect, and only the route is unclear. Holding it still would remove part of what you want to measure. If it moves for another reason, the difference has several sources.
+- **What else moves?** If it moves for another reason, the difference has several sources. If it moves because of what you changed, as when a shop plans its staff anew around a new price, it is part of the effect, and you have to say what you want to know. To learn how much each cause does, make that second choice once and hold it in every case. To learn what happens in the end, let it adapt. The gap between the two is what adapting is worth, and neither answers the other's question.
+- **Does the thing you exchange bring several traits along?** Another supplier brings another price and another delivery day. To learn what the day does, give both the same price.
+- **Exchange everything at once.** When you move the differences between two cases over one at a time, moving all of them has to turn the first case into the second. If it does not, something differs that is not on your list, a step was only half done, or the noise is larger than you think.
 - **Can the thing you vary come into play?** If a limit is never reached, "no difference" says nothing about the limit.
-- **How far does the result move when nothing is changed?** A simulation has its draws. An optimiser stops within a tolerance and may hold several plans that are equally good. A difference no larger than that may come from there, so find out its size before you plan to read small ones. Repeat the unchanged case a few times: from five repeats the true spread may still be anywhere from 0.6 to 2.9 times what they show, and from two you know next to nothing. With a spread s and n independent repeats on each side, a difference below about 2 x s x sqrt(2/n) cannot be told from chance. When this decides how many repeats to pay for, a tool for statistical power does it properly.
+- **How far does the result move when nothing is changed?** A simulation has its draws. An optimiser stops within a tolerance and may hold several plans that are equally good. A difference no larger than that may come from there, so find out its size before you plan to read small ones. Repeat the unchanged case a few times, and do not trust the spread too much either: from five repeats the true one may still be anywhere from 0.6 to 2.9 times what they show. With a spread s and n independent repeats on each side, a difference below about 2 x s x sqrt(2/n) cannot be told from chance. When this decides how many repeats to pay for, a tool for statistical power does it properly.
 - **Does a step take out, or put in, what you want to measure?** Grading each class on its own curve and then asking which class is better is an example.
 - **Do the criteria pick the winner in advance?** Scoring methods by how close they come to one method's own output is an example.
 
 A comparison that cannot isolate a cause may still be worth having as a description. Say so and word it that way. It does not oblige you to add runs until every factor is separated.
 
-Two small tables made before any result answer most of what a lead or a reviewer will ask about a comparison. One has a row per case, with what it changes and what it keeps. The other has a row per measure, with how it is computed and over which cases. They show a case that changes two things at once, and a measure you could not yet explain. `templates/design-note.md` has both, and they later stand in front of the results they belong to.
+Two small tables made before any result answer much of what a lead or a reviewer will ask about a comparison. One has a row per case, with what it changes and what it keeps. The other has a row per measure, with how it is computed and over which cases. They show a case that changes two things at once, and a measure you could not yet explain. `templates/design-note.md` has both, and they later stand in front of the results they belong to.
 
 ## The baseline is part of the design
 
@@ -73,17 +75,17 @@ If a baseline could not exist, such as a system with an essential part removed, 
 
 Check also whether the baseline already contains the effect you want to see, because then "hardly any difference" is what you will find.
 
-Settle the choices that come early in the chain first, because everything after them has to be redone if they change. When you take over a number from another design, ask where it came from and why they chose it.
+Where redoing the rest is expensive, settle the choices that come early in the chain first. Where a rerun is cheap, do not wait until every input is final. Carry a provisional value through to a first result, mark it as provisional, and let the result show which input deserves the argument. If two values can both be defended, running both is often quicker than deciding. When you take over a number from another design, ask where it came from and why they chose it.
 
 ## What to measure
 
-Two questions, and both need an answer. Does the measure capture the thing you will talk about? And once you have it, what will you understand? An average hides where something happens, so take it over the places, hours or cases the question is about. The mean rent of a whole country says little about what students pay. Two averages multiplied give the average of the product only when the two quantities are uncorrelated over the cases averaged, and both averages are taken over the same cases with the same weights. If breakdowns come in the busy season, more is lost than average breakdowns times average traffic, and if they come at night, less.
+Two questions, and both need an answer. Does the measure capture the thing you will talk about? And once you have it, what will you understand? An average hides where something happens, so take it over the places, hours or cases the question is about. The mean rent of a whole country says little about what students pay. And average last: carry each case through to its result and take the mean there. An average put in at the start gives the same answer only when what follows rises in a straight line with it and nothing else moves along with it. If breakdowns come in the busy season, more is lost than average breakdowns times average traffic, and if they come at night, less.
 
 A total can tell more about the baseline than about the thing added to it, though it may be the right measure for judging the whole. An option that fails at its task can come out best when the measure does not charge for failing, so say beforehand, and for a reason outside the results, what counts as doing the task.
 
 **When no measure in use fits, you can make one.** It has to earn three things: a scientific reason why it stands for what you mean, the need for it beside the measures in use, and a check that suits it. The check matters because a new measure usually fails in a way its inventor does not see: it gets better when things get worse, it follows the size of the case, or it repeats the old one under a new name. An established measure has had years of other people finding such faults. So do that work yourself, before the measure carries a claim:
 
-- Know those in use well enough to say, for two tiny cases, which one each would put higher and why. Often the established one was only taken over the wrong hours or cases, or two of them side by side do the job.
+- Know those in use well enough to say, for a few tiny cases, which one each would put higher and why. Often the established one was only taken over the wrong hours or cases, or two of them side by side do the job.
 - Show the need: what the question requires that the measures in use do not give. A pair of cases that are plainly different and that they call equal is often the shortest way to show it. A property they lack, a decision they would send the wrong way or a quantity they mix with another do as well.
 - Describe it with your field taken out, and search for that. It often exists elsewhere under another name, with its faults known.
 - Write down what must raise it, what must lower it and what must leave it alone, before the formula. These wishes can exclude each other. Then choose which one to give up, by what the figure is for, and say so.
@@ -105,26 +107,26 @@ When the task itself is to find a value, to borrow one or to check a table of th
 
 ## What to run
 
-For each likely outcome, ask what you would write. If no outcome would add anything, not even a size, a limit or a confirmation that someone needs, leave the run out. The same holds when an argument or an output you already have settles it, which an argument cannot do while two explanations both fit. And saving effort is not the aim: when the question needs a run, propose it, and when every proposal only re-checks something, ask which run could show something new. Building a shared baseline or repeating work after a repair needs no finding. Checks on assumptions serve the claim, and unless the method is your question they should not grow into the study. When a side branch keeps producing next steps, ask what you could say if you stopped now, and whether the next step could change that.
+For each likely outcome, ask what you would write. If no outcome would add anything, not even a size, a limit or a confirmation that someone needs, leave the run out. The same holds when an argument or an output you already have settles it, which an argument cannot do while two explanations both fit. How strictly to ask this depends on the price. What runs in minutes can be tried to see what it shows, and what takes a week has to answer first. Saving effort is not the aim: when the question needs a run, propose it, and when every proposal only re-checks something, ask which run could show something new. Building a shared baseline or repeating work after a repair needs no finding. Checks on assumptions serve the claim, and unless the method is your question they should not grow into the study. When a side branch keeps producing next steps, ask what you could say if you stopped now, and whether the next step could change that.
 
-Start with one complete case from beginning to end, look at it, and then decide in which direction to extend. A trial tells you whether to go on. It is not the answer, and when it has shown what it can, another of the same kind only puts off the real run. Among runs that are all needed, begin with the one that could overturn the conclusion or that is most likely to go wrong, and arrange the rest so that stopping halfway still leaves something usable.
+Start with one complete case from beginning to end, look at it, and then decide in which direction to extend. A trial tells you whether to go on. It is not the answer, and when it has shown what it can, another of the same kind only puts off the real run. Among runs that are all needed, the order depends on what is scarce. When doubt is the problem, begin with the one that could overturn the conclusion. Under a deadline, begin with the quickest, so that there is always a latest result to show. When machines would stand idle, begin with the longest. In every order, stopping halfway should leave something usable.
 
-Before a long run, list the analyses you will want and what has to be saved for them. Let a program record what a program can, such as the inputs, the version of the code and the time. Write down what nobody could work out later from the files: what was set or changed by hand, why this version, which earlier result it replaces and what it may not be used for. More random draws make the noise smaller; they add no new years, sites or model structures. Decide what will count as enough.
+Before a long run, list the analyses you will want and what has to be saved for them, in the smallest unit you may need: totals can be made from it later, and it cannot be made from totals. Let a program record what a program can, such as the inputs, the version of the code and the time. Write down what nobody could work out later from the files: what was set or changed by hand, why this version, which earlier result it replaces and what it may not be used for. More random draws make the noise smaller; they add no new years, sites or model structures. Decide what will count as enough.
 
 ## Choose on grounds that do not depend on the answer
 
-Pick a representation, a measure or an adjustment for a reason you could have given before seeing the result. While you explore you may change course freely, as long as you say so. Afterwards ask whether the conclusion stands under other choices a reasonable person could have made. If it does, the conclusion does not hang on that choice. That says nothing yet about whether the choice was a good one, which needs grounds of its own, and it is worth saying how much the size moves. When the analysis is meant to answer a question of the study, `templates/design-note.md` is a short note to fill and commit before the first code, so that what was fixed beforehand can be shown later. `references/design-note-filled.md` shows one done well, with the entry one often sees first beside each. A gap between two models is something to explain, and tuning one until the gap closes explains nothing by itself.
+Pick a representation, a measure or an adjustment for a reason you could have given before seeing the result. This is about what goes into the result. Drawing a finished one in several ways and keeping the clearest does not touch it. While you explore you may change course freely, as long as you say so. Afterwards ask whether the conclusion stands under other choices a reasonable person could have made. If it does, the conclusion does not hang on that choice. That says nothing yet about whether the choice was a good one, which needs grounds of its own, and it is worth saying how much the size moves. When the analysis is meant to answer a question of the study, `templates/design-note.md` is a short note to fill and commit before the first code, so that what was fixed beforehand can be shown later. `references/design-note-filled.md` shows one done well, with the entry one often sees first beside each. A gap between two models is something to explain, and tuning one until the gap closes explains nothing by itself.
 
 ## Settle it
 
-Before you recommend something, check that it can be done with the data and time at hand, and think through what could go wrong once it is chosen. Then give one answer to someone who asks which one to use, with the reason. When much hangs on the choice, or when it has come back before, add what you passed over, the assumption it leans on most, and what would reopen it. A choice recorded without its reason comes back every month.
+Before you recommend something, check that it can be done with the data and time at hand, and think through what could go wrong once it is chosen. Then give one answer to someone who asks which one to use, with the reason. When much hangs on the choice, or when it has come back before, add what you passed over, the assumption it leans on most, and what would reopen it. A choice recorded without its reason comes back.
 
 A strict rule made to cure one fault often brings on the opposite one. "Published methods only" ends home-made formulas, and soon a property that the question needs is dropped because no published method has it. When a rule makes the choice worse, go back to the worry that it was made for, and say so. This holds for standards that you added yourself.
 
 ## Before you propose it
 
 - Can you name what the question needs each main choice for?
-- Which one or two ways of breaking the comparison did you try, and what came out?
+- Which ways of breaking the comparison did you try, and what came out?
 - What will this design not be able to say?
 - Which values and steps are your own?
 - Is anything there only because it exists, or missing only because it would take work?

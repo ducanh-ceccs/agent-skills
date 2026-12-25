@@ -23,19 +23,20 @@ result that is too short, a job that has gone quiet, results made with another v
 ## Install and call
 
 Copy or link this folder alone to `~/.claude/skills/run-a-batch` or `~/.codex/skills/run-a-batch`. It opens by itself, or with
-`/run-a-batch` in Claude Code and `$run-a-batch` in Codex. The scripts work without an assistant.
+`/run-a-batch` in Claude Code and `$run-a-batch` in Codex.
 
 ## A batch in five lines
 
 ```bash
 cp ~/.claude/skills/run-a-batch/templates/launch.sh .      # beside jobs.txt, one name per line
-nano launch.sh                                             # what one job does, how many at once, a time limit
+nano launch.sh                                             # the block at the top: SKILL= the scripts folder of this skill, a time limit,
+                                                           # and in job() what one job does: python3 read_scan.py {id} --out {out}
 ./launch.sh try                                            # one job, alone
 ./launch.sh start                                          # all the others, and a watch; again after a crash
 ./launch.sh status
 ```
 
-Real output of a small batch in which one job fails, one hangs and one writes an empty file:
+From a small batch in which one job fails, one hangs and one writes an empty file, shortened:
 
 ```text
 batch: 12 jobs, read at 2026-12-25 13:13
@@ -66,6 +67,7 @@ $ cat watch.log
 | `references/launchers.md` | the same under GNU parallel, Slurm, several machines |
 | `references/examples.md` | five worked cases: the honest estimate, the empty results, the idle machine, the morning after a crash, the slow search |
 | `SKILL.md` | the judgement around it: memory, shared machines, dead or alive, why slow, what to tell the person |
+| `evals/` | three exercises (in Vietnamese), with a list in English of what a good answer does |
 
 The job has to write to the place it is given (`{out}`). For a program with a fixed output name: `prog && mv fixed.csv {out}`.
 
@@ -93,5 +95,4 @@ What a team agrees on, such as machine names, how much of a shared machine one m
 own notes or in a file beside the batch, and not in this folder. If you already have a queue you trust, keep it and take only
 `run_job.py`, or only the watch.
 
-The cases behind it come from months of simulation batches on shared machines, where the same small set of accidents came back:
-a filtered process list, a table that said "running" for ever, a claim file of a dead worker, a watch that had died before the batch did.
+The cases behind it come from months of simulation batches on shared machines.

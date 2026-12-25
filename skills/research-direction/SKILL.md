@@ -17,15 +17,17 @@ A question that only compares your own faulty version with the repaired one is a
 
 Good starting points are places where careful studies disagree, a relation people rely on without knowing when it holds, a decision that is being made on a guess, and something in the data that the usual explanation does not cover.
 
-A question need not ask why something happens or whether one thing affects another. What is there, how it varies, what people mean by it, and whether an idea holds together are questions too, and each has its own idea of a good answer.
+A question need not ask why something happens or whether one thing affects another. What is there, how it varies, what people mean by it, and whether an idea holds together are questions too.
 
-Looking at data early is one of the best ways to find out what is odd. Say that the idea came from the data, and keep apart what was seen and how far it reaches. An observation made with care stands for the cases it was made on, and describing them well can be a whole study. The step beyond them needs something more: that the same holds elsewhere, or that a certain reason explains it. For that, look at something other than what suggested it, such as another period, another case or another consequence of the same explanation. Searching the literature afterwards for a gap that fits your pattern gets the order wrong.
+Looking at data early is one of the best ways to find out what is odd. Say that the idea came from the data, and keep apart what was seen and how far it reaches. An observation made with care stands for the cases it was made on, and describing them well can be a whole study. To go beyond them, look at something other than what suggested the idea, such as another period, another case or another consequence of the same explanation.
 
-Work already done can answer a question, suggest one or rule one out. The effort spent on it does not justify one. Whether something can be done with the time and tools at hand is a fair reason, but a separate one, so give it under its own name.
+Reading, results and the question feed each other, and none of them has to come first. Know the basics of the field well enough to notice what is odd. Let a hunch or an early result say where to read further, and then search for that very thing, since somebody may have seen it already. What spoils this is telling it backwards: keeping only the papers that leave room for your pattern, and writing as if the gap had come first.
+
+Once results exist, two questions get mixed up: what is the best study these results can carry, and what is the best one within reach if some more work is done? Both are fair, so answer them apart. The best supported result need not be the most important question, and a strong idea with thin evidence is not to be dropped before you have asked what would lift it. The effort already spent justifies neither. Whether something can be done with the time and tools at hand is a reason of its own, so give it under its own name.
 
 ## Take the person's own ideas further
 
-People who ask for a direction have usually been carrying several. Look for them in what they have told you and in the notes of the project before you offer your own. Handing the topic back in better words is no help. Neither is a plan that only checks what they already found, although that is the safest thing to propose. Look also for what has already been done or turned down, so that you do not offer it again as new.
+People who ask for a direction have usually been carrying several. Look for them in what they have told you and in the notes of the project before you offer your own. When they want an independent view, write yours first and compare afterwards. Handing the topic back in better words is no help. Neither is a plan that only checks what they already found, although that is the safest thing to propose. Look also for what has already been done or turned down, so that you do not offer it again as new.
 
 For an idea worth developing, say what is not known about it, why that is still so, how it could be answered, and what the different answers would mean. An idea can be changed, joined with another or dropped, with the reason. Then add ideas of your own where you see something they have not, and mark them as yours.
 
@@ -41,11 +43,13 @@ An idea that failed or was dropped went under certain conditions. Say which, and
 
 **A measure is a way of seeing something.** "What is the walkability score of these districts?" ends in a number. Ask what the number was meant to show: where it happens, how it shifts, what goes with it, when it stops. If the size is what people need to understand, or a decision depends on it, the size is the question and there is nothing wrong with that.
 
-**Leaving the measure behind should not mean leaving the subject.** Check that the thing you care about is needed in the new question. If you can swap it for something else and nothing changes, it has become an illustration.
+**Leaving the measure behind should not mean leaving the subject.** Swap the thing you care about for something similar. If nothing changes, the question is about the setting. That can be a good question too, but its answer will say nothing particular about the thing, so decide which of the two you want.
 
 **A method can be the subject.** How to represent something in a model, or whether a common shortcut holds, is often a choice to settle and move past. It is a research question in its own right when others face the same choice, and knowing whether, how far or where it holds would change how such studies are done or read.
 
-**A subject on its own often gives a thin question.** Ask what it does together with something else: another component, a condition, a change over time.
+**A subject on its own often gives a thin question** once the basics about it are known. Ask what it does together with something else: another component, a condition, a change over time.
+
+**Take the question apart.** Many can be written as: what does X do to Z, under which Y? X is what you want to judge, Y the circumstances you put it in, Z what you judge it by. A clinic asks what reminder calls (X) do to missed appointments (Z) among new and old patients (Y). In this form an empty slot shows, and so do two questions that are really one. Put your questions and the nearest studies into one table with these columns, and the places nobody has looked at can be seen. A question that describes or interprets has other parts, and naming those helps as much. An "is it A or B?" needs an A and a B that can vary apart: "is it the neighbourhood or the people in it?" has no answer as long as the neighbourhood is described by its people.
 
 **Case names mean nothing to an outsider.** Ask which trait makes your cases differ, and what happens on the way from one to the other. A handful of cases that differ in many ways gives a candidate pattern, so do not promise a law.
 
@@ -57,15 +61,15 @@ Three situations are often confused, and telling the first from the third takes 
 |---|---|
 | It has been studied | Often still worth doing, also when you expect the same answer. Repeating it can show whether the result holds, how large it is and where it stops. Say which of these you are after. Good work nearby shows that the problem matters. |
 | The answer is obvious | Write out why it has to be so. If you get stuck at a step, that step may be the question. If every step holds by definition, measuring it will teach nothing, though in theoretical work it can still be worth finding out what else follows. If it only rests on what everyone expects, ask whether anyone has tested it, how large it is and where it stops. |
-| Nobody has done it here | True, and seldom enough alone. Ask what you would learn from the same answer and from a different one, and whether that is worth the effort. A first account of something can be, when people need to know what is there. |
+| Nobody has done it here | True, and seldom enough alone. Ask what you would learn from the same answer and from a different one, who would use it, and whether that is worth the effort. A first account can be, when people need to know what is there. |
 
 `references/checking-earlier-work.md` gives a repeatable way to run that search and to say how far it reached, with a short card for an idea that is set aside.
 
-Each premise has to lead to the question. Test it by taking it away. If the question follows just as well without it, it was decoration, however true.
+Each premise has to lead to the question. Test it by taking it away. If the question follows just as well without it, it was decoration, however true. Then look for the one fact on which everything hangs, and look it up before you build on it. Often it is about how somebody else's figure was made: a study of what leaking pipes cost a town has lost its question if the usual price of water already includes the leaks.
 
-A lead or a co-author cannot judge a direction from results that are not yet set against the literature. One more number for one more place interests few people. What they need to see is the gap shown against the nearest studies, the argument, the findings beside earlier ones, and how far they reach. `templates/positioning-note.md` is a two-page form for that, and `references/positioning-note-filled.md` shows one filled in, with the weak entry one often sees beside the better one. Write it when the direction is being chosen and again when the first results are in.
+A lead or a co-author cannot judge a direction from results that are not yet set against the literature. One more number for one more place matters to those who will use it, so name them; to others it says something only beside the rest. What they need to see is the gap shown against the nearest studies, the argument, the findings beside earlier ones, and how far they reach. `templates/positioning-note.md` is a two-page form for that, and `references/positioning-note-filled.md` shows one filled in, with the weak entry one often sees beside the better one. Write it when the direction is being chosen and again when the first results are in.
 
-When an idea changes in substance, search again, since the first search was for another question. A measure or a design that turned out unsuitable says nothing against the question it was meant to answer.
+A measure or a design that turned out unsuitable says nothing against the question it was meant to answer.
 
 ## Put each idea at its level
 
@@ -89,7 +93,7 @@ A question from the person you work with is a question. It does not tell you tha
 
 ## Think for yourself
 
-Hold the person's ideas, their lead's, a reviewer's, a paper's and your own to the same standard, and say when you disagree. Looking at a settled question again needs no new evidence, proposing to change it needs a reason, and neither is the change itself, so say which of the three you are doing. Give the argument first and use papers as evidence for particular steps. A citation attached to every idea looks like protection and hides whether there is an argument.
+Hold the person's ideas, their lead's, a reviewer's, a paper's and your own to the same standard, and say when you disagree. Looking at a settled question again needs no new evidence, proposing to change it needs a reason, and neither is the change itself, so say which of the three you are doing. Give the argument first, then a source for each step that somebody could doubt. A citation attached to every idea in place of the argument looks like protection and hides that there is none.
 
 ## Before you answer
 

@@ -29,14 +29,14 @@ Something else fits better when you want
 
 ## Install and call
 
-Copy or link this folder alone:
+From the folder of the repository, for this skill alone:
 
 ```
-ln -s "$PWD/skills/meeting-minutes" ~/.claude/skills/meeting-minutes     # Claude Code
-ln -s "$PWD/skills/meeting-minutes" ~/.codex/skills/meeting-minutes      # Codex
+mkdir -p ~/.claude/skills && cp -r skills/meeting-minutes ~/.claude/skills/      # Claude Code
+mkdir -p ~/.codex/skills && cp -r skills/meeting-minutes ~/.codex/skills/        # Codex
 ```
 
-It opens by itself on requests such as "draft tomorrow's agenda" or when you hand over a transcript. To call it yourself, type `/meeting-minutes` in Claude Code or `$meeting-minutes` in Codex. Give it the previous minutes, everyone's points and, afterwards, your own handwritten notes. A photo of the page will do.
+The commands on this page start in the folder of the skill. It opens by itself on requests such as "draft tomorrow's agenda" or when you hand over a transcript. To call it yourself, type `/meeting-minutes` in Claude Code or `$meeting-minutes` in Codex. Give it the previous minutes, everyone's points and, afterwards, your own handwritten notes. A photo of the page will do.
 
 ## One meeting, start to finish
 
@@ -53,16 +53,16 @@ It opens by itself on requests such as "draft tomorrow's agenda" or when you han
 | `SKILL.md` | What to raise and how, merging, minutes, to-dos |
 | `references/long-recordings.md` | Working through one to three hours of transcript without losing the middle |
 | `references/examples.md` | Short weak and better pairs |
-| `references/team-profile.md` | The conventions of one team, as an example. They are not advice |
+| `references/team-profile.md` | The conventions of one team, as an example. They are not advice, and yours take their place |
 | `templates/team-profile.md` | A page to fill in for your team, and where to find the answers |
 | `examples/bike-share/` | The worked meeting |
 | `scripts/transcript_gaps.py` | Lists the stretches of a transcript that no note points to |
-| `evals/` | Test cases for the people who maintain the skill |
+| `evals/` | Two exercises (`library-premeeting` in Vietnamese), with a list in English of what a good answer does |
 
 The script needs notes that carry the place of each point, as `[118]`, `[118]-[131]` or `[0:42:10]`:
 
 ```
-$ python3 scripts/transcript_gaps.py notes.md transcript.txt --show 1
+$ cd examples/bike-share && python3 ../../scripts/transcript_gaps.py 7_notes_with_places.md 6_transcript.txt --show 1
 19 places in the notes, counted by lines, cover 58 % of the 830 words of the transcript
 
 2 stretches of 80 words or more that no place falls in, 35 % of the words, longest first:
@@ -84,10 +84,8 @@ What we did with it:
 - **The whole skill on a real transcript of 70 minutes**, three runs of a strong model, two with the skill and one without. We had listed 16 requests of the lead. All three runs kept at least 15, and only one, with the skill, had the sixteenth. For a meeting of this length the skill does not find more. What still has to be looked up, such as a figure with an impossible unit, stood in the minutes themselves with the skill and only in the reply without it. In one of the two runs the model skipped the script, and in the other the test set-up blocked it, so ask for the check by name when it matters.
 - **Preparing a meeting, one invented case, one run**: it met nine of the ten points we had written down beforehand. No comparison was made this time.
 
-What we tried and dropped, because reading does it better: finding promises by their wording ("I will", "by Friday"), which in two meetings put forward 44 lines and not one that the minutes lacked; comparing the draft with the last minutes line by line, where 2 of 18 matches were real repeats; checking quotations against the place they name.
-
 What nobody has tried: meetings of more than about eight people, transcripts in languages other than Vietnamese and English, and notes with times on a real recording (only on made-up captions).
 
 ## Making it yours
 
-Fill in `templates/team-profile.md` from your last three documents. The skill gives way to it wherever the two differ. If your meetings are not about research, the part to look at first is "Choose what earns meeting time": in a team that runs a service, open incidents or priorities may take the place of new results.
+Fill in `templates/team-profile.md` from your last three documents, save it as `references/team-profile.md`, and say in your instruction file that this is your team. The skill then gives way to it wherever the two differ. If your meetings are not about research, the part to look at first is "Choose what earns meeting time": in a team that runs a service, open incidents or priorities may take the place of new results.

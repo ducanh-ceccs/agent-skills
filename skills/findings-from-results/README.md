@@ -28,12 +28,14 @@ Use it when results have come in, when many charts have brought no insight, when
 
 ## Install and call
 
-Copy or link this folder alone:
+From the folder of the repository, for this skill alone:
 
 ```
-cp -r findings-from-results ~/.claude/skills/        # Claude Code
-cp -r findings-from-results ~/.codex/skills/         # Codex
+mkdir -p ~/.claude/skills && cp -r skills/findings-from-results ~/.claude/skills/      # Claude Code
+mkdir -p ~/.codex/skills && cp -r skills/findings-from-results ~/.codex/skills/        # Codex
 ```
+
+The commands on this page start in the folder of the skill.
 
 It opens by itself when a request fits ("results are in, what do they say?"). To call it by name, type `/findings-from-results` in Claude Code or `$findings-from-results` in Codex.
 
@@ -65,7 +67,7 @@ From the answer (a real run, shortened):
 | `references/examples.md` | short cases from education, medicine, biology, transport and others |
 | `examples/canteens/` | one invented study from the table to the final text: `setup.md`, `results.csv`, `from_table_to_findings.md`, `findings.md`. `make_data.py` writes the table, `draw_figure.py` the figure above (needs matplotlib) |
 | `scripts/claim_holds.py` | tries a sentence under other choices |
-| `evals/` | four cases with data and a description of a good answer |
+| `evals/` | four cases with data (two in Vietnamese) and a description of a good answer |
 
 **`claim_holds.py`** takes a table and a sentence in the form of a comparison, and makes the comparison again under every other choice you name:
 
@@ -91,7 +93,7 @@ It handles orders ("A > B > C"), "A highest", "A = B" with a margin, and "peak m
 
 ## What it needs
 
-Nothing for the text. The script runs on Python 3.8 or newer without further packages. It goes well with a plotting tool for the look and with `scientific-critique` for a second pair of eyes on the result.
+Nothing for the text. The script runs on Python 3.8 or newer without further packages.
 
 ## Where it comes from, and how far it was tested
 

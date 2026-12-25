@@ -1,11 +1,11 @@
 ---
 name: daily-report
-description: Write or fix a short work update for a lead or team: a daily, a stand-up note, a catch-up for days you skipped, from sessions, commits or notes. For "what did I do today?", or an update that is too long, too thin, full of numbers or reads like a diary. Not for minutes or full reports.
+description: Write or fix a short work update for a lead or team, such as a daily, a stand-up note, a catch-up for days you skipped, from sessions, commits or notes. For "what did I do today?", or an update that is too long, too thin, full of numbers or reads like a diary. Not for minutes or full reports.
 ---
 
 # Daily report
 
-The people who read this were not there. They want to know what moved, where to find it and how the author reads it, so that they can answer, correct or redirect the work. They read it in a minute, between other messages.
+The people who read this were not there. They want to know what moved, where to find it and how the author reads it, so that they can answer, correct or redirect the work. They read it between other messages.
 
 The person who did the work knows far too much about the day. The difficulty is choosing. An update that retells the day buries the one thing worth knowing. An update trimmed to bare task names says nothing either.
 
@@ -15,7 +15,7 @@ Paths such as `scripts/...` and `references/...` start at the folder that holds 
 
 ## Find out how this team writes
 
-Section names, tone, links, figures and where the text goes are the team's business. Take them from the user's rules, or from the last few updates of the author and of colleagues, as they were sent. Where you have both your earlier drafts and what the author made of them, compare the two: what they cut is what they will cut again. On one team this showed that the drafts ran to two or three times the length of what was sent, with the story of the work taking up the difference. If there is nothing to go by, two parts will do: what was done and what comes next.
+Section names, tone, links, figures and where the text goes are the team's business. Take them from the user's rules, or from the last few updates of the author and of colleagues, as they were sent. Where you have both your earlier drafts and what the author made of them, compare the two and ask why each thing went: it was of no use to these readers, they knew it already, or it was only too much for that day. On one team the drafts ran to two or three times the length of what was sent, and the difference was the story of the work. If there is nothing to go by, two parts will do: what was done and what comes next.
 
 ## Collect the whole day first
 
@@ -89,9 +89,11 @@ An item with nothing in it to report goes, however well it is worded, and reword
 
 ## When it is too long, or too thin
 
-Both have the same cause: nobody chose. Trimming every line of a long draft keeps the list and loses the point. Decide what the reader should take away, bring together the lines that serve it, and let go of those that serve nothing. There is no right length. A day with four results is longer than a day with one.
+Find out first whether the points themselves are in question. In a draft nobody has chosen from yet, too long and too thin usually have the same cause, and trimming every line keeps the list and loses the point. Decide what the reader should take away, bring together the lines that serve it, and let go of those that serve nothing. There is no right length. A day with four results is longer than a day with one.
 
-When the author finds it too thin, look again for real work nobody has heard about, such as a question settled, a dataset made usable, something handed to a colleague. Do not split one task into several or dress up housekeeping. For work that runs over weeks, report what moved today and word it so that it does not read as one day's achievement.
+Once the author has settled the points, "a bit shorter" is about the wording. Then every point stays. What goes is what is said twice, what the figure shows anyway, what an earlier update has told, and words that carry nothing. When that is used up, name the point you would drop next and let the author decide.
+
+When the author finds it too thin, look at the findings you picked: they may be the ones everybody knows, while a better one from the same work was left out. Then look for real work nobody has heard about, such as a question settled, a dataset made usable, something handed to a colleague. Do not split one task into several or dress up housekeeping. For work that runs over weeks, report what moved today and word it so that it does not read as one day's achievement.
 
 ## Next steps
 

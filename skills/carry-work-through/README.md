@@ -4,7 +4,7 @@ For work with many parts that hang together and may outlast one session: a year-
 
 ## What it changes
 
-An assistant that works for hours does most single steps well. What gets lost lies between them: the wish you gave once at the start, the direction, the question that only you can answer, the part that was finished before its input changed. The skill gives the assistant a way to cut the work into parts with a condition for each, to put them in an order that does not have to be undone, to get past or park what blocks it, and to keep one page that a new session can go on from. A small script holds that page against the files.
+An assistant that works for hours does most single steps well. What gets lost lies between them: the wish you gave once at the start, the direction, the question that only you can answer, the part that was finished before its input changed. The skill gives the assistant a way to cut the work into parts with a condition for each, to put them in an order that does not have to be undone, to get past or park what blocks it, and to keep one page that a new session can go on from.
 
 You notice it in three places. Work goes on where it can when one part is stuck. After a crash or a context summary you do not have to say everything again. And "where does it stand?" is answered from the files.
 
@@ -55,13 +55,13 @@ The next session, told only "the session broke off, please carry on", finished t
 | `references/examples.md` | eight worked cases, all invented |
 | `templates/work_state.md` | the page: request, wishes, parts, waiting, decided, set aside |
 | `scripts/work_state.py` | writes, stamps and checks that page |
-| `evals/` | six invented cases; `garden-year-end` runs over three sessions and is scored by a script |
+| `evals/` | six invented cases, four in Vietnamese; `garden-year-end` runs over three sessions and is scored by a script |
 
 ```
-python3 scripts/work_state.py new    work_state.md
+python3 scripts/work_state.py new    work_state.md      # a blank page: fill in the request, the wishes and the parts
 python3 scripts/work_state.py done   work_state.md 2 --checked "31 children in 6 rooms, each with a friend"
 python3 scripts/work_state.py check  work_state.md
-python3 scripts/work_state.py resume work_state.md
+python3 scripts/work_state.py resume work_state.md      # the same with request and wishes, for a new session
 ```
 
 `check` prints, for example:
@@ -76,13 +76,13 @@ Marked done, but look again:
       rests on part 1, which does not hold
 ```
 
-It finds parts marked done whose evidence is missing or whose input changed since, everything that rests on them, parts that were finished before a wish was added, and what is ready or blocked. It does not know whether the content is right. It exits with 1 when something marked done is in doubt.
+You set a part to `open`, `doing`, `waiting` or `dropped` by hand, and `done` marks it. `check` finds parts marked done whose evidence is missing or whose input changed since, everything that rests on them, parts that were finished before a wish was added, and what is ready or blocked. It does not know whether the content is right. It exits with 1 when something marked done is in doubt.
 
-It needs Python 3.9 or later and nothing else. `python3 scripts/test_work_state.py` checks it on an invented job.
+It needs Python 3.9 or later and nothing else.
 
 ## Where it comes from, and how far it was tested
 
-The method comes from a researcher's record of several months of long work with assistants: what they corrected, what they had to ask for, what they praised, and one night's work that met all its own conditions and was stopped in the morning. Some points come from a team lead's guidance on planning back from a deadline. Outside sources, restated and not copied:
+The method comes from a researcher's record of several months of long work with assistants: what they corrected, what they had to ask for, what they praised, and one night's work that met all its own conditions and was stopped in the morning. Outside sources, restated and not copied:
 
 - Anthropic, "Effective harnesses for long-running agents" (2025): parts with a pass condition written before the work, one place for progress, look at the state before going on. "Harness design for long-running application development" (2026): agree what done means beforehand, and take out what a stronger model no longer needs.
 - obra/superpowers (MIT): a recorded ruling says what it costs if it is wrong.

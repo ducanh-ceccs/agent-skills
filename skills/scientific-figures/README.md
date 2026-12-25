@@ -4,7 +4,7 @@ An ability for Claude Code and Codex: use figures to find out what is in data, n
 
 ![One afternoon on one time axis: the limit, the queue, the wait](assets/gallery/ferry.png)
 
-*The same invented data twice. The average by weekday hides that one cancelled boat made a queue of two hours.*
+*The same invented data twice. The average by weekday hides that one cancelled boat left a queue that took two hours to clear.*
 
 ## The problem
 
@@ -26,14 +26,14 @@ Use it for "what should I plot?", "what does this figure say?", "this looks odd"
 
 ## Install and call
 
-The folder works alone. Copy it, or link it from a clone:
+From the folder of the repository, for this skill alone:
 
 ```bash
-ln -s "$PWD/skills/scientific-figures" ~/.claude/skills/scientific-figures    # Claude Code
-ln -s "$PWD/skills/scientific-figures" ~/.codex/skills/scientific-figures     # Codex
+mkdir -p ~/.claude/skills && cp -r skills/scientific-figures ~/.claude/skills/      # Claude Code
+mkdir -p ~/.codex/skills && cp -r skills/scientific-figures ~/.codex/skills/        # Codex
 ```
 
-It opens by itself when a request fits. To call it by name: `/scientific-figures` in Claude Code, `$scientific-figures` in Codex. For example:
+The commands on this page start in the folder of the skill. It opens by itself when a request fits. By name: `/scientific-figures` in Claude Code, `$scientific-figures` in Codex. For example:
 
 > Everyone who sees this bar chart says the three fertilisers are the same. The data are in yields.csv. Can you draw it so that one sees what is there?
 
@@ -47,7 +47,7 @@ It opens by itself when a request fits. To call it by name: `/scientific-figures
 | `references/examples.md` | cases of judgement: a good explanation for a wrong picture, an odd place that is right, a complaint and what it asks for |
 | `references/uncertainty-and-diagrams.md` | which spread to show for which question; diagrams |
 | `scripts/figure_check.py` | what did the drawing do to the data? |
-| `evals/` | four invented cases with the answer a good assistant would give, for `tools/run_eval.py` of the repository |
+| `evals/` | four exercises (`delivery-costs` and `three-fertilisers` in Vietnamese), with a list in English of what a good answer does |
 
 ## The checker
 
@@ -55,7 +55,7 @@ It opens by itself when a request fits. To call it by name: `/scientific-figures
 python3 scripts/figure_check.py plot.py --width-mm 170 --png seen/
 ```
 
-It runs a matplotlib script, holds back the files the script would write, puts a picture of each figure into `seen/`, and compares what is on the axes with the data behind it. Run on the script of the gallery, shortened:
+It runs a matplotlib script, holds back the files the script would write, puts a picture of each figure into `seen/`, and compares what is on the axes with the data behind it. Run on `assets/gallery/make_gallery.py`, shortened:
 
 ```
 cutscale.png: 2 to look at, 0 to answer
@@ -66,8 +66,6 @@ zeros.png: 0 to look at, 1 to answer
 ```
 
 LOOK is something hidden or changed without a word. ASK may well be intended. NOTE is a fact, such as "read 1,419 rows; drawn 40 points". The exit status is 1 when there is a LOOK, and 2 when the script failed. `--help` lists every check and what the program cannot see: whether the figure answers its question, whether the numbers are right, rows dropped before plotting (unless they leave a gap), pictures already coloured, 3D panels and other plotting libraries.
-
-`python3 scripts/test_figure_check.py` draws some forty small figures, with one fault each or none, and runs in a few seconds.
 
 ## Needs
 

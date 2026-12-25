@@ -38,7 +38,7 @@ without any assistant.
 | `SKILL.md` | the judgement: what to look at, in which order, what a finding means, when to stop |
 | `scripts/model_checks.py` | four checks on saved tables (CSV), below |
 | `examples/rain-tanks/` | a small model that runs, with eight quiet faults; `WALK.md` shows how each comes out, `model_repaired.py` the repairs |
-| `references/examples.md` | worked cases from other fields |
+| `references/examples.md`, `evals/` | worked cases from other fields; two exercises (in Vietnamese) |
 
 `model_checks.py` has four commands. All need `python3` and nothing else.
 
@@ -52,7 +52,8 @@ without any assistant.
 Example, from the model in this folder (shortened):
 
 ```text
-$ python3 scripts/model_checks.py balance runs/base/daily.csv --unit tank --unit garden --time day \
+$ cd examples/rain-tanks && python3 model.py --out runs/base
+$ python3 ../../scripts/model_checks.py balance runs/base/daily.csv --unit tank --unit garden --time day \
       --balance "rain_in = used + overflow + leak + change(store)"
 look: fails at 616 steps in 21 series. Left minus right adds to +53.8951 (net), ... 2.78 % of the left side
   more comes in than is accounted for: a loss or a use is not recorded

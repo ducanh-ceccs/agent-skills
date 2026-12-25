@@ -58,6 +58,8 @@ The publisher writes: "Maybe open with the soups? And the nut chapter has to go,
 
 The first is an offer. The author may open with soups, or with something else that does the same, which is to begin with something easy. If the author keeps the bread, a line says why. The second is a condition. Shortening the nut chapter and mentioning it at the end of the message does not meet it.
 
+She adds: "The index should be right this time, not like the pages that slipped in the bread book." The index is the wish. The bread book is there to show what she means, and repairing it is no condition for this one.
+
 And in the author's notes the entry reads "the insurer insists (publisher, 3 March)", and not "the publisher finds nuts too risky", which nobody said.
 
 ## Nothing to do (tennis club)

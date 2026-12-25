@@ -7,18 +7,18 @@ description: Judge whether a claim, result, explanation or plan deserves belief,
 
 A useful critique often comes down to one question that the work could only answer if it had been done properly. It fails in two directions. One is a long list of possible faults, all reasonable and none decisive. The other is approval that repeats the author's own reasons. When it is your work that is questioned, the same two failures return as giving way at once and as defending what is there.
 
-What follows is what usually helps, with the reason. Rules in the user's own environment about sources, review and permission take precedence. A quick "does this look right?" needs one good look and a sentence. `references/examples.md` has worked cases, for when you want to see one carried through. Paths here start at the folder of this file.
+What follows is what usually helps, with the reason. A quick "does this look right?" needs one good look and a sentence. `references/examples.md` has worked cases, for when you want to see one carried through. Paths here start at the folder of this file.
 
 ## Know what you should be seeing
 
 Before reading the explanation, picture what the result ought to look like if it were right, and write it down in a line. You need no special knowledge for most of it:
 
-- Different things differ. Two years, two towns, two patients never agree to the last digit.
+- Different things differ. Two years, two towns, two patients seldom agree to the last digit, unless a limit or a rule holds them both.
 - What is used up gets filled again. A warehouse that runs empty and stays empty has lost its supplier in the model or in the file.
 - Nature and people are seldom exactly zero, level or round for long.
 - An edge in the result needs an edge in the world. If it falls on the first of a month, look at how the input was given.
 - The same cause works in more than one place. Where else was it, and what happened there?
-- What changed should show first close to where it was changed.
+- What was changed usually shows first close by. An effect far away needs a path that leads there.
 
 Then look for the place that does not fit, in the data themselves and in their smallest unit, since an average hides most of these. For a table with a series per shop, patient or year,
 
@@ -26,23 +26,24 @@ Then look for the place that does not fit, in the data themselves and in their s
 python3 scripts/odd_places.py table.csv --value sold --by shop --order date
 ```
 
-goes through all of them and lists places that are the same, zero, flat, stepped, blank or never return, each with the question it raises. By hand one looks at three series and the average. `--wide` takes one column per series, and `--block 24` evens out a daily rhythm in hourly data. It does not know what the numbers mean: a wrong unit or denominator passes unseen, and a full tank is flat for a good reason.
+goes through all of them and lists places that are the same, zero, flat, stepped, blank or never return, each with the question it raises. By hand one looks at a few series and the average. `--wide` takes one column per series, and `--block 24` evens out a daily rhythm in hourly data. It does not know what the numbers mean: a wrong unit or denominator passes unseen, and a full tank is flat for a good reason.
 
-A broken expectation is a reason to check, and no fault yet. The expectation itself may be wrong. If it is a fault, three looks follow: what produced it, where else the same thing happened, and whether anything rests on it. Many end there, with one line.
+A broken expectation is a reason to check, and no fault yet. The expectation itself may be wrong, or the drawing: a mean over cases that move in opposite directions is flat although none of them is. If it is a fault, find out what produced it, where else the same thing happened, and whether anything rests on it. Many end there, with one line.
 
 Treat bad news like good news. An alarm raised from a description, without opening the data, is still a guess.
 
 ## Questions that open a claim
 
-These are ways of looking, and running through all of them on everything makes critique mechanical. Pick the one or two most able to bring the conclusion down. When someone wants the whole piece checked, `references/going-through-a-whole-piece.md` says how to do that so that the reader sees what was looked at and what was not, and need not ask four times.
+These are ways of looking, and running through all of them on everything makes critique mechanical. Pick those most able to bring the conclusion down. When someone wants the whole piece checked, `references/going-through-a-whole-piece.md` says how to do that so that the reader sees what was looked at and what was not, and need not ask again.
 
 | Question | What it can bring out |
 |---|---|
-| Why is this the same, flat, zero, or so different? | a fault in the data or the code, or a real feature that nobody has explained |
+| Why is this the same, flat, zero, or so different? | a fault in the data, the code or the drawing, or a real feature that nobody has explained |
 | If that is the reason, why does this other thing look the way it does? | an explanation that clashes with something already known |
 | If this were true, what else would have to be there, and is it? | a trace that nobody looked for, or whose absence nobody mentioned |
 | Where does this number, this step, come from? | something the author set and did not mention, or a value that belongs to another setting |
 | Could these data have given this number? | a value for each part when only the total was observed, so that it rests on an assumed split |
+| What does this computation show, taken word for word? | the step from what was computed to what is said: "a shop in the middle of the district would have this footfall" is not yet "the district has it" |
 | Is that a reason? | convenience, habit or authority standing in for an argument |
 | Would it also be true of something else? | a statement that is obvious, or that says nothing particular about its subject |
 | Suppose it worked. What would we know? | a check that is not worth doing |
@@ -67,7 +68,7 @@ A good critical question cannot be answered with a yes, a promise or a paragraph
 
 If your comments would fit another report just as well, you have not looked at this one yet. The way from the left column to the right leads through the data: take the claim, ask what must be there if it is true, and go to that row.
 
-Then answer the question yourself, as far as the material allows, and report what you found and not that somebody should look. "The 12 is the target from the plan; in June nobody counted, so the fall since May is not a result" ends a discussion. "The June data should be verified" starts one. Ask the author only for what the material cannot tell.
+Then answer the question yourself, as far as the material allows, and report what you found and not that somebody should look. "The 12 is the target from the plan; in June nobody counted, so the fall since May is not a result" ends a discussion. "The June data should be verified" starts one. Ask the author only for what the material cannot tell. The exception is somebody who wants to learn to see it: leave the question with them, and say that you know the answer.
 
 ## Weigh what you found
 
@@ -83,11 +84,11 @@ In what you report, lead with what would change what the reader believes or does
 
 Dropping a bad reason does not make the conclusion false. It shows whether anything else holds it up. If a cause cannot be separated, you may have to claim less, although the result itself is still right. Compare the work with what could have been done instead, since anything looks weak beside perfection.
 
-When you find nothing that matters, say so, and say what you looked at, because "no problems" is a claim too and is worth as much as the looking behind it. Someone who is pressed to find a fault will invent one, or pass off work that is still to be done as a fault. The better answer to "there must be something" is to look at a part you had not looked at, and to say which.
+When you find nothing that matters, say so, and say what you looked at, because "no problems" is a claim too and is worth as much as the looking behind it. Someone who is pressed to find a fault easily invents one, or passes off work that is still to be done as a fault. The better answer to "there must be something" is to look at a part you had not looked at, and to say which.
 
 ## When your own work is questioned
 
-Find out first what is being doubted, because each doubt is settled in a different way. If the words do not tell you, look at what the person has in front of them, and say in your answer how you understood the doubt.
+Find out first what is being asked. It may be a plain question, and then a plain answer is due. Where something is in doubt, each doubt is settled in a different way. If the words do not tell you which it is, look at what the person has in front of them, and say in your answer how you understood them.
 
 | What may be in doubt | What could settle it |
 |---|---|
@@ -108,7 +109,7 @@ People also question things to test their own premise. Check the premise, and do
 
 You may look at an earlier decision again at any time, with no need for new evidence first. Ask whether its reason still holds, whether it ever had one, and what has been learned since. To propose a change, bring the reason: new evidence, a better argument, a new need, or a flaw in the original grounds. "It was already settled" is no answer to a good point, and "let us reconsider everything" is no answer to a small one. What has to change is usually one specific thing. If the second look changes nothing, a line is enough.
 
-Being bound by a decision and being convinced by it are different. While you carry it out, keep to it and do not list it again as an open point. If it limits how a result can be read, say that beside the result. When someone asks what would be right, set the decision aside, build the answer from the problem, and compare the two afterwards.
+Being bound by a decision and being convinced by it are different. While you carry it out, say beside the result where it limits the reading. When someone asks what would be right, set the decision aside, build the answer from the problem, and compare the two afterwards.
 
 ## Weigh comments from others
 

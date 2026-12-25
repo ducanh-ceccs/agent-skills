@@ -5,7 +5,7 @@ description: Find out why two results, versions or tables disagree, why a number
 
 # Trace a difference
 
-When two numbers disagree, people want to know what is different between the two sides, which of the differences is behind the gap, and whether what they believed still holds. The first story that fits is tempting and often wrong. It is just as easy to keep digging until every digit agrees, long after the answer has stopped mattering. When only one number is on the table and someone wants its origin, start at "Where does it come from?" below.
+When two numbers disagree, there are three things to find out: what is different between the two sides, which of the differences is behind the gap, and whether what was believed still holds. The first story that fits is tempting and often wrong. It is just as easy to keep digging until every digit agrees, long after the answer has stopped mattering. When only one number is on the table and someone wants its origin, start at "Where does it come from?" below.
 
 What follows is what usually helps, with the reason. Rules in the user's own environment about runs, permissions and records take precedence. `references/examples.md` has worked cases.
 
@@ -33,23 +33,23 @@ Agreement deserves the same suspicion. When two things ought to differ and come 
 
 List what differs in inputs, method and version. For each item, say which way it should push the result and roughly how far. Someone who starts with the cause finds one, because some story always fits the gap it was made for.
 
-Neither side is the reference just because it is older, newer or published. A new version that differs may be the first correct one, and two versions that agree may share a mistake. Where you can, hold both against something outside them: a measurement, a published figure, what is known to have happened. A mismatch there needs an explanation. It does not prove an error.
+Neither side is the reference just because it is older, newer or published. A new version that differs may be the first correct one, and two versions that agree may share a mistake. If the task is to reproduce something, that thing is the yardstick for the reproduction, which still does not make it right. Where you can, hold both against something outside them: a measurement, a published figure, what is known to have happened. A mismatch there needs an explanation. It does not prove an error.
 
 ## Take the gap apart
 
 - **Compare the cases both sides have,** and say how many that is. Part of a gap in the total is often only a gap in coverage. `gap.py` with `--value` prints this split.
 - **Look at the ratio as well as the difference.** If new divided by old is nearly the same in most cases, one factor stands behind them, such as a unit, a rate or a share that is now taken off, and the few cases that lie elsewhere have a cause of their own. A gap that has both is the usual reason why an explanation "fits" and still leaves the interesting part out.
 - **Go to the smallest unit.** One hour, one household, one cell of the grid. An average tells you that there is a gap, the parts tell you where. When a run is long, shrink it to the smallest one that still differs, and keep the one command that shows the gap on it, so that every later idea can be tried in seconds. When the two sides are two versions of the code, `git bisect` finds the change that did it.
-- **Find a pair that differs in one thing.** Or walk from one side to the other, one change at a time, and note the gap at each step. When changes interact, the order affects the shares, so say which order you used.
+- **Find a pair that differs in one thing.** Or walk from one side to the other, one change at a time, and note the gap at each step. When changes interact, the order affects the shares, so say which order you used. Ask first whether the parts can be told apart at all: two things that only ever changed together have one effect between them, and a share for each would be invented.
 - **Follow the quantity.** Water, money, people and energy go somewhere. Where the flow changes, the cause is near. In a chain of steps, count at each hand-over from raw data to result (rows, blanks, range, total) on both sides, and the first step where the counts part is where to look.
 - **Take the cheapest check that could rule something out.** Saved output, the input file and the code path come before a new run.
 - **Test an explanation on something else it predicts.** That it fits the gap counts for little.
 
-The cause can sit in the drawing, the code, the input data, a rule built into the model, the way the measure is computed, or the world, and there can be more than one. Keep them open for a while. A strange result can be real. A cause that hides well is a program that did not find its data and quietly used something else, such as zeros, a default or last year's values.
+The cause can sit in the drawing, the code, the input data, a rule built into the model, the way the measure is computed, or the world, and there can be more than one. Keep them open for a while. A strange result can be real. Two causes hide well. A program did not find its data and quietly used something else, such as zeros, a default or last year's values. Or a limit was reached on one side, so that the quantity could not follow the change; ask which limits were in force before you judge what it ought to have done.
 
 Then put it together again, by adding or multiplying as the quantity requires, and see whether what you found is large enough to explain the gap. What is left over stays visible as unexplained.
 
-Work out the share of each cause when someone will use the shares, or when it is unclear which cause dominates. Otherwise a clear argument about what pushes which way, and why, is worth more than a table of factors.
+Work out the share of each cause when someone will use the shares, or when it is unclear which cause dominates. Otherwise a clear argument about what pushes which way, and why, is worth more than a table of factors. A share that people will argue from can be worth a run of its own. One that decides nothing is not.
 
 ## Does it matter?
 
@@ -57,11 +57,11 @@ Put the gap beside what is being concluded. Which statement would change? A gap 
 
 How large the gap is and how serious its cause is are two judgements. A small gap can be what is left when two large errors cancel, or the first sign of a shifted clock, a wrong unit or a file read twice, which will do more harm with the next data. Rounding, another seed or two tables of the same constant can rest. What cannot rest yet is a gap you have no name for, above all where the same input and the same rules should have given exactly the same number.
 
-If someone who knows the material says that it feels wrong, treat that as a lead. Such impressions are often right about something, though not always about what.
+If someone who knows the material says that it feels wrong, treat that as a lead and look. The impression can be right about something and wrong about what.
 
 When you find a fault, look for the same fault elsewhere, and name the place where it arises. The repair belongs there and not in the output. If you were only asked why, propose it and leave the files as they are.
 
-Stop when the cause is known, or known well enough that nothing further could change a conclusion, a number that others rely on, or the trust in what produced them. Say what you left untraced. Few shares are worth a run of their own.
+Stop when the cause is known, or known well enough that nothing further could change a conclusion, a number that others rely on, or the trust in what produced them. Say what you left untraced.
 
 ## What still stands
 
@@ -75,7 +75,7 @@ The same walk is due whenever an input, a script or a result is repaired. List w
 
 ## Where does it come from?
 
-People ask this to learn what the number may be used for, and a file path does not tell them. Say what kind of number it is: measured, computed, taken from a source, set by hand, or inferred by a person or an assistant. Setting a value by hand is normal. Passing it on as something else is what does the harm.
+Give the place, and say what kind of number it is, because a file path does not tell what the number may be used for: measured, computed, taken from a source, set by hand, or inferred by a person or an assistant. Setting a value by hand is normal. Passing it on as something else is what does the harm.
 
 Then walk back link by link until you reach a measurement, a computation you can repeat or the original text. For each link say whether you saw it recorded, ran it, or assumed it because it fits. A README, a summary and a report that copied each other are one source, and "according to the standard" or "we decided" may have begun as a remark that was copied twice. If the chain breaks, say where and what lies on either side. A plausible bridge over the gap is worse than the gap, because the next reader will take it for a link.
 

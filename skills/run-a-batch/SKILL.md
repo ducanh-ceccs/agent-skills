@@ -35,11 +35,11 @@ Under another launcher, put `python3 scripts/run_job.py --id NAME --result 'out/
 
 ## How many at once, and where
 
-Memory usually sets the limit before the processors do. Take it from the trial job, since a program's own estimate may count its results and forget everything around them, and be off by a factor of two or three. A batch that overruns the memory slows everybody and can get another person's job killed.
+Find out what runs out first. With large inputs it is often the memory, with small jobs the processors, and sometimes the disk. Take the memory from the trial job, since a program's own estimate may count its results and forget everything around them. A batch that overruns the memory slows everybody and can get another person's job killed.
 
 On a shared machine, what counts is the part that is yours. That may be an allowance far below the whole machine, and the machine's load says nothing about it. Add up all of your own that already runs there, including jobs that outlived an earlier launcher and workers that look idle, because they still hold places or will take new jobs. `run_job.py --places 4 --places-in FOLDER` keeps the sum at four, however many batches and launchers share the folder.
 
-Then use it. A machine standing empty while jobs wait in line on another one costs the owner hours, and "it is not set up there yet" is often ten minutes of work. Two things make an idle machine a bad idea all the same: it is so much slower that its jobs finish last, or the jobs share something that is not visible per machine, such as licence seats, a disk quota or a rate limit. One refused job is the sign to look for such a limit and not to try harder.
+Then use it. A machine standing empty while jobs wait in line on another one costs the owner hours, and "it is not set up there yet" may be a small job. Two things make an idle machine a bad idea all the same: it is so much slower that its jobs finish last, or the jobs share something that is not visible per machine, such as licence seats, a disk quota or a rate limit. One refused job is the sign to look for such a limit and not to try harder.
 
 Processes you do not recognise may belong to somebody else, or to you in another session. Find out before touching them.
 
@@ -76,7 +76,7 @@ If the end is later than the person needs, say at once what would change it, wit
 
 ## Watching
 
-Let one watch run from the start and speak on three occasions: something failed, nothing has moved for longer than it should, it has ended. A watch that reports every few jobs teaches everybody to ignore it. One that looks for error messages only misses the commonest fault, which is silence. `batch_status.py ... --watch 5` does this; add `--until-event` when you work with an assistant or a tool that is woken by a program that ends.
+Let one watch run from the start and speak on three occasions: something failed, nothing has moved for longer than it should, it has ended. A watch that sends a message every few jobs is soon ignored. A line of progress that people can look at when they like (done, failed, time left) is a different thing and welcome. A watch that looks for error messages only misses a job that has gone silent. `batch_status.py ... --watch 5` does this; add `--until-event` when you work with an assistant or a tool that is woken by a program that ends.
 
 The watch is a program too, and dies on the first surprise, such as a file that does not exist yet. Then its silence looks like health. So it needs a sign of life of its own: with `--alive watch.alive` it notes each look there, and `status` says when the last one is too long ago.
 
@@ -94,7 +94,7 @@ Look again a few minutes later whether the number that runs is the number you me
 
 ## Telling the person
 
-A person who asks "how far is it?" every hour is missing something you could have given. Say it at the start, when something breaks, at the end of a stage, and in passing whenever you answer about something else: how many are done, running and lost, when it ends and how sure that is, what you did about the failures. A first look at the results that already exist is worth more to them than a percentage.
+Say how far it is before anybody has to ask: at the start, when something breaks, at the end of a stage, and in passing whenever you answer about something else. How many are done, running and lost, when it ends and how sure that is, what you did about the failures. Add what the finished part already shows, a plot or a few lines with a word on how much is still missing. It is of use before the end, and a wrong input comes to light there.
 
 At the end say where the results are, that each was looked at for completeness and how, what they show at first sight, and what went wrong on the way with what was done about it. The faults you worked around are what makes the next batch cheaper, and they are forgotten within a day.
 

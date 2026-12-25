@@ -2,7 +2,7 @@
 
 For when somebody wants all of it looked at: a report before it leaves the house, a manuscript before submission, a plan before a costly run. One decisive question is not enough here, because the person will rely on the parts you say nothing about.
 
-The usual way this goes wrong is quiet. The check reads like a complete one, it lists eight points, and nobody is told that the formulas were never opened. The person asks "is there anything else?", and there is. They ask again, and there is again, and the worst fault turns up in the fourth round. After that they can trust neither the piece nor the check. So the thing to deliver is two lists: what you found, and what you looked at to find it.
+The usual way this goes wrong is quiet. The check reads like a complete one, it lists its points, and nobody is told that the formulas were never opened. The person asks "is there anything else?", and there is. They ask again, and there is again, and the worst fault may well be the last to turn up. After that they can trust neither the piece nor the check. So the thing to deliver is two lists: what you found, and what you looked at to find it.
 
 ## Before reading: which kinds of thing are in it?
 
@@ -20,7 +20,7 @@ Leaf through and write down what the piece is made of. Then hold two things side
 | what is missing | the results that should be there if the piece did what it says |
 | leftovers | notes to self, traces of an earlier version, "TODO", a sentence that explains a change nobody outside knows about |
 
-The third-last pays best. A comparison may name a winner while a paragraph further down mentions three candidates with better scores that are not in the table at all.
+The row on the conclusion deserves a second look. A comparison may name a winner while a paragraph further down mentions three candidates with better scores that are not in the table at all.
 
 ## Begin at the end
 
@@ -30,13 +30,13 @@ For each link: how sure is it, and what makes it so? What would have to be seen 
 
 ## Then the rest, in pieces
 
-Take one section at a time: read it, think, write down what you found and what you opened, go on. Notes made at the end of a long read come from memory, and memory keeps the last third. If the piece is too long for one sitting, stop between two sections and say where you stopped.
+Take one section at a time: read it, think, write down what you found and what you opened, go on. Notes made at the end of a long read come from memory, and memory keeps the end best. If the piece is too long for one sitting, stop between two sections and say where you stopped.
 
 Do not repeat the round because it feels too short. Repeat the *kind* you have not done.
 
 ## Weigh before you write
 
-A fault is worth raising when it could change what a reader concludes or does. For each one that could, say which way it pushes the result: up, down, or towards no difference. If you cannot tell which way, say that and do not guess. Two errors that push the same way matter more than five that cancel.
+A fault is worth raising when it could change what a reader concludes or does. For each one that could, say which way it pushes the result: up, down, or towards no difference. If you cannot tell which way, say that and do not guess. Errors that push the same way add up, while a longer list may cancel out.
 
 Three things end up in the wrong place most often:
 
@@ -50,7 +50,7 @@ Sort by place in the piece, in one list, also when you went round more than once
 
 ```
 Conclusion of the piece, as I read it: ...
-What decides: [the one or two points that change it, or "nothing I found changes it"]
+What decides: [the points that change it, or "nothing I found changes it"]
 
 Points, in the order of the piece
   [place] what I saw | what it does to the conclusion | what would settle it

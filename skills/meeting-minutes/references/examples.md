@@ -34,6 +34,22 @@ A reader cannot tell what the meeting should do with this.
 
 **Better, if there is neither.** One line under updates: "Measured peak hours at all three branches ([table](link))."
 
+## A decision nobody could make
+
+**Weak.** "Bus shelters. Premise: many passengers wait more than ten minutes. Result: the wooden shelter costs a third less. Takeaway: wood is cheaper. **Decision needed: wood or steel.**" Every line is true and none of them leads to the choice, so the room can only nod.
+
+**Better, when the author has a view.** "The order has to go out in March, so the material is due now. Wood costs a third less to buy. In the two towns that have it, the roofs were redone after six winters, and then the prices are nearly equal. Steel lasts and gets hot; nobody has asked passengers about that. We would take wood for the four shaded stops and steel for the rest. If the council wants one look for all, that falls."
+
+**Better, when two colleagues differ.** "Both of us think that the shaded stops can have wood. Open is the rest:
+
+| | Steel | Wood everywhere |
+|---|---|---|
+| Strongest argument | no repairs in the first ten years | one look, one supplier, and the money is there now |
+| Weak point | hot in July, not measured | six winters are known, ten are not |
+| It would mean | a second tender | a repair budget from year six |
+
+For the room: is the repair budget something we can promise?" The decision comes out of the talk, and nobody has to defend a name.
+
 ## A result with no account of what was tried
 
 **Weak.** "The slower oven programme gives better bread."

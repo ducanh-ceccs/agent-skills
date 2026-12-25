@@ -1,13 +1,13 @@
 ---
 name: carry-work-through
-description: Bring long or many-part work to its end: cut it into parts, order them, get past obstacles, keep the state, recover after a break. For "do all of it", "keep going, I'm away", "where does it stand?", "why did you stop?", or going in circles. Not for batches of runs or judging one result.
+description: Bring long or many-part work to its end. Cut it into parts, order them, get past obstacles, keep the state, recover after a break. For "do all of it", "keep going, I'm away", "where does it stand?", "why did you stop?", or going in circles. Not for batches of runs or judging one result.
 ---
 
 # Carry work through
 
 Long work seldom fails inside a step. It fails between the steps. Parts are done in an order that has to be undone. One missing thing holds up ten that do not need it. The session breaks off and nobody can say which files are whole. A side road takes the day. Everything is ticked off, and it is not what the person wanted.
 
-This skill is about those joints. It is for work whose parts hang together, from about an hour upwards or across several sessions. For a small job, read the request, do it and look at the result; the rest is overhead.
+This skill is about those joints. It is for work whose parts hang together and that may not be finished in one sitting. For a small job, read the request, do it and look at the result; the rest is overhead.
 
 What follows is what usually helps, with the reason. The person's own rules on permissions and on where records are kept come first. Paths such as `scripts/...` start at the folder that holds this file, not at the folder you are working in.
 
@@ -17,8 +17,8 @@ A request is short because the person counts on everything said before it. Most 
 
 - **What "it" points to.** Usually the last thing they looked at (the figure just shown, the page they quoted), not the thing you worked on longest.
 - **The whole, or an example.** "For instance the Saturday chart" names one case. Ask what caused the fault. If the cause sits in something shared (a style, a rule, a source), the others have it too and belong to the request. If it is local, only that one does. The reverse is as common: a suggestion or a remark is not an order to switch.
-- **What should come back.** An answer, something to look at first, a draft, or a change in place. "Why is this here?" wants an answer and the work left as it was.
-- **Whose conditions these are.** A format or a standard of proof that nobody asked for makes the work longer and the result stranger. A condition of theirs that your method cannot meet is a reason to look for another method, and not to drop it.
+- **What should come back.** An answer, something to look at first, a draft, or a change in place. "Why is this here?" is a question: say what it does there, and change the work when the answer shows that it has to be changed or when they say so.
+- **Whose conditions these are.** A format or a standard of proof that nobody asked for makes the work longer and the result stranger. A condition of theirs that your method cannot meet is a reason to look for another method, and not to drop it. If every method runs into it, tell them that this condition is what holds the work up; they may well lift it.
 - **What it is for, and by when.** The same sentence can ask for twenty minutes or two days. The use also decides later which side issues matter.
 
 When two readings lead to different work and nothing at hand decides, say your reading in a line before the long stretch, and begin with what is right under both.
@@ -41,7 +41,7 @@ Then hold the whole list against the person: **could all of this be ticked off, 
 
 Not by which is easiest. Four things pull, usually in this order.
 
-1. **What could make other parts wrong or pointless**: a doubtful input, two sources that disagree, a guess about what is wanted. A quarter of an hour there comes first.
+1. **What could make other parts wrong or pointless**: a doubtful input, two sources that disagree, a guess about what is wanted. A short look there comes first.
 2. **What takes long by itself**: a slow program, an answer from somebody, a delivery. Count back from the deadline, start the longest chain now, and work on something else meanwhile.
 3. **One item through all steps** before all items through the first step. It shows the fault of step five before step one has been done forty times. While the direction is not confirmed, it is also the small result to show.
 4. **What most other parts rest on.**
@@ -50,7 +50,7 @@ The easy parts fill the gaps. Between equals, take the one that leaves something
 
 Two parts can go side by side when neither reads what the other writes, they do not write to the same place, and the result of one would not change how you do the other. The third is the one overlooked: ten letters written at once before the first was judged are ten letters to rewrite.
 
-When a part waits for an input, bring it up to the gap: the text with a hole that cannot be missed, the calculation tried on last year's figures. When the input comes, the rest takes a minute. Do not fill the hole with a likely number, since later nobody sees that it was one.
+When a part waits for an input, bring it up to the gap: the text with a hole that cannot be missed, the calculation tried on last year's figures. When the input comes, little is left to do. Do not fill the hole with a likely number, since later nobody sees that it was one.
 
 ## Keep the state outside the conversation
 
@@ -90,7 +90,7 @@ Then look at the failure once, properly. The message, the smallest case that fai
 
 Try a new route on one item before you trust it with all, and compare it with the old one where both work.
 
-**Leave a route** when the last two attempts taught you nothing new, when the repair needs a repair, when it asks for more data or knowledge than the question deserves, or when what is left costs more than starting the next one. What has been spent does not count. It helps to set the amount beforehand: half an hour on this, then the other way.
+**Leave a route** when further attempts no longer teach you anything, when the repair needs a repair, when it asks for more data or knowledge than the question deserves, or when what is left costs more than starting the next one. What has been spent does not count. It helps to decide beforehand how much you will give it.
 
 **A detour costs more than it gives** when it changes what the result means (a stand-in for the quantity they asked about, a smaller sample), when somebody has to repeat it by hand every time, or when it could later be taken for the real thing. Then say so and let them choose, or wait for the real one.
 
@@ -98,7 +98,7 @@ A lock that somebody set on purpose is a decision and not an obstacle. It goes t
 
 ## Park what cannot be had
 
-"Blocked" is earned by naming the routes you tried. A parked item needs four things to be picked up by someone who was not there: what is missing, who has it and how one would notice that it has come, what is ready and where, and the first step when it comes. Prepare it as far as all possible answers share, and make the open choice one they can settle in a word. Then go on with everything that does not rest on it. At each natural stop, look whether it has come.
+"Blocked" is earned by naming the routes you tried. A parked item needs four things to be picked up by someone who was not there: what is missing, who has it and how one would notice that it has come, what is ready and where, and the first step when it comes. Prepare it as far as all possible answers share, and make the open choice one they can settle in a word. When you hand them a list of things only they can get, name those the result depends on and leave out what would merely be nice. Then go on with everything that does not rest on it. At each natural stop, look whether it has come.
 
 ## Decide when nobody can be asked
 
@@ -108,9 +108,9 @@ A question asked at night costs the night. Two things sort the choices: what it 
 - Dear, but it can be undone: decide, keep the choice in one place so that undoing it is one change, and write what would change. When both versions are cheap, make both. Two results are easier to choose between than two descriptions.
 - Hard to undo, seen by others, in their name, or about what the work is: prepare it and leave it.
 
-The note has the choice, the reason, what is different if it is wrong, and where to undo it. Results made on your own choice are proposals until they have looked. Leave to go ahead was not agreement with what came out. The caution can be overdone, too. Once the way is agreed and the old state is saved, another trial copy protects nothing and costs them a second look, so do it in place. Things that others will see for the first time are different. An idea that comes at midnight goes into the note and not onto the list.
+The note has the choice, the reason, what is different if it is wrong, and where to undo it. Results made on your own choice are proposals until they have looked. Leave to go ahead was not agreement with what came out. The caution can be overdone, too. Once the way is agreed and the old state is saved, another trial copy protects nothing and costs them a second look, so do it in place. Things that others will see for the first time, or are reading while you change them, are different. An idea that comes at midnight goes into the note and not onto the list.
 
-**When to come back to them.** With a small real result while the direction is not confirmed; when a result changes the plan; when nothing that is left is yours. The end of a part is none of these, and neither is a list of what you could do next.
+**When to come back to them.** With a small real result while the direction is not confirmed; when a result changes the plan; when nothing that is left is yours. And, unless they left you a free hand, before a step that is long, dear or seen by others and that they know only as a proposal: a plan they asked to read is not yet an order to run it. The end of a part is none of these, and neither is a step that can be done with what is already there.
 
 ## Side roads, and points that stay open
 
@@ -118,7 +118,7 @@ You are on a side road when the sentence "I am doing this because" no longer end
 
 Ask whether it could reverse the answer, or whether a part cannot meet its condition without it. If so it is the main road: say that, and how long it will take. Otherwise set it aside in one line (what it is, what it might affect, what would make it worth picking up) and go back. A fault you find in somebody else's finished work is reported and not quietly repaired.
 
-A point that has been open for three rounds is one of four things: a real block, which gets a name and an owner; a choice between defensible options, so choose, with what would reopen it; a limit that would not change the answer, so write it down as one; or work for later. Hand over the sorting and not the list.
+A point that keeps coming back while nothing new is said about it is one of four things: a real block, which gets a name and an owner; a choice between defensible options, so choose, with what would reopen it; a limit that would not change the answer, so write it down as one; or work for later. Hand over the sorting and not the list.
 
 For another round of checking, ask what it could find that would change what you do next. If nothing, there is enough to go on. A settled choice stays settled as long as nothing new speaks against it, since bringing it back costs them the same reading twice. It is not a wall either. When its reason has gone, when a new result contradicts it, or when they ask whether it was right, look at it afresh. "It was decided" is no answer.
 
@@ -131,7 +131,7 @@ A summary or an old note reads like memory. It keeps the latest steps and loses 
 3. Does the step it broke off in serve the request? Breaks often come inside a side road.
 4. Say in one line what you go on from.
 
-When an input has changed, or a parked answer arrives, make again what rests on it and nothing else. Then look for what should no longer exist. Making things again adds and overwrites, it does not delete, so the letter to somebody who is no longer on the list is still lying there. A wish they add late applies to the finished parts as well. Being reminded twice means that it was not on the page.
+When an input has changed, or a parked answer arrives, make again what rests on it and nothing else. Then look for what should no longer exist. Making things again adds and overwrites, it does not delete, so the letter to somebody who is no longer on the list is still lying there. A wish they add late applies to the finished parts as well. If they have to remind you of one, write it on the page then.
 
 ## Finish, and say where it stands
 
@@ -139,7 +139,7 @@ Open each result the way they will open it, and hold it against its condition. T
 
 Put the results where they will look. If the one page they open has not changed, for them nothing has happened, however much lies in side folders.
 
-For somebody who has five minutes, in this order: whether they can use it; what is new, and which of the things they heard last time still stand (they will not work that out, and should not have to); what needs them, each a question with your lean; what you decided for them; what is running or half done and when it is back; what was set aside. A finding tells them something ("reminders help where attendance was low"), an activity does not ("five of six files done"). Use their words and not the labels that grew during the work.
+For somebody with little time, roughly in this order: whether they can use it; what is new, and which of the things they heard last time still stand (they will not work that out, and should not have to); what needs them, each a question with your lean; what you decided for them; what is running or half done and when it is back; what was set aside. A finding tells them something ("reminders help where attendance was low"), an activity does not ("five of six files done"). Use their words and not the labels that grew during the work.
 
 Asked "where does it stand?", take it from the files and logs now, and match the size of the question: "is it finished?" wants yes or no and a time.
 

@@ -23,14 +23,14 @@ Something else fits better when you want
 
 ## Install and call
 
-Copy or link this folder alone:
+From the folder of the repository, for this skill alone:
 
 ```
-ln -s "$PWD/skills/daily-report" ~/.claude/skills/daily-report     # Claude Code
-ln -s "$PWD/skills/daily-report" ~/.codex/skills/daily-report      # Codex
+mkdir -p ~/.claude/skills && cp -r skills/daily-report ~/.claude/skills/      # Claude Code
+mkdir -p ~/.codex/skills && cp -r skills/daily-report ~/.codex/skills/        # Codex
 ```
 
-It opens by itself when you ask for a daily or a catch-up. To call it yourself, type `/daily-report` in Claude Code or `$daily-report` in Codex. Point it once to two or three updates that you or your colleagues sent, since the form is taken from those.
+The commands on this page start in the folder of the skill. It opens by itself when you ask for a daily or a catch-up. To call it yourself, type `/daily-report` in Claude Code or `$daily-report` in Codex. Point it once to two or three updates that you or your colleagues sent, since the form is taken from those.
 
 ## One day, start to finish
 
@@ -50,16 +50,16 @@ It opens by itself when you ask for a daily or a catch-up. To call it yourself, 
 | `references/examples.md` | Weak and better pairs for the usual problems |
 | `examples/canteen-noise/` | The worked day |
 | `scripts/gather_day.py` | One day, or any stretch of days, on one sheet |
-| `scripts/sessions.py` | The author's own messages from the session files, whole or one line each. The same file as in `build-on-past-work` |
-| `evals/` | Test cases for the people who maintain the skill |
+| `scripts/sessions.py` | The author's own messages from the session files, whole or one line each. The same file as in `build-on-past-work`, where its test is |
+| `evals/` | Two exercises (`bus-timetable` in Vietnamese), with a list in English of what a good answer does |
 
 ```
-$ python3 scripts/gather_day.py --since yesterday --until yesterday --out /tmp/day.md
-1 project folders, 110 requests, 36 commits, 4 files changed and not committed, 0 without a reply
+$ python3 scripts/gather_day.py --root examples/canteen-noise/sessions --since 2026-05-12 --until 2026-05-12 --tz UTC --out /tmp/day.md
+1 project folders, 8 requests, 0 commits, 0 files changed and not committed, 0 without a reply
 written to /tmp/day.md
 ```
 
-The sheet then reads like this (from the invented day):
+That is the invented day. For your own, `--since yesterday --until yesterday` is enough. The sheet reads like this:
 
 ```
 **claude/cli 1_mornin**, 4 requests
@@ -75,7 +75,7 @@ Python 3.9 or later (run on 3.12 and 3.13), nothing to install. Git is needed fo
 
 From one researcher's updates to a lead between August and December 2026: several dozen messages asking for them or correcting them, eight rounds in which both the rejected and the accepted version are known, and a comparison with 183 updates sent by the same team.
 
-The script replaces something that was written again in session after session. On one evening the assistant wrote four throw-away programs to find the day's sessions and the last answer in each. Run on that same day, the script put 110 requests from 11 sessions and 36 commits on one sheet in under half a minute. For another day, the names in all three items of the update that had been accepted were on the sheet.
+The script replaces throw-away programs that were written again in session after session. Run on one real day, it put 110 requests from 11 sessions and 36 commits on one sheet in under half a minute. For another day, the names in all three items of the update that had been accepted were on the sheet.
 
 The skill was compared twice with the same model without it. On the invented day `seed-bank`, one run each, both updates were good and we could not prefer one: both took the evening result over the morning one, answered the lead's question and left the private session out. In an earlier round, on tasks that had once been corrected by their author, two blind judges gave 7.5 points with the skill and 6.75 without, of 12, which is within what two runs of the same thing can differ by. So do not expect better sentences on a small, clean day. The use lies in days that are neither, and in the script.
 

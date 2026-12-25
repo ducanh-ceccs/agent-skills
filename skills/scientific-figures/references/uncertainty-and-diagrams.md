@@ -35,6 +35,6 @@ The shape should say the relation: what flows into what, what limits what, what 
 
 **A method can need a picture too.** A chain of filters is easier to trust with the number left after each step. Anything whose order in time matters, such as what is known when a decision is made, is easier on a line than in a paragraph.
 
-**"More detail"** usually asks for more steps and relations, seldom for more words.
+**Asked for more detail,** add steps and relations before you add words.
 
 Image generators can add links and labels nobody asked for. For a diagram that makes claims, draw it in a form that can be edited, and check every arrow.

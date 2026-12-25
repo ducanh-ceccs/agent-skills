@@ -27,10 +27,11 @@ People complain about both directions, often the same person in the same week: "
 | "for instance the third chart" | the request, to everything it is about | the third chart as a limit |
 | a suggestion for a wording ("something like ...") | what the wording achieves | the wording |
 | a number, a limit, a length | what the number was protecting | the number |
+| a finished thing as the model ("like this one", "put it in exactly so") | the form itself, for the pieces they meant | nothing, until they say otherwise |
 | a test for one kind of thing ("only what is new", said of the items to be discussed) | the annoyance behind it, which was hearing the same thing twice | the test as a filter for everything else |
 | an answer to your question about one case | at most a guess, handed back once | the answer |
 
-People stop at the first place where they stumble, and they do not go through the rest for you. So treat the remark as a sample. If the one row they asked about is wrong, the rows made in the same way are in doubt until somebody has looked. Search for it widely, repair what is yours to repair, and say where else you found it. And look whether the repairs of the last round are still there, because a new version tends to mend the latest remark and lose the one before.
+Most people stop at the first place where they stumble and do not go through the rest for you. So treat the remark as a sample. If the one row they asked about is wrong, the rows made in the same way are in doubt until somebody has looked. Search for it widely, repair what is yours and cheap to repair, and say where else you found it. A long run, or a part that belongs to somebody else, is reported and not simply done again. And look whether the repairs of the last round are still there, because a new version tends to mend the latest remark and lose the one before.
 
 If a case that was settled by your question turns up later as the custom of the house, the fault lies with whoever asked about one and applied it to all.
 
@@ -38,7 +39,7 @@ If a case that was settled by your question turns up later as the custom of the 
 
 There are three layers: what they said, the reason they gave, and the reason you supplied. The third is the dangerous one, because it sounds sensible, and after one round of copying nobody can tell it from the first. People then work by something nobody said.
 
-So before a sentence becomes the ground for other work, go back to the moment. Who said it? Transcripts put names to the wrong voices. What came just before it? Was it a question, a thought spoken aloud, or an order? Whose work were they talking about? "There, that is how to write it" is praise when it follows your draft, and an instruction when it follows an example of their own. A summary is no source here, and a quotation that matches word for word does not show that the speaker, the reason or the force is right.
+So before a sentence becomes the ground for other work, go back to the moment. Who said it? Transcripts put names to the wrong voices. What came just before it? Was it a question, a thought spoken aloud, or an order? A question is owed an answer first. Whether it holds agreement, an objection or a wish to have the thing gone is not yours to assume. Whose work were they talking about? "There, that is how to write it" is praise when it follows your draft, and an instruction when it follows an example of their own. A summary is no source here, and a quotation that matches word for word does not show that the speaker, the reason or the force is right.
 
 What a lead confirmed is narrower than what was said in their presence. Asking the team why a visitor finds an effect small is not finding it small. "She wants it like this", from someone who was there, is a reading too, and usually a good one. When that person tells you that something was said and your search of the transcript does not find it, doubt the search first, because transcripts drop words and people speak in other words than the note uses.
 
@@ -54,7 +55,7 @@ Do not sort everything. Look for the few things worth keeping. What someone come
 
 As far as its reason. Stated too narrowly, a lesson works once. Stated too widely, it becomes a slogan or forbids things that are right.
 
-Try it on two cases from somewhere else, one where it helps and one where it would do harm. The second gives you the condition, and the condition has to travel with the sentence. Most rules that seem to contradict each other are two sentences that lost theirs. If you cannot find a case where it would do harm, it is probably too general to guide anyone, like "be clear".
+Try it on cases from somewhere else, where it helps and where it would do harm. The harm gives you the condition, and the condition has to travel with the sentence. Most rules that seem to contradict each other are two sentences that lost theirs. If you cannot find a case where it would do harm, it is probably too general to guide anyone, like "be clear".
 
 How often something was said does not settle this. One remark about one chart can hold something that is true of all charts, and ten remarks can be about one project. Guidance given to a neighbouring project is in the same position: "show what each case keeps fixed" applies wherever cases are compared, and the cut-off that team was told to use belongs to their data.
 
@@ -103,7 +104,7 @@ If there is something, ask first which of two things it is, because they belong 
 
 A fact or a decision about one project is neither, and belongs with that project.
 
-Then show it in the work, where that is possible, before asking for agreement to the sentence. It lets people judge what the sentence does and not how it sounds. Keep it to a sentence or two with the purpose, the condition and the limit, in the place where people will meet it while they do the work, and in place of the older sentence. A diary of lessons is hardly ever opened at the moment it would have helped. Whether something was learned shows in the next piece of work.
+If they dictated the sentence themselves, write it down as they said it. If it is yours, show it in the work, where that is possible, before asking for agreement to the sentence. It lets people judge what the sentence does and not how it sounds. Keep it to a sentence or two with the purpose, the condition and the limit, in the place where people will meet it while they do the work, and in place of the older sentence. A diary of lessons is hardly ever opened at the moment it would have helped. Whether something was learned shows in the next piece of work.
 
 ## Show that you understood
 

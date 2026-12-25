@@ -27,6 +27,6 @@ One row per comment, in their order. Comments about the same thing share one ans
 
 | Their comment | What it asks for | Reply | For us | State |
 |---|---|---|---|---|
-| "..." | an answer / work first / a decision by someone else / a correction | ... | what was found and where, what is unsure | answered / waiting for ... |
+| "..." | an answer / work first / a decision by someone else / a correction / nothing, it was an example | ... | what was found and where, what is unsure | answered / waiting for ... |
 
 Before sending, delete the columns "What it asks for" and "For us", or copy the replies one by one into the place where the comments stand.

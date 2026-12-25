@@ -29,11 +29,11 @@ It gives no permission to change other people's records, and it does not say tha
 
 ## Install
 
-Copy or link this folder alone:
+From the folder of the repository, for this skill alone:
 
 ```
-cp -r keep-project-knowledge ~/.claude/skills/      # Claude Code
-cp -r keep-project-knowledge ~/.codex/skills/       # Codex
+mkdir -p ~/.claude/skills && cp -r skills/keep-project-knowledge ~/.claude/skills/      # Claude Code
+mkdir -p ~/.codex/skills && cp -r skills/keep-project-knowledge ~/.codex/skills/        # Codex
 ```
 
 It opens by itself on requests such as "put what matters from today into our notes". To call it by name, use `/keep-project-knowledge` in Claude Code and `$keep-project-knowledge` in Codex.
@@ -63,9 +63,8 @@ No other note mentions it (candidates): 2
 |---|---|
 | `SKILL.md` | the judgement, about four pages |
 | `scripts/check_notes.py FOLDER` | seven checks: dead links and paths, contents lists with wrong line numbers, stated dates older than the content, closed notes that others still point to, the same passage in two notes, table values that differ, notes nothing leads to. `--base DIR` tells it where paths in the notes start, `--only` picks checks, `--json` is for other programs. It never writes |
-| `scripts/test_check_notes.py` | plants each fault once, beside a case that must be left alone |
 | `templates/entries.md` | forms for a finding, a decision, a trap and a closed note, each filled in |
-| `references/examples.md` | five worked cases |
+| `references/examples.md`, `evals/` | five worked cases; one exercise (in Vietnamese) |
 | `assets/textile-store/` | the example folder, before and after |
 
 It needs Python 3.8 or later and nothing else. Git is used for dates when the folder is under git. Notes have to be Markdown. The words that mark a note as closed are known in English and Vietnamese; give others with `--retired-words`.

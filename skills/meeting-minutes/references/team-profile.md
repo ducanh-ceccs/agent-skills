@@ -20,6 +20,7 @@ Conventions of one research team that meets its lead every few days. They are ch
 - A method comes before its sensitivity results. A process is shown whole first, then each part of it with the literature behind it. A method that works on a series over time is shown with a chart.
 - An item that reports a result opens with five to seven linked points that lead from what is known to what was expected, so that a critic can point at the one they dispute. Results the team already has may be among them. The lead asks the author to be able to type these points unaided and to approve their logic. In practice the assistant may draft them, marks the ones it added, and adds detail only afterwards.
 - Decisions needed from the lead are bold and underlined.
+- Updates and options carry no names, because the document is the team's. Who presents what stands in the agenda.
 - The To do section of the new document stays empty until the meeting is over.
 
 ## During and after

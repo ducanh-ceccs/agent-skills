@@ -1,6 +1,6 @@
 # Positioning note
 
-A short note that shows where a study stands beside earlier work, for a lead, a co-author or a funder to read in one sitting. Keep it to about two pages. The limit has a reason: a longer note hides whether the gap is established, and the reader should be able to hold the whole argument at once. Write it when a direction is being chosen, and again when first results exist.
+A short note that shows where a study stands beside earlier work, for a lead, a co-author or a funder to read in one sitting. About two pages are usually enough. A longer note hides whether the gap is established, and the reader should be able to hold the whole argument at once. Write it when a direction is being chosen, and again when first results exist.
 
 A part with nothing behind it stays in the note and says so ("not searched", "no result yet").
 

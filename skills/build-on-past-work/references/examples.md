@@ -54,7 +54,7 @@ Data kept, design dropped, explanation back to being a guess. What is new is a l
 
 *Better:* begin with what an appointment has to do for a patient and for a doctor, build the arrangement from that, and compare at the end. This gave blocks per type of visit, which the present system does not have.
 
-*Thursday.* A report on the finished migration closes with "Open question: should we go back to fixed 20-minute slots?" The clinic had settled that in May. The user: "Why is this here again?"
+*Thursday.* A report on the finished migration closes with "Open question: should we go back to fixed 20-minute slots?" The user: "We settled that in May, and nothing has changed since."
 
 *Better:* leave it out. The slots do affect how one result reads, so that result gets half a sentence: "waiting times are for 20-minute slots".
 

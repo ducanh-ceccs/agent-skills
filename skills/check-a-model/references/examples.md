@@ -2,6 +2,14 @@
 
 All cases are invented. They show the reasoning, not a format to copy.
 
+## Your own few lines first (car parks)
+
+A program that grew over two years maps where a town could build car parks, and how many places that makes. Asked whether it is right, an assistant goes through its forty steps and finds each of them reasonable.
+
+*A few lines instead, before looking:* cut the town into small squares, strike out those where building is forbidden, count the area that is left times places per square metre. Where does the program do it differently?
+
+In two places. It strikes out a whole district when the centre of the district is forbidden, because an old version worked by district. That is a leftover and has to go. And it counts only finished car parks of 200 places, so a narrow strip counts as nothing. That has a reason, and answers another question, namely where a car park of 200 fits. The total had been quoted as an answer to the first.
+
 ## A slot with its own definition (lifts in a hospital)
 
 A simulation of lift breakdowns asks for "repair time". The contractor's records give 23 hours on average, from the call to the working lift, and that goes in. With 40 breakdowns a year the model has lifts standing still for 1,720 hours.
@@ -42,6 +50,8 @@ The scenario "flu winter" moves the waiting times for operations slightly in war
 *It arrives and hardly bites.* After the repair, waiting times still move very little in any ward. The absences had been drawn for weekends, when no operations are planned. That is a result about the scenario, and a reason to look at how the absences were drawn. It says nothing about whether flu matters. The scenario also leaves out the additional patients that such a winter brings, which a ward sister would ask about first.
 
 *It acts, and the average does not show it.* With absences taken from a real flu winter, nurses are missing on working days, and the mean wait in ward E still stays where it was. Operations there start later, which lengthens the wait, and the longest ones are moved to spring, which takes them out of the average. The list of postponed operations shows what the mean hides: 41 where it used to be 3.
+
+*A limit holds it.* The cost of overtime is the same in both winters to the last euro. The budget for overtime is used up in each, so it could not rise. What the limit leaves free is the number of operations, and that is where the winter shows.
 
 ## A blank that became a number (groundwater)
 

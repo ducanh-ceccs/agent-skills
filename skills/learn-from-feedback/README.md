@@ -27,10 +27,14 @@ It does not store anything and has no authority over your rule files. Who may ch
 
 ## Install
 
+From the folder of the repository, for this skill alone:
+
 ```
-cp -r learn-from-feedback ~/.claude/skills/      # Claude Code
-cp -r learn-from-feedback ~/.codex/skills/       # Codex
+mkdir -p ~/.claude/skills && cp -r skills/learn-from-feedback ~/.claude/skills/      # Claude Code
+mkdir -p ~/.codex/skills && cp -r skills/learn-from-feedback ~/.codex/skills/        # Codex
 ```
+
+The commands on this page start in the folder of the skill.
 
 It opens on requests such as "apply this everywhere" or "should this become a rule?". By name: `/learn-from-feedback` in Claude Code, `$learn-from-feedback` in Codex.
 
@@ -56,19 +60,17 @@ A curator rewrote two museum labels and talked while doing it (`evals/museum-lab
 | `references/examples.md` | nine worked cases |
 | `templates/lesson-card.md` | one lesson in a form that can be answered with "yes" or "no, because", with a filled example |
 | `scripts/blind_test.py` | a test of written lessons against past reactions, in four steps |
-| `scripts/test_blind_test.py` | its tests |
 | `examples/front-desk/` | four moments written by hand, to see the format |
-| `evals/` | three invented cases with the points a good answer meets |
+| `evals/` | three invented cases (two in Vietnamese) with the points a good answer meets |
 
 The blind test, step by step:
 
 ```
 $ python3 scripts/blind_test.py find ~/.claude/projects/my-project --out moments.json --sample 30
-m001 2026-03-04T10:11 | why is this so long? ...            (invented line)
 $ python3 scripts/blind_test.py pack examples/front-desk/moments.json --lessons examples/front-desk/lessons.md --out trial
 4 moments, 2 folders in trial. Start one fresh session in each, without your own rules and memory, for example: ...
 $ python3 scripts/blind_test.py sheet trial      # after the sessions; writes sheet.md and an empty scores.json
-$ python3 scripts/blind_test.py result trial
+$ python3 scripts/blind_test.py result trial     # here from a real trial with 16 moments
 Full hits: with the lessons 10 of 32, without 9 of 32
 ...
 Moments decided by the lessons: 2 for, 1 against. A split at least this uneven comes up by chance in 100% of cases,
@@ -91,6 +93,5 @@ The judgement comes from several months of one researcher's corrections to AI as
 
 ## Adapting it
 
-- Another language or field: nothing to change. The examples come from everyday trades on purpose.
 - Comments in documents instead of chats: write the moments into the JSON of `examples/front-desk/moments.json` by hand.
 - A team with a fixed place for rules: say so in your own instructions. The skill only asks that a lesson stands where people meet it while they work.

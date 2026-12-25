@@ -12,6 +12,14 @@ All cases are invented.
 
 **Fitting.** Funding statement added, one author name corrected. One error raised separately: "Table 3 and section 4.2 disagree on the unit. The data file has centimetres, so the text is wrong in two places. I have marked both and left the decision to you, since it touches a result." Eleven sentences could be smoother and were left alone. The reply says so in half a line.
 
+## Accepted, with a last round open (water supply)
+
+**The request.** "Accepted with minor revision. Please answer the two reviewers and send the final version within four weeks." While answering, the assistant finds two faults no reviewer saw: three of the 210 wells lie in the neighbouring district, and the rainfall came from the wrong station.
+
+**Too careful.** The reviewers' points are answered and the two faults are mentioned among the limitations. The printed table is then known to be wrong.
+
+**Fitting.** Both are repaired, the means computed again, two figures redrawn. The reply says at the top: "Besides your points we corrected two errors of our own, in the list of wells and in the rainfall. All means move by 2 to 6 %, and no conclusion changes (new Table 2)." They had judged the other numbers, so they are told. Sentences that merely could be smoother stay as they were.
+
 ## Questions on the proof (medicine)
 
 The publisher asks five questions. The proof has also shortened the journal names in the references.

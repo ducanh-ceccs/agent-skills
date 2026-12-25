@@ -28,11 +28,11 @@ An assistant that reads papers tends to come back with one of two things. Either
 
 ## Install and call
 
-Copy or link this folder alone:
+From the folder of the repository, for this skill alone:
 
 ```
-cp -r learn-from-literature ~/.claude/skills/        # Claude Code
-cp -r learn-from-literature ~/.codex/skills/         # Codex
+mkdir -p ~/.claude/skills && cp -r skills/learn-from-literature ~/.claude/skills/      # Claude Code
+mkdir -p ~/.codex/skills && cp -r skills/learn-from-literature ~/.codex/skills/        # Codex
 ```
 
 It opens by itself on requests such as "how do others do this?", "is there a precedent?" or "show me where the paper says that". By name: `/learn-from-literature` in Claude Code, `$learn-from-literature` in Codex.
@@ -51,7 +51,7 @@ From the answer (a real run, shortened and translated). It came with pictures of
 
 ## The three scripts
 
-They work on any PDF with a text layer. The commands below run as they stand from this folder, on an invented paper in `assets/`.
+They work on any PDF with a text layer. The commands below run as they stand from this folder, on an invented paper in `assets/`; the output is shortened.
 
 **`pdf_show.py`** draws the page with a passage marked.
 
@@ -87,7 +87,7 @@ line 4, Adeyemi 2020: filled, and no place is named: "System or people, how many
 | `references/examples.md` | worked cases from several fields |
 | `templates/reading-note.md`, `templates/study-table.md` | forms; the table comes with a filled example |
 | `assets/` | the invented paper `petrov_2016.pdf` and `make_sample.py`, which writes it; `table_with_faults.md`; the picture above |
-| `evals/` | two exercises with the answer a good assistant would give |
+| `evals/` | two exercises (in Vietnamese), with a list in English of what a good answer does |
 
 ## What it needs
 
@@ -95,7 +95,7 @@ Python 3.9 or later. For PDFs either poppler (`pdftotext`, `pdftoppm`) or the Py
 
 ## Where it comes from, and how far it was tried
 
-The method was drawn from the corrections one researcher gave to an assistant over some months of reading for a simulation study, and from guidance of the project's lead. The tables on theory, interpretation and description were added by the assistant so that the skill does not measure every paper by an experiment. The scripts replace code that had been written again for each occasion.
+The method was drawn from the corrections one researcher gave to an assistant over some months of reading for a simulation study, and from guidance of the project's lead. The tables on theory, interpretation and description were added by the assistant so that the skill does not measure every paper by an experiment.
 
 - `pdf_show.py`: a set of 48 passages, marked by hand for earlier work on 14 pages of 7 real reports and papers, came out on the same 14 pages, with either PDF tool. Of 557 pieces of running text drawn at random from 100 papers, 516 were marked on the right page and 6 on another page with the same words. Of the 35 not found, most ran across a heading or a caption, and for 34 the longest part that the script names was on the right page. Of 50 pieces from Vietnamese documents, 48 were found.
 - `study_table.py`: on one real table of 11 rows, 63 of 72 numbers and quotations stood on the page named and 9 did not. Opened by hand, five of the nine came from a row made with the journal print while the file at hand was the authors' manuscript, and the others from a page that the table had left out. The script now says when a row looks like the first kind.

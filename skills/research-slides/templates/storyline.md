@@ -14,7 +14,7 @@ Copy the empty form, fill it in, and argue about it with whoever has a say. It f
 
 **Appendix:** slide, and the question it waits for
 **Left out:** what, and why
-**Questions to expect:** question, the worry behind it, the answer
+**Questions to expect:** question, the answer, what it could lead to next
 **If time runs out:** these go first
 
 How to fill the columns:
@@ -55,5 +55,5 @@ An invented study. The slides made from this form are in `assets/sample-deck/rew
 
 **Appendix:** losses by planting year ("was it one bad year?"); how trees were counted ("what counts as dead?").
 **Left out:** benefits of city trees (the committee knows), the statistical model (nobody will decide on it), species (no difference that matters here; in the report).
-**Questions to expect:** "Why not water them for good?" Worry: is this the start of a bill that grows? Losses after the third summer are 5 to 7 of 100 a year, and nobody has tried a fourth. "Is that district not simply shadier?" Worry: is it the water at all? Same share of south-facing streets, soil not compared; the new contract could draw the streets by lot.
+**Questions to expect:** "Why not water them for good?" Losses after the third summer are 5 to 7 of 100 a year, and nobody has tried a fourth. Next: does the bill grow every year? "Is that district not simply shadier?" Same share of south-facing streets, soil not compared. Next: is it the water at all? The new contract could draw the streets by lot.
 **If time runs out:** 3, then 8. Never 9 and 10.

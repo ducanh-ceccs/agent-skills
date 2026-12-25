@@ -1,6 +1,6 @@
 # Long recordings
 
-For a recording or transcript of more than about an hour and a half, or a shorter one where much hangs on the minutes. In a trial on 70 minutes of talk, a strong model that simply read the transcript kept at least 15 of 16 requests, so a short meeting does not need all of this. What gets lost in a long meeting is seldom the headline. It is the instruction given in passing in the middle, the chart somebody asked for while another chart was on the screen, and whatever was said in the last stretch, after everyone thought the meeting was over.
+For a recording too long to keep in view while you write, or a shorter one where much hangs on the minutes. Where that begins depends on the talk and on who writes: in one trial on 70 minutes, a strong model that simply read the transcript kept at least 15 of 16 requests. What gets lost in a long meeting is seldom the headline. It is the instruction given in passing in the middle, the chart somebody asked for while another chart was on the screen, and whatever was said in the last stretch, after everyone thought the meeting was over.
 
 This way of working comes from about forty meetings of a research team, most of them one to three hours long, transcribed by machine and held in two languages at once. Whoever wrote the first summary could not see what was missing from it. Each step below found something that the step before had not.
 
@@ -22,7 +22,7 @@ Requests and next steps are noted wherever they fall, each under its issue. The 
 
 ## Hold it against what people wrote by hand
 
-Ask for the notes of those who were there, a photo of a page included, and go through them line by line. In one meeting of ours a page of handwriting held eight points that the summary lacked. All eight turned out to be in the transcript, most of them in one long closing stretch that had been skimmed. If a handwritten point is really not in the recording, keep it and say whose note it is.
+Ask for the notes of those who were there, a photo of a page included, and go through them line by line. If there are none, use the slides or the agenda that were shown, and note for each remark which page it was about. In one meeting of ours a page of handwriting held eight points that the summary lacked. All eight turned out to be in the transcript, most of them in one long closing stretch that had been skimmed. If a handwritten point is really not in the recording, keep it and say whose note it is.
 
 An automatic summary from the meeting tool is worth the same comparison. It is quick, usually right about the topics, and reads the whole recording with even attention. In one of our meetings it listed a standing request that the careful summary had missed. In the same meeting it reported as settled a choice that the lead reopened near the end, and it gave most tasks to "the team". So take from it what to look up, and not what was decided.
 

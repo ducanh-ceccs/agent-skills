@@ -20,15 +20,16 @@ What changes when it is used: a request for approval says what happens without t
 | read one paper in depth | `nature-paper-xray` or another reading skill |
 | have a report that others keep | `research-report` |
 | a course over several sessions, with exercises | [`teach` of mattpocock/skills](https://github.com/mattpocock/skills) (MIT) |
-| tell the assistant in one word that its last message did not land | `wait-what` of the same collection |
 
 A quick fact needs none of this.
 
 ## Install
 
+From the folder of the repository, for this skill alone:
+
 ```
-cp -r explain-clearly ~/.claude/skills/      # Claude Code
-cp -r explain-clearly ~/.codex/skills/       # Codex
+mkdir -p ~/.claude/skills && cp -r skills/explain-clearly ~/.claude/skills/      # Claude Code
+mkdir -p ~/.codex/skills && cp -r skills/explain-clearly ~/.codex/skills/        # Codex
 ```
 
 By name: `/explain-clearly` in Claude Code, `$explain-clearly` in Codex.
@@ -50,9 +51,9 @@ From `examples/a-proposal.md`, invented. First attempt: "For KPI 4 I propose to 
 | `SKILL.md` | the judgement, about four pages |
 | `examples/a-proposal.md` | from the problem to a decision, with the two attempts that failed |
 | `examples/a-rule.md` | how a rule works, walked through, and what to do when it is said back wrongly |
-| `examples/make_figures.py [folder]` | draws the two pictures (`bus-delay.png`, `flour-rule.png`) and prints the numbers used in the text. A start for your own: an average of unequal things, a rule that acts at certain moments |
+| `examples/make_figures.py [folder]` | draws the two pictures into a folder that exists (`bus-delay.png`, `flour-rule.png`) and prints the numbers used in the text. A start for your own: an average of unequal things, a rule that acts at certain moments |
 | `references/examples.md` | nine short cases, each with a weak and a better answer |
-| `evals/library-visits/` | an invented case with the points a good answer meets |
+| `evals/library-visits/` | an exercise (in Vietnamese), with a list in English of what a good answer does |
 
 There is no checker. Whether somebody has understood shows when they say it back, and no script can see that.
 

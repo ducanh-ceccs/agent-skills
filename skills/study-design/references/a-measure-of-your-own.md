@@ -2,13 +2,13 @@
 
 For when no measure in use seems to answer the question, when somebody has already made one up, and when you are asked whether an index, a score or a ratio can be trusted.
 
-Making one is allowed, and good measures began that way. What makes it risky is not that it is new. It is that the person who invents a measure is badly placed to see its fault. An established measure comes with years of other people finding out where it misleads. With your own you have to do that work yourself, in an afternoon, before it carries a claim. The four things below are that work: know the ones that exist, show the need, give it grounds, and try to make it fail. They are what a sceptical colleague would ask. Which form each takes depends on the measure and on how much will rest on it, and none of the examples or tests is a gate that every measure has to pass.
+Making one is allowed, and good measures began that way. What makes it risky is not that it is new. It is that the person who invents a measure is badly placed to see its fault. An established measure comes with years of other people finding out where it misleads. With your own you have to do that work yourself, before it carries a claim. The four things below are that work: know the ones that exist, show the need, give it grounds, and try to make it fail. They are what a sceptical colleague would ask. Which form each takes depends on the measure and on how much will rest on it, and none of the examples or tests is a gate that every measure has to pass.
 
 The case that runs through this page is invented. A helpline promises that nobody waits more than 20 minutes. It has changed its rota and wants to know whether fewer people are left waiting far too long.
 
 ## 1. Know the ones that exist, well enough to say where each is blind
 
-For each measure in use, write down what it counts, what it divides by, what it treats as equal, and what it was made for. Then compute it by hand on two or three tiny cases that differ in exactly the thing you care about. A measure is understood when you can say beforehand which of two cases it will put higher.
+For each measure in use, write down what it counts, what it divides by, what it treats as equal, and what it was made for. Then compute it by hand on a few tiny cases that differ in exactly the thing you care about. A measure is understood when you can say beforehand which of two cases it will put higher.
 
 | Ten callers, waits in minutes | Mean wait | Share beyond 20 | Longest wait |
 |---|---|---|---|

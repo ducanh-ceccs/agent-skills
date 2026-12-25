@@ -20,7 +20,7 @@ The holidays came from one line in the diary, "no idea why", that the draft had 
 
 ## Install and call
 
-Copy or link this folder to `~/.claude/skills/research-report` (Claude Code) or `~/.codex/skills/research-report` (Codex). It needs nothing else from this repository. It opens by itself on requests such as "turn these notes into a report for the head office" or "this reads like a diary". To call it by name, type `/research-report` in Claude Code or `$research-report` in Codex.
+Copy or link this folder to `~/.claude/skills/research-report` (Claude Code) or `~/.codex/skills/research-report` (Codex). It opens by itself on requests such as "turn these notes into a report for the head office" or "this reads like a diary". To call it by name, type `/research-report` in Claude Code or `$research-report` in Codex.
 
 ## What is in it
 
@@ -33,12 +33,13 @@ Copy or link this folder to `~/.claude/skills/research-report` (Claude Code) or 
 | `references/tables.md` | tables that people filter, compare or decide from |
 | `scripts/in_source.py` | for each number and quotation in a draft, in which source, page or sheet it stands, or that it stands nowhere |
 | `scripts/prose_check.py` | placeholders, broken table rows, dead links and heading faults in a Markdown file |
+| `evals/air-sensors/` | an exercise (in Vietnamese), with a list in English of what a good answer does |
 
 ```
-$ python3 scripts/in_source.py report.docx --source results.xlsx --source diary.md --source paper.pdf
+$ cd references/worked-report && python3 ../../scripts/in_source.py rebuilt.md --source sources/summary.txt --source sources/reading.md
 ```
 
-Drafts may be Word, Markdown, LaTeX or text. Sources may be Word, Excel, CSV, PDF or text. On the worked report it prints lines such as these:
+Drafts may be Word, Markdown, LaTeX or text. Sources may be Word, Excel, CSV, PDF or text. From what it prints:
 
 ```
   line 7     number  150  NOT FOUND
@@ -54,7 +55,7 @@ Drafts may be Word, Markdown, LaTeX or text. Sources may be Word, Excel, CSV, PD
 $ python3 scripts/prose_check.py report.md --rules house.json
 ```
 
-takes your own banned characters, phrases and placeholders in a small JSON file (`--help` shows the form).
+takes your own list, for example `{"banned": ["synergy"], "placeholders": ["TBD", "photo to come"]}`.
 
 ## What it needs
 

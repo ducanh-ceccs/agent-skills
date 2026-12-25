@@ -16,7 +16,7 @@ Paths such as `scripts/...` and `references/...` start at the folder that holds 
 ## Find out what you were invited to do
 
 - **Whose text is it, and who decides?** The person asking may be neither the author nor the one who approves. Leave alone the parts somebody else is still writing.
-- **What stage is it in?** This gives a first idea of how far to go. A rough draft can be rebuilt. A draft in circulation usually keeps its argument and its order, unless the owner wants them reworked. A submitted text changes mainly where the reviewers or the partner asked. An accepted text or a proof changes where the publisher asks and where something is wrong, and hardly anywhere else.
+- **What stage is it in?** This gives a first idea of how far to go. A rough draft can be rebuilt. A draft in circulation usually keeps its argument and its order, unless the owner wants them reworked. A submitted text changes mainly where the reviewers or the partner asked. "Accepted" can mean two things. While a last revision is still open, what the referees asked for is done and every error you know of is put right, even if many numbers change, and the reply says so, because they judged other numbers. Final files and a proof change where the publisher asks and where something is wrong, and hardly anywhere else, since nobody will read the change before it is printed.
 - **What was asked, in the original words?** Read the message, the checklist or the guideline before the first change, and the conversation around it when there is one. Two documents in the same package can need different things: one only has to be free of errors, the other has to persuade.
 
 If the request and the stage pull apart, for example "make it better" on an accepted paper, say so before you start.
@@ -45,7 +45,7 @@ Every change rests on something the owner can look at: the request, a clause in 
 
 What looks like the other side's mistake may be their convention. See how they treat other texts of the same kind, or ask why they do it, before you object.
 
-A lead's edit or a remark in a meeting shows what they are after. Work out the purpose and write the sentence that serves it. Copying the phrase they happened to use into every similar place makes the text mechanical, and words typed in a hurry are material, not finished text.
+A lead's edit or a remark in a meeting shows what they are after. Work out the purpose and write the sentence that serves it. Copying the phrase they happened to use into every similar place makes the text mechanical, and words typed in a hurry are material, not finished text. In minutes and other records of what was said they stay as typed.
 
 ## Make the smallest change that solves it
 
