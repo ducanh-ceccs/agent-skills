@@ -1,54 +1,92 @@
 # agent-skills
 
-Skills for research judgement and for recurring team documents. They work in Claude Code and Codex. Each skill stands alone and can be installed by itself. There is no fixed order and no skill that calls the others: a task may need one of them, several, or none.
+Eighteen skills for doing research with an AI assistant and for the documents a research team writes every week. They work in Claude Code and Codex.
 
-| Skill | Use it for |
-|---|---|
-| `meeting-minutes` | Agendas, pre-meeting minutes, merging versions, post-meeting summaries |
-| `findings-from-results` | Looking through results to see what is going on, and going from there to findings that hold up and that outsiders understand |
-| `learn-from-literature` | Learning from papers how questions are asked, designs chosen and claims shown, and using that in your own study |
-| `research-report` | Turning results, sources and notes into a report whose argument a reader can follow and use |
-| `daily-report` | Short work updates from a day of sessions, logs or notes |
-| `research-direction` | Finding, shaping and choosing research questions |
-| `study-design` | Deciding what to compare, with which method, measure, baseline and runs, and when it is enough |
-| `check-a-model` | Finding out whether a model, tool or pipeline does what you think, before running it at scale or reading meaning into it |
-| `scientific-critique` | Judging a claim, result or plan, and responding when your own is questioned |
-| `build-on-past-work` | Making good use of work that already exists: finding what is known or decided, taking over something half done, handing it on |
-| `trace-a-difference` | Finding out why two results that should agree do not, where a number came from, and what rests on something that changed. Includes a small script that records what a result was made from |
-| `scientific-figures` | Using figures to find out what is in data, to check it, and to let others see a result, its cause and its uncertainty |
-| `research-slides` | Turning research into a talk: the line of thought, what to leave out, titles, what is said, and changing a deck others have worked on |
-| `answer-people` | Working out what someone needs when they write to you, and answering that |
-| `learn-from-feedback` | Getting from a correction, a meeting or a repeated mistake to what should be done differently, with or without a new rule |
-| `explain-clearly` | Explaining a method, figure or proposal so that the other person has it and can judge it or use it |
-| `research-manuscript` | Writing, rebuilding or critically reading a journal manuscript so that an outsider can follow and believe it |
-| `revise-existing-text` | Changing a text that has an owner and a stage, as far as invited and no further |
+They hold what an assistant does not bring by itself: the judgement one team built up by being corrected, such as when a comparison can carry a claim, what counts as a finding, how far to change a text that belongs to someone else. Where a program does a job more reliably than reading, the skill ships a small script. Where a published skill already does a job well, this repository points to it and does not repeat it.
 
-`meeting-minutes/references/team-profile.md` holds one team's conventions. Replace it when using the skill elsewhere.
+Each skill stands alone and can be installed by itself. There is no fixed order and no skill calls another. A task may need one of them, several, or none.
 
-## What to take from others instead
+## The skills
 
-These skills are about judgement: what to ask, compare, show and say. For the technical side good skills already exist, and this repository does not repeat them. Use them alongside.
+| Skill | The problem it takes on | Ships besides the text |
+|---|---|---|
+| **Thinking about the research** | | |
+| `research-direction` | A question grows out of the results one happens to have, or every option on the table is the safe one | a way to check earlier work, a card for ideas set aside |
+| `study-design` | A comparison cannot carry the claim, or a value is borrowed without asking what it stood for | a design note to fill before the first code, with a table of rival explanations |
+| `learn-from-literature` | A paper is cited, and nothing is learned from how it asked, designed and showed | `pdf_find.py`: find a phrase in a PDF with its page |
+| `scientific-critique` | A claim is accepted or attacked without checking, and one's own work is defended or given up by reflex | two briefs for an independent reviewer, a procedure for a complete check |
+| `findings-from-results` | Many numbers and charts, no understanding. "No difference" written without evidence | notes on exploring, and on what a calculation leaves open |
+| **Models, results and what was done before** | | |
+| `check-a-model` | A model runs without error and does something other than what one thinks | |
+| `trace-a-difference` | Two results that should agree do not, or nobody knows where a number came from | `gap.py`: take the gap between two tables apart. `stamp.py`: record what a result was made from |
+| `build-on-past-work` | Work is done twice, or an old decision is silently reopened or silently obeyed | `sessions.py`: list past assistant sessions and show where one stopped |
+| `learn-from-feedback` | A correction is applied to one line, or grows into a rule nobody follows | |
+| **Showing and telling** | | |
+| `scientific-figures` | A figure is drawn to look finished before anyone has looked at the data with it | notes on uncertainty and diagrams |
+| `research-slides` | Slides that are a report cut into pages | `deck_outline.py`: the titles of a .pptx in order, with what stands out |
+| `explain-clearly` | An explanation that is correct and that the other person cannot use | |
+| `answer-people` | A reply that answers the words and misses what the sender needs | |
+| **Documents** | | |
+| `meeting-minutes` | Minutes nobody can act on, or an agenda that hides the decisions to take | one team's profile to replace with yours, notes for long recordings |
+| `daily-report` | An update that reads like a diary | `sessions.py`: what was asked through the day |
+| `research-report` | A report that follows the order of the work and not the argument | `in_source.py`: are the quotations and numbers in the sources. `prose_check.py`: placeholders, broken tables and links |
+| `research-manuscript` | A draft only its authors can follow | before-and-after cases |
+| `revise-existing-text` | A text with an owner comes back changed more than was asked | `apply_edits.py`: replacements that refuse to half-apply. `kept_facts.py`: numbers, citations and negations that changed |
+
+One paragraph on each skill, with what it learned from others, what is its own and what has been tested, is in [docs/skills.md](docs/skills.md).
+
+## How the parts fit
+
+A skill folder holds up to five things, and each has one job.
+
+- `SKILL.md` is read when the task calls for it. It holds judgement: what to ask, in which order, and why. It stays under 200 lines so that reading it is cheap.
+- `references/` are opened at one step, when that step comes. Worked cases, a deeper method.
+- `templates/` are filled in. A design note, a brief for a reviewer.
+- `scripts/` do what a program does better than reading: compare two tables, list what an edit changed, find a phrase in a PDF. Each has a test file beside it and says in its first lines what it cannot tell you.
+- `evals/` are invented cases with the answer a good assistant would give. `tools/run_eval.py` runs them with and without the skill.
+
+The skills do not depend on an instruction file of yours. If you keep one, let it hold what applies everywhere (what the assistant may do, how sure a claim has to be) and leave the how-to here, where it costs context only when it is used. [docs/design.md](docs/design.md) says how the skills are written and how to adapt them.
+
+## What to take from others
+
+For the technical side good skills and tools exist. Use them alongside.
 
 | For | Use | Together with |
 |---|---|---|
 | Plot code, colours, axes, export | [K-Dense](https://github.com/K-Dense-AI/scientific-agent-skills) `scientific-visualization`, or `nature-figure` from [nature-skills](https://github.com/Yuan1z0825/nature-skills) | `scientific-figures` |
+| Checking a finished figure by program | `nature-figure/scripts/audit_figure_collisions.py` and `audit_pdf_text.py` (text on text, off the page, too small); `preflight.py --checks` from [iris](https://github.com/JLSteenwyk/iris) (a number printed on the figure against the data); `pdffonts` (a font that was replaced). Tried on one invented figure with planted faults: they found all of them | `scientific-figures` |
 | Slide, document, spreadsheet and PDF files | [Anthropic](https://github.com/anthropics/skills) `pptx`, `docx`, `xlsx`, `pdf` | `research-slides`, `research-report` |
+| Reading one paper closely, claim by claim | `nature-paper-xray` from nature-skills | `learn-from-literature` |
 | Finding papers, checking references, systematic reviews | K-Dense `paper-lookup`, `citation-management`, `literature-review` | `learn-from-literature` |
 | Assigning units, sample size, statistical tests | K-Dense `experimental-design`, `statistical-power`, `statistical-analysis` | `study-design`, `findings-from-results` |
+| Fixing an analysis plan before the results, with an audit from git | `prereg.sh` from [science-superpowers](https://github.com/K-Dense-AI/science-superpowers) | `study-design` |
 | Units and measurement uncertainty | K-Dense `uncertainty-and-units` | `check-a-model` |
-| Journal formats, replies to reviewers | `nature-shared` and `nature-response` from nature-skills | `research-manuscript` |
+| Pipelines whose stages are rerun often, large data | Make, Snakemake, DVC, DataLad | `trace-a-difference` |
+| A full reader for broken-off Claude Code sessions | `read-claude-code-history` from [daymade](https://github.com/daymade/claude-code-skills) | `build-on-past-work` |
+| Journal formats, what goes in the main text, replies to reviewers | `nature-shared` and `nature-response` from nature-skills | `research-manuscript` |
+| Citation keys against entries in LaTeX, changes shown word by word | `pandoc --citeproc` warnings, `latexdiff`, `git diff --word-diff` | `research-manuscript`, `revise-existing-text` |
 
 Some K-Dense skills tell the assistant to add the publisher's own paper to your references. Cite it only if you want to.
 
-For five skills there are close alternatives, worth a look if you prefer their way of working: `light-design` and `light-analysis` from [Light-Science](https://github.com/Light0305/Light-Science) (in Chinese, built around a project folder with fixed files) for `study-design` and `findings-from-results`; `nature-writing` from nature-skills for `research-manuscript`; [Karthik's collection](https://github.com/skthewimp/karthik-data-visualization-skill) and [viz](https://github.com/SNL-UCSB/data-visualization-skill) for `scientific-figures`; [academic-pptx](https://github.com/Gabberflast/academic-pptx-skill) for `research-slides`.
+For five skills there are close alternatives, worth a look if they fit your work better: `light-design` and `light-analysis` from [Light-Science](https://github.com/Light0305/Light-Science) (in Chinese, built around a project folder with fixed files, and the stronger base for experiments with subjects or machine-learning benchmarks) for `study-design` and `findings-from-results`; `nature-writing` from nature-skills for `research-manuscript`; [Karthik's collection](https://github.com/skthewimp/karthik-data-visualization-skill) and [viz](https://github.com/SNL-UCSB/data-visualization-skill) for `scientific-figures`; [academic-pptx](https://github.com/Gabberflast/academic-pptx-skill) for `research-slides`.
 
-## Install
+## Install, update, adapt
 
 Link the skill folders you want into the skills folder of the tool:
 
 ```bash
+git clone https://github.com/ducanh-ceccs/agent-skills && cd agent-skills
 for s in skills/*/; do n=$(basename "$s"); ln -s "$PWD/skills/$n" ~/.claude/skills/$n; ln -s "$PWD/skills/$n" ~/.codex/skills/$n; done
 ```
+
+To update, `git pull`. The links follow. To use one skill only, link that folder. The scripts need Python 3.9 or later and nothing else, except `pdf_find.py` and PDF sources of `in_source.py`, which call `pdftotext` (poppler).
+
+To adapt a skill to another team, change these places first:
+
+- `meeting-minutes/references/team-profile.md` holds one team's conventions. Replace it.
+- `research-report/scripts/prose_check.py --rules` takes your own unwanted characters, phrases and placeholders.
+- The examples in `references/examples.md` are invented. Yours will teach more, if they may be shared.
+- A skill is advice that gives way to your own rules. Where your team decides differently, say so in your instruction file.
 
 ### Check that the tool can see the descriptions
 
@@ -57,69 +95,23 @@ A skill is chosen by its description, and both tools may hide it.
 - **Codex** lists skills by name only since version 0.176. To show descriptions again, set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` and restart.
 - **Claude Code** gives the whole list about 1 % of the context. When many skills are installed, those used least keep only their name. Switch off skills you do not use, or raise `skillListingBudgetFraction` in `~/.claude/settings.json`. `/context` shows the size of the list after trimming, and a start with `--debug` logs a warning when something was cut.
 
-Naming the skill in the request works in either case.
+Naming the skill in the request works in either case. The descriptions of all eighteen take about 3,000 tokens at the start of a session.
+
+## What has been checked
+
+In short, with the detail in [docs/verification.md](docs/verification.md):
+
+- **The scripts** each have a test file with invented inputs. `python3 tools/check_repo.py` runs them all and checks the form of every skill.
+- **Do the skills open when they should?** In 28 trial sessions with short requests that named no skill, a fitting skill of this set opened in 27.
+- **Do they improve the work?** Not shown beyond chance. In two small trials the answers written with a skill scored a little higher on average than those without, and the difference is of the size that two runs of the same set-up differ by. One skill scored clearly lower and was rewritten. On its two invented cases the rewrite does as well as the earlier text, and the earlier tasks have not been run again.
+- **Not checked:** Codex, models other than one, and the effect over weeks of real use.
+
+Anyone can repeat the with-and-without comparison on the invented cases: `python3 tools/run_eval.py <skill>`.
+
+## Where the ideas came from
+
+The skills are written from the team's own experience. More than sixty ideas come from published skills, restated in our own words and listed with their source and the place they are used in [docs/sources.md](docs/sources.md).
 
 ## What stays out of this repository
 
 Project data, results, names, file IDs, paths and quotes from conversations. Test cases here are invented.
-
-## Sources
-
-The skills are written from the team's own experience. These published skills contributed ideas, restated in our own words. The parts used are under the MIT licence unless the table says otherwise.
-
-| Source | What it contributed | Used in |
-|---|---|---|
-| [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills), `meeting-minutes-taker` | Recognising decisions by their elements, labelling speakers at the source, testing whether the notes answer later questions | `meeting-minutes` |
-| [riekelt/technical-writer](https://github.com/riekelt/technical-writer), `writing-issues` | Stating the outcome of a task and who owns its open parts | `meeting-minutes` |
-| [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-analysis` | What an interval allows one to say, rival explanations, limits of repeated simulation; numerical error before a small difference; "not assessed yet" as a state of its own | `findings-from-results`, `study-design` |
-| [nimrodfisher/data-analytics-skills](https://github.com/nimrodfisher/data-analytics-skills), `metric-movement-explainer` | Taking a total apart before cutting it by every column at hand | `findings-from-results` |
-| [claesbackman/AI-research-feedback](https://github.com/claesbackman/AI-research-feedback), `review-paper` | Choosing the main contribution, hedging errors in both directions | `findings-from-results` |
-| [Galaxy-Dawn/claude-scholar](https://github.com/Galaxy-Dawn/claude-scholar), `results-analysis` | Matching the wording of a claim to its evidence | `findings-from-results` |
-| [K-Dense-AI/science-superpowers](https://github.com/K-Dense-AI/science-superpowers), `investigating-anomalous-results` | Separating code error, data problem and real effect | `findings-from-results` |
-| [brycewang-stanford/Auto-Empirical-Research-Skills](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills), `02-forking-paths` | Checking robustness with choices that give ugly answers, without choices nobody would defend | `findings-from-results` |
-| [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-design`, `light-idea` | Tying a comparison to a rival explanation; asking whether the conclusion would follow anyway from doing what a paper did | `learn-from-literature` |
-| [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills), `nature-paper-xray`, `nature-paper-card` (Apache-2.0) | Reading a paper by what carries each claim | `learn-from-literature` |
-| [github/awesome-copilot](https://github.com/github/awesome-copilot), `build-evidence-map` | Sorting sources into support, against, limits and missing | `learn-from-literature`, `research-report` |
-| [Galaxy-Dawn/claude-scholar](https://github.com/Galaxy-Dawn/claude-scholar), `results-report` | What a figure has to do for a claim | `research-report` |
-| [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep), `paper-claim-audit` | Checking a text against its sources in a separate pass, here turned around to find what is absent | `research-report` |
-| [brycewang-stanford/Auto-Empirical-Research-Skills](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills), `briefing-note` | Starting from the reader and their decision | `research-report` |
-| [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills), `continue-claude-code-work` | Checking what a broken-off session claims against what is on disk | `build-on-past-work` |
-| [riekelt/technical-writer](https://github.com/riekelt/technical-writer), `documenting-legacy-codebases` | Leaving a choice nobody can explain marked as open | `build-on-past-work` |
-| [mattpocock/skills](https://github.com/mattpocock/skills), `handoff` | Pointing to what exists instead of copying it into a handover | `build-on-past-work` |
-| [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins), `draft-response` (Apache-2.0) | Keeping the notes for the sender apart from the message, and looking for commitments that are not the sender's to make | `answer-people` |
-| [github/awesome-copilot](https://github.com/github/awesome-copilot), `pr-address-feedback` | Deciding for each comment whether to act or to reply, and taking comments of one kind together | `answer-people` |
-| [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills), `nature-response` (Apache-2.0) | A misunderstanding may have been caused by the text itself | `answer-people` |
-| [claesbackman/AI-research-feedback](https://github.com/claesbackman/AI-research-feedback), `voice-builder` | "No new rule" as a valid result; asking whether an existing rule was loaded before writing another | `learn-from-feedback` |
-| [mattpocock/skills](https://github.com/mattpocock/skills), `retro` | Preferring a check to a written rule, and asking which old rule can go | `learn-from-feedback` |
-| [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-experiment` | Keeping the records of a run that could not be rebuilt later | `study-design` |
-| [nimrodfisher/data-analytics-skills](https://github.com/nimrodfisher/data-analytics-skills), `recurring-report` | Reading the previous report and correcting what no longer holds | `daily-report` |
-| [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-idea` | Developing the ideas a person already has; asking what each answer would change | `research-direction` |
-| [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep), `idea-creator` | Strong work nearby as a sign that a problem matters; not letting every option be the safe one | `research-direction` |
-| [K-Dense-AI/science-superpowers](https://github.com/K-Dense-AI/science-superpowers), `receiving-critical-review`, `requesting-red-team-review`, `investigating-anomalous-results` | Checking a comment before acting on it; showing a reviewer the material without the conclusion; listing every difference between two sides first | `scientific-critique`, `trace-a-difference` |
-| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills), `peer-review`, `scientific-critical-thinking`, `scientific-brainstorming` | The parts of a useful comment; comparing work with the alternatives and not with perfection; recording what would reopen a decision | `scientific-critique`, `study-design` |
-| [SNL-UCSB/data-visualization-skill](https://github.com/SNL-UCSB/data-visualization-skill) | Drawing to see and not to present; asking after each plot what is odd; taking out the dominant pattern to see what is left | `scientific-figures` |
-| [JLSteenwyk/iris](https://github.com/JLSteenwyk/iris), `integrate-evidence` | Drawing the condition under which two explanations differ; noting what has to stay before changing a figure | `scientific-figures` |
-| [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills), `data-visualization-discipline` | Two lines share a frame when one sentence explains why each is high or low | `scientific-figures` |
-| [riekelt/technical-writer](https://github.com/riekelt/technical-writer), `diagramming-processes` | An arrow is a claim, and a short straight sequence is better as a list | `scientific-figures` |
-| [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills), `nature-figure`, `nature-paper2ppt` (Apache-2.0) | Each panel has a job of its own; after changing a slide, following what refers to it | `scientific-figures`, `research-slides` |
-| [Gabberflast/academic-pptx-skill](https://github.com/Gabberflast/academic-pptx-skill) (idea only, licence unclear) | Reading the titles alone, in order, as the argument | `research-slides` |
-| [claesbackman/AI-research-feedback](https://github.com/claesbackman/AI-research-feedback), `explorable-deck` | Letting the idea choose the layout; linking the appendix from the place where a question comes up | `research-slides` |
-| [pedrohcgs/claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow), `pedagogy-reviewer` | Going through a lecture as someone who has only what was shown before | `research-slides` |
-
-| [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-design` | Looking for the comparison in which rival explanations part | `study-design` |
-| [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-idea` | A question whose every outcome counts as success is not ready; searching again after the idea has changed | `research-direction` |
-| [skthewimp/karthik-data-visualization-skill](https://github.com/skthewimp/karthik-data-visualization-skill), `exploratory-notebook`, `model-diagnosis`, `dataviz-precision` | Letting each plot choose the next; saying beforehand which errors should shrink; digits set by the spread of the values | `scientific-figures`, `check-a-model` |
-| [SNL-UCSB/data-visualization-skill](https://github.com/SNL-UCSB/data-visualization-skill), presentation gate | Checking the figure and its fonts in the file the reader gets | `scientific-figures` |
-| [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills), `data-visualization-discipline` | Unknown cases in the denominator; a last period that is not over | `scientific-figures` |
-| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills), `simpy` | A separate random stream for each source of chance | `check-a-model` |
-| [Gabberflast/academic-pptx-skill](https://github.com/Gabberflast/academic-pptx-skill) | Covering the title, then the figure; marking slides to skip | `research-slides` |
-| [claesbackman/AI-research-feedback](https://github.com/claesbackman/AI-research-feedback), `explorable-beamer` | Asking the room for a guess before the answer | `research-slides` |
-| [tristanmanchester/agent-skills](https://github.com/tristanmanchester/agent-skills), `giving-presentations` (no licence found, idea only) | The worry behind a likely question | `research-slides` |
-| [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills), `nature-shared` (Apache-2.0) | Placing a check by what it does to the reading; looking for what can go before adding a sentence | `research-manuscript` |
-| [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills), `nature-paper-xray` (Apache-2.0) | Reading the appendix for what the text leaves out | `learn-from-literature` |
-| [Galaxy-Dawn/claude-scholar](https://github.com/Galaxy-Dawn/claude-scholar), `doc-coauthoring` | Trying the text on a fresh reader who has only the document | `research-report` |
-| [riekelt/technical-writer](https://github.com/riekelt/technical-writer), `writing-design-docs` | Giving each rejected option its best argument | `research-report` |
-| [wshobson/agents](https://github.com/wshobson/agents), `forecast-audit` | Comparing only the cases both sides have | `trace-a-difference` |
-| [mattpocock/skills](https://github.com/mattpocock/skills), `retro`, `diagnosing-bugs` | A check that exists and was never connected; shrinking a run to the smallest one that still differs | `learn-from-feedback`, `trace-a-difference` |
-| [obra/superpowers](https://github.com/obra/superpowers), `writing-skills` | Watching the fault happen without the new rule first | `learn-from-feedback` |
-| [nimrodfisher/data-analytics-skills](https://github.com/nimrodfisher/data-analytics-skills), `explain-methodology` | Beginning with the choice that moves the result most | `explain-clearly` |

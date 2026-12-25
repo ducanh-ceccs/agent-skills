@@ -57,7 +57,7 @@ Then read the whole paragraph, and any text that must agree with it, such as the
 
 ## Show it so that the owner can decide
 
-Let the owner see where something changed, from what, to what and why. Tracked changes do this, and so does a short table. Changes of wording can be grouped, changes of meaning have to be seen one by one. Keep apart what you changed, what you propose, and what you noticed and left alone. Say what you deleted. Do not present something as new that was already there. When the text you check is itself a revision, say of each remark whether the sentence is new, changed or old, since the old ones may have been through review already.
+Let the owner see where something changed, from what, to what and why. Tracked changes do this, and so does a short table. For plain text, `git diff --no-index --word-diff old new` shows it word by word, and `latexdiff` does it for LaTeX. Changes of wording can be grouped, changes of meaning have to be seen one by one. Keep apart what you changed, what you propose, and what you noticed and left alone. Say what you deleted. Do not present something as new that was already there. When the text you check is itself a revision, say of each remark whether the sentence is new, changed or old, since the old ones may have been through review already.
 
 When the owner turns a change down, drop it everywhere it occurs, including the places that followed from it.
 
@@ -72,9 +72,11 @@ Before writing the answer, be able to say what is being asked, what is wrong if 
 ## Before you hand it over
 
 - Can you point to the request, requirement or error behind each change? Which ones are there only because you like them better?
-- Does any changed sentence claim more, less or something else than before?
+- Does any changed sentence claim more, less or something else than before? `scripts/kept_facts.py before after` lists the numbers, citations and negations that are no longer the same in the two versions (Markdown, LaTeX, text, .docx). It shows where to look first. A clean result does not show that the meaning survived.
 - Would the author still recognise their own argument and arrangement?
 - Did you say plainly what is wrong, also where the author is senior?
 - Does the paragraph around each change still read as one piece?
 
-These questions are for you. In your reply, give the number and kind of changes, the few that affect meaning first, and what you saw and did not touch.
+When you apply many replacements at once, `scripts/apply_edits.py` takes them as a list and writes nothing unless each one fits exactly as often as expected, which catches the replacement that matched nothing and the one that also hit a place nobody looked at.
+
+These questions are for you. In your reply, say which of these checks you ran and what they returned, and give the number and kind of changes, the few that affect meaning first, and what you saw and did not touch.

@@ -91,6 +91,8 @@ For a lead in a meeting, show the basic result first, graspable in seconds. In a
 
 ## Before you hand it over
 
-Look at the finished picture itself, in the file the reader will open and at the size it will be used, as someone who has not seen the work. A font that is missing gets replaced without a message, and accented letters often show it first. What do they notice first, and is that the point? What looks odd, and did you go to the records? What is one mark, and what is the band? Automatic checks for overlaps and fonts have passed many figures that nobody could understand.
+Look at the finished picture itself, in the file the reader will open and at the size it will be used, as someone who has not seen the work. A font that is missing gets replaced without a message, and accented letters often show it first. What do they notice first, and is that the point? What looks odd, and did you go to the records? What is one mark, and what is the band?
 
-In the reply, say in one sentence what the figure shows, what you left out, and which version you recommend. For a picture drawn to find out, say what you saw and what you would look at next.
+Before that look, let a program find what the eye skips: text on text or off the page, letters too small at the printed size, a font that was replaced (`pdffonts figure.pdf` lists what was really embedded), a number printed on the figure that is not the one in the data. Plotting skills ship such checks, and the README of this repository names some that were tried. They cannot tell whether anyone understands the figure, so they come before the look and do not replace it.
+
+In the reply, say in one sentence what the figure shows, what you left out, and which version you recommend, and say what you opened or ran and what it returned, since "looks fine" tells the reader nothing about what was looked at. For a picture drawn to find out, say what you saw and what you would look at next.

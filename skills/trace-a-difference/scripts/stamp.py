@@ -10,8 +10,13 @@ From Python, at the end of the script that makes the result:
     from stamp import stamp
     stamp(["fig.png", "fig.csv"], inputs=["runs/a.csv"], note="years before 2015 left out by hand")
 
-The record goes to <name>.provenance.json beside the result, under the key "stamp". Other keys in an
-existing file are kept. Only the standard library is used. No user or machine name is stored, and values
+The record goes to <name>.provenance.json beside the result, under the key "stamp". Results that share
+that name (run.csv and run.png) share the file: the newest stamp is under "stamp", and the stamps of the
+other results stay under "earlier", each with its own inputs. Other keys in an existing file are kept.
+
+`check` ends with status 1 only when something changed or is gone since the stamp was written. What the
+stamp could not vouch for from the start (no script recorded, code not committed, a large file compared by
+size and date) is printed as a note and leaves the status at 0, so the status can serve as a gate. Only the standard library is used. No user or machine name is stored, and values
 of arguments called key, token, secret or password are masked in the recorded command.
 
 A stamp says which files were declared and what they contained. It cannot know about a file that was
@@ -128,16 +133,35 @@ def stamp(outputs, inputs=(), script=None, command=None, limit=2e9, **hand) -> l
         record = json.loads(side.read_text()) if side.exists() else {}
         if not isinstance(record, dict):
             raise ValueError(f"{side} holds something else, left as it is")
-        old = record.get("stamp")
-        if old:  # keep outputs that share the name and were stamped earlier
-            names = {o["path"] for o in block["outputs"]}
-            kept = [o for o in old.get("outputs", []) if o["path"] not in names]
-            if kept:
-                block["stamped_earlier"] = kept
+        # Results that share the sidecar and are not stamped again now keep their own stamp, inputs included.
+        names = {o["path"] for o in block["outputs"]}
+        earlier = []
+        for old in blocks(record):
+            left = [o for o in old.get("outputs", []) if o["path"] not in names]
+            if left:
+                earlier.append({**old, "outputs": left})
         record["stamp"] = block
+        record.pop("earlier", None)
+        if earlier:
+            record["earlier"] = earlier
         side.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")
         written.append(side)
     return written
+
+
+def blocks(record) -> list[dict]:
+    """Every stamp in a sidecar, newest first. Files written before "earlier" existed are read as well."""
+    if not isinstance(record, dict) or not record.get("stamp"):
+        return []
+    first = dict(record["stamp"])
+    old_style = first.pop("stamped_earlier", None)
+    found = [first, *record.get("earlier", [])]
+    if old_style:  # outputs kept without their inputs by an older version of this script
+        found.append({"outputs": old_style, "inputs": [], "lost_inputs": True})
+    return found
+
+
+NOTE = "note: "
 
 
 def compare(rec: dict, base: Path, what: str) -> list[str]:
@@ -150,29 +174,34 @@ def compare(rec: dict, base: Path, what: str) -> list[str]:
     st = p.stat()
     if (st.st_size, int(st.st_mtime)) != (rec["size"], rec.get("mtime")):
         return [f"{what} has another size or date: {rec['path']}"]
-    return [f"{what} compared by size and date only: {rec['path']}"]
+    return [f"{NOTE}{what} compared by size and date only: {rec['path']}"]
 
 
 def check(side: Path) -> list[str]:
-    block = json.loads(side.read_text())
-    block = block.get("stamp") if isinstance(block, dict) else None
-    if not block:
+    """What no longer holds, and notes (marked as such) on what the stamp could not vouch for."""
+    found = blocks(json.loads(side.read_text()))
+    if not found:
         return ["no stamp in this file"]
     out = []
-    for o in block["outputs"]:
-        out += compare(o, side.parent, "result")
-    for i in block["inputs"]:
-        out += compare(i, side.parent, "input")
-    s = block.get("script")
-    if not s:
-        out.append("no script recorded")
-    else:
-        out += compare(s, side.parent, "script")
-        if s.get("script_state") and s["script_state"] != "as committed":
-            out.append(f"script was {s['script_state']} when the result was made")
-        if s.get("other_changed_code"):
-            out.append("other code was changed and not committed: " + ", ".join(s["other_changed_code"][:5]))
-    return out
+    for block in found:
+        for o in block["outputs"]:
+            out += compare(o, side.parent, "result")
+        for i in block["inputs"]:
+            out += compare(i, side.parent, "input")
+        names = ", ".join(o["path"] for o in block["outputs"])
+        if block.get("lost_inputs"):
+            out.append(f"{NOTE}inputs of {names} were not kept by an older version of this script; stamp again")
+            continue
+        s = block.get("script")
+        if not s:
+            out.append(f"{NOTE}no script recorded for {names}")
+        else:
+            out += compare(s, side.parent, "script")
+            if s.get("script_state") and s["script_state"] != "as committed":
+                out.append(f"{NOTE}script was {s['script_state']} when {names} was made")
+            if s.get("other_changed_code"):
+                out.append(NOTE + "other code was changed and not committed: " + ", ".join(s["other_changed_code"][:5]))
+    return list(dict.fromkeys(out))
 
 
 def sidecars(target: Path) -> list[Path]:
@@ -215,18 +244,19 @@ def main() -> int:
                 bad = 1
             for side in found:
                 said = check(side) if side.exists() else ["no stamp"]
-                bad |= any("size and date only" not in s for s in said)
+                bad |= any(not s.startswith(NOTE) for s in said)
                 print(f"{side}: " + ("; ".join(said) if said else "as recorded"))
         return int(bad)
     target = Path(a.file).resolve()
     for side in sidecars(Path(a.folder)):
         try:
-            block = json.loads(side.read_text()).get("stamp") or {}
-        except (json.JSONDecodeError, AttributeError):
+            found = blocks(json.loads(side.read_text()))
+        except json.JSONDecodeError:
             continue
-        used = [*block.get("inputs", []), *([block["script"]] if block.get("script") else [])]
-        if any((side.parent / i["path"]).resolve() == target for i in used):
-            print(side.parent / ", ".join(o["path"] for o in block["outputs"]))
+        for block in found:
+            used = [*block.get("inputs", []), *([block["script"]] if block.get("script") else [])]
+            if any((side.parent / i["path"]).resolve() == target for i in used):
+                print(side.parent / ", ".join(o["path"] for o in block["outputs"]))
     return 0
 
 

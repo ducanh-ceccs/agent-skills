@@ -102,5 +102,6 @@ With several papers, let the length follow their use. The closest one may need a
 - Is any idea missing from your proposals only because no paper did the same?
 - Where you wrote "worth doing", did you say what would be learned?
 - What did you read in full, what only in part, and does the text say so?
+- Before you write that a paper does not say something: `scripts/pdf_find.py paper.pdf "phrase"` searches with line-end hyphens undone and gives the page, and `--pages 3-5` prints pages to read in order. A search only locates. No hit is not absence, and a page without a text layer needs OCR.
 
 These questions are for you. In the reply, begin with what the reading means for the question, then what it rests on.

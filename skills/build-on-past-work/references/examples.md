@@ -82,3 +82,29 @@ The message on the change says: "Faster. No change in results." The assistant fi
 *The reply:* "The model forecasts visitors per day for staffing the desk. The last change makes it ten times faster by leaving out school groups under ten, so the results did change: 4 % fewer visitors over the week, 19 % on Tuesdays. The plan the desk uses now was made with it, so next Tuesday may be short of people, and I would tell them today. We can go on from this version once the small groups are back in. For Ilse: why ten, and had anyone agreed to it?"
 
 The departure from the plan is reported as a fact. Whether it was a mistake is left for Ilse to say.
+
+## "What do we know about late frosts?" (orchard cooperative)
+
+*First answer:* "We have three notes on frost: one from 2021, a table from last spring, and a decision not to buy heaters. The table is the most recent." Every sentence is true, and the grower still has to ask what the notes say.
+
+*Better:* "Frost after the first week of April cost the lower rows about a third of the blossom in two of the last five years, from counts by the growers themselves. The upper rows lost almost nothing. Wind machines were tried by the neighbouring cooperative and dropped, because the valley is too narrow for them. Heaters were turned down here last year on cost. Nobody has looked at later-flowering varieties."
+
+The second answer gives what was found, who found it and how, then what was tried, turned down and left untouched.
+
+## A session that broke off (rowing club results)
+
+*Request:* "Pick up where yesterday's session stopped."
+
+The session ended while it was reformatting a table of crew names. Filled in before anything is changed:
+
+```
+Asked for:          results of the spring regatta as one page for the club newsletter
+Corrected:          "no times to the hundredth", said twice; "leave the junior heats out"
+Claimed, and found: "all eight races entered"; the file holds six, and races 7 and 8 are missing
+Unfinished:         the page itself; nothing has been laid out yet
+Never answered:     "can the photo caption name the cox?", sent while the table was being built
+Only assumed:       that the newsletter goes out on Friday; no message says so
+Next step:          enter races 7 and 8 from the score sheets, then lay out the page
+```
+
+The crew-name table was the session's own idea and is left where it is. The reply opens with the two missing races and the question about the caption.

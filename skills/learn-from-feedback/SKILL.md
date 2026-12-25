@@ -73,6 +73,8 @@ Promising and adding a rule are the first impulses. Ask what happened instead, b
 | Two rules pull in different directions | settle which one gives way, and when |
 | It was known, and the judgement was wrong | a case to think with, more than a rule |
 
+Remedies differ in strength. Strongest is making the mistake impossible (the field cannot be left empty). Next, the mistake announces itself (a check that fails loudly). Then it is found afterwards by someone else. Weakest is telling people to be careful. For a mechanical mistake that keeps coming back, aim as high as the cost allows, and put the check where the work happens, in the tool, a hook or a test, and not in more text.
+
 If you can, let the same task run once without the new words. When the fault does not appear, they may not be needed. Then try the smallest repair and look at the next piece of work. If added words did not help, take them out again before adding others. And that somebody repeats a thing often does not prove that it was broken often.
 
 ## Write something down, or not

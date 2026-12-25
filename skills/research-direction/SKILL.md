@@ -59,6 +59,8 @@ Three situations are often confused, and telling the first from the third takes 
 | The answer is obvious | Write out why it has to be so. If you get stuck at a step, that step may be the question. If every step holds by definition, measuring it will teach nothing, though in theoretical work it can still be worth finding out what else follows. If it only rests on what everyone expects, ask whether anyone has tested it, how large it is and where it stops. |
 | Nobody has done it here | True, and seldom enough alone. Ask what you would learn from the same answer and from a different one, and whether that is worth the effort. A first account of something can be, when people need to know what is there. |
 
+`references/checking-earlier-work.md` gives a repeatable way to run that search and to say how far it reached, with a short card for an idea that is set aside.
+
 Each premise has to lead to the question. Test it by taking it away. If the question follows just as well without it, it was decoration, however true.
 
 When an idea changes in substance, search again, since the first search was for another question. A measure or a design that turned out unsuitable says nothing against the question it was meant to answer.

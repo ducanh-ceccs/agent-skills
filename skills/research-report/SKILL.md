@@ -86,7 +86,7 @@ So make a separate pass that runs from the sources to the draft. Open each sourc
 
 When you rebuild a document, its earlier version is one of the sources. Note what worked in it, such as a table people read first, and check that it is still there. Unless you were asked only for a review, repair faults in the text itself and do not hand over a list of them. Earlier versions laid end to end are not a synthesis.
 
-The usual check runs the other way, from the draft to the sources, to see whether each number and claim is right. It is needed as well, and it cannot find what is absent.
+The usual check runs the other way, from the draft to the sources, to see whether each number and claim is right. It is needed as well, and it cannot find what is absent. `scripts/in_source.py report.md --source notes.md --source data.csv` does the mechanical part: for each quotation and number in the draft it says whether it stands in a source as written, only after a named adjustment (line breaks, quote style, rounding), or not at all. A number that is found may still be the wrong number for its sentence, so read the ones that matter in place.
 
 ## Voice
 
@@ -107,4 +107,6 @@ A public version is not a thinner one. Taking out the working history leaves the
 - Which sentences exist only because something was done, and not because the reader needs it?
 - Which conclusions in the sources are not in the text, and did you decide that for each?
 
-These questions are for you. In your reply, mention what the reader of the report would not see and the person who asked should know: a conclusion you left out, a step that is yours, something you could not check.
+`scripts/prose_check.py report.md` finds what reading skips: placeholders left behind, table rows with a missing cell, links to files that are not there, a section that outgrew the rest. It takes your own list of unwanted characters and phrases.
+
+These questions are for you. In your reply, say which checks you ran and what they returned, and mention what the reader of the report would not see and the person who asked should know: a conclusion you left out, a step that is yours, something you could not check.

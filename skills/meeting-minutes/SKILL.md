@@ -84,7 +84,7 @@ Some items end in an explanation or a shared reading and no decision. Record wha
 
 Recognise a decision by what it settles, not by its phrasing. Often you can name who will do what, and under which condition. A firm instruction in casual speech counts, and so does a short "yes" that closes a question; a passing "maybe we should try" does not. When unsure, list it as open. Before recording a decision, check whether it was changed or withdrawn later in the meeting, and record the final state. Mention the change only when its reason will matter later.
 
-With a long recording, take notes section by section, and collect tasks from the whole meeting, since the closing recap often names only some of them. If someone asked for a change that you cannot identify, such as "fix that slide", leave a visible gap for the person responsible to fill.
+With a long recording, take notes section by section, and collect tasks from the whole meeting, since the closing recap often names only some of them. `references/long-recordings.md` goes further, for a recording of more than about an hour and a half or one where much hangs on the minutes. If someone asked for a change that you cannot identify, such as "fix that slide", leave a visible gap for the person responsible to fill.
 
 If speakers are not labelled, name one only where the content makes it plain. For a long or important recording, ask whether they can be labelled at the source. If a key phrase is garbled, keep it as uncertain and do not smooth it into a fact. Say which parts of the recording were missing.
 

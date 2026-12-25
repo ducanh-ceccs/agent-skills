@@ -1,0 +1,61 @@
+# How these skills are built, and how to change them
+
+## What goes where
+
+An assistant can be told things in four places. They cost differently and bind differently, and most trouble comes from putting something in the wrong one.
+
+| Place | Loaded | Holds | Example |
+|---|---|---|---|
+| Instruction file (`CLAUDE.md`, `AGENTS.md`) | always | what applies to every task and has no exception worth the context: what the assistant may do without asking, how sure a claim has to be, what must never leave the machine | "No 'no difference' without a basis" |
+| Skill | when the task calls for it | how to do one kind of work well: the questions to ask, their order, the reasons | how to find out whether a "no difference" holds |
+| Project knowledge | when looked up | facts and decisions of one project | which baseline year was decided, and why |
+| Script, hook, test | when run | what a program checks better than a reader | does every number in the text still stand in the source |
+
+Three consequences follow, and the trials in [verification.md](verification.md) bear them out as far as they go.
+
+- A sentence in the instruction file costs context in every session, also those where it is not needed. Moving ten specialised sentences out saved about 5 % of one such file and did not change the work in the cases tried.
+- A skill is advice. It opens with "what follows is what usually helps", and an instruction file wins where they differ. So a permission, a limit on what may be claimed, or anything that has to hold in a two-line reply stays in the instruction file. Guidance on how to carry out one kind of analysis belongs in a skill.
+- A mistake that is mechanical and keeps coming back is not cured by more text in either place. It wants a check that fails loudly, which is why some skills ship scripts.
+
+## How a skill is written here
+
+- **It stands alone.** It works where none of our rules exist, names no other skill of this set as a requirement, and can be installed by itself.
+- **Judgement with its reason.** A step says what it is for and when it applies. Words such as "always" and "never" are kept for the few things without exception, because an assistant follows an absolute into the cases where it is wrong.
+- **Short.** `SKILL.md` under 200 lines, frontmatter with `name` and `description` only. What is needed at one step goes into `references/` and is named at that step. One published collection reports in its own notes that it grew a rule for every fault it met, nearly doubled in six weeks and had to be rolled back. This limit is meant to avoid that.
+- **The description decides whether it opens.** It names the situations and the words people use ("why did this change?", "is that a reason?"), and says what the skill is not for.
+- **English text, output in the user's language.**
+- **Invented examples** from varied fields. No names, paths, numbers or findings of a real project.
+- **A hand-over that can be checked.** Where a skill has something to open or run, its last section asks the reply to say what was opened or run and what it showed.
+- **Borrowed ideas are restated and credited** in [sources.md](sources.md). Published text and code are not copied in. Where a published tool does the job, the README names it.
+
+## When a script belongs in a skill
+
+A script was added when three things held: the assistant had written the same small program many times (a scan of three months of sessions on one machine counted this: exact replacements with a count check in 155 sessions, finding a phrase in a PDF in 131, checking quotations and numbers against a source in 53), a wrong result would look like a right one, and no installed tool already did it.
+
+A script is worth having even where the assistant usually gets the same answer without it. It does the same thing every time, its output can be shown to someone else, and it can run where no one is reading.
+
+What stays out of a skill: code for one project's data formats (it belongs in that project), checks that should run on every file whether or not anyone asks (a hook or a test in the project), and anything a mature tool already does (the README points to it).
+
+Each script here uses only the standard library, starts with a docstring that ends by saying what it cannot tell you, returns a status code that means something, and has a `test_<name>.py` beside it with invented inputs.
+
+## Changing or adding
+
+1. Watch the fault happen without the new text first, on a real or invented task. If it does not appear, the text may not be needed.
+2. Look for what can go before adding. Ask which existing sentence was meant to cover the case and why it did not.
+3. Put the change at the step where it is needed, with its reason.
+4. Run `python3 tools/check_repo.py`.
+5. Run the skill's cases with `python3 tools/run_eval.py <skill> --reps 2`, and add a case when the change is about something no case covers. A case is a folder under `evals/` with `prompt.md` (the request as a person would write it), `files/` and `expected.md` (what a good answer does, written before any answer exists).
+6. If the change answers a result, add a line to section 5 of [verification.md](verification.md).
+
+## Layout
+
+```
+skills/<name>/SKILL.md        judgement, read when the task calls for it
+skills/<name>/references/     opened at one step
+skills/<name>/templates/      filled in
+skills/<name>/scripts/        run; each with its test
+skills/<name>/evals/          invented cases with expected answers
+tools/run_eval.py             runs the cases with and without a skill, then scores
+tools/check_repo.py           form of every skill, and all script tests
+docs/                         this page, one paragraph per skill, what was checked, where ideas came from
+```

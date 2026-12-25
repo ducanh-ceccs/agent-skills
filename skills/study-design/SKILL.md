@@ -93,7 +93,7 @@ Before a long run, list the analyses you will want and what has to be saved for 
 
 ## Choose on grounds that do not depend on the answer
 
-Pick a representation, a measure or an adjustment for a reason you could have given before seeing the result. While you explore you may change course freely, as long as you say so. Afterwards ask whether the conclusion stands under other choices a reasonable person could have made. If it does, the conclusion does not hang on that choice. That says nothing yet about whether the choice was a good one, which needs grounds of its own, and it is worth saying how much the size moves. A gap between two models is something to explain, and tuning one until the gap closes explains nothing by itself.
+Pick a representation, a measure or an adjustment for a reason you could have given before seeing the result. While you explore you may change course freely, as long as you say so. Afterwards ask whether the conclusion stands under other choices a reasonable person could have made. If it does, the conclusion does not hang on that choice. That says nothing yet about whether the choice was a good one, which needs grounds of its own, and it is worth saying how much the size moves. When the analysis is meant to answer a question of the study, `templates/design-note.md` is a short note to fill and commit before the first code, so that what was fixed beforehand can be shown later. A gap between two models is something to explain, and tuning one until the gap closes explains nothing by itself.
 
 ## Settle it
 

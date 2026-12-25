@@ -77,7 +77,7 @@ Failing to find a difference is not finding that there is none.
 | lies wholly inside a range too small to matter, set with a reason | no difference that matters |
 | excludes zero | a difference exists; whether it matters depends on where the whole interval lies |
 
-The table is for results with chance in them: samples, random draws, noisy measurements. When you have every case there is, or a model that gives the same answer each time, such an interval has little to say. Give the size of the difference, hold it against a size that matters, and say how far it moves under other settings one could defend. Hold it also against what the calculation itself leaves open: a model that optimises stops within a tolerance, and two plans of equal cost can look very different on a map. A sentence that compares two numbers does not need a test for that reason alone.
+The table is for results with chance in them: samples, random draws, noisy measurements. When you have every case there is, or a model that gives the same answer each time, such an interval has little to say. Give the size of the difference, hold it against a size that matters, and say how far it moves under other settings one could defend. Hold it also against what the calculation itself leaves open: a model that optimises stops within a tolerance, and two plans of equal cost can look very different on a map. `references/what-the-calculation-leaves-open.md` says how to size each kind of numerical error before a small difference is read as real, and has a tally of planned against actual runs. A sentence that compares two numbers does not need a test for that reason alone.
 
 A run that failed, is still going or has not been looked at fits no row of the table. Call it not assessed, and do not count it among the cases without an effect.
 
@@ -93,7 +93,7 @@ A finding is robust when the sentence stays true under the other choices a reaso
 - The sentence should hold for every measure and case listed under it. If one of three measures agrees, name that measure.
 - When two measures or two versions of the model disagree, explaining the gap is half the answer. Say which one speaks to your question and why, or that neither does.
 - A few cases do not set a threshold. "Works in firms above 50 staff" is not shown by three firms with 60, 80 and 90 staff and one with 12; describe the firms.
-- If it holds only under some choices, say which, and ask what kind of thing it depends on. Something in the world, such as the season, the place or the make-up of the system, belongs in the sentence as a condition and may be the more useful finding. Your own calibration, baseline or measure is a limit on the claim, unless the method is what you study. It tells readers how far to trust it, and it still goes into the sentence when the sentence would be false without it.
+- If it holds only under some choices, say which, and ask what kind of thing it depends on. Something in the world, such as the season, the place or the make-up of the system, belongs in the sentence as a condition and may be the more useful finding. Your own calibration, baseline or measure is a limit on the claim, unless the method is what you study. It tells readers how far to trust it, and it still goes into the sentence when the sentence would be false without it. If it depends on something the model leaves out, say for which part of the results it still holds.
 - A pass rate hides which choice breaks it, and means little across checks that measure different things.
 
 ## Write it for someone outside the project

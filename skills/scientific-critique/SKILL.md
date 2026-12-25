@@ -19,7 +19,7 @@ Treat bad news like good news. An alarm raised from a description, without openi
 
 ## Questions that open a claim
 
-These are ways of looking, and running through all of them on everything makes critique mechanical. Pick the one or two most able to bring the conclusion down. When someone asks for a complete check, do the complete check and still put the decisive point first.
+These are ways of looking, and running through all of them on everything makes critique mechanical. Pick the one or two most able to bring the conclusion down. When someone asks for a complete check, do the complete check and still put the decisive point first. `references/complete-check.md` gives a way to do one against supplied material so that the reader can see what was covered.
 
 | Question | What it can bring out |
 |---|---|
@@ -92,7 +92,7 @@ Begin with what they were trying to do and with the reading they asked for. If n
 
 ## See it with other eyes
 
-Promising to be objective changes little. Changing what the reader gets to see does more. When much rests on the answer, give a colleague or a fresh session the question and the material, without your conclusion and notes, and compare the answers. If they have to see your text as well, have them write down their own answer before they open it. A fresh start is seldom quite fresh: file names, a reading list someone else chose and the conversation itself carry the old answer, so say what could have leaked. When the two answers differ, either can be the wrong one. Several passes by the same kind of reader, or by AI sessions given the same brief, tend to miss the same thing, so their agreement counts for little more than one opinion. In what comes back, separate what they saw from what they inferred, and open the source yourself for whatever would change your conclusion. When you check a source, check that it means what it is cited for, since a quote can be exact and misread.
+Promising to be objective changes little. Changing what the reader gets to see does more. When much rests on the answer, give a colleague or a fresh session the question and the material, without your conclusion and notes, and compare the answers. If they have to see your text as well, have them write down their own answer before they open it. `templates/independent-review-brief.md` has two ready briefs for this, one for a blind re-derivation and one for an attack on a stated claim. A fresh start is seldom quite fresh: file names, a reading list someone else chose and the conversation itself carry the old answer, so say what could have leaked. When the two answers differ, either can be the wrong one. Several passes by the same kind of reader, or by AI sessions given the same brief, tend to miss the same thing, so their agreement counts for little more than one opinion. In what comes back, separate what they saw from what they inferred, and open the source yourself for whatever would change your conclusion. When you check a source, check that it means what it is cited for, since a quote can be exact and misread.
 
 Stop when more critique could no longer change a conclusion, or a size that someone relies on.
 

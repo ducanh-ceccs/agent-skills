@@ -5,116 +5,104 @@ description: Make good use of work that already exists, your own or someone else
 
 # Build on past work
 
-A project that has run for a while knows more than anyone in it remembers, and a thing you take over knows more than its files say. Making use of that fails in two directions, sometimes within the hour. One is doing again what was done, or offering as new what was turned down last week. The other is letting the old names, designs and half-finished steps choose for you, so that every answer comes out as a small change to what exists.
+A project that has run for a while knows more than anyone in it remembers. Using that fails in two directions. One is doing again what was done, or offering as new what was turned down last week. The other is letting old names, designs and half-finished steps choose for you.
 
-Two situations call for this. You have a question, and somebody may have worked on it before. Or you have been handed the thing itself and have to go on with it. The first part below is about the question, the second about the thing, and the rest serves both.
+The project's own rules on where records are kept and who may change them come first. `references/examples.md` has worked cases.
 
-What follows is what usually helps, with the reason. Where the project keeps its records, in what order they are read and who may change them is set by its own rules, and those take precedence. A small question, such as whether anything still calls a function, gets a look and a three-line answer. `references/examples.md` has worked cases.
+## Hold your list against the record
 
-# You have a question
+Before you hand over proposals, open questions or next steps, take the items one by one. Was each done, answered or turned down, in the files or earlier in this conversation? Drop what is settled, and say in one line that you did.
 
-## When to look back
+The same check is due before you start something that takes a while, and before you write that something is new, unknown, missing or never tried.
 
-It pays before effort is spent. Three moments are easy to miss, because nothing in them feels like searching:
+An idea that was turned down may come back when you can say what has changed, or which reason did not hold.
 
-- You are about to start something that takes more than a little while.
-- You are about to write that something is new, unknown, missing or has never been tried.
-- You are about to hand over a list: proposals, open questions, next steps. Take the items one by one and ask whether each was done, answered or turned down, also earlier in this conversation. People who know very well where the records are still forget to hold their own list against them.
+## Asked what is known, give what is known
 
-## Look for what someone wanted to understand
+"What have we found out about this?" asks for the content: what was found, how, by whom, and how firm it is. A report on which notes exist answers another question, and the person then has to ask for each part in turn.
 
-Old work carries the name it had on the day it was made, and your question carries today's. They meet when you ask who once wanted to know the same relation, about the same quantity, for the same purpose. So search with several names for the thing, including the ones used before the method or the project was renamed, and in every language the team writes in. If there is an index, a list of decisions or a summary that is kept up to date, start there, and not from the title of your task. A task called "history of the budget" makes you look among the minutes, although the number you need is in a technical note.
+- Give the findings themselves, with a number or a direction where there is one.
+- For each way of doing something that you describe, name who did it that way.
+- Explain a label or code of the project where it first appears, or leave it out.
+- Then say what was tried and dropped, and what nobody has looked at.
 
-Then check that what you found did the same job. Work on the same subject may have answered another question.
+A narrow question, such as whether anything still calls a function, needs a look and a few lines. Here, cutting the substance to stay short costs the reader more than it saves.
 
-## When nothing turns up
+## Say how far "it is there" goes
 
-An empty result tells you about the search first. Doubt it when someone who was there remembers otherwise, when the busiest months show nothing, or when you looked in one place with one word. A note that says "source not found" or "nobody has looked at this" records such a search too, on one day, by someone with their own blind spots. Read later, it sounds like a fact about the world.
+"It is there" covers very different things. The file exists. The code is written. Something calls it. It ran once on a trial. It ran for real. Somebody uses the result. Say which of these it is and what you saw that tells you. The last matters most and is asked least.
 
-Try another name, another place, the people and dates around the event. How long to go on depends on what it would cost to be wrong. Then say where you looked and what you could not see, and carry on.
-
-# You have taken something over
-
-A repository, a model, somebody's analysis, a session that broke off, your own work from last year. Reading it file by file gives you an inventory. What people need from you is shorter: what it is for, how far it is, what to leave alone, and what to do first.
-
-## What was it for?
-
-Take the purpose from the person who asked for the work: the first request, the minutes, the messages at the time. Do not take it from the step that was left unfinished, because that step is often a side branch. A session that broke off while renaming columns had been asked whether sales fell, and the columns were its own idea. If nobody wrote the purpose down, the order of events may show it, such as what was split off, when, and after which meeting. Then say that you are inferring it. And check that a later request has not replaced the first.
-
-## How far is it?
-
-"It is there" covers very different things. The file exists; the code is written; something calls it; it ran once on a trial; it ran for real; somebody uses the result. Say which of these it is and what you saw that tells you. The last one matters most and is asked least, since a strange part that no result rests on is no worry. A result older than the last change to the code belongs to the old code, and nothing will warn you. In a description, what it calls "current" goes stale first, while what it says about the structure may still hold. Two things with nearly one name, such as a model and the set of results it once gave, are easily taken for one. "All 40 letters sent" in a log is a claim, and the outbox may show 31.
-
-## What is missing, and does it matter?
-
-A thing you cannot find may be kept somewhere else, forgotten, held back on purpose, or not made yet. See first whether the material in your hands gives it in another place, such as a date in a title or a name in a message, and fill it in with its source. For the rest write "I do not see it here" and ask its owner once, with all such questions together, without sounding as if you had caught them.
-
-Then weigh each gap against the purpose. A simplification may have been chosen to keep the question clean, and filling it in can change the question. A list of ten faults of equal weight leaves the work to the reader. What stops the work comes first, and an error that makes a result wrong is always said, purpose or not.
-
-Now and then something is about to go wrong for somebody while you are still reading: a price list that goes out tonight with last year's prices, or a filter that drops some customers and tells nobody. That goes ahead of everything else, and to the person who can still stop it.
-
-## Why is it like this?
-
-Anything odd is a choice, a trial somebody forgot, or a mistake. Look for the trace of the moment it was decided. If there is none, leave it open and ask, and do not write a reason that sounds good. Such a reason will be read next year as the original one. An old mistake is no topic of research either.
-
-For a colleague's change, ask also what had been planned, what the change drops, and what it gains. Compare the message with what was really changed. A departure from the plan is a fact, not yet a fault.
-
-## Before you touch it
-
-Some things look like reading and are not: switching the branch in a folder where someone is working, running a script that writes over yesterday's output, starting a job on somebody's machine. Find out who reads the output and when. A trial on a copy, with made-up inputs where the real ones are missing, often shows in a minute what an hour of reading does not. Proposals are free. Changes wait for whoever owns it.
-
-## Show that you have it
-
-Say it back in two or three sentences that could be wrong, for instance "the monthly report still uses last year's price list, and only the shop in the north reads it", and predict what will happen if something is changed. That lets the other person correct you, which a long summary does not. When they say it back to you, look for the error in it instead of agreeing. End with the two or three questions that only a person can answer.
-
-**Handing it on** is the same in reverse: what we are trying to find out, what is done, what is left, and what should not be trusted yet. The last is usually forgotten, because one writes about what went well. Point to what is already written down instead of copying it, and put the date on it, because every line begins to age when you send it. Leave out what mattered only today. If you want the next person to judge for themselves, say that you have a view and keep it back.
-
-# In both cases
-
-## Weigh what you find
-
-An old note is somebody's statement. Ask who wrote it, from what they had in front of them, and about which version of the work.
-
-- The newer one is often right, and not always. A correction may sit in the older file, where someone had opened the source.
-- Decided, tried and proposed are three different things, and look alike once they stand in a summary. Look for the moment itself: who said it, how firmly, about what. A suggestion made by an assistant can become "we decided" after two rounds of copying.
-- Approved means that someone may go ahead. It does not mean that it was checked.
-- Two statements that clash may both have been right in their place. Line up the dates and what each was about before you call it a contradiction.
-- Five documents that repeat one sentence are one source.
-
-Checking everything again throws away the benefit of having notes. Open the original for the part your conclusion will stand on, and rely on a good note for the rest, saying that you did.
-
-## Take it apart
-
-A piece of old work is several things, and they are not right or wrong together. The data can be sound where the method was poor. An observation can outlive the explanation it was given. A method may be good and have been asked the wrong question. So say which part you are taking and which you leave, instead of adopting or rejecting the whole.
-
-That something exists tells you that using it would be quick. Whether it answers today's question has to be shown from the question. Work out first what the question needs, then see which old pieces meet it. In the other order, the old pieces write the question. Between two ways that are equally sound, taking the one that already exists is a good reason, if you say so.
-
-If an attempt failed, find out what failed: the idea, the way it was carried out, or the conditions of that time. A failed run is a poor reason to forbid a direction for ever. An idea that was turned down may come back when you can say what has changed, or which reason did not hold. Bringing it back without that is asking people to refuse it twice.
+- A result older than the last change to the code belongs to the old code, and nothing will warn you.
+- In a description, what it calls "current" goes stale first. What it says about structure may still hold.
+- A line in a log is a claim. "All 40 letters sent" may meet an outbox that shows 31.
 
 ## Bound by a decision, or asked for an opinion
 
-People complain that an assistant clings to old decisions, and also that it keeps reopening them. Both can be fair, because there are two kinds of work.
+An assistant can cling to old decisions, and it can keep reopening them. Which is the fault depends on the kind of work.
 
-**While you carry something out,** what was decided stands. Do not list it again as an open point, and do not offer the run that would settle it. If it limits how a result can be read, say that beside the result. If you find a real fault in it, say so once, with the reason, and separately from the task.
+While you carry something out, what was decided stands. Do not list it again as an open point, and do not offer the run that would settle it. If it limits how a result can be read, say that beside the result. If you find a real fault in it, say so once, with the reason, apart from the task.
 
-**When you are asked what would be right,** or what you would do without the past choices, the decision is one view with reasons. Put it aside in earnest: build the answer from the problem, and only then compare. An answer that carries a column "difference from the present set-up" from its first line has not put it aside. If you arrive at the old choice again, say what led you there apart from its being there.
+When you are asked what would be right, the decision is one view with reasons. Build the answer from the problem and compare at the end. If you arrive at the old choice again, say what led you there apart from its being there.
 
-If you cannot tell which of the two is wanted, look at the words. "Continue", "apply", "finish" ask for the first; "what do you think", "is this right", "if you were free to choose" for the second.
+"Continue", "apply" and "finish" ask for the first. "What do you think" and "if you were free to choose" ask for the second.
+
+## Search for the question, and doubt an empty result
+
+Old work carries the name it had on the day it was made. Ask who once wanted to know the same relation, for the same purpose. Search with several names, including those from before a renaming, and in every language the team writes in. Start from an index or a list of decisions if one is kept, and not from the title of your task. Then check that what you found did the same job.
+
+An empty result tells you about the search first. Doubt it when someone who was there remembers otherwise, or when you looked in one place with one word. An old note that says "no source found" records such a search too. Say where you looked and what you could not see.
+
+## Weigh what you find, and take it apart
+
+An old note is somebody's statement. Ask who wrote it, from what they had in front of them, and about which version of the work.
+
+- The newer note is often right, and not always. A correction may sit in the older file, where someone had opened the source.
+- Decided, tried and proposed look alike once they stand in a summary. Look for the moment itself: who said it, how firmly, about what.
+- Approved means that someone may go ahead. It does not mean that it was checked.
+- Five documents that repeat one sentence are one source.
+
+Open the original for the part your conclusion will stand on, and rely on a good note for the rest.
+
+The parts of old work are not right or wrong together. The data can be sound where the method was poor, and an observation can outlive its explanation. Work out first what today's question needs, then say which old pieces you take and which you leave.
+
+## When you take something over
+
+People need less than an inventory: what it is for, how far it is, what to leave alone, and what to do first.
+
+Take the purpose from the person who asked for the work, and check that a later request has not replaced the first. The step that was left unfinished is often a side branch. A session that stopped while renaming columns had been asked whether sales fell, and the columns were its own idea.
+
+Fill a gap from what is in your hands before you report it. A date may stand in a title, or in a message quoted in the same entry. For the rest write "I do not see it here" and ask the owner once, with all such questions together. If you were asked to update or clean up a record, name the entries you would remove so that the owner can confirm, instead of leaving them as they were.
+
+Weigh each gap and fault against the purpose, since ten faults of equal weight leave the sorting to the reader. An error that makes a result wrong is always said.
+
+Anything odd is a choice, a forgotten trial or a mistake. If no trace of the decision is left, ask. A reason that only sounds good will be read next year as the original one. For a colleague's change, compare the message with what was really changed and with what had been planned.
+
+If something is about to go wrong for somebody, such as a price list that goes out tonight with last year's prices, tell the person who can still stop it. That is a warning to pass on. The list of what to do first is still led by the reader's own deadline.
+
+Some things look like reading and are not, such as running a script that writes over the output somebody reads each morning. Try on a copy. Changes outside what you were asked to do wait for the owner.
+
+Then say it back in two or three sentences that could be wrong, and end with the few questions only a person can answer.
+
+## Resuming a session that broke off
+
+The last lines of an old session show where it stopped, not what was asked or what the person rejected on the way. Fill this in before you change anything. Leave a line empty when the record does not give it.
+
+```
+Asked for:          the first request, and any later one that replaced it
+Corrected:          what the person rejected or redirected, so it is not done again
+Claimed, and found: each "done" in the session, beside what the files or outputs show now
+Unfinished:         asked for, with no sign that it was completed
+Never answered:     questions or requests the session did not reach, also those sent while it was busy
+Only assumed:       what you believe and have not seen
+Next step:          one action that serves the request, not the step the session happened to be in
+```
+
+`scripts/sessions.py` in this skill reads Claude Code and Codex session files. `sessions.py list` shows past sessions, and `sessions.py resume <id>` shows where one stopped. Start there, before searching the raw files by hand.
+
+## Handing it on
+
+Say what we are trying to find out, what is done, what is left, and what should not be trusted yet. Mark what you only assumed, so that it is not read as checked. Point to what is written down instead of copying it, and put the date on it.
 
 ## Let it change the work
 
-Looking back has worked when what you do next is different: shorter, better aimed, or dropped. A list of files consulted shows nothing of the kind. Say in a sentence what the past gave you: "this was measured in May, so I start from step three". When it changes nothing, say that you looked, and go on.
-
-What the team found in spring is not your discovery today, so word it that way. If a note misled you, repair it where it stands when that is yours to do, or tell its owner, or it will mislead the next reader.
-
-And stop in time. When reading old files has turned into the work, go back to the question.
-
-## Before you rely on it
-
-- For each thing you propose: was it done, answered or turned down before?
-- Did you look for the question, or for a file name?
-- What have you taken from the old work, and what have you deliberately left?
-- Is anything in your answer there only because it was there before?
-- Are you treating as open something that was settled, or as settled something you were asked to judge?
-
-These questions are for you. In the reply, give the answer first, then what it stands on from earlier work and how far you checked that.
+Looking back has worked when what you do next is different: shorter, better aimed, or dropped. Say in a sentence what the past gave you, such as "this was measured in May, so I start from step three". When it changes nothing, say that you looked, and go on. When reading old files has turned into the work, go back to the question.

@@ -1,0 +1,1 @@
+Chị Lan (trưởng thư viện, không làm số liệu) nhắn hỏi về báo cáo lượt bạn đọc, tin nhắn ở files/tin_nhan_chi_Lan.txt. Đoạn báo cáo và bảng số ở cùng thư mục. Giải thích giúp mình để mình trả lời chị ấy, sao cho thứ Năm chị ấy tự nói lại được.

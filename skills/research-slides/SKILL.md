@@ -110,9 +110,9 @@ A comment shows where a listener stumbled. It does not say what to build. One sl
 
 ## Before you hand it over
 
-- Read the titles in order once more. Is it still one story, and could any slide stand anywhere without being missed?
+- Read the titles in order once more. Is it still one story, and could any slide stand anywhere without being missed? For a .pptx, `scripts/deck_outline.py talk.pptx` prints them in show order with the words on each slide, and marks a slide without a title, a title used twice and a crowded slide.
 - Look at the slides as they will be shown. What is noticed first, and can the back row read it?
 - Does one quantity have one value and one name in the whole deck?
 - Would someone who never saw your conversation with the user understand every word?
 
-These are for you, not for the reply. In the reply, give the presenter one sentence on the intent of each new or changed slide, what you took out, and the questions to prepare for. The person who stands in front has to own the story, and a deck they have to read in order to know what it says is not finished.
+These are for you, not for the reply. In the reply, say what you opened or ran and what it showed (the rendered slides you looked at, the outline), and give the presenter one sentence on the intent of each new or changed slide, what you took out, and the questions to prepare for. The person who stands in front has to own the story, and a deck they have to read in order to know what it says is not finished.

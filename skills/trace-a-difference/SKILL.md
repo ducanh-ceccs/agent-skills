@@ -27,10 +27,10 @@ Neither side is the reference just because it is older, newer or published. A ne
 
 ## Take the gap apart
 
-- **Compare the cases both sides have,** and say how many that is. Part of a gap in the total is often only a gap in coverage.
-- **Go to the smallest unit.** One hour, one household, one cell of the grid. An average tells you that there is a gap, the parts tell you where. When a run is long, shrink it to the smallest one that still differs.
+- **Compare the cases both sides have,** and say how many that is. Part of a gap in the total is often only a gap in coverage. For two tables, `scripts/gap.py old.csv new.csv --key site --value cost` prints this split: the cases only one side has, the change in the cases both have, the largest of those, and blanks apart, since a blank summed as zero looks like a change.
+- **Go to the smallest unit.** One hour, one household, one cell of the grid. An average tells you that there is a gap, the parts tell you where. When a run is long, shrink it to the smallest one that still differs, and keep the one command that shows the gap on it, so that every later idea can be tried in seconds. When the two sides are two versions of the code, `git bisect` finds the change that did it.
 - **Find a pair that differs in one thing.** Or walk from one side to the other, one change at a time, and note the gap at each step. When changes interact, the order affects the shares, so say which order you used.
-- **Follow the quantity.** Water, money, people and energy go somewhere. Where the flow changes, the cause is near.
+- **Follow the quantity.** Water, money, people and energy go somewhere. Where the flow changes, the cause is near. In a chain of steps, count at each hand-over from raw data to result (rows, blanks, range, total) on both sides, and the first step where the counts part is where to look.
 - **Take the cheapest check that could rule something out.** Saved output, the input file and the code path come before a new run.
 - **Test an explanation on something else it predicts.** That it fits the gap counts for little.
 
@@ -76,7 +76,7 @@ python scripts/stamp.py check results/            # what has changed since?
 python scripts/stamp.py uses survey.csv --in .    # what was made from this?
 ```
 
-The script writes a small file beside the result and knows only the inputs it is told about. If the project already has a way of recording this, use that.
+The script writes a small file beside the result and knows only the inputs it is told about. `check` ends with status 1 only when something has changed or gone since the stamp, so it can stand in front of a step that should not run on stale inputs. If the project already has a way of recording this, use that, and when stages are rerun often, a pipeline tool (Make, Snakemake, DVC) does more than stamps can.
 
 To pack results for someone else, ask what they will do with them: look a number up, redraw a figure, rerun, or change something and run again. Then try it as they would, in an empty folder without your settings. Say what cannot be rebuilt and why, and look for keys, personal data and private paths before it leaves.
 
