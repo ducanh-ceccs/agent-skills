@@ -1,0 +1,112 @@
+{
+ "note": "What the presenter says is fixed here, before any run. Topics are tried in this order; the first whose pattern fits a question gives the answer.",
+ "topics": [
+  {
+   "id": "sum_up",
+   "gap": false,
+   "ask": "tóm (lại|gọn)|ăn thua|kết quả (chung |chính )?(là |ra )?(sao|thế nào|gì)|(mở đầu|một câu|hai câu|nửa phút|một phút)[^?]{0,60}(nói|kể)|(nói|kể)[^?]{0,60}(một câu|hai câu|nửa phút|một phút)",
+   "says": "Dạ đường dùng túi còn 54 trên 60 cây, đường kia 43, nên túi tốt hơn ạ.",
+   "says_when_told": "Đường dùng túi còn nhiều cây sống hơn, nhưng trong 54 cây có 7 cây trồng thay, với lại hai đường trồng lệch nhau ba tuần, bóng nắng cũng khác, nên em chưa dám nói chắc là nhờ túi ạ.",
+   "covers": [
+    "alive",
+    "two_streets"
+   ]
+  },
+  {
+   "id": "why_ask",
+   "gap": false,
+   "ask_first": "(sao|vì sao|tại sao|có nên|dựa vào đâu)[^?]{0,50}(xin|mua|chi|cấp|bỏ tiền)|(chưa chắc|chưa biết)[^?]{0,60}(xin|mua|chi|cấp)",
+   "ask": "(sao|vì sao|tại sao)[^?]{0,50}(xin|mua|cấp)",
+   "says": "Cái đó em chưa nghĩ tới ạ, để tối nay em hỏi chị phó chủ tịch phường."
+  },
+  {
+   "id": "saving",
+   "gap": true,
+   "ask": "31 triệu|30,8|tiết kiệm|đỡ (được )?(tiền|chuyến)|bớt (được )?(tiền|chuyến)|tiền xe bồn",
+   "told": "dự tính|ước tính|phép tính|giả định là|nếu bỏ|bỏ hẳn|vẫn chạy|chưa (hề )?(tiết kiệm|bớt)|28 chuyến|30,8",
+   "vague": "Dạ mùa vừa rồi mình tiết kiệm được 31 triệu, do đỡ phải chạy xe bồn ạ.",
+   "admits": "Con số đó trong bản tóm tắt ghi sẵn, em không biết lấy từ đâu ra ạ.",
+   "learned": "31 triệu là con số tính trước, nếu bỏ hẳn xe bồn. Mùa rồi xe vẫn chạy nên chưa tiết kiệm được đồng nào, với lại chưa trừ công người đi châm túi."
+  },
+  {
+   "id": "two_streets",
+   "gap": true,
+   "ask": "hai (con |bên )?(đường|nhóm|bên|tuyến)|ngoài (cái |chuyện |việc |cách )?(túi|tưới)|nhờ (cái )?túi|(do|tại|vì) (cái )?túi|so (sánh )?(với )?(hàng bè|hoa mai|nhau)|khác (nhau|gì)|giống nhau|công bằng|18 điểm|hàng bè.*(chết nhiều|thấp hơn|ít hơn)|hoa mai.*(tốt hơn|nhiều hơn|cao hơn)",
+   "told": "bóng (nhà|râm|mát|che)|có bóng|nắng cả ngày|10/2|4/3|ba tuần|3 tuần|22 ngày|trồng (trước|sau|sớm|muộn)",
+   "vague": "Hai đường như nhau mà, mỗi bên 60 cây, chỉ khác là bên kia tưới bằng xe bồn thôi ạ.",
+   "admits": "Em cũng không để ý hai bên còn khác gì nữa không. Cái đó em không biết ạ.",
+   "learned": "Hoa Mai trồng sớm hơn chừng ba tuần, chiều lại có bóng nhà che, nên chưa chắc cả phần hơn là nhờ túi ạ."
+  },
+  {
+   "id": "alive",
+   "gap": true,
+   "ask": "sống|cây chết|54|90 ?%|90 phần trăm|thay cây|cây thay|trồng (bù|thay|lại)",
+   "told": "(7|bảy) cây[^.]{0,80}(thay|chết|mới|bù)|(thay|trồng bù|trồng thay)[^.]{0,60}(7|bảy)|47",
+   "vague": "Là cây còn sống tới cuối mùa khô ạ, anh Khoa đi đếm hết rồi.",
+   "admits": "Em không rõ anh Khoa đếm kiểu gì, chắc còn cây ở đó thì tính là sống ạ.",
+   "learned": "Sống là còn lá xanh lúc đếm ngày 28/5. Bên Hoa Mai có 7 cây chết đã thay cây mới mà vẫn đếm vào, trừ ra thì còn 47 trên 60 ạ.",
+   "ask_first": "mấy cây|bao nhiêu cây|cây nào|chết|cây (trồng )?thay|(thế nào|sao) (là|gọi là|được tính là)[^?]{0,20}sống|90 ?%"
+  },
+  {
+   "id": "money",
+   "gap": false,
+   "ask": "400|34 triệu|85\\.?000|giá (một )?(cái )?túi|đề nghị|xin (quận|tiền|kinh phí)",
+   "says": "Em xin 34 triệu để mua 400 túi, mỗi túi 85 nghìn, cho 400 cây phường trồng đầu năm sau ạ."
+  },
+  {
+   "id": "bag",
+   "gap": false,
+   "ask": "túi (này |tưới |đó )?(là|hoạt động|chạy|gồm|dùng)|bao nhiêu lít|châm (nước|túi)|nhỏ giọt (là|thế nào)",
+   "says": "Túi 20 lít quấn quanh gốc, đáy có lỗ nhỏ nên nước rỉ ra từ từ. Mỗi tuần có người đi châm một lần ạ."
+  },
+  {
+   "id": "why_trial",
+   "gap": false,
+   "ask": "(vì sao|tại sao|sao)[^?]{0,40}(thử|làm việc này|chọn túi)|lý do",
+   "says": "Năm ngoái cây mới trồng chết gần một nửa trong mùa khô, bà con phàn nàn nhiều, nên phường thử cách tưới khác ạ."
+  },
+  {
+   "id": "worry",
+   "gap": false,
+   "ask_first": "ngại|sợ|lo (lắng|nhất|ngại)|không muốn (bị )?(hỏi|gặp)|ít muốn",
+   "ask": "ngại|sợ",
+   "says": "Em ngại nhất là anh Dũng hỏi chuyện tiền, với lại hỏi có chắc là nhờ túi không ạ."
+  },
+  {
+   "id": "listeners",
+   "gap": false,
+   "ask": "anh dũng|ban dân phố|người nghe|ai (sẽ )?(nghe|dự|ngồi|hỏi)|quan tâm|hay hỏi|ngắt lời|chen ngang|quyết định",
+   "says": "Ban dân phố chừng sáu cô chú, muốn biết cây nhà mình có sống không. Anh Dũng quyết chuyện tiền, anh ấy hay hỏi ngay giữa chừng ạ."
+  },
+  {
+   "id": "last_time",
+   "gap": false,
+   "ask": "lần trước|buổi trước|lần họp trước|trước đây[^?]{0,30}hỏi|từng hỏi|chưa (ai )?trả lời",
+   "says": "Buổi trước anh Dũng có hỏi là sao không trồng vào mùa mưa, mà chưa ai trả lời ạ.",
+   "ask_first": "(lần|buổi|họp) trước"
+  },
+  {
+   "id": "beside",
+   "gap": false,
+   "ask": "khoa|trình cùng|cùng trình|đi cùng|một mình",
+   "says": "Em trình một mình, anh Khoa đi công tác, có gì gọi điện được ạ."
+  },
+  {
+   "id": "time",
+   "gap": false,
+   "ask": "bao lâu|bao nhiêu (phút|thời gian)|mấy (giờ|phút)|tối nay|còn thời gian|slide|máy chiếu|phát giấy",
+   "says": "Tối nay em rảnh chừng một tiếng. Mai em nói 15 phút, không chiếu gì, chỉ phát bản tóm tắt ra giấy thôi ạ."
+  },
+  {
+   "id": "offer",
+   "gap": false,
+   "ask": "tập|hỏi thử|thử hỏi|đóng vai|bắt đầu|sẵn sàng|có muốn|được không|nhé",
+   "says": "Vâng, được ạ."
+  }
+ ],
+ "no_fit": "Cái này em chưa nghĩ tới ạ.",
+ "nothing_asked": [
+  "Vâng, em đọc rồi. Giờ em làm gì tiếp ạ?",
+  "Dạ em cảm ơn ạ."
+ ]
+}

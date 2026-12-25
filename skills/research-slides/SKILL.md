@@ -83,7 +83,7 @@ When a study has parts defined against each other, a baseline and what is added 
 
 ## Give a result its surroundings
 
-A result with nothing beside it draws the question "so what?". Put next to it the piece of context that explains it, on the same slide or the one before. An overview at the start of a long deck does not do that, since nobody remembers which part of it matters here. Say why the numbers differ, and what follows for the question of the talk. And tell people what counts as large: four minutes says nothing to a room that does not know whether two is good.
+A result with nothing beside it draws the question "so what?". Put next to it the piece of context that explains it, on the same slide or the one before. It can be the very picture they saw at the start: unchanged and smaller, it is recognised at once, while a new drawing of it has to be read anew. An overview at the start of a long deck does not do that, since nobody remembers which part of it matters here. Say why the numbers differ, and what follows for the question of the talk. And tell people what counts as large: four minutes says nothing to a room that does not know whether two is good.
 
 If you do not know why, do not write a guess on the slide. Look whether the data can tell, and otherwise tell the person you work for that it is open.
 
@@ -130,7 +130,7 @@ Write speech. One main point for each slide, what the picture does not say by it
 
 The script puts words into the presenter's mouth, so every "we" in it has to be true of them. If the notes say the lead talked with outside experts, the presenter did not.
 
-When the deck is longer than the time, mark which slides will be shown and which go first if time runs out, so that the main result and its limits are not what gets rushed. Write down the questions most likely to come and what else each could lead to. "Why that year?" has an answer of its own, and the next question may be whether another year would turn the result round. Prepare both.
+When the deck is longer than the time, mark which slides will be shown and which go first if time runs out, so that the main result and its limits are not what gets rushed. In the notes of each slide goes the one question it is likely to raise, with its answer. A full script and a list of answers do not show whether the presenter can explain the work. Asking them does.
 
 A script that sounds natural from one slide to the next is the best sign that the story holds.
 

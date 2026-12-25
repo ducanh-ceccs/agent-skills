@@ -74,12 +74,12 @@ SAME   Would these ever come out alike to the last digit?
   Bridge, Dock, Ferry, Hill: the 26 values 1 to 26 come again from 27
 
 STEP   What changed there in the inputs or in the counting?
-  26 | 27: the level changes by about -31 % in 4 of 8 series (Eastgate, Abbey, Castle and 1 more)
+  26 | 27: the level changes by about -28 % in 4 of 8 series (Abbey, Castle, Eastgate and 1 more)
 
 Questions, not faults. Look first at the ones your conclusion rests on.
 ```
 
-The step is the ticket machine at work, and the repetition is the fault. The script cannot tell one from the other; you can. It knows eight signs (same, zero, flat, step, no return, edge, blank, twice) and misses everything that is wrong in a smooth way, such as a unit or a denominator. It lists a step only when at least a quarter of the series take it together, and zeros only when they fill about a twelfth of a series: one shop that drops by 40 % passes unseen.
+The step is the ticket machine at work, and the repetition is the fault. The script cannot tell one from the other; you can. It knows eight signs (same, zero, flat, step, no return, edge, blank, twice) and misses everything that is wrong in a smooth way, such as a unit or a denominator. One shop that drops by 40 % for good is listed, and so are three zeros or more in a row in a shop that hardly ever has none. A step needs eight rows on each side; one that is small beside the usual scatter, or a level that comes back later, passes unseen.
 
 **The exercises** are for people as much as for assistants. Each is a one-page report with its data. In three of them one fault brings the claim down, and it shows only to someone who opens the data or the second file. In one nothing is wrong. Read `prompt.md` and `files/`, write your comments, then:
 
@@ -97,10 +97,12 @@ Nothing for the text and the briefs. The scripts run on Python 3.8 or newer with
 
 The questions, and the habit of picturing first what ought to be there, come from how one research team questioned its own results and those of AI assistants over several months. Ideas from a few published skills and two openly published guides were added; they are named in the files and in the repository's `docs/sources.md`.
 
-- **On real tables.** `odd_places.py` was run on copies of seven real tables. It found series that were another series times a constant, two that were identical, a jump at the turn of a month that came from the way the input was given, gaps of years, and long stretches of zeros. In 600 tables of invented noise, random walks and yearly waves it listed something in one.
+- **On real tables.** `odd_places.py` was run on copies of seven real tables. It found series that were another series times a constant, two that were identical, a jump at the turn of a month that came from the way the input was given, gaps of years, and long stretches of zeros. In 1,400 invented tables of 14 kinds with nothing planted (noise, walks, waves, trends, counts) it listed something in 28, most often a step in a series that wanders slowly (7 of 100 such tables). Of 60 drops by 40 % in one of ten noisy series it found all, of 60 by 25 % it found 55.
 - **On an assistant.** In a trial of an earlier version on two real tasks the answers with the skill met 10.5 of 15 points of the corrections made at the time, without it 9.5. Two of the exercises here were run once with and once without the present skill. All four answers found the point that decides and put it first, and none invented a fault. So a strong model does these unaided, and a gain is not shown. With the skill both answers ended with what had not been looked at.
 - **Never tried:** `missed-lessons` on a model, long documents, and whether the skill helps in the middle of a conversation, where doubt is usually voiced.
 
 ## Adapting it
 
 Add to the list under "Know what you should be seeing" what is never zero, never equal and never level in your field. That is the part an outsider cannot supply, and it is worth more than another general question. An exercise is a folder with `prompt.md`, `files/`, `expected.md` and `key.json`; copy one and plant a fault your group has really met.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

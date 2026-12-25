@@ -77,3 +77,5 @@ From the rebuilding of one journal paper over a week, with some 230 different ma
 ## Make it yours
 
 Journal style, spelling and glossary belong in your own instruction file. If your field divides papers differently, the section "What each part has to do" is the one to rewrite. The names your group tends to mix up can go into a one-line command in your build: `--names "..." "..."`, one group for each thing.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

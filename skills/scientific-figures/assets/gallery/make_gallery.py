@@ -26,12 +26,12 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.titlesi
                      "legend.fontsize": 8.5, "figure.constrained_layout.use": True})
 
 
-def pair(height=3.5, ratio=(1, 1.25), width=9.0):
+def pair(height=3.5, ratio=(1, 1.25), width=9.0, names=("Before", "After")):
     """Two areas side by side, headed Before and After."""
     fig = plt.figure(figsize=(width, height))
     left, right = fig.subfigures(1, 2, width_ratios=ratio, wspace=0.03)
-    left.suptitle("Before", x=0.02, ha="left", fontsize=11, color=GREY, fontweight="bold")
-    right.suptitle("After", x=0.02, ha="left", fontsize=11, color=INK, fontweight="bold")
+    left.suptitle(names[0], x=0.02, ha="left", fontsize=11, color=GREY if names[0] == "Before" else INK, fontweight="bold")
+    right.suptitle(names[1], x=0.02, ha="left", fontsize=11, color=INK, fontweight="bold")
     return fig, left, right
 
 
@@ -217,57 +217,199 @@ def together():
     return fig
 
 
-def cutscale():
-    """A pattern made by the drawing: a colour scale that ends below the data."""
+def drawing():
+    """Two patterns made by the drawing: colours that end below the data, and zeros where nothing was measured."""
     rng = np.random.default_rng(2)
-    y, x = np.mgrid[0:36, 0:48]
+    y, x = np.mgrid[0:36, 0:62]
     blob = lambda cx, cy, s, a: a * np.exp(-(((x - cx) / s) ** 2 + ((y - cy) / s) ** 2))
-    v = 14 + blob(16, 20, 11, 26) + blob(31, 14, 9, 24) + blob(33, 13, 2.6, 118) + rng.normal(0, 1.6, x.shape)
+    v = 14 + blob(20, 20, 12, 26) + blob(39, 14, 10, 24) + blob(42, 13, 2.6, 118) + rng.normal(0, 1.6, x.shape)
     end = np.percentile(v, 90)
-    fig, left, right = pair(3.5, (1, 1))
-    ax = left.subplots()
-    im = ax.imshow(v, cmap="magma_r", vmin=0, vmax=end, origin="lower")
-    left.colorbar(im, ax=ax, label="Dust (µg/m³)", shrink=0.8)
-    ax.set_title(f"Colours end at the 90th percentile ({end:.0f})")
-    ax2 = right.subplots()
-    im = ax2.imshow(v, cmap="magma_r", vmin=0, vmax=v.max(), origin="lower")
-    c = ax2.contour(v, [end], colors="white", linewidths=1.0)
-    bar = right.colorbar(im, ax=ax2, label="Dust (µg/m³)", shrink=0.8)
-    bar.ax.axhline(end, color="white", lw=1.4)
-    ax2.set_title("Colours cover all data (line: the old end)")
-    j, i = np.unravel_index(v.argmax(), v.shape)
-    ax2.annotate(f"{v.max():.0f}", (i, j), (i + 7, j + 13), arrowprops=dict(arrowstyle="-", color=INK, lw=0.9), ha="center", va="center", fontsize=10)
-    for a in (ax, ax2):
-        a.set(xticks=[], yticks=[])
-        a.spines[:].set_visible(False)
-    return fig
-
-
-def zeros():
-    """A pattern made by the drawing: no measurement drawn as zero, and a month that is not over."""
     rng, n = np.random.default_rng(6), 20
     days = np.array([31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31, 31, 29, 31, 30, 31, 30, 31, 9])
     daily = 118 + 22 * np.sin((np.arange(n) - 1.5) / 12 * 2 * np.pi) + 0.7 * np.arange(n) + rng.normal(0, 3.5, n)
     broken = (np.arange(n) >= 8) & (np.arange(n) <= 10)
     total = np.where(broken, 0, daily * days) / 1000
     lab = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"] * 2
-    fig, left, right = pair(3.4, (1, 1.1))
-    ax = left.subplots()
-    ax.plot(range(n), total, "-o", ms=4, color=BLUE)
-    ax.set(ylabel="Thousand m³ a month", title="Water from a spring, as it stood in the table", ylim=(-0.15, 5.2))
-    ax2 = right.subplots()
-    ax2.axvspan(7.5, 10.5, color="#eeeeee", lw=0)
-    ax2.text(9, 30, "meter\nbroken", ha="center", va="center", color="#555555", fontsize=8.5)
-    ax2.plot(range(n - 1), np.where(broken, np.nan, daily)[:-1], "-o", ms=4, color=BLUE)
-    ax2.plot([n - 2, n - 1], daily[-2:], ":", color=BLUE, lw=1.2)
-    ax2.plot(n - 1, daily[-1], "o", ms=6, mfc="white", mec=BLUE, mew=1.5)
-    ax2.text(n - 0.6, daily[-1] - 26, "9 days\nso far", ha="center", va="center", fontsize=8.5)
-    ax2.set(ylabel="m³ a day", title="Water from a spring, mean of the days measured", ylim=(0, 175))
+    fig, left, right = pair(5.2, (1, 1))
+    (ax, low), (ax2, low2) = left.subplots(2, 1, height_ratios=[1.1, 1]), right.subplots(2, 1, height_ratios=[1.1, 1])
+    im = ax.imshow(v, cmap="magma_r", vmin=0, vmax=end, origin="lower")
+    left.colorbar(im, ax=ax, label="Dust (µg/m³)", shrink=0.85)
+    ax.set_title(f"Colours end at the 90th percentile ({end:.0f})")
+    im = ax2.imshow(v, cmap="magma_r", vmin=0, vmax=v.max(), origin="lower")
+    ax2.contour(v, [end], colors="white", linewidths=1.0)
+    bar = right.colorbar(im, ax=ax2, label="Dust (µg/m³)", shrink=0.85)
+    bar.ax.axhline(end, color="white", lw=1.4)
+    ax2.set_title("Colours cover all data (line: the old end)")
+    j, i = np.unravel_index(v.argmax(), v.shape)
+    ax2.annotate(f"{v.max():.0f}", (i, j), (i + 9, j + 13), arrowprops=dict(arrowstyle="-", color=INK, lw=0.9), ha="center", va="center", fontsize=10)
     for a in (ax, ax2):
+        a.set(xticks=[], yticks=[])
+        a.spines[:].set_visible(False)
+    low.plot(range(n), total, "-o", ms=4, color=BLUE)
+    low.set(ylabel="Thousand m³ a month", title="Water from a spring, as it stood in the table", ylim=(-0.15, 5.2))
+    low2.axvspan(7.5, 10.5, color="#eeeeee", lw=0)
+    low2.text(9, 35, "meter\nbroken", ha="center", va="center", color="#555555", fontsize=8.5)
+    low2.plot(range(n - 1), np.where(broken, np.nan, daily)[:-1], "-o", ms=4, color=BLUE)
+    low2.plot([n - 2, n - 1], daily[-2:], ":", color=BLUE, lw=1.2)
+    low2.plot(n - 1, daily[-1], "o", ms=6, mfc="white", mec=BLUE, mew=1.5)
+    low2.text(n - 0.7, daily[-1] - 32, "9 days\nso far", ha="center", va="center", fontsize=8.5)
+    low2.set(ylabel="m³ a day", title="The same water, mean of the days measured", ylim=(0, 175))
+    for a in (low, low2):
         a.set_xticks(range(n), lab[:n])
         a.set_xlim(-0.6, n + 0.5)
         a.set_xlabel("2023" + " " * 34 + "2024")
         a.axvline(11.5, color=PALE, lw=1, zorder=0)
+    return fig
+
+
+def order():
+    """What a change costs in each place, or where it falls in the order in which the places would be taken up."""
+    rng, n = np.random.default_rng(4), 26
+    heat = np.round(rng.uniform(6, 34, n) * np.where(rng.random(n) < 0.25, 2, 1))             # MWh saved a year
+    roof = np.sort(rng.uniform(38, 150, n))                                                   # EUR per MWh, without the new rule
+    timber = (np.arange(n) > 13) & (rng.random(n) < 0.75)                                     # most timber roofs are also hard to insulate
+    timber[4] = True
+    extra = np.where(timber, rng.uniform(14, 42, n), rng.uniform(1, 4, n))
+    o = np.argsort(roof + extra)                                                              # cheapest first, with the rule paid
+    heat, roof, extra = heat[o], roof[o], extra[o]
+    right_edge = heat.cumsum()
+    budget, goal = 90, 260
+    inside = right_edge - heat < goal                              # the schools that reach the goal; without the rule it is the same 11
+    fig, left, right = pair(3.9, (1, 1.7))
+    ax = left.subplots()
+    ax.bar(range(n), np.sort(extra)[::-1], color=RED, width=0.75)
+    ax.axhline(extra.mean(), color=INK, lw=1, ls="--")
+    ax.text(n - 0.4, extra.mean() + 0.6, f"mean {extra.mean():.0f}", ha="right", va="bottom")
+    ax.set(xticks=[], xlabel="26 schools, sorted by extra cost", ylabel="Extra cost (EUR per MWh of heat saved)", ylim=(0, 42),
+           title="Extra cost of a new fire rule")
+    ax = right.subplots()
+    ax.bar(right_edge - heat, roof, heat, align="edge", color="#c9d3dc", edgecolor="white", lw=0.8)
+    ax.bar(right_edge - heat, extra, heat, bottom=roof, align="edge", color=RED, edgecolor="white", lw=0.8)
+    for v, name in ((budget, "this year\'s\nmoney"), (goal, "goal of\nthe plan")):
+        ax.axvline(v, color=INK, lw=1.2, ls="--")
+        ax.text(v + 6, 214, name, va="top")
+    ax.text(420, 40, "insulating the roof", ha="center", color="#46535e")
+    ax.text(385, 183, f"extra for the fire rule: mean {extra[inside].mean():.0f}\nup to the goal, {extra[~inside].mean():.0f} beyond it",
+            color="#b04c00", fontweight="bold")
+    ax.set(xlim=(0, right_edge[-1]), ylim=(0, 216), xlabel="Heat saved, adding up from the cheapest school to the dearest (MWh a year)",
+           ylabel="Cost (EUR per MWh of heat saved)", title="The same schools in the order in which they would be done")
+    return fig
+
+
+def cases():
+    """Cases that are several things each, a row per case; and cases that are one line each, where small panels hide the comparison."""
+    rng = np.random.default_rng(12)
+    day, hour = np.repeat(np.arange(365), 17), np.tile(np.arange(6, 23), 365)
+    month, wday = np.minimum(day * 12 // 365, 11), day % 7                                    # Monday first
+    work, stop = wday < 5, np.arange(10)
+    # for each line: when a trip can run late, how likely it is then, and the shape of the delay over the ten stops
+    kinds = {
+        "School line": (work & np.isin(hour, (7, 8, 14, 15)) & ~np.isin(month, (6, 7)), 0.62, np.where(stop < 3, 0, 1)),
+        "Harbour line": (np.isin(hour, range(9, 19)) & (month > 2) & (month < 10), 0.25, np.where(stop < 6, 0, 1)),
+        "Ring line": (work & np.isin(hour, (15, 16, 17, 18)), 0.52, stop / 9),
+        "Country line": ((hour < 12) & np.isin(month, (0, 1, 2, 10, 11)), 0.60, 1 - 0.02 * stop)}
+    fig = plt.figure(figsize=(9.0, 6.0))
+    left, right = fig.subfigures(1, 2, width_ratios=(2.35, 1), wspace=0.03)
+    left.suptitle("Each case is several things: one row each", x=0.02, ha="left", fontsize=11, fontweight="bold")
+    right.suptitle("Each case is one line", x=0.02, ha="left", fontsize=11, fontweight="bold")
+    axs = left.subplots(4, 3, sharex="col", width_ratios=[1, 1.15, 1])
+    for row, (name, (when, p, shape)) in zip(axs, kinds.items()):
+        late = rng.random(day.size) < np.where(when, p, 0.004)
+        size = rng.gamma(9, 1, late.sum()) + 1
+        path = size[:, None] * shape + rng.normal(0, 0.35, (late.sum(), 10)).cumsum(1) * 0.7
+        share = [100 * late[month == m].mean() for m in range(12)]
+        grid = np.array([[100 * late[(wday == d) & (hour == h)].mean() for h in range(6, 23)] for d in range(7)])
+        row[0].bar(range(12), share, 0.8, color="#9db9cc")
+        row[0].set(ylim=(0, 34), yticks=[0, 15, 30])
+        row[0].set_ylabel(f"{name}\n{100 * late.mean():.0f} % late,\nby {np.median(path[:, -1]):.0f} min",
+                          rotation=0, ha="right", va="center", labelpad=8)
+        im = row[1].imshow(grid, cmap="Blues", vmin=0, vmax=70, aspect="auto", extent=(5.5, 22.5, 6.5, -0.5))
+        row[1].set_yticks([0, 5], ["Mon", "Sat"])
+        row[2].plot(stop + 1, path[rng.choice(late.sum(), 40, replace=False)].T, color="#c4c4c4", lw=0.6)
+        row[2].plot(stop + 1, np.median(path, 0), color=RED, lw=2)
+        row[2].set(ylim=(-3, 26), yticks=[0, 10, 20])
+    asks = "In which months?\n(% of trips late)", "On which day and hour?\n(% of trips late)", "Where on the route?\n(min late; red: median)"
+    for a, question in zip(axs[0], asks):
+        a.set_title(question, fontsize=8.5)
+    axs[3, 0].set_xticks([0, 3, 6, 9], ["Jan", "Apr", "Jul", "Oct"])
+    axs[3, 1].set_xticks([8, 14, 20], ["8:00", "14:00", "20:00"])
+    axs[3, 2].set_xticks([1, 4, 7, 10], ["stop 1", "4", "7", "10"])
+    left.colorbar(im, ax=axs[:, 1], location="bottom", shrink=0.8, aspect=30, label="% of trips late")
+    week = np.arange(10, 45)
+    lake = {"Mill Pond": (27.5, 9.0, 18, 5.5), "Reed Lake": (29.0, 9.3, 16.5, 6), "Long Lake": (30.0, 9.5, 16, 6),
+            "Castle Lake": (30.5, 9.8, 15, 6), "Deep Lake": (34.5, 9.0, 14.5, 5.0)}
+    temp = {k: low + a * np.exp(-0.5 * ((week - c) / w) ** 2) + rng.normal(0, 0.25, week.size) for k, (c, w, a, low) in lake.items()}
+    parts = right.subfigures(2, 1, height_ratios=(1.25, 1))
+    small = parts[0].subplots(5, 1, sharex=True)
+    for a, (k, v) in zip(small, temp.items()):
+        a.plot(week, v, color=GREY, lw=1.4)
+        a.set(ylim=(4, 27), yticks=[10, 20], xlim=(10, 44))
+        a.text(10.5, 20, k, fontsize=8.5)
+    small[0].set_title("Water of five lakes (°C): panels\nhide which one is warm first")
+    a = parts[1].subplots()
+    for k, v in temp.items():
+        c = {"Mill Pond": RED, "Deep Lake": BLUE}.get(k, "#a8a8a8")
+        a.plot(week, v, color=c, lw=2 if c != "#a8a8a8" else 1.1)
+    a.axhline(18, color=INK, lw=0.9, ls=":")
+    a.text(10.5, 18.4, "warm\nenough", fontsize=8.5)
+    a.text(20.5, 25, "Mill Pond", color="#b04c00", ha="center")
+    a.text(29.5, 9, "Deep Lake", color=BLUE, ha="center")
+    a.set(ylim=(4, 27), yticks=[10, 20], xlim=(10, 44), title="The same five on one axis")
+    a.set_xlabel("Week of the year")
+    return fig
+
+
+def first_then():
+    """Two pictures that make one statement: everything, then the part that matters with a dimension the first could not hold."""
+    rng = np.random.default_rng(9)
+    garage = ["Airport", "Bridge Road", "Castle", "Dockside", "East Gate", "Hill Top", "North End", "Quay"]
+    first = np.cumsum([0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30])
+    rows = []                                                                                 # garage, day of the year, hour, kind, spare bus left?
+    def add(g, k, n, days, hours, spare):
+        for d, h, s in zip(rng.choice(days, n), rng.uniform(*hours, n), rng.random(n)):
+            rows.append((g, d % 365, h, k, s < spare))
+    add(5, "battery", 31, np.r_[325:365, 0:62], (4.8, 7.2), 0.95)
+    add(5, "doors", 5, np.arange(365), (6, 22), 0.9)
+    add(7, "heat", 19, np.arange(178, 240), (12.5, 18.5), 0.15)
+    add(7, "doors", 4, np.arange(365), (6, 22), 0.9)
+    add(4, "doors", 15, np.arange(365), (6, 22), 0.9)
+    for g, n in ((0, 1), (2, 2), (3, 1), (6, 1)):
+        add(g, "doors", n, np.arange(365), (6, 22), 1)
+    g, d, h, k, s = (np.array(c) for c in zip(*rows))
+    count = np.zeros((8, 12), int)
+    np.add.at(count, (g, np.searchsorted(first, d, side="right") - 1), 1)
+    fig, left, right = pair(4.4, (1, 1.2), names=("First: everything", "Then: the three with most, by hour and cause"))
+    ax = left.subplots()
+    ax.imshow(np.ma.masked_equal(count, 0), cmap="Blues", vmin=0, vmax=18, aspect="auto")
+    for i, m in np.argwhere(count):
+        ax.text(m, i, count[i, m], ha="center", va="center", color="white" if count[i, m] > 9 else INK, fontsize=8.5)
+    for i, n in enumerate(count.sum(1)):
+        ax.text(12.6, i, n, ha="center", va="center", fontweight="bold" if n > 4 else "normal")
+    ax.text(12.6, -0.75, "Year", ha="center", va="center", fontsize=8.5)
+    ax.set_xticks(range(12), "JFMAMJJASOND")
+    ax.set_yticks(range(8), garage)
+    ax.set_xticks(np.arange(-0.5, 12), minor=True)
+    ax.set_yticks(np.arange(-0.5, 8), minor=True)
+    ax.grid(which="minor", color="#dddddd", lw=0.7)
+    ax.tick_params(which="both", length=0)
+    ax.spines[:].set_visible(False)
+    ax.set_title("Breakdowns on the road, by\ngarage and month (empty: none)")
+    axs = right.subplots(3, 1, sharex=True)
+    look = {"battery": ("s", BLUE, "battery"), "heat": ("^", RED, "engine hot"), "doors": ("o", "#6f6f6f", "doors")}
+    for a, i in zip(axs, (4, 5, 7)):
+        for kind, (m, c, lab) in look.items():
+            for ok in (True, False):
+                q = (g == i) & (k == kind) & (s == ok)
+                a.scatter(d[q], h[q], marker=m, s=24, facecolors="white" if ok else c, edgecolors=c, linewidths=1.1, zorder=3)
+        lost = ((g == i) & ~s).sum()
+        a.set(ylim=(23, 4), yticks=[6, 12, 18], xlim=(-4, 369))
+        a.set_yticklabels(["6:00", "12:00", "18:00"])
+        a.set_title(f"{garage[i]}: {(g == i).sum()} breakdowns, {lost} without a spare bus")
+    axs[2].set_xticks(first + 15, "JFMAMJJASOND")
+    from matplotlib.lines import Line2D
+    keys = [Line2D([], [], ls="", marker=m, mfc="white", mec=c, label=lab) for m, c, lab in look.values()]
+    keys += [Line2D([], [], ls="", marker="o", mfc=INK, mec=INK, label="filled: no spare bus")]
+    axs[2].legend(handles=keys, loc="upper left", bbox_to_anchor=(-0.03, -0.18), ncols=4, handletextpad=0, columnspacing=0.7)
     return fig
 
 
@@ -317,36 +459,7 @@ def crowded():
     return fig
 
 
-def reason():
-    """What, or why: the same bars, cut by the reason behind them."""
-    name = ["Northside", "St Anne", "Riverside", "Hill Road", "Market"]
-    nurse, bed = np.array([13, 2, 10, 1, 4]), np.array([1, 11, 2, 9, 3])
-    used = np.array([212, 148, 176, 121, 154])
-    total, y = nurse + bed, np.arange(5)[::-1]
-    fig, left, right = pair(3.1, (1, 1.5))
-    ax = left.subplots()
-    ax.barh(y, total, color=GREY, height=0.6)
-    ax.set_yticks(y, name)
-    ax.set(xlabel="Patients turned away on a busy day", xlim=(0, 16.5), xticks=[0, 5, 10, 15], title="What happens")
-    ax = right.subplots()
-    ax.barh(y, nurse, color=BLUE, height=0.6)
-    ax.barh(y, bed, left=nurse, color="#E69F00", height=0.6)
-    for i in range(5):
-        if nurse[i] > 1:
-            ax.text(nurse[i] / 2, y[i], nurse[i], ha="center", va="center", color="white", fontweight="bold")
-        if bed[i] > 1:
-            ax.text(nurse[i] + bed[i] / 2, y[i], bed[i], ha="center", va="center", color=INK, fontweight="bold")
-        ax.text(21.5, y[i], f"{used[i]}", ha="right", va="center", color="#555555")
-    ax.text(21.5, 4.62, "beds in use", ha="right", va="center", color="#555555", fontsize=8.5)
-    ax.text(0, 4.62, "bed empty, no nurse", color=BLUE, va="center", fontsize=8.5, fontweight="bold")
-    ax.text(8.2, 4.62, "no bed", color="#9a6a00", va="center", fontsize=8.5, fontweight="bold")
-    ax.set_yticks(y, name)
-    ax.set_xticks(range(0, 16, 5))
-    ax.set(xlabel="Patients turned away on a busy day", xlim=(0, 22), ylim=(-0.5, 4.95), title="Why: the same bars, cut by reason")
-    return fig
-
-
-PAIRS = [sleep, paired, origin, ferry, together, cutscale, zeros, crowded, reason]
+PAIRS = [sleep, paired, origin, ferry, together, order, cases, first_then, crowded, drawing]
 
 
 def main():

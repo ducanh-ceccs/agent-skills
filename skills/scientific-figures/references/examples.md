@@ -50,12 +50,6 @@ The assistant draws dots for ten sites and writes "adapted from" a paper whose f
 
 *Then ask what the paper really offers:* another figure in it answers the same question, whether deep and shallow wells react at different times. That one is worth learning from.
 
-## Splitting by question (hospital)
-
-One figure tries to show in which ward, in which month, at which hour and of what kind falls happen. Each redesign loses one of the four.
-
-*Better:* two questions, two figures with the same layout. The first: where and when. The second: what kind. The second keeps the same order of wards and greys out those without falls, since the first has shown them.
-
 ## One more figure? (school meals)
 
 The project has a map of districts by share of children who eat at school. A new analysis finds that districts with long bus rides have lower shares. The assistant draws a second map, a ranking and a scatter plot.

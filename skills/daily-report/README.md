@@ -84,3 +84,5 @@ What nobody has tried: updates for readers outside research, teams that write in
 ## Making it yours
 
 The form comes from your team: put your section names, length and habits in your own instruction file, or let the skill read your last updates. If your readers are clients or managers and not a lead who follows the work, the part to change is "What each kind of work owes the reader".
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

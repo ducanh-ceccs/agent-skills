@@ -77,3 +77,5 @@ From one accepted paper, one set of proofs, a joint grant application and severa
 ## Make it yours
 
 If your group has a fixed way of showing changes, such as suggestions in a shared document or a redline PDF, say so in your own instruction file. The words `kept_facts.py` watches are two lists near the end of the script and can be extended for another language.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

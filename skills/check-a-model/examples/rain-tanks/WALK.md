@@ -66,7 +66,7 @@ python3 $C balance runs/base/daily.csv --unit tank --unit garden --time day \
 ```
 
 > look: fails at 616 steps in 21 series. ... more comes in than is accounted for
-> the gap equals 'need' at 575 of these 616 steps
+> the gap equals 'need' at 612 of these 616 steps
 > 616 of the 616 steps have pump = 'broken'
 
 2.8 % of the rain is missing, and the last two lines give the cause away: while the pump is broken the model still takes the

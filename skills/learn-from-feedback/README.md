@@ -95,3 +95,5 @@ The judgement comes from several months of one researcher's corrections to AI as
 
 - Comments in documents instead of chats: write the moments into the JSON of `examples/front-desk/moments.json` by hand.
 - A team with a fixed place for rules: say so in your own instructions. The skill only asks that a lesson stands where people meet it while they work.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

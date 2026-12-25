@@ -114,6 +114,44 @@ def main() -> None:
         assert code == 0 and "5 -> 5  The van does not stop" in part(out, "NOW HIDDEN"), out
         assert '4, notes: "The next slide shows why."  <- the next slide is now Conclusions' in part(out, "POINTERS TO FOLLOW"), out
 
+        # A number that changed on a slide, and the places that still have the old one. Once: "nothing that points elsewhere needs a look".
+        cost = [{"title": "Buses in the north", "text": "Two lines and one depot"},
+                {"title": "What it costs", "text": "The new route costs 3,400 a year for 12 stops", "notes": "Say 3,400 aloud."},
+                {"title": "Where the money goes", "text": "Of the 3400 half is fuel. The 12 months are full. We asked 12 stops"},
+                {"title": "What we ask", "text": "Vote in May", "notes": "It is 3.400 in all."}]
+        build(before, cost)
+        paid = [dict(s) for s in cost]
+        paid[1]["text"] = "The new route costs 3,900 a year for 14 stops"
+        build(after, paid)
+        code, out, err = run(before, after, "--strict")
+        shown = part(out, "NUMBERS CHANGED")
+        assert code == 1 and "3,400 -> 3,900" in shown and "12 -> 14" in shown, out + err
+        old = shown.split("3,400 -> 3,900")[1].split("12 -> 14")[0]
+        assert '2, notes: "Say >>3,400<< aloud."' in old and '3, slide: "' in old and ">>3400<<" in old and '4, notes: "It is >>3.400<< in all."' in old, out
+        assert ">>12<< stops" in shown and "12<< months" not in shown, out              # a small number only beside the same word
+        assert part(out, "SLIDE CHANGED, NOTES NOT").strip() == "2" and "nothing that points elsewhere" not in out, out
+        # Changed everywhere: shown, and no fault. The same number written in another way is no change.
+        for s in paid:
+            s["text"], s["notes"] = s["text"].replace("3400", "3900").replace("asked 12", "asked 14"), s.get("notes", "").replace("3,400", "3,900").replace("3.400", "3,900")
+        build(after, paid)
+        code, out, err = run(before, after, "--strict")
+        assert code == 0 and "3,400 -> 3,900" in out and "still" not in part(out, "NUMBERS CHANGED"), out
+        paid = [dict(s) for s in cost]
+        paid[1]["text"] = "The new route costs 3400 a year for 12 stops"
+        build(after, paid)
+        assert "NUMBERS CHANGED" not in run(before, after)[1]
+        # The notes are compared as well, a number that went without another in its place is said, and pointers such as "slide 3" are no amounts.
+        paid = [dict(s) for s in cost]
+        paid[1]["notes"], paid[2]["text"] = "Say 3,900 aloud. See slide 3.", "Of the 3400 a part is fuel. The 12 months are full"
+        build(after, paid)
+        shown = part(run(before, after)[1], "NUMBERS CHANGED")
+        assert "2, notes" in shown and "3,400 -> 3,900" in shown and '2, slide: "What it costs The new route costs >>3,400<< a year' in shown and shown.rstrip().endswith("3, slide: 12 gone") and "3 new" not in shown, shown
+        # Words that changed and no number: the closing line says where.
+        paid = [dict(s) for s in cost]
+        paid[0]["text"] = "Three lines and one depot"
+        build(after, paid)
+        assert "Same slides in the same order, with words changed on 1" in run(before, after)[1]
+
         # Beamer sources go through the same comparison.
         frames = {k: "\\begin{frame}{%s}\n%s\n\\end{frame}\n" % (s["title"], s["text"]) for k, s in deck().items()}
         (d / "a.tex").write_text("".join(frames.values()))

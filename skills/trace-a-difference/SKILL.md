@@ -31,7 +31,7 @@ Agreement deserves the same suspicion. When two things ought to differ and come 
 
 ## Say what to expect before looking for the cause
 
-List what differs in inputs, method and version. For each item, say which way it should push the result and roughly how far. Someone who starts with the cause finds one, because some story always fits the gap it was made for.
+List what differs in inputs, method and version. For each item, say which way it should push the result and roughly how far. If a part that makes up two fifths of the total had been counted twice, the total would be two fifths higher, and where it is not, the idea is wrong or something else took as much away. Someone who starts with the cause finds one, because some story always fits the gap it was made for.
 
 Neither side is the reference just because it is older, newer or published. A new version that differs may be the first correct one, and two versions that agree may share a mistake. If the task is to reproduce something, that thing is the yardstick for the reproduction, which still does not make it right. Where you can, hold both against something outside them: a measurement, a published figure, what is known to have happened. A mismatch there needs an explanation. It does not prove an error.
 

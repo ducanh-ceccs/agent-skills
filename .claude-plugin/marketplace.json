@@ -1,0 +1,75 @@
+{
+  "name": "research-work-skills",
+  "description": "Skills for doing research with an AI assistant and for the documents a research team writes, in three parts that can be installed separately",
+  "owner": {
+    "name": "ducanh-ceccs",
+    "url": "https://github.com/ducanh-ceccs"
+  },
+  "plugins": [
+    {
+      "name": "research-thinking",
+      "description": "From a question to a finding one can defend: choosing a question, designing the comparison, learning from papers, judging claims, checking models, tracing differences",
+      "source": "./",
+      "strict": false,
+      "license": "MIT",
+      "homepage": "https://github.com/ducanh-ceccs/agent-skills",
+      "skills": [
+        "./skills/research-direction",
+        "./skills/study-design",
+        "./skills/learn-from-literature",
+        "./skills/scientific-critique",
+        "./skills/findings-from-results",
+        "./skills/check-a-model",
+        "./skills/trace-a-difference"
+      ]
+    },
+    {
+      "name": "long-work",
+      "description": "Work that lasts longer than one session: carrying many parts to the end, batches of long computations, using and keeping what is known, learning from corrections. In Claude Code it adds one line to each session, which says when to open carry-work-through",
+      "source": "./",
+      "strict": false,
+      "license": "MIT",
+      "homepage": "https://github.com/ducanh-ceccs/agent-skills",
+      "skills": [
+        "./skills/carry-work-through",
+        "./skills/run-a-batch",
+        "./skills/build-on-past-work",
+        "./skills/keep-project-knowledge",
+        "./skills/learn-from-feedback"
+      ],
+      "hooks": {
+        "SessionStart": [
+          {
+            "matcher": "startup|clear|compact",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "echo 'Before the first step of long or many-part work (parts that depend on each other, work left to run while the user is away, or going on after a context summary), open the skill carry-work-through.'"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "research-documents",
+      "description": "Showing and telling: figures, slides, explanations, replies, minutes, daily updates, reports, papers, revisions",
+      "source": "./",
+      "strict": false,
+      "license": "MIT",
+      "homepage": "https://github.com/ducanh-ceccs/agent-skills",
+      "skills": [
+        "./skills/scientific-figures",
+        "./skills/research-slides",
+        "./skills/explain-clearly",
+        "./skills/answer-people",
+        "./skills/stand-behind-your-work",
+        "./skills/meeting-minutes",
+        "./skills/daily-report",
+        "./skills/research-report",
+        "./skills/research-manuscript",
+        "./skills/revise-existing-text"
+      ]
+    }
+  ]
+}

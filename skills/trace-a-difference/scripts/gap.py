@@ -20,6 +20,9 @@ and the value column holds the number. The gap is new minus old, in three parts 
     cases only the new table has  -  cases only the old table has  +  change in the cases both have
 
 then the cases that changed most, and with --by the share of each group in the change of shared cases.
+Shares, rates and averages cannot be added up. When the name of the column says that it holds them (pct, share, rate, mean,
+...), when every cell carries a percent sign, or when all values lie between 0 and 1, the changes of the single cases come
+first and the sums last, with a word about it.
 
 Keys are compared as text, without the spaces around them. With --fold-keys, names are matched without
 regard to case, accents, punctuation and spacing ("Bến Đò 2" and "ben do-2"). With --number-keys, key
@@ -81,6 +84,21 @@ quote = shlex.quote
 
 class Unusable(Exception):
     pass
+
+
+SHARE = re.compile(r"%|(?:^|[^a-z])(?:pct|percent|percentage|share|ratio|rate|fraction|proportion|probability|occupancy|efficiency|mean|average|avg|median"
+                   r"|phan_?tram|ty_?le|ti_?le)(?:[^a-z]|$)|ph\u1ea7n tr\u0103m|t[\u1ef7\u1ec9] l\u1ec7", re.I)
+
+
+def not_to_add(names: list[str], unit: str, values: list[float]) -> str:
+    """Why the values look like shares, rates or averages, which have no total; '' when they do not."""
+    if names and all(SHARE.search(re.sub(r"(?<=[a-z])(?=[A-Z])", "_", unicodedata.normalize("NFC", n))) for n in names):
+        return f"the name {names[0]!r} says a share, a rate or an average"
+    if unit == "%":
+        return "every cell carries a percent sign"
+    if len(values) >= 5 and all(0 <= v <= 1 for v in values) and any(v != int(v) for v in values):
+        return "all values lie between 0 and 1, as shares do"
+    return ""
 
 
 def plain(text: str) -> float | None:
@@ -278,7 +296,7 @@ def melt(t: dict, keys: list[str], cols: list[str]) -> dict:
             if c in t["at"]:
                 raw[(*k, c)] = r[t["at"][c]]
                 groups[(*k, c)] = " / ".join(k)
-    return {"path": t["path"], "sep": t["sep"], "encoding": t["encoding"], "column": "every cell", "raw": raw, "groups": groups, "wide": len(cols)}
+    return {"path": t["path"], "sep": t["sep"], "encoding": t["encoding"], "column": "every cell", "raw": raw, "groups": groups, "cols": cols}
 
 
 def overview(old: dict, new: dict, keys: list[str], nums: list[str], names: list[str], a: argparse.Namespace) -> int:
@@ -350,6 +368,9 @@ def overview(old: dict, new: dict, keys: list[str], nums: list[str], names: list
                 print(f"  look: {r['c']}: {len(r['odd'])} cases could not be read as a number on either side and differ, for example {r['odd'][0]}")
             for line in r["said"]:
                 print(f"  read: {r['c']}: {line}")
+    shares = [r["c"] for r in rows if not_to_add([r["c"]], "", [])]
+    if shares:
+        print(f"  shares, rates or averages by their name, so their sums mean nothing: {', '.join(shares[:8])}{' ...' if len(shares) > 8 else ''}")
     for c, d in text:
         k = d[0]
         print(f"  text differs in {c}: {len(d)} cases, for example {name(k)}: {where['old'][k][old['at'][c]].strip()!r} -> {where['new'][k][new['at'][c]].strip()!r}")
@@ -449,7 +470,7 @@ def numbers(tables: list[dict], decimal: str | None) -> list[str]:
             if ks:
                 said.append(f"{t['label']}: {len(ks)} values {text}, for example {raw[ks[0]].strip()!r} read as {vals[ks[0]]:.12g}"
                             + ("" if decimal or kind == "spaced" else " (taken from the cells; --decimal sets it)"))
-        t["vals"], t["rows"] = vals, len(raw)
+        t["vals"], t["rows"], t["unit"] = vals, len(raw), unit
         t["unread"] = {k: raw[k].strip() for k, v in vals.items() if v is None}
         del t["raw"]
     return said
@@ -605,6 +626,7 @@ def main() -> int:
             if there:
                 print(f"  the other table has numbers for {len(there)} of these cases, adding to {num(math.fsum(there))}, which the sums below leave out too")
 
+    share = not_to_add(old.get("cols") or [old["column"], new["column"]], old["unit"], [v for T in (A, B) for v in T.values() if v is not None])
     tot_a = math.fsum(A[k] for k in A if k not in blank)
     tot_b = math.fsum(B[k] for k in B if k not in blank)
     part_a = math.fsum(A[k] for k in only_a)
@@ -612,12 +634,18 @@ def main() -> int:
     diffs = {k: B[k] - A[k] for k in both}
     shared = math.fsum(diffs.values())
     gap = tot_b - tot_a
-    print(f"\ntotal: old {num(tot_a)}, new {num(tot_b)}, gap (new - old) {fmt(gap)}")
-    print(f"  cases only in new   {fmt(part_b)}   ({len(only_b)} cases)")
-    print(f"  cases only in old   {fmt(-part_a)}   ({len(only_a)} cases)")
-    print(f"  cases in both       {fmt(shared)}   ({len(both)} cases)")
-    rest = gap - (part_b - part_a + shared)
-    print(f"  not accounted for   {fmt(rest)}   (rounding of the sums)")
+
+    def totals():
+        print(f"\ntotal: old {num(tot_a)}, new {num(tot_b)}, gap (new - old) {fmt(gap)}")
+        print(f"  cases only in new   {fmt(part_b)}   ({len(only_b)} cases)")
+        print(f"  cases only in old   {fmt(-part_a)}   ({len(only_a)} cases)")
+        print(f"  cases in both       {fmt(shared)}   ({len(both)} cases)")
+        rest = gap - (part_b - part_a + shared)
+        print(f"  not accounted for   {fmt(rest)}   (rounding of the sums)")
+    if share:
+        print(f"\nlook: {share}. Shares, rates and averages have no total, so the changes of the single cases come first here and the sums at the end.")
+    else:
+        totals()
 
     def unequal(k):
         d = abs(diffs[k])
@@ -630,14 +658,18 @@ def main() -> int:
     if changed:
         gross = math.fsum(abs(diffs[k]) for k in changed)
         net = math.fsum(diffs[k] for k in changed)
-        print(f"  the changes add to {fmt(net)} net and {num(gross)} gross; a small net with a large gross means changes cancel")
+        if share:
+            moves = sorted(diffs[k] for k in both)
+            print(f"  change of a case: middle {fmt(statistics.median(moves))}, from {fmt(moves[0])} to {fmt(moves[-1])}; size of a change on average {num(gross / len(both))}")
+        else:
+            print(f"  the changes add to {fmt(net)} net and {num(gross)} gross; a small net with a large gross means changes cancel")
         tiny = sum(1 for k in changed if abs(diffs[k]) <= 1e-9 * max(abs(A[k]), abs(B[k])))
         if tiny and not a.rtol:
             print(f"  {tiny} of them are smaller than a billionth of the value, the size of rounding in the last digits; --rtol 1e-9 counts those as equal")
         zeros = [k for k in changed if (A[k] == 0) != (B[k] == 0)]
         if zeros:
             back = sum(A[k] == 0 for k in zeros)
-            print(f"  look: {len(zeros)} cases are exactly 0 on one side only ({len(zeros) - back} in new, {back} in old), adding to {fmt(math.fsum(diffs[k] for k in zeros))}: "
+            print(f"  look: {len(zeros)} cases are exactly 0 on one side only ({len(zeros) - back} in new, {back} in old)" + ("" if share else f", adding to {fmt(math.fsum(diffs[k] for k in zeros))}") + ": "
                   + ", ".join(map(name, zeros[:6])) + (" ..." if len(zeros) > 6 else "") + ". A real zero, or a blank that was read as zero?")
         ratios = sorted((B[k] / A[k], k) for k in both if A[k] and B[k])
         if len(ratios) >= 8:
@@ -650,7 +682,7 @@ def main() -> int:
         for k in largest:
             print(f"  {name(k):40} old {num(A[k])}  new {num(B[k])}  {fmt(diffs[k])}")
         if len(changed) > len(largest):
-            print(f"  ... {len(changed) - len(largest)} more, adding to {fmt(math.fsum([net, *(-diffs[k] for k in largest)]))}")
+            print(f"  ... {len(changed) - len(largest)} more" + ("" if share else f", adding to {fmt(math.fsum([net, *(-diffs[k] for k in largest)]))}"))
     for label, ks, T in (("only in old", only_a, A), ("only in new", only_b, B)):
         if ks:
             first = heapq.nsmallest(a.top, ks, key=lambda k: (-abs(T[k]), k))
@@ -666,11 +698,14 @@ def main() -> int:
             split[g][0].append(diffs[k])
             split[g][1] += 1
         print(f"\nchange of the cases in both, by {a.by} (as the new table groups them):")
-        for g, d, n in sorted(((g, math.fsum(d), n) for g, (d, n) in split.items()), key=lambda x: -abs(x[1])):
-            print(f"  {' '.join(g.split()) or '(blank)':30} {fmt(d)}   ({n} cases)")
+        for g, d, n in sorted(((g, math.fsum(d) / (n if share else 1), n) for g, (d, n) in split.items()), key=lambda x: -abs(x[1])):
+            print(f"  {' '.join(g.split()) or '(blank)':30} {fmt(d)}{' on average' if share else ''}   ({n} cases)")
         if moved:
             print(f"  {len(moved)} cases sit in another group in the old table, for example {', '.join(map(name, moved[:3]))}")
 
+    if share:
+        print("\nThe sums, for the record (they mean something only if the values can be added up after all):", end="")
+        totals()
     differ = bool(only_a or only_b or changed or blank or passed_over)
     print("\n" + ("the two tables differ" if differ else "the two tables agree"))
     same_name = old["column"] == new["column"]

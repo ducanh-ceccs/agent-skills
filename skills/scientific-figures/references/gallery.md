@@ -1,6 +1,6 @@
-# Nine figures, drawn twice
+# Figures drawn twice
 
-Each picture shows one invented dataset drawn in the way that comes to mind first, and again after asking what the viewer should be able to see. The numbers are the same on both sides. Open the pair that resembles your case; the pictures are in `assets/gallery/`, and `make_gallery.py` beside them holds the plotting code, one function for each.
+Nearly every picture shows invented data drawn in the way that comes to mind first, and again after asking what the viewer should be able to see, with the same numbers on both sides. `cases.png` sets a layout that helps beside one that harms, and `first_then.png` shows two figures that belong together. Open the pair that resembles your case; the pictures are in `assets/gallery/`, and `make_gallery.py` beside them holds the plotting code, one function for each.
 
 | Your figure | Open |
 |---|---|
@@ -9,10 +9,11 @@ Each picture shows one invented dataset drawn in the way that comes to mind firs
 | A change in per cent makes the smallest case the winner | `origin.png` |
 | An average that nobody can explain | `ferry.png` |
 | Do two things happen together? | `together.png` |
-| A map with large areas in the darkest colour | `cutscale.png` |
-| A line that dives, or falls at the end | `zeros.png` |
+| Places that would be taken up one after another, and a change that looks dear on average | `order.png` |
+| A few cases that differ in kind | `cases.png` |
+| It shows everything, and the next question is still open; or "fine, but why?" | `first_then.png` |
 | "Too much in it" | `crowded.png` |
-| "Fine, but why?" | `reason.png` |
+| A map with large areas in the darkest colour; a line that dives, or falls at the end | `drawing.png` |
 
 ## What is one mark? (`sleep.png`)
 
@@ -34,21 +35,29 @@ Each picture shows one invented dataset drawn in the way that comes to mind firs
 
 *Hidden before:* all the data are there, and the viewer has to carry the shape of one table over to the other. *Seen now:* in four regions the birds come with the insects, and in the uplands three weeks late. The question was about being at the same time, so time is what the two must share, and the height can be scaled away. *Lost:* how many insects and how many birds. Two scales in one frame mislead when the question is which of the two is larger. Here nobody asks that, and the heading says what the height is.
 
-## Made by the drawing: the colour scale (`cutscale.png`)
+## In the order in which people would choose (`order.png`)
 
-*Hidden before:* the colours stop at 38 and the data go to 156, so a tenth of the map is equally black. It looks like one long polluted belt. *Seen now:* one hot spot, more than three times as high as anything in the rest of the belt. *Lost:* the mild differences outside, which the short scale showed well. That is why scales are cut, and it can be right to do so. Then the colour bar gets a pointed end and the caption the true maximum. `scripts/figure_check.py` reports such a cut, which cannot be seen in the picture itself.
+*Hidden before:* a new fire rule adds 14 euros on average to each megawatt hour of heat saved, twelve of 26 schools pay 17 or more, and the insulation plan seems to be in trouble. *Seen now:* the same schools from the cheapest to the dearest, each as wide as the heat it saves. All but one of the schools on which the rule falls hard were dear anyway. Up to the goal the rule adds 4, and the same eleven schools reach it with the rule and without. *Lost:* the names, and what the rule does to a school whose turn never comes. The order has to be the one people would really follow, so sort after the extra cost has been added. Where nobody chooses, as with months or hours, the natural order stays.
 
-## Made by the drawing: zeros and an unfinished month (`zeros.png`)
+## Cases as wholes, and cases that are one line (`cases.png`)
 
-*Hidden before:* the spring seems to run dry twice. The first time the meter was broken and the table held zeros. The second time the month was nine days old. *Seen now:* a gap that says why it is one, and a mean per day, in which a month that has just begun can be compared with a full one. *Lost:* the monthly total, which whoever orders the pumps may need. A last point that is not finished stays marked as such, because even its daily mean rests on nine days.
+*Left:* four bus lines with 9 % of their trips late, by 8 to 10 minutes, so a table of totals calls them alike. With a row for each line and a column for each question they are four different troubles: ten minutes lost at the fourth stop at school hours, at the seventh stop on days from April to October, a little at every stop in the late afternoon, and buses that start late on winter mornings. Each question keeps one scale down its column, and the totals stand beside the name. It takes a minute to learn, and that is fair for a picture people come back to. *Right:* the same layout for five lakes with one line each. The panels look alike. On one axis the pond is warm enough in week 20 and the deep lake in week 31, and the pond cools first. *Lost:* on the left the exact comparison of two lines in one month, on the right the names of the three grey lakes.
+
+## Everything, then the part that matters (`first_then.png`)
+
+*The first alone:* every garage and every month, also the empty ones, so nobody asks what was left out. Hill Top looks worst, and what the breakdowns did to passengers is not there. *The second alone:* three garages, and the reader wonders about the others. *Together:* the second leaves out five garages with five breakdowns between them, and spends the room on the hour, the cause and whether a spare bus was left. Now the trouble is at Quay, where 18 of 23 breakdowns had no spare, nearly all of them hot engines on summer afternoons. At Hill Top batteries fail around six in the morning, and there was a spare every time. The names and their order are the same in both. *When it is no pair:* the same three garages again as bars by month would be the first figure a second time.
 
 ## Rearranged, not emptied (`crowded.png`)
 
 *Hidden before:* 180 numbers, a stack in each bar, colour for the kind and a pattern for the ward. "Too much in it" is the usual complaint, and the usual answer is to drop wards or kinds. *Seen now:* the same 180 numbers, none removed. Wards are rows, kinds are columns, every bar starts at zero, and a narrow panel holds the totals. From July on, falls out of bed on the stroke ward are four times as frequent. *Lost:* the monthly total of a ward over all kinds has to be added up by eye. If that is the question, stack the kinds and give up the comparison between them.
 
-## Why, and not only what (`reason.png`)
+## Made by the drawing (`drawing.png`)
 
-*Hidden before:* five hospitals turn patients away, some a little more than others, and the reader supplies a reason. *Seen now:* the same bars, cut by reason. Northside and Riverside have beds and nobody to staff them, St Anne and Hill Road have no beds, so the same remedy cannot suit all. *Lost:* nothing here, but the second part of each bar starts at a different place and is harder to compare; the number in it helps. The cut has to come from the records. If the split is a guess, draw the plain bars and write the guess in the text.
+*The map before:* the colours stop at 36 and the data go to 154, so a tenth of the map is equally black and looks like one long polluted belt. *Now:* one hot spot, more than three times as high as anything in the rest of the belt. *Lost:* the mild differences outside, which the short scale showed well. That is why scales are cut, and it can be right to do so. Then the colour bar gets a pointed end and the caption the true maximum.
+
+*The spring before:* it seems to run dry twice. The first time the meter was broken and the table held zeros. The second time the month was nine days old. *Now:* a gap that says why it is one, and a mean per day, in which a month that has just begun can stand beside a full one. *Lost:* the monthly total, which whoever orders the pumps may need. The last point stays marked as unfinished, because even its daily mean rests on nine days.
+
+`scripts/figure_check.py` reports the cut scale and the zeros. The unfinished month it cannot know.
 
 ## A plan, filled in
 

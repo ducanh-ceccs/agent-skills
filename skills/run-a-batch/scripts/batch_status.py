@@ -383,7 +383,7 @@ def report(a: argparse.Namespace, ids: list[str], now: datetime) -> int:
 def watch(a: argparse.Namespace, ids: list[str]) -> int:
     told: set[str] = set()
     last_move, moved, idle, empty = datetime.now().astimezone(), None, 0, 0
-    mine = f"{socket.gethostname()}:{os.getpid()}"
+    mine, quiet_since = f"{socket.gethostname()}:{os.getpid()}", time.monotonic()
 
     def say(key: str, text: str) -> int:
         if key in told:
@@ -437,9 +437,10 @@ def watch(a: argparse.Namespace, ids: list[str]) -> int:
             if idle == 3:
                 events += say(f"idle {len(by['running'])}", f"IDLE: {len(by['running'])} of {places} places in use while {waiting} jobs wait")
             empty = empty + 1 if not by["running"] and not (a.records and by["silent"]) else 0
+            quiet_since = time.monotonic() if empty <= 1 else quiet_since
             if empty and not waiting and not by["silent"]:
                 over = True
-            elif empty >= 2:
+            elif empty >= 2 and time.monotonic() - quiet_since > 6:      # a launcher started together with the watch needs a moment
                 over = True
             if over:
                 bad = [i for s in ("failed", "short", "silent") for i in by[s]]

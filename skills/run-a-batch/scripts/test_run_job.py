@@ -223,6 +223,12 @@ def looking(d: Path) -> None:
     said = [w.communicate()[0] for w in watches]
     assert len(alive) == 1 and sum("this one ends" in s for s in said) == 3 and not any("ERROR" in s or "IDLE" in s for s in said), said
     p.communicate(), q.communicate()
+    # A watch that looks often and is there before the first job does not take the batch for stopped.
+    w = subprocess.Popen([sys.executable, str(STATUS), "--jobs", "first.txt", "--results", "out/{id}.csv", "--records", "records", "--watch", "0.003"], cwd=d, stdout=subprocess.PIPE, text=True) \
+        if (d / "first.txt").write_text("late\n") else None
+    time.sleep(2)
+    job(d, "late", 0.5)
+    assert "ENDED. 1 of 1 done" in w.communicate(timeout=30)[0]
     # --until-event does not end at once for a failure that was there before.
     job(d, "bad", 0)
     p = job(d, "m", 1.5, background=True)
@@ -274,6 +280,14 @@ def odd_batches(top: Path) -> None:
             other.kill()
     finally:
         (d / "records/STOP").touch()
+    # The block at the top not filled in: one sentence, before anything is written.
+    blank = top / "blank"
+    blank.mkdir()
+    shutil.copy(LAUNCH, blank)
+    (blank / "jobs.txt").write_text("a\n")
+    for word in ("try", "start"):
+        r = call(blank, "./launch.sh", word)
+        assert r.returncode == 2 and "Fill in SKILL=" in r.stderr and r.stderr.count("\n") == 1 and len(list(blank.iterdir())) == 2, r
     # Stopped while a long job runs, and started again before it has ended: the others are handed out, never more than two at once.
     d = top / "two"
     prepare(d, b"long\na\nb\nc\ne\nf\n", ("AT_ONCE=4", "AT_ONCE=2"), ('    python3 sim.py {id} --out "{out}"\n', f'    w=0.3; [ {{id}} != long ] || w=6; {sys.executable} sim.py {{id}} $w {{out}}\n'))
@@ -312,8 +326,7 @@ def whole_batch(d: Path) -> None:
         out = launch("start")
         assert "a launcher of this batch is alive already" in launch("start"), out
         # The launcher is killed. What runs finishes, nothing new starts, and the watch says so without being asked.
-        xargs = [int(p) for p in subprocess.run(["pgrep", "-f", "xargs -0 -n 1 -P 3 bash"], capture_output=True, text=True).stdout.split()
-                 if os.path.realpath(f"/proc/{p}/cwd") == str(d)]
+        xargs = [int((d / "records/launcher.pid").read_text())]
         assert xargs, out
         for x in xargs:
             os.kill(x, signal.SIGKILL)

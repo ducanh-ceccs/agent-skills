@@ -84,7 +84,7 @@ Raise an apparent error with its author. Do not correct it silently in the share
 
 **Start from what people wrote down in the room.** A transcript gives every sentence the same weight. Notes taken by hand and lines typed on the shared page show what mattered to those who were there. Take them as the frame, keep what the lead typed as it stands, and use the transcript to fill in and to check. Where nobody took notes, the agenda or the slides that were on the screen are the frame: put each remark beside the page it was about, since "change this one" means nothing without it, and list the remarks you could not place. A point in someone's notes that you cannot find in the transcript stays in, with its source: recordings have holes, and that person was there.
 
-**Organise by issue, not by who spoke when.** Bring together points on one issue that were scattered through the talk, and keep unrelated points apart, also when they were said in one breath. To shorten, take out who asked and who answered, and what was dealt with on the spot. Do not take out points. A question that was put and stayed without an answer is a point: keep it in its own words, because whoever asked will look for exactly that question next time. What an axis shows, cleared up at once, is none. Then hold the short version against the long one, because this is the step at which commitments get lost.
+**Organise by issue, not by who spoke when.** Bring together points on one issue that were scattered through the talk, and keep unrelated points apart, also when they were said in one breath. To shorten, take out who asked and who answered, and what was dealt with on the spot. Do not take out points, and keep the name where a statement is somebody's opinion, guess or memory that still has to be checked. A question that was put and stayed without an answer is a point: keep it in its own words, because whoever asked will look for exactly that question next time. What an axis shows, cleared up at once, is none. Then hold the short version against the long one, because this is the step at which commitments get lost.
 
 Keep visibly separate:
 
@@ -109,7 +109,7 @@ A to-do is something somebody will do, and one can tell when it is done. State t
 
 ## When somebody presents from it
 
-The minutes are the route through the meeting and not its content. A script that reads them out tells people what they read faster by themselves, and the work behind the links never gets shown. Follow the order of the meeting. For each step give the place in the minutes, the document to open and at which heading or figure, what to point at, what to say, and whether the room talks now or you go on. Set the questions a step is likely to raise right beside it, marked off, each with its answer and the place that proves it. In a list at the end nobody finds them in time. Count the spoken part at the speed at which this person really talks, and say how much of the slot is left for the others.
+The minutes are the route through the meeting and not its content. A script that reads them out tells people what they read faster by themselves, and the work behind the links never gets shown. Follow the order of the meeting. For each step give the place in the minutes, the document to open and at which heading or figure, what to say about it, and whether the room talks now or you go on. The question a step is likely to raise stands right beside it, since in a list at the end nobody finds it in time.
 
 ## Wording
 

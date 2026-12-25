@@ -33,6 +33,10 @@ Three consequences follow, and the trials in [verification.md](verification.md) 
 - **A hand-over that can be checked.** Where a skill has something to open or run, its last section asks the reply to say what was opened or run and what it showed.
 - **Borrowed ideas are restated and credited** in [sources.md](sources.md). Published sentences and code are not copied in. A file that follows the structure of a published source closely says so near its top, and the source's licence notice goes into `THIRD_PARTY_NOTICES.md`. Where a published tool does the job, the README names it.
 
+## Which kind of sentence
+
+What was going wrong decides the form, an idea taken from `writing-skills` in obra/superpowers (MIT). When a step is forgotten, put a slot for it into the template or the script. When the product has the wrong shape, describe the right one or show it. When the reason was not seen, give the reason and a case. A ban is for the few things that somebody does on purpose and must not.
+
 ## When a script belongs in a skill
 
 A script was added when three things held: the assistant had written the same small program many times (a scan of three months of sessions on one machine counted this: exact replacements with a count check in 155 sessions, finding a phrase in a PDF in 131, checking quotations and numbers against a source in 53), a wrong result would look like a right one, and no installed tool already did it.

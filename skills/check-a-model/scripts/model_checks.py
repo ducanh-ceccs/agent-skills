@@ -19,7 +19,8 @@ sweep needs no idea of what is wrong. It compares every series with the others i
     with --bounds "store:0:capacity" values outside the limits, and limits that are never reached.
 balance checks at every step of every series that what goes in comes out, is kept or is lost. change(x) is x
     minus x of the step before. Where it fails it says how much, from when, and whether the gap equals one of
-    the columns or falls on the rows with one label, which often names the cause.
+    the columns or falls on the rows with one label, which often names the cause. Gaps no larger than what the
+    rounding of the numbers in the file can make are counted apart, so that they do not hide the others.
 arrived compares two runs, without and with a change: which series and columns moved, which did not, and
     whether something moved before the change begins (then the runs differ in something else too, such as
     other random draws).
@@ -355,6 +356,19 @@ def terms(side: str) -> list[tuple[float, str, bool]]:
     return out
 
 
+def last_digit(rows: list[dict], c: str):
+    """How far a number of this column can be from what was rounded, judged from the digits the column is written with. Whole numbers are exact."""
+    decimals = digits = 0
+    for r in rows:
+        m = re.fullmatch(r"[+-]?(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?", r[c])
+        if m and (m.group(2) or m.group(3)):
+            decimals = max(decimals, len(m.group(2) or "") - int(m.group(3) or 0))
+            digits = max(digits, len((m.group(1) + (m.group(2) or "")).lstrip("0")))
+    if not digits:
+        return lambda x: 0.0
+    return lambda x: 0.5 * max(10.0 ** -decimals, 10.0 ** (math.floor(math.log10(abs(x))) - digits + 1) if x else 0.0)
+
+
 def balance(a) -> int:
     head, rows = read(a.table)
     need(a.table, head, a.unit or [])
@@ -367,7 +381,7 @@ def balance(a) -> int:
     S = series(rows, a.unit or [], time)
     has_change = any(d for *_, d in parts)
     label = lambda r, i: r[i][time] if time else f"row {i + 1}"
-    off, checked, skipped, flow = [], 0, 0, 0.0
+    off, checked, skipped, flow, share = [], 0, 0, 0.0, 0.0
     for k, v in S.items():
         for i, r in enumerate(v):
             if has_change and i == 0:
@@ -388,6 +402,7 @@ def balance(a) -> int:
             flow += sum(abs(f * number(r[c])) for f, c, d in left if not d)
             if abs(total) > max(a.tol, a.rtol * size):
                 off.append((k, i, total, r))
+                share = max(share, abs(total) / size)
     if not checked:
         raise Unusable("no step could be checked: " + (f"all {skipped} have a blank or a cell that is no number" if skipped else
                        "every series has one row only, and change() needs the row before (is a --unit column too many?)"))
@@ -396,6 +411,17 @@ def balance(a) -> int:
     if not off:
         print(f"holds at every step that was checked (within {a.tol:g} or {a.rtol:g} of the largest term). Nothing appears or disappears between these columns.")
         return 0
+    # What rounding can make of each step, and the gaps that are larger than that.
+    half = {c: last_digit(rows, c) for _, c, _ in parts}
+    slack = {(k, i): sum(abs(f) * (half[c](number(r[c])) + (half[c](number(S[k][i - 1][c])) if d else 0.0)) for f, c, d in parts) for k, i, _, r in off}
+    real = [(k, i, t, r) for k, i, t, r in off if abs(t) > slack[k, i] * (1 + 1e-9)]
+    if not real:
+        print(f"look: {len(off)} steps do not add up, but no gap is larger than what the rounding of the numbers in the file can make (the largest is {max(abs(t) for _, _, t, _ in off):.3g}). "
+              f"Write the file with more digits to be sure, or count gaps of this size as nothing with --rtol {float(f'{share:.0e}') * 2:g}")
+        return 1
+    if len(real) < len(off):
+        print(f"{len(off) - len(real)} further steps are off by no more than the rounding of the numbers in the file can make, and are left out below")
+    off = real
     net, gross = math.fsum(t for _, _, t, _ in off), math.fsum(abs(t) for _, _, t, _ in off)
     by = defaultdict(list)
     for k, i, t, _ in off:
@@ -415,8 +441,10 @@ def balance(a) -> int:
             continue
         pairs = [(t, number(r[c])) for _, _, t, r in off]
         if all(x is not None for _, x in pairs) and any(x for _, x in pairs):
+            own = half.get(c) or last_digit(rows, c)
+            room = [min(slack[k, i] + own(number(r[c])), 0.05 * abs(t)) for k, i, t, r in off]      # equal within the rounding, and never by more than a twentieth
             for sign in (1, -1):
-                hit = sum(abs(t - sign * x) <= 1e-6 * max(abs(t), abs(x)) for t, x in pairs)
+                hit = sum(abs(t - sign * x) <= max(1e-6 * max(abs(t), abs(x)), more) for (t, x), more in zip(pairs, room))
                 if hit >= 0.9 * len(pairs):
                     print(f"  the gap equals {'' if sign > 0 else 'minus '}{c!r} at {hit} of these {len(pairs)} steps" + (" (which the balance already counts: is it already taken off in another column, counted twice, or on the wrong side?)" if c in used else ""))
         elif not any(x is not None for _, x in pairs):

@@ -9,15 +9,18 @@ Use it after shortening or reordering a deck, or when someone else has worked on
 people what changed. It prints, leaving out any part with nothing in it:
 
   1. slides moved, dropped, added, hidden and shown again, and titles reworded (before and after)
-  2. slides whose words changed while the speaker notes stayed as they were
-  3. what only the slides that went had: comments, notes, pictures, words the listeners met there first
+  2. slides whose words or numbers changed while the speaker notes stayed as they were
+  3. numbers that changed on a slide or in its notes, before and after, and the slides and notes where the old one
+     still stands. 3,400, 3400 and 3.400 are one number. A year, or a number under 100, stands in many places by
+     chance, so it is looked for only beside the same word
+  4. what only the slides that went had: comments, notes, pictures, words the listeners met there first
      and that later slides still use, and names whose explanation is gone
-  4. words elsewhere that point at a slide ("slide 12", "next slide", "as shown earlier", "slide trước")
+  5. words elsewhere that point at a slide ("slide 12", "next slide", "as shown earlier", "slide trước")
      where the slide they point at has moved, gone or has a new neighbour
-  5. slide numbers typed by hand that no longer run in order
-  6. new neighbours: pairs of slides that now follow each other and did not before. Say the step between
+  6. slide numbers typed by hand that no longer run in order
+  7. new neighbours: pairs of slides that now follow each other and did not before. Say the step between
      them aloud
-  7. slides that list others (outline, questions, summary, conclusion), to be read again by hand
+  8. slides that list others (outline, questions, summary, conclusion), to be read again by hand
 
 Slides are matched by title, words and pictures, since exported files carry no lasting name for a slide.
 A slide that was rewritten from top to bottom therefore shows as one dropped and one added.
@@ -25,12 +28,13 @@ A slide that was rewritten from top to bottom therefore shows as one dropped and
 
 What it cannot tell you: whether the new order is better, whether a dropped slide deserved to go,
 whether a sentence without a pointing word ("the three groups") still has its groups before it, or
-anything that stands inside a picture. A word found under 3 can be harmless. Pictures are compared as
+anything that stands inside a picture or a chart. An old number that still stands somewhere may be right there, and a
+word found under 4 can be harmless. Pictures are compared as
 files, so a chart that was redrawn counts as another picture. Titles in exported decks are guesses,
 as in deck_outline.py, whose reader is used here. For pixel differences use a visual comparison tool.
 
-The status is 0, or 1 with --strict when a shown slide moved, went or was hidden, or when anything is
-found under 3 to 5. A file that cannot be read ends with a message and status 2. Nothing is written.
+The status is 0, or 1 with --strict when a shown slide moved, went or was hidden, when an old number still
+stands somewhere, or when anything is found under 4 to 6. A file that cannot be read ends with a message and status 2. Nothing is written.
 """
 from __future__ import annotations
 
@@ -38,7 +42,10 @@ import argparse
 import re
 import sys
 from collections import Counter
+from difflib import SequenceMatcher
+from itertools import zip_longest
 from pathlib import Path
+from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from deck_outline import load, ranges  # noqa: E402
@@ -55,6 +62,53 @@ COMMON = set("and are but can for has how its new not now one our out the two wa
              "from have having here into just less like made many more most much only other over same should since some such than that their them "
              "then there these they this those three through under until used using very were what when where which while will with within without would your "
              "không được trong những một của cho các với này khi như nhưng hoặc theo thì còn đang trên dưới".split())
+
+
+AMOUNT = re.compile(r"(?:(?<![\w.,/])[-\u2212])?(?<![\w.,/])(?:\d{1,3}(?:[.,\u00a0\u202f]\d{3})+|\d+)(?:[.,]\d+)?(?![.,]?\d)(?![^\W\d_]+\d)(?:\s?%)?")
+
+
+class Piece(NamedTuple):
+    """A word or a number of a text: what it is compared by, its place, and whether it is a number."""
+    key: str
+    start: int
+    end: int
+    number: bool
+
+
+def pieces(text: str) -> list[Piece]:
+    text = NUMBERED.sub(lambda m: re.sub(r"\d", " ", m.group()), text)         # "slide 12" is a pointer and no amount
+    out = []
+    for m in re.finditer(f"({AMOUNT.pattern})|{WORD.pattern}", text):
+        key = m.group().lower()
+        if m.group(1):
+            key = re.sub(r"[\s%]", "", key.replace("\u2212", "-"))
+            whole = re.fullmatch(r"-?[1-9]\d{0,2}(?:[.,]\d{3})+|-?\d+", key)
+            front, _, back = (key, "", "") if whole else key.replace(",", ".").rpartition(".")
+            key = re.sub(r"[.,]", "", front) + ("." + back.rstrip("0") if back.rstrip("0") else "") + ("%" if "%" in m.group() else "")
+        out.append(Piece(key, m.start(), m.end(), bool(m.group(1))))
+    return out
+
+
+def replaced(old: list[Piece], new: list[Piece]) -> list[tuple[Piece, Piece | None]]:
+    """Numbers of the old text that are gone from the new one, each with the number that stands in its place, if any."""
+    lost, came = (Counter(p.key for p in a if p.number) - Counter(p.key for p in b if p.number) for a, b in ((old, new), (new, old)))
+    out = []
+    for kind, i, j, k, m in SequenceMatcher(None, [p.key for p in old], [p.key for p in new], autojunk=False).get_opcodes():
+        if kind != "equal":
+            gone, instead = ([p for p in side if p.number and count[p.key] > 0] for side, count in ((old[i:j], lost), (new[k:m], came)))
+            out += [(a, b) for a, b in zip_longest(gone, instead) if a]
+    return out
+
+
+def beside(all_of: list[Piece], p: Piece) -> set[str]:
+    """The words right before and after a number, to tell 12 stops from 12 months."""
+    k = all_of.index(p)
+    return {q.key for q in all_of[max(0, k - 1):k] + all_of[k + 1:k + 2] if not q.number and len(q.key) > 2 and q.key not in COMMON}
+
+
+def telling(key: str) -> bool:
+    """False for a year and for a whole number under 100, which stand in many places by chance."""
+    return "%" in key or "." in key or len(key.strip("-")) > 2 and not re.fullmatch(r"(?:19|20)\d\d", key)
 
 
 def tokens(s: dict) -> Counter:
@@ -119,6 +173,11 @@ def explains(name: str, text: str) -> str:
 def around(text: str, m: re.Match, span: int = 55) -> str:
     a, b = max(0, m.start() - span), min(len(text), m.end() + span)
     return ("..." if a else "") + " ".join(text[a:b].split()) + ("..." if b < len(text) else "")
+
+
+def marked(text: str, p: Piece, span: int = 45) -> str:
+    a, b = max(0, p.start - span), min(len(text), p.end + span)
+    return ("..." if a else "") + " ".join((text[a:p.start] + ">>" + text[p.start:p.end] + "<<" + text[p.end:b]).split()) + ("..." if b < len(text) else "")
 
 
 def short(title: str, n: int = 95) -> str:
@@ -187,11 +246,37 @@ def main() -> int:
     section("TITLE CHANGED", [f"{i} -> {j}  {O(i)['title']}\n        now: {N(j)['title']}" for i, j in sorted(to.items())
                               if " ".join(O(i)["title"].lower().split()) != " ".join(N(j)["title"].lower().split()) and not (O(i)["hidden"] and N(j)["hidden"])])
 
-    # 2. Words changed, notes not.
-    stale = [j for i, j in seen_both if N(j)["notes"] and N(j)["notes"] == O(i)["notes"] and tokens(O(i)) != tokens(N(j))]
+    # 2. Words or numbers changed, notes not.
+    keys = lambda text: [p.key for p in pieces(text)]
+    edited = [j for i, j in seen_both if keys(O(i)["text"]) != keys(N(j)["text"])]
+    stale = [j for i, j in seen_both if j in edited and N(j)["notes"] and N(j)["notes"] == O(i)["notes"]]
     section("SLIDE CHANGED, NOTES NOT", [ranges(sorted(stale))] if stale else [])
 
-    # 3. What only the slides that went had.
+    # 3. Numbers that changed, and where the old one still stands.
+    everywhere = [(n, where, s[part], pieces(s[part])) for n, s in enumerate(new, 1) if not s["hidden"] for where, part in (("slide", "text"), ("notes", "notes"))]
+    lines = []
+    for i, j in sorted(to.items(), key=lambda x: x[1]):
+        for where, part in (("slide", "text"), ("notes", "notes")):
+            was, now = O(i)[part], N(j)[part]
+            old_pieces, went = pieces(was), []
+            for x, y in replaced(old_pieces, pieces(now)) if was and now and not N(j)["hidden"] else []:
+                raw = was[x.start:x.end]
+                if not y:
+                    went.append(raw)    # a sentence that went makes no other place wrong
+                    continue
+                lines.append(f"{j}, {where}: {raw} -> {now[y.start:y.end]}")
+                left = [(n, w, t, q) for n, w, t, all_of in everywhere for q in all_of if q.number and q.key == x.key
+                        and (telling(x.key) or beside(all_of, q) & beside(old_pieces, x))]
+                for n, w, t, q in left[:None if a.all else 4]:
+                    lines.append(f'     still {t[q.start:q.end]} on {n}, {w}: "{marked(t, q)}"')
+                if len(left) > 4 and not a.all:
+                    lines.append(f"     ... and in {len(left) - 4} more places, with --all")
+                look += len(left)
+            if went:
+                lines.append(f"{j}, {where}: {', '.join(went)} gone")
+    section("NUMBERS CHANGED", lines, limit)
+
+    # 4. What only the slides that went had.
     kept_pics = {f for s in new if not s["hidden"] for f in s["files"]}
     shown_old = [(n, s) for n, s in enumerate(old, 1) if not s["hidden"]]
     shown_new = [(n, s) for n, s in enumerate(new, 1) if not s["hidden"]]
@@ -229,7 +314,7 @@ def main() -> int:
             lines += ["     " + m for m in mine]
     look += section("ONLY THE SLIDES THAT WENT HAD", lines)
 
-    # 4. Words that point at a slide.
+    # 5. Words that point at a slide.
     order_old, order_new = [n for n, _ in shown_old], [n for n, _ in shown_new]
     beside_old = {n: (order_old[k - 1] if k else 0, order_old[k + 1] if k + 1 < len(order_old) else 0) for k, n in enumerate(order_old)}
     beside_new = {n: (order_new[k - 1] if k else 0, order_new[k + 1] if k + 1 < len(order_new) else 0) for k, n in enumerate(order_new)}
@@ -267,12 +352,12 @@ def main() -> int:
     look += section("POINTERS TO FOLLOW", lines, limit)
     look += section("LOOKS AHEAD OR BACK: STILL TRUE?", vague, limit)
 
-    # 5. Numbers typed by hand.
+    # 6. Numbers typed by hand.
     typed = [(n, int(s["typed"])) for n, s in shown_new if s["typed"]]
     wrong = [(n, t) for k, (n, t) in enumerate(typed) if (k and t <= typed[k - 1][1]) or (k + 1 < len(typed) and t >= typed[k + 1][1])]
     look += section("SLIDE NUMBERS TYPED BY HAND AND OUT OF ORDER", ["at position " + ", ".join(f"{n} stands {t}" for n, t in wrong)] if wrong else [])
 
-    # 6. New neighbours, 7. lists.
+    # 7. New neighbours, 8. lists.
     joins = []
     for p, q in zip(order_new, order_new[1:]):
         i = back.get(p)
@@ -282,8 +367,8 @@ def main() -> int:
     lists = [f"{n}  {short(s['title'])}" for n, s in shown_new if LISTS.search(s["title"])]
     section("LISTS TO READ AGAIN AGAINST THE NEW ORDER", lists if changed else [])
     if not (changed or look or stale):
-        print("\nSame slides in the same order, and nothing that points elsewhere needs a look.")
-    print("\nNot checked: whether the new order is better, words inside pictures, and references without a pointing word. Read the titles in order (deck_outline.py) and say the talk once.")
+        print("\nSame slides in the same order" + (f", with words changed on {ranges(sorted(edited))}" if edited else "") + ", and nothing that points elsewhere needs a look.")
+    print("\nNot checked: whether the new order is better, words and numbers inside pictures and charts, and references without a pointing word. Read the titles in order (deck_outline.py) and say the talk once.")
     return int(a.strict and look > 0)
 
 

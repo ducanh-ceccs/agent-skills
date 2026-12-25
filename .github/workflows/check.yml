@@ -1,0 +1,34 @@
+# Runs what tools/check_repo.py runs at home, on the oldest Python the README promises and on a recent one.
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      # Without these two the tests that draw or read PDFs would be skipped.
+      - run: sudo apt-get update -q && sudo apt-get install -qy poppler-utils && python -m pip install -q matplotlib
+      - run: python tools/check_repo.py
+      # A skill that is in no part of the marketplace, or in two, would be missing or loaded twice after installation.
+      - name: Every skill is in exactly one plugin
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          listed = sorted(s for p in json.load(open(".claude-plugin/marketplace.json"))["plugins"] for s in p["skills"])
+          there = sorted(f"./{d.parent}" for d in pathlib.Path("skills").glob("*/SKILL.md"))
+          assert listed == there, sorted(set(listed) ^ set(there)) or "a skill is listed twice"
+          PY

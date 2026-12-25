@@ -88,6 +88,9 @@ The parts used are under the MIT licence unless the table says otherwise. The li
 | [cailmdaley/skills](https://github.com/cailmdaley/skills), `constitution` (Apache-2.0) | Writing how to see what is left, and not a count that goes stale | `carry-work-through` |
 | [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills), `docs-cleaner` | Asking whether a fact can be looked up where it is defined | `keep-project-knowledge` |
 | [WUBING2023/PaperSpine](https://github.com/WUBING2023/PaperSpine), `figure_layout_probe.py` | Running a plotting script without its own output, and comparing text boxes. See THIRD_PARTY_NOTICES.md | `scientific-figures/scripts/figure_check.py` |
+| [EvoSkills](https://github.com/EvoScientist/EvoSkills), `academic-slides` (Apache-2.0) | Three rehearsals with different jobs | `stand-behind-your-work` |
+| [mattpocock/skills](https://github.com/mattpocock/skills), `grilling` | One question after another, each following from the last answer | `stand-behind-your-work` |
+| [obra/superpowers](https://github.com/obra/superpowers), `writing-skills` | Letting the kind of failure decide the form of the guidance | `docs/design.md` |
 
 ## Papers, books and guides
 
@@ -99,3 +102,4 @@ The parts used are under the MIT licence unless the table says otherwise. The li
 | The literature on measurement named at the end of `study-design/references/a-measure-of-your-own.md` | How a measure is shown to be sound, and how it fails | `study-design` |
 | Simon Peyton Jones on research talks, Jonathan Shewchuk on academic talks, Naegle's ten simple rules for slides | How much motivation a talk can carry, coming back to the question | `research-slides` |
 | Two openly published guides named in `scientific-critique/references/going-through-a-whole-piece.md` | Going through a whole piece so that the reader sees what was looked at | `scientific-critique` |
+| Roediger and Karpicke (2006), Rozenblit and Keil (2002), abstracts | What testing oneself does and does not do; people overrate how well they understand how a thing works | `stand-behind-your-work` |

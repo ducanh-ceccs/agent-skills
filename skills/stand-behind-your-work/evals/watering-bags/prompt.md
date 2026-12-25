@@ -1,0 +1,1 @@
+Mai 9h em trình kết quả thử túi tưới cây cho ban dân phố và anh Dũng bên phòng đô thị quận, khoảng 15 phút rồi mọi người hỏi. Số liệu anh Khoa làm, bản tóm tắt thì nhờ trợ lý viết, em để trong thư mục files. Chuẩn bị giúp em để mai em đứng nói được và trả lời được nhé.

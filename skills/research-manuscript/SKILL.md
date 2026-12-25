@@ -106,7 +106,7 @@ Sensitivity tests are the usual place where a paper grows. For any single one th
 - When you drop an idea, say so and say why. Authors find out later that a point has gone, and then trust the whole revision less. That you found no support yet is a reason to word it as open, not to delete it.
 - Read the whole section again from the top after a round of changes. Added sentences often repeat what was there, answer a question the text no longer raises, or only defend against one reviewer. Before adding one, see whether a sentence already there can carry the point.
 
-Do not fill a hole with an invented number, reason or reference. Leave a visible mark that says what is missing.
+Do not fill a hole with an invented number, reason or reference. Leave a visible mark that says what is missing. Whether each reference exists and is cited correctly, and what the journal wants, are checked by other tools (the skills `citation-management` and `nature-shared`, if you have them).
 
 ## Before you hand it over
 

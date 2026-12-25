@@ -57,11 +57,12 @@ $ python3 ../../scripts/model_checks.py balance runs/base/daily.csv --unit tank 
       --balance "rain_in = used + overflow + leak + change(store)"
 look: fails at 616 steps in 21 series. Left minus right adds to +53.8951 (net), ... 2.78 % of the left side
   more comes in than is accounted for: a loss or a use is not recorded
-  the gap equals 'need' at 575 of these 616 steps
+  the gap equals 'need' at 612 of these 616 steps
   616 of the 616 steps have pump = 'broken', which stands in 783 of all 8760 rows: look at what the model does there
 ```
 
-The model took water out of the tank while the pump was broken, and delivered none.
+The model took water out of the tank while the pump was broken, and delivered none. In a file rounded to a few digits many more steps
+fail by a trifle. Those that rounding can explain are counted apart, and the others are named as here.
 
 Schema tools check a table against rules you write down first. `sweep` is for the fault nobody thought of: it needs no rules and
 compares the series with each other. A pandas script can do the same, and usually looks at the one series its author had in mind.
@@ -90,3 +91,5 @@ at, 1 something, 2 unusable. For teaching, hand out `model.py` with its inputs a
 
 The approach comes from repeated work with simulation and optimisation models by one researcher, where nearly every costly fault was
 quiet. Verification and validation are treated at length by Sargent ("Verification and validation of simulation models").
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

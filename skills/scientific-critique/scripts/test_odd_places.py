@@ -1,8 +1,10 @@
 """Run: python3 test_odd_places.py. Prints "all checks passed" or fails."""
 import contextlib
 import io
+import math
 import random
 import tempfile
+from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -147,5 +149,50 @@ for form, n in (("%Y%m%d", 120), ("%Y%m", 48), ("%Y-%m", 48)):
     assert "the order jumps" not in go(str(f), "--value", "x", "--order", "t")[1], form
     f.write_text("t,x\n" + "\n".join(lines[:20] + lines[30:]), encoding="utf-8")
     assert "the order jumps" in go(str(f), "--value", "x", "--order", "t")[1], form
+
+# 14 a change in one series alone. Ten towns, one falls by 40 % for good, one is zero for eight weeks: once "None of the eight signs"
+def towns(k):
+    r = random.Random(k)
+    return {f"T{i}": [round(r.gauss(50, 5), 2) for _ in range(104)] for i in range(10)}
+found = Counter()
+for k in range(20):
+    x = towns(k)
+    x["T3"][60:] = [round(v * 0.6, 2) for v in x["T3"][60:]]
+    x["T6"][40:48] = [0] * 8
+    c, t = go(wide("towns.csv", x), "--wide", "--order", "day")
+    assert "T6: 8 zeros in a row, 2025-02-10 to 2025-02-17, and hardly ever zero otherwise" in t, t
+    found["step"] += "in 1 of 10 series (T3)" in t
+    found["place"] += "2025-03-01 | 2025-03-02: the level changes by about -4" in t or "2025-03-01 | 2025-03-02: the level changes by about -3" in t
+    found["else"] += t.count("the level changes") + t.count("zeros in a row") > 2
+assert found["step"] >= 19 and found["place"] >= 17 and found["else"] == 0, found
+# too small in each series, plain in what they have in common
+hits = 0
+for k in range(20):
+    hits += "2025-03-02: the level changes" in go(wide("weak.csv", {s: [round(v - 5 * (d >= 60), 2) for d, v in enumerate(xs)] for s, xs in towns(k).items()}), "--wide", "--order", "day")[1]
+assert hits >= 17, hits
+# thirty series that fall by half their scatter: only the whole shows it, to within two days
+r = random.Random(1)
+c, t = go(wide("hint.csv", {f"s{i}": [round(r.gauss(50, 5) - 2.5 * (d >= 60), 2) for d in range(104)] for i in range(30)}), "--wide", "--order", "day")
+assert any(f"| {date(2025, 3, 2) + timedelta(k)}: the level changes by about -" in t for k in range(-2, 3)), t
+
+# 15 nothing planted: noise, walks, waves, trends, and counts for which zeros and repeats are natural. Before, 172 of 1,400 such tables of 14 kinds were listed, now 28.
+def poisson(r, mean):
+    k, p, end = 0, r.random(), math.exp(-mean)
+    while p > end:
+        k, p = k + 1, p * r.random()
+    return k
+def drift(r, n):
+    v = 50.0
+    for _ in range(n):
+        v += r.gauss(0, 1)
+        yield round(v, 3)
+KINDS = {"noise": (lambda r, n: [round(r.gauss(50, 5), 3) for _ in range(n)], 1), "walk": (lambda r, n: list(drift(r, n)), 8),
+         "wave": (lambda r, n: [round(50 + 20 * math.sin(6.283 * i / 52) + r.gauss(0, 4), 3) for i in range(n)], 2),
+         "trend": (lambda r, n: [round(50 + 30 * i / n + r.gauss(0, 4), 3) for i in range(n)], 1), "counts": (lambda r, n: [poisson(r, 2) for _ in range(n)], 2),
+         "few": (lambda r, n: [poisson(r, 0.6) for _ in range(n)], 2), "now and then": (lambda r, n: [r.randint(1, 30) if r.random() < 0.35 else 0 for _ in range(n)], 4)}
+for kind, (make, most) in KINDS.items():
+    r = random.Random(kind)
+    alarms = sum(go(wide("chance.csv", {f"s{i}": make(r, 104) for i in range(5)}), "--wide", "--order", "day")[0] for _ in range(40))
+    assert alarms <= most, (kind, alarms)
 
 print("all checks passed")

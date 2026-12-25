@@ -28,6 +28,7 @@ others on the error stream.
 
 The rules file is JSON; every key is optional and replaces the built-in list of the same name:
     {"banned": ["\\u2014", ";"], "banned_regex": ["\\\\bvery\\\\b"], "placeholders": ["TBD", "to be confirmed"]}
+A key it does not know, or a value that is no list of texts, is refused with status 2.
 
 Status 0 when nothing was found, 1 when something was, 2 when the file cannot be read, so it can run as a
 hook or before a commit. Only the standard library is used. The file must be UTF-8.
@@ -124,6 +125,21 @@ def section(lines: list[str], heads: list[tuple[int, int, str]], wanted: str) ->
     return lines[start - 1:end - 1], fits
 
 
+def own_rules(path: str) -> dict:
+    """The rules file of the user, refused when a key or a value would do nothing."""
+    keys = f"The keys are {', '.join(RULES)}, each with a list of texts."
+    own = json.loads(unicodedata.normalize("NFC", Path(path).read_text(encoding="utf-8-sig")))
+    if not isinstance(own, dict):
+        raise ValueError(f"{path} takes an object with the keys and lists of texts. {keys}")
+    unknown = [k for k in own if k not in RULES]
+    if unknown:
+        raise ValueError(f"{path}: there is no key called {', '.join(unknown)}. {keys}")
+    for k, v in own.items():
+        if not isinstance(v, list) or not all(isinstance(x, str) and x for x in v):
+            raise ValueError(f"{path}: {k} takes a list of texts, none of them empty. {keys}")
+    return own
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("file")
@@ -134,7 +150,7 @@ def main() -> int:
     try:
         path = Path(a.file)
         lines = unicodedata.normalize("NFC", path.read_text(encoding="utf-8-sig")).split("\n")
-        rules = {**RULES, **(json.loads(unicodedata.normalize("NFC", Path(a.rules).read_text(encoding="utf-8-sig"))) if a.rules else {})}
+        rules = {**RULES, **(own_rules(a.rules) if a.rules else {})}
         patterns = [(re.compile(re.escape(b)), repr(b) if len(b) == 1 else b) for b in rules["banned"]]
         patterns += [(re.compile(r, re.I), r) for r in rules["banned_regex"]]
         holders = [(re.compile(r"(?<![\w/])" + re.escape(p) + r"(?![\w/])", re.I if p.islower() else 0), p) for p in rules["placeholders"]]

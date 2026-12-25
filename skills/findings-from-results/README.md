@@ -106,3 +106,5 @@ The method was drawn from several months of one research team's work with simula
 ## Adapting it
 
 The parts that differ between fields are what counts as an independent case, what everybody already knows, and how strong a word such as "reduces" is taken to be. If your field has conventions for these, write them into your own instruction file; it takes precedence. The worked case is easy to replace: keep the steps in `from_table_to_findings.md` and put in a study your group knows.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

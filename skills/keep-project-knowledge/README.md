@@ -82,3 +82,5 @@ The core is the experience of one researcher and an assistant with several hundr
 ## Using it elsewhere
 
 Put your own file names, status words and who decides into your project's instruction file, and leave the skill as it is. If your field must prove its history (audits, clinical work, safety), use append-only decision records instead of the table that is corrected in place.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

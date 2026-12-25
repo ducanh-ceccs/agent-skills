@@ -6,6 +6,8 @@ Commit the note before any result exists. The date of that commit is what later 
 
 Date, author, version:
 
+Comes from (question note), run folder, findings:
+
 ## The question, and why
 
 What we want to know, who needs the answer, and for what.

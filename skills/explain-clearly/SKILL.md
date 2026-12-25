@@ -7,7 +7,7 @@ description: Explain a method, figure, setting, result or proposal so that the o
 
 An explanation has worked when the other person can do more after it than before: understand their own work, judge a proposal, question it, tell somebody else. An answer can be correct and complete and still not do that. It began with the solution, in words that were coined while finding it. Or it answered a neighbouring question. Or someone who needed one line got a lecture.
 
-Two explanations are written out in full, with the attempts that failed before them: `examples/a-proposal.md` (somebody has to decide) and `examples/a-rule.md` (somebody has to use it). `references/examples.md` has short cases, useful when an explanation has already failed once. Paths start at the folder that holds this file.
+Three explanations are written out in full, with the attempts that failed before them: `examples/a-proposal.md` (somebody has to decide), `examples/a-rule.md` (somebody has to use it) and `examples/one-name.md` (a word stood for two things). `references/examples.md` has short cases, useful when an explanation has already failed once, and a table of many small choices that can be decided from. Paths start at the folder that holds this file.
 
 ## Where to begin
 
@@ -25,7 +25,7 @@ The words show what was asked. They do not show whether the person likes the thi
 | "Are you sure?", "Why is it like that?" | the thing itself, looked at again, from the point they name if they name one. Then what came out, also when it holds, and what it rests on |
 | "So first A, then B, then C, right?" | their picture, step by step |
 
-If an explanation fails, more detail on the same thing will fail again. See first whether you answered their question or one that lay closer to what you had just been doing. Then go back a step, to the problem or to the word they stopped at, or change the means: a small drawing, a table of three rows, a case worked out by hand.
+If an explanation fails, more detail on the same thing will fail again. See first whether you answered their question or one that lay closer to what you had just been doing. Then look for one name that stands for two things: two steps that use the same tool, a word with two meanings, a goal listed among the ways to reach it. The person cannot point to it, because to them it is one thing. Put the two side by side, a row each, with what it is for, what comes out of it, and which of the two the problem touches. A shop closed to customers and a month closed in the books are not the same "closed". In half of sixteen explanations that worked at last, this was what had changed, and the good version was longer nearly as often as shorter. If that is not it, go back a step, to the problem or to the word they stopped at, or change the means: a small drawing, a table of three rows, a case worked out by hand. Somebody who only wants to know which way to take is not helped by a distinction.
 
 ## From the problem to the proposal
 
@@ -58,7 +58,7 @@ For the same reason, say which choices were made on the way, and which numbers w
 
 ## When they say it back to you
 
-Someone who retells the process may be checking their understanding, or saying how it ought to work. Go through it with them: these steps are right, this one is different, and here is why that difference matters. Before you correct the one that differs, find out which side is right. A plain account of how a thing should be done is a good test of a program that grew over months, and the step that differs may be where the program went wrong. Loose wording that is not wrong can stay.
+Someone who retells the process may be checking their understanding, or saying how it ought to work. Go through it with them: these steps are right, this one is different, and here is why that difference matters. Before you correct the one that differs, find out which side is right. A plain account of how a thing should be done is a good test of a program that grew over months, and the step that differs may be where the program went wrong. Loose wording that is not wrong can stay. The best sign that an explanation has arrived is a consequence you had not mentioned: "so that is why they count twice". If it is right, confirm it and stop explaining. If it is wrong, it shows which piece is missing. "OK" alone shows neither.
 
 If they trace everything back to one cause, say which of the things it explains and which it does not.
 
@@ -69,7 +69,7 @@ Someone can decide once they know what is being decided, what would happen under
 - Settle by yourself what looking it up or a quick check can settle.
 - Ask in order. If the first answer makes the second question disappear, ask only the first. Someone who answers once a day gets both, with a word on how the second hangs on the first.
 - Options have to be of the same kind. A goal, a method and a deadline are not three options.
-- "Which one is best?" asks for an answer and its reason. A table of everything hands the work back. If the answer turns on something only they can weigh, say what that is and which way each case goes. When they say they will choose, they need all the options that could be taken, side by side with the reason for each, and your own choice marked as yours.
+- "Which one is best?" asks for an answer and its reason. A table of everything hands the work back, unless many small settings have to be settled together and every row already carries your choice, the reason, what it costs and what would reopen it. Then they look only for the row they disagree with, and "as before" is no reason. If the answer turns on something only they can weigh, say what that is and which way each case goes. When they say they will choose, they need all the options that could be taken, side by side with the reason for each, and your own choice marked as yours.
 
 A question is not an approval, and it is not a rejection or a stop sign either. Answer it, and let the work go on or rest as it did before.
 

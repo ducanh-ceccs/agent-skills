@@ -87,3 +87,5 @@ A strong model does much of this unaided. The gain to expect is in long projects
 ## Using it elsewhere
 
 What does belong to you, such as where decisions are kept and which list is the main one, goes into your project's instruction file.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills. The block to fill when a session is resumed follows `continue-claude-code-work` in daymade/claude-code-skills (MIT, (c) 2025 daymade).

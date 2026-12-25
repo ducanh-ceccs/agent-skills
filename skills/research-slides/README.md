@@ -62,9 +62,9 @@ The titles alone read smoothly in the new order, which is why such things are fo
 | `references/examples.md` | Short cases: the answer that comes first to mind, what it would do, what was better |
 | `references/team-profile.md` | One team's conventions, kept apart from the advice. Replace it with yours |
 | `scripts/deck_outline.py` | `python3 scripts/deck_outline.py talk.pptx`: titles in show order with word counts, missing and repeated titles. `--shown` leaves out hidden slides, `--terms "dwell time,ward B"` says where the room first meets a word |
-| `scripts/compare_decks.py` | `python3 scripts/compare_decks.py before.pptx after.pptx`: what moved, went, came or was reworded, what only the dropped slides held, which sentences now point to the wrong slide |
+| `scripts/compare_decks.py` | `python3 scripts/compare_decks.py before.pptx after.pptx`: what moved, went, came or was reworded, which numbers changed and where the old one still stands, what only the dropped slides held, which sentences now point to the wrong slide |
 
-Both scripts read .pptx and the .tex source of Beamer talks and change nothing. The comparison looks at words: a number that changed on a slide, 3,400 to 3,900, is not reported.
+Both scripts read .pptx and the .tex source of Beamer talks and change nothing. When 3,400 became 3,900 on one slide, the comparison shows both and lists every other slide and note that still says 3,400. Numbers inside charts and pictures are not seen.
 
 ## What it needs
 
@@ -87,3 +87,5 @@ Not tested: decks in languages written without spaces, talks of an hour or more,
 ## Making it yours
 
 Put your team's conventions into `references/team-profile.md`: order the lead expects, title style, what goes to the appendix, language, source lines. If your room is not in the table of occasions, add a line: what they should be able to do when they leave, and what tends to spoil it. The sample deck and the storyline can be swapped for a study from your field, which helps more than another page of advice.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

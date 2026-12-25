@@ -55,7 +55,7 @@ Drafts may be Word, Markdown, LaTeX or text. Sources may be Word, Excel, CSV, PD
 $ python3 scripts/prose_check.py report.md --rules house.json
 ```
 
-takes your own list, for example `{"banned": ["synergy"], "placeholders": ["TBD", "photo to come"]}`.
+takes your own list, for example `{"banned": ["synergy"], "placeholders": ["TBD", "photo to come"]}`. A misspelt key is refused, and the message names the keys there are.
 
 ## What it needs
 
@@ -81,3 +81,5 @@ It was drawn from the corrections one researcher and their lead made to reports 
 ## Make it yours
 
 House rules on language, formats and approvals belong in your own instruction file, which takes precedence. The table of report kinds and the skeletons are the parts to replace first when your field writes other reports, such as inspection or policy briefs. An example from your own work, with what was dropped and why, will do more than another rule.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

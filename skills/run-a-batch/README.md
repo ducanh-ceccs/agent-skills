@@ -71,15 +71,18 @@ $ cat watch.log
 
 The job has to write to the place it is given (`{out}`). For a program with a fixed output name: `prog && mv fixed.csv {out}`.
 
-Needs: Python 3.9 or newer, Linux (macOS should work, except that a paused job is not recognised), `xargs`, `flock` and `setsid` for the
-template (`flock` and `setsid` are not part of macOS). No package to install.
+Needs: Python 3.9 or newer, and `bash` and `xargs` for the template. No package to install. Made for Linux. On macOS it should work: the
+template ran with bash 3.2 and without the tools a Mac lacks, but not yet on a Mac. A paused job is not recognised there, and `places` adds
+none to a running launcher, since only GNU `xargs` can do that.
 
 ## How far it was tested
 
 `scripts/test_run_job.py` breaks real small batches and looks what is left: a failing job, a hanging one, an empty result, a program that
 cannot start, a job killed, a wrapper killed while its job goes on, the launcher killed in the middle, a finished result cut
-afterwards, a paused job, two starts at once, more places than allowed, other code half-way. About 30 seconds, at most four jobs at once. By hand:
-closing the terminal, GNU parallel 20231122.
+afterwards, a paused job, twenty starts at once, more places than allowed, other code half-way, a clock that jumps, a list written on
+Windows, a stop that is taken back. About a minute, a few short jobs at once. By hand: closing the terminal, GNU parallel 20231122, 1,200
+jobs of a twentieth of a second with 24 at once, and 571 random kills of jobs, wrappers and launchers. After those every job was done, none
+had run twice at the same time, and no cut result had got its real name.
 
 In model sessions: the status script was used in all four earlier sessions on two invented batches. In one session on a new case (24
 jobs, one failing, one that hangs, one that ends well with a cut file) the assistant took the template, tried one job, started the rest detached,
@@ -87,7 +90,7 @@ named the three with their causes and left nothing running. Two things it had to
 the same answer, with a launcher of 81 lines written for the occasion. On a batch of a few minutes, then, the gain is a launcher that has been
 tested by breaking it, and not a better answer.
 
-Not tried: Slurm, records on a network drive, batches over days, macOS, more than a few dozen jobs. Peak memory is that of the largest single process.
+Not tried: Slurm, records on a network drive, batches over days, a real Mac. Peak memory is that of the largest single process.
 
 ## Make it yours
 
@@ -96,3 +99,5 @@ own notes or in a file beside the batch, and not in this folder. If you already 
 `run_job.py`, or only the watch.
 
 The cases behind it come from months of simulation batches on shared machines.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

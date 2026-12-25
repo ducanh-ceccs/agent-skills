@@ -102,3 +102,5 @@ Not tried: studies with people or animals, for which the tools named above are m
 ## Adapting it
 
 `templates/design-note.md` is meant to be cut to what your team really reads. If your team has fixed conventions (a baseline, a set of years, a threshold), keep them in your own instruction file and leave the skill as it is.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

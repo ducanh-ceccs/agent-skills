@@ -29,7 +29,7 @@ The purpose decides the opening, the depth and what can go. Some common kinds, a
 | Results of a set of runs or experiments | what can be concluded, how firmly, what follows | stopping at the numbers and not asking why |
 | Case for changing a method or an assumption | why a change is needed, whether this one is sound, what is gained and lost | starting from the new method and not from where the old one fails |
 | Comparison of two versions of a model or dataset | what they can still say, what they cannot, and what caused it | listing how far each number moved, and treating the old version as the truth |
-| Literature synthesis | which approaches exist, why they differ, which to use | one paragraph per paper |
+| Literature synthesis | which approaches exist, why they differ, which to use | one paragraph per paper and nothing that draws them together |
 | Public or handover version | to understand and reuse it without knowing the history | keeping the diary, the internal names and the loose ends |
 | Reply to comments | how each point was handled and where to see it | answering a nearby question, or mixing in internal notes |
 | Full record that other texts are cut from | every result with its conditions and how it was got, and the background once | being shortened like a message, so that the next text has to be researched again |

@@ -106,3 +106,5 @@ Never tried: work over days, several sessions on the same page at once, weaker m
 ## Adapting it
 
 Point the assistant to your own tracker in the project's instruction file, and it will use the page only for what the tracker lacks. If your team has fixed statuses or a decision table, change the template; the script needs only the `## Parts` section and its five fields, and prints any other section as it stands.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

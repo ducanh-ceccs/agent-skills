@@ -62,8 +62,30 @@ She adds: "The index should be right this time, not like the pages that slipped 
 
 And in the author's notes the entry reads "the insurer insists (publisher, 3 March)", and not "the publisher finds nuts too risky", which nobody said.
 
-## Nothing to do (tennis club)
+## Three closed questions, and one that only looked closed (swimming club)
 
-*Message:* "Which court on Sunday?" The booking says court 3.
+All four come in the thread of a small team whose members know the matter.
 
-"Court 3, from ten." No reading of the intention, no table, no offer of further help.
+**"Is the new floor plan uploaded?"**
+
+- *Draft:* "Yes, the floor plan has been uploaded. I exported it again this morning, because the scale of the first export was wrong, and put it into the folder 'Plans', where the older ones are as well. Monday's version is still there, since I did not want to delete anything without asking. Do let me know if you have trouble opening it."
+- *Sent:* "Yes, in 'Plans', the one with today's date. Monday's has the wrong scale, please don't use it."
+
+**"Are forty answers enough?"**
+
+- *Draft:* four sentences on sampling, a link to a calculator, a remark on the people who never answer, and the offer to ask twenty more.
+- *Sent:* "For how many of our 160 members want the early hours, yes, to about 13 points either way. For comparing young and old, no."
+
+**"Do the visitor numbers include school classes?"**
+
+- *Draft:* "The numbers come from the sensor at the main entrance, which was installed in 2019 and counts everyone who passes. Classes use the side door, for reasons of safety. There has been some discussion about a second sensor. The bookings would allow an estimate, which has not been made so far."
+- *Sent:* "No. Classes come in by the side door, which has no counter. By the bookings, May is about 900 too low."
+
+Each reply is the yes or no and the half sentence without which it would be misread: the wrong file beside the right one, the question for which forty are too few, how much is missing. For the third, the estimate was made before answering, because "not made so far" would have brought the next question. How the sensor works and why the export was repeated goes to nobody. That a wrong plan is still in the folder is something the sender may want to clear up, so it stands in the note to them.
+
+**"Can the gala move to the small pool on the 14th?"**
+
+- *Too short:* "Yes, it is free." True, and by the evening the new place is on the posters.
+- *Sent:* "It is free on the 14th, and two things have to be settled before you announce it. The stand holds 120 and you have sold 148 tickets, so 28 people need their money back or another evening. And there is no starting signal for deaf swimmers there; the one from the big pool can be moved if the caretaker knows by Thursday. Shall I ask him? The tickets are yours to decide."
+
+This one asks for a yes as well, but she is going to act on it, and the answer has conditions and two people with something to do. Cut to a line, it would have cost her the evening.

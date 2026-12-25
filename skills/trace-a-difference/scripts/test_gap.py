@@ -79,6 +79,22 @@ def nothing_passed_over() -> None:
         # How numbers were read is said without --value too, and the proposed command repeats the options.
         code, out = pair("site;n\nA;1.234\nB;3,5\n", "site;n\nA;1.234\nB;3,75\n", "--sep", ";")
         assert "decimal comma" in out and "point read as a thousands separator" in out and "--sep ';' --value n" in out, out
+        # Shares have no total: by name, by percent sign or by values between 0 and 1. The cases come first, the sums last.
+        rows = lambda f, head="site,n": head + "\n" + "".join(f"s{i},{f(i)}\n" for i in range(8))
+        up = lambda i: 4 if i % 2 else -4
+        for a, b, name in ((rows(lambda i: 60 + i, "site,occupancy_pct"), rows(lambda i: 60 + i + up(i), "site,occupancy_pct"), "occupancy_pct"),
+                           (rows(lambda i: f"{60 + i} %"), rows(lambda i: f"{60 + i + up(i)} %"), "n"),
+                           (rows(lambda i: 0.4 + i / 100), rows(lambda i: round(0.4 + (i + up(i)) / 100, 2)), "n"),
+                           (rows(lambda i: 60 + i, "site,meanWait"), rows(lambda i: 60 + i + up(i), "site,meanWait"), "meanWait")):
+            code, out = pair(a, b, "--key", "site", "--value", name)
+            first, last = out.split("The sums, for the record")
+            assert code == 1 and "have no total" in first and "total: old" not in first and "adding to" not in first and "s1 " in first, out
+            assert "gap (new - old)" in last and "from -" in first, out
+        for a, name in ((rows(lambda i: i % 2), "n"), (rows(lambda i: i + 0.5, "site,strategy"), "strategy"), (rows(lambda i: i + 0.5, "site,shares"), "shares")):
+            code, out = pair(a, a, "--key", "site", "--value", name)
+            assert code == 0 and "have no total" not in out, out
+        code, out = pair(rows(lambda i: f"{i},{i}", "site,cost,error_rate"), rows(lambda i: f"{i + 1},{i + 1}", "site,cost,error_rate"))
+        assert "so their sums mean nothing: error_rate" in out, out
         # Names in another script and long numbers are not run together.
         code, out = pair("site,n\n\u5317\u4eac,1\n", "site,n\n\u4e0a\u6d77,1\n", *key, "--fold-keys")
         assert "in both 0" in out, out

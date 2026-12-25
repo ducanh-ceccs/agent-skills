@@ -47,8 +47,9 @@ change of the cases in both, by line:
 explain a drop of about 6 % on most lines. The two empty months of line T3 are a different matter, T3 loses more than the others in every
 month, and the new line T6 hides part of the drop.
 
-With several different columns it prints one line per column and proposes the command that takes the worst one apart. For rates and percentages
-read the line `new / old`; the totals add up what cannot be added. It reads decimal
+With several different columns it prints one line per column and proposes the command that takes the worst one apart. Shares, rates and
+averages have no total: when the name or the values of a column look like one, it says so, puts the changes of the single cases first and
+the sums last. A column of percentages called `result` it cannot recognise. It reads decimal
 commas, units and thousands separators when the file leaves no doubt, and stops when it does.
 
 **`scripts/stamp.py`** writes down what a result was made from, and later says what has changed since:
@@ -86,3 +87,5 @@ name. If your team has a fixed way of recording where results come from, keep th
 The walk from raw data to result, with a count at each hand-over, and the one command that shows the gap on the smallest case are restated from
 published debugging skills (K-Dense `investigating-anomalous-results`, Matt Pocock `diagnosing-bugs`, both MIT). The rest comes from
 one researcher's repeated questions about versions of model results: what is different, what still holds, and what is this number allowed to do.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

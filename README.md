@@ -1,12 +1,12 @@
 # agent-skills
 
-Twenty-one skills for doing research with an AI assistant and for the documents a research team writes every week. A skill is a folder with a text that the assistant reads when a task calls for it, here with small programs, templates and worked cases beside it. They work in Claude Code and Codex.
+Twenty-two skills for doing research with an AI assistant and for the documents a research team writes every week. A skill is a folder with a text that the assistant reads when a task calls for it, here with small programs, templates and worked cases beside it. They work in Claude Code and Codex.
 
 The texts hold the judgement one team built up by being corrected, such as when a comparison can carry a claim, what counts as a finding, how far to change a text that belongs to someone else. On short, clear questions a strong model does nearly as well alone; [what has been checked](#what-has-been-checked) says where they helped. Where a published tool already does a job well, this repository points to it.
 
 Each skill stands alone, and the programs also run without an assistant. To try one before installing anything, give `python3 skills/trace-a-difference/scripts/gap.py old.csv new.csv` two versions of a table of yours.
 
-![Nine pairs like this one are in the figure gallery: the same data drawn so that nothing shows, and drawn so that it does](skills/scientific-figures/assets/gallery/paired.png)
+![One of the pairs in the figure gallery: the same data drawn so that nothing shows, and drawn so that it does](skills/scientific-figures/assets/gallery/paired.png)
 
 ## The skills
 
@@ -30,9 +30,10 @@ Each name leads to the skill's own page, with an example, its parts, how far it 
 | [`carry-work-through`](skills/carry-work-through/README.md) | Many parts that hang together, over hours or several sessions | `work_state.py`, one page that survives a crash or a context summary, held against the files |
 | [`run-a-batch`](skills/run-a-batch/README.md) | A batch of long computations whose true state nobody can tell: finished, dead, stuck, or run twice | `launch.sh` and `run_job.py` to start it, `batch_status.py` to watch it |
 | **Showing and telling** | | |
-| [`scientific-figures`](skills/scientific-figures/README.md) | A figure is drawn to look finished before anyone has looked at the data with it | a gallery of nine before-and-after pairs, `figure_check.py` for what the drawing hid |
+| [`scientific-figures`](skills/scientific-figures/README.md) | A figure is drawn to look finished before anyone has looked at the data with it | a gallery of the same data drawn badly and well, `figure_check.py` for what the drawing hid |
 | [`research-slides`](skills/research-slides/README.md) | Slides that are a report cut into pages | a sample deck as first draft and reworked, `compare_decks.py`, `deck_outline.py` |
-| [`explain-clearly`](skills/explain-clearly/README.md) | An explanation that is correct and that the other person cannot use | two explanations written out in full, with the attempts that failed |
+| [`explain-clearly`](skills/explain-clearly/README.md) | An explanation that is correct and that the other person cannot use | three explanations written out in full, with the attempts that failed |
+| [`stand-behind-your-work`](skills/stand-behind-your-work/README.md) | You present work others helped to make, and stall at "what exactly is in that number?" | a rehearsal written out, a run sheet, `talk_time.py` holds the words of each step against its minutes |
 | [`answer-people`](skills/answer-people/README.md) | A reply that answers the words and misses what the sender needs | `check_message.py`: paths that open only here, promises, codes, numbers that differ from last time |
 | **Documents** | | |
 | [`meeting-minutes`](skills/meeting-minutes/README.md) | Minutes nobody can act on, or an agenda that hides what needs talking | `transcript_gaps.py`: stretches of the recording that no note covers. One meeting from start to finish |
@@ -84,7 +85,20 @@ for n in study-design scientific-critique; do
 done
 ```
 
-To update, `git pull`. The links follow. To use one skill only, link or copy that folder; every script and example it needs is inside. `python3 tools/check_repo.py` proves this by copying each folder alone into an empty directory and running its tests there.
+To update, `git pull`. The links follow.
+
+Or install them as plugins, in three parts (`research-thinking`, `long-work`, `research-documents`):
+
+```bash
+claude plugin install research-thinking --marketplace ducanh-ceccs/agent-skills
+claude plugin install long-work --marketplace ducanh-ceccs/agent-skills
+claude plugin install research-documents --marketplace ducanh-ceccs/agent-skills
+codex plugin marketplace add ducanh-ceccs/agent-skills && codex plugin add research-thinking@research-work-skills
+```
+
+Then a skill is called `research-thinking:study-design`. The part `long-work` also adds one line to each session of Claude Code that says when to open `carry-work-through`. Use links or plugins, not both, or every skill is listed twice.
+
+To use one skill only, link or copy that folder; every script and example it needs is inside. `python3 tools/check_repo.py` proves this by copying each folder alone into an empty directory and running its tests there.
 
 The scripts need Python 3.9 or later. Beyond that, `pdf_find.py` and PDF sources of `in_source.py` and `study_table.py` call `pdftotext` (poppler), `pdf_show.py` needs poppler or PyMuPDF, and `figure_check.py` and the scripts that draw the sample figures need matplotlib. Each says plainly what is missing.
 
@@ -102,7 +116,7 @@ A skill is chosen by its description, and both tools may hide it.
 - **Codex** lists skills by name only since version 0.176. To show descriptions again, set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` and restart. `codex debug prompt-input x` prints what the model gets to see, without calling it. The Codex manual now names `~/.agents/skills` as the folder for skills; version 0.180 reads both.
 - **Claude Code** gives the whole list about 1 % of the context. When many skills are installed, those used least keep only their name. Switch off skills you do not use, or raise `skillListingBudgetFraction` in `~/.claude/settings.json`. `/context` shows the size of the list after trimming, and a start with `--debug` logs a warning when something was cut.
 
-Naming the skill in the request works in either case.
+Naming the skill in the request works in either case. How much of each description survives depends on how many skills are installed; in Codex, `max_context_tokens = 10000` under `[skills]` in `config.toml` makes room for more.
 
 ## What has been checked
 

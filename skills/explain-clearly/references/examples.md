@@ -30,19 +30,37 @@ Now the reader can decide, or object that spring is when the new hours matter mo
 
 *The follow-up:* "Why nine tenths and not the average?" "Because one lorry an hour moves the average and leaves the quiet unchanged, and we were asked about sleep. The usual rule for noise at night is another measure, which counts the loud moments. I can put it beside this one."
 
-## When words have failed twice (ferry timetable)
+## Many small choices in one table (tool library)
 
-"The second pass uses the result of the first as a bound." "I don't get it." The same sentence comes back with the word "constraint" in it.
+A neighbourhood lends out tools. Six rules have to be settled before the leaflet is printed, and Edda decides.
 
-*Another means:* a table of one day.
+*First version:*
 
-| Boat | First pass: how many passengers at most? | Second pass: which boat goes when? |
+| Rule | Proposal | Reason |
 |---|---|---|
-| 8:00 | 120 | the large one |
-| 9:00 | 40 | the small one |
-| 10:00 | 45 | the small one, same crew |
+| Loan | 7 days | shorter is better |
+| Tools at once | 3 | as before |
+| Deposit | 20 euros | as discussed |
+| Late fee | none | simpler |
+| Saws | after a short course | safety |
+| Reservations | no | as before |
 
-"First we find out how many people have to be carried. Then we plan the boats, and the plan may not leave any of them on the quay. Doing both at once takes a day of computing. The price is that the first step does not know that a crew needs a break."
+Edda: "Did I say 20? And why seven days?" She has to think through every row herself, and "as before" does not tell her whether anybody has looked at it since.
+
+*Second version:*
+
+| Rule | Set to | Why | What it costs | Open it again if |
+|---|---|---|---|---|
+| Loan | 7 days, was 14 | 270 of last year's 310 loans were back within a week, and the long ones kept the two sanders from others | if people borrow as before, one loan in eight has to be renewed | the calls for renewals become a burden |
+| Tools at once | 3, unchanged | six people reached it last year and nobody asked for more | nothing we know of | a group wants to join |
+| Deposit | 20 euros, was 50 | three people turned away because of the 50, and one tool was lost, worth 35 | a lost sander costs us 90 euros instead of 60 | a second tool is lost within a year |
+| Late fee | none, was 1 euro a day | it brought in 38 euros and took two evenings of accounts | only the reminder is left to bring tools back | late returns go up |
+| Saws | after a short course | the insurer requires it, so this row is not open | one evening a month | the insurer changes the terms |
+| Reservations | none, unchanged | a guess: nobody has counted how often a tool was out when someone came for it | some come in vain | we have counted for two months |
+
+"With a yes, the leaflet goes to print on Monday. Loans that are running keep their 14 days."
+
+Edda: "All right, except the deposit. They turned away because we only took cash." She looked for the row she disagreed with and brought what the table lacked. What stays as it was has its reason too, the guess is called one, and the row that is not hers to decide says so. If one rule had hung on another, say a second week only for those who pay the higher deposit, the first of the two would have been settled before the table was made.
 
 ## Saying it back (grading, library fines)
 

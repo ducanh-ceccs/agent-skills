@@ -20,6 +20,8 @@ All cases are invented. They show the reasoning, not a format to copy.
 
 The method's origin, the check and the script repair are gone, because they only show how the author got there. The correction stays, since people read yesterday's version. Six flow values became one relation, and the reading beside it is the one the author wrote down. The note is linked because it was put where others can open it.
 
+**The same work a day earlier, with nothing to conclude yet.** "Leak analysis still running. I suspect the joints of the new pipes and not a single burst, since the first two zones lose about the same." It is hardly longer than "ongoing", and a lead who knows that those joints were tested in spring can say so the same evening. The suspicion comes from the author's own notes and is worded as one. If there is none in them, the state alone goes in.
+
 ## Same topic, two questions (school meals)
 
 **Merged by topic.** "Reviewed school meals: read eight papers on portion size, and tested whether leaving out the summer months changes our estimate. Portions in our data are at the high end, and the estimate changes by 1–3 %."

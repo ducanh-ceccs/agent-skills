@@ -32,6 +32,8 @@ This is about what the sentence says, not about whether it contains digits. "A i
 
 Not every result has to become a finding. Where the study set out to measure, describe or compare, that description or comparison is the finding. Elsewhere it is worth reporting as what it is, as context for a finding or evidence for one. Inflating it weakens the real findings, and dropping it takes away their support.
 
+**Say what a change leaves alone,** where people would have thought that it moves. "The surcharge is high, falls on the dear sites, and leaves the list of sites to be done first as it was" tells more than its average, and keeps a large number from being read as a large consequence. Look at two places, where the effect is largest and where the decision is taken; when they are not the same, that is often the finding. The part that stays needs its own evidence.
+
 ## Know how the number was made
 
 Before interpreting a number, know its inputs, denominator, unit and version. Then ask what else the metric carries. Totals, percentages and changes per unit all carry the starting point, each in its own way, and can rank the same cases differently. A total can say how much there is in one case, but not by itself where the thing works better. To say that, compare cases that started alike, or name the scale and why it fits the question.
@@ -80,7 +82,7 @@ Failing to find a difference is not finding that there is none.
 
 Most rows are adapted from Light0305/Light-Science, `light-analysis` (MIT, (c) 2026 Light0305).
 
-The table is for results with chance in them: samples, random draws, noisy measurements. When you have every case there is, or a model that gives the same answer each time, such an interval has little to say. Give the size of the difference, hold it against a size that matters, and say how far it moves under other settings one could defend. Hold it also against what the calculation itself leaves open: a model that optimises stops within a tolerance, and two plans of equal cost can look very different on a map. `references/what-the-calculation-leaves-open.md` says how to size each kind of numerical error before a small difference is read as real, and has a tally of planned against actual runs. A sentence that compares two numbers does not need a test for that reason alone.
+The table is for results with chance in them: samples, random draws, noisy measurements. The interval itself, and the test that suits your data, are the business of a statistics tool (the skill `statistical-analysis`, if you have it). When you have every case there is, or a model that gives the same answer each time, such an interval has little to say. Give the size of the difference, hold it against a size that matters, and say how far it moves under other settings one could defend. Hold it also against what the calculation itself leaves open: a model that optimises stops within a tolerance, and two plans of equal cost can look very different on a map. `references/what-the-calculation-leaves-open.md` says how to size each kind of numerical error before a small difference is read as real, and has a tally of planned against actual runs. A sentence that compares two numbers does not need a test for that reason alone.
 
 A run that failed, is still going or has not been looked at fits no row of the table. Call it not assessed, and do not count it among the cases without an effect.
 

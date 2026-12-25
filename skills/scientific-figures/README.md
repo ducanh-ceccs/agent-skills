@@ -8,7 +8,7 @@ An ability for Claude Code and Codex: use figures to find out what is in data, n
 
 ## The problem
 
-An assistant asked for "a better figure" usually returns the same summary in another chart type, with cleaner colours. The questions that change a figure come earlier. What is one mark? Is each case compared with itself? Which axis does the question ask for? What varies in that band? Was this pattern made by the drawing? The skill makes the assistant ask these. It ships nine worked pairs that show the difference, and a program that finds what a drawing hid from the viewer.
+An assistant asked for "a better figure" usually returns the same summary in another chart type, with cleaner colours. The questions that change a figure come earlier. What is one mark? Is each case compared with itself? Which axis does the question ask for? What varies in that band? Was this pattern made by the drawing? The skill makes the assistant ask these. It ships ten worked pictures that show the difference, and a program that finds what a drawing hid from the viewer.
 
 It does not teach plotting. Colours, styles and journal formats are done well elsewhere, see below.
 
@@ -42,7 +42,7 @@ The commands on this page start in the folder of the skill. It opens by itself w
 | Part | What it is for |
 |---|---|
 | `SKILL.md` | read by the assistant: how to look, compare, show a cause, say what a band is, react to comments |
-| `references/gallery.md`, `assets/gallery/` | nine datasets drawn twice, with what the first view hid, what the second shows and what it loses. At the end a plan for one figure, filled in |
+| `references/gallery.md`, `assets/gallery/` | ten pictures: most draw one dataset twice, with what the first view hid, what the second shows and what it loses; one sets a layout that helps beside one that harms, one shows two figures that belong together. At the end a plan for one figure, filled in |
 | `assets/gallery/make_gallery.py` | the code of these pictures, one function each. `python3 make_gallery.py --out DIR ferry` draws one |
 | `references/examples.md` | cases of judgement: a good explanation for a wrong picture, an odd place that is right, a complaint and what it asks for |
 | `references/uncertainty-and-diagrams.md` | which spread to show for which question; diagrams |
@@ -58,11 +58,10 @@ python3 scripts/figure_check.py plot.py --width-mm 170 --png seen/
 It runs a matplotlib script, holds back the files the script would write, puts a picture of each figure into `seen/`, and compares what is on the axes with the data behind it. Run on `assets/gallery/make_gallery.py`, shortened:
 
 ```
-cutscale.png: 2 to look at, 0 to answer
-  LOOK  colour  panel 1: the scale ends at 38 and the data go to 156: 173 of 1,728 (10 %) values get the top colour, and nothing on the figure says so
-  LOOK  scale   2 maps: the same colours for 'Dust (µg/m³)' stand for 0 to 38 in panel 1 and for 0 to 156 in panel 2
-zeros.png: 0 to look at, 1 to answer
-  ASK   zero    panel 1: 3 of 20 values of line 1 are exactly 0 and the next smallest is 1.28. None, or not measured?
+drawing.png: 2 to look at, 1 to answer
+  LOOK  colour  panel 1: the scale ends at 36.1 and the data go to 154: 224 of 2,232 (10 %) values get the top colour, and nothing on the figure says so
+  LOOK  scale   2 maps: the same colours for 'Dust (µg/m³)' stand for 0 to 36.1 in panel 1 and for 0 to 154 in panel 3
+  ASK   zero    panel 2: 3 of 20 values of line 1 are exactly 0 and the next smallest is 1.28. None, or not measured?
 ```
 
 LOOK is something hidden or changed without a word. ASK may well be intended. NOTE is a fact, such as "read 1,419 rows; drawn 40 points". The exit status is 1 when there is a LOOK, and 2 when the script failed. `--help` lists every check and what the program cannot see: whether the figure answers its question, whether the numbers are right, rows dropped before plotting (unless they leave a gap), pictures already coloured, 3D panels and other plotting libraries.
@@ -84,3 +83,5 @@ The text needs nothing. The checker and the gallery need Python 3.9 or later wit
 - The gallery teaches most when it shows your own field. Copy a function of `make_gallery.py`, put your data in, and add the pair to the table in `references/gallery.md`.
 - House style (colours, order of cases, fonts) belongs in your own instruction file, which the skill gives way to.
 - Limits such as the smallest letter (`--min-pt`) are options. The others are plain numbers in the check they belong to.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

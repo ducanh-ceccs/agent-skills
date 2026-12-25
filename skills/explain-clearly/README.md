@@ -51,8 +51,9 @@ From `examples/a-proposal.md`, invented. First attempt: "For KPI 4 I propose to 
 | `SKILL.md` | the judgement, about four pages |
 | `examples/a-proposal.md` | from the problem to a decision, with the two attempts that failed |
 | `examples/a-rule.md` | how a rule works, walked through, and what to do when it is said back wrongly |
+| `examples/one-name.md` | two attempts that failed because one word stood for two things, and a table worked by hand that takes them apart |
 | `examples/make_figures.py [folder]` | draws the two pictures into a folder that exists (`bus-delay.png`, `flour-rule.png`) and prints the numbers used in the text. A start for your own: an average of unequal things, a rule that acts at certain moments |
-| `references/examples.md` | nine short cases, each with a weak and a better answer |
+| `references/examples.md` | nine short cases, each with a weak and a better answer, among them one table of many small choices in two versions |
 | `evals/library-visits/` | an exercise (in Vietnamese), with a list in English of what a good answer does |
 
 There is no checker. Whether somebody has understood shows when they say it back, and no script can see that.
@@ -73,3 +74,5 @@ From several months of one researcher's questions to AI assistants, and from the
 
 - Replace the examples by explanations from your own field that worked, and keep the attempts that failed. They teach more than the final version.
 - Language, tone and the terms people may be expected to know belong into your own instructions.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

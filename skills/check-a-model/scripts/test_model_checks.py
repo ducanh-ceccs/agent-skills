@@ -39,7 +39,7 @@ def planted_faults(d: Path) -> None:
     says(run("arrived", a / "base/daily.csv", a / "dry/daily.csv", *SERIES, "--from", 152, "--to", 243), 1,
          "rain_in                  9 of 24 series", "not in Elm School, Hazel School, Linden School", "15 series already move before day 152")
     says(run("balance", a / "base/daily.csv", *SERIES, "--balance", budget), 1, "fails at 616 steps in 21 series", "more comes in than is accounted for",
-         "the gap equals 'need'", "have pump = 'broken'")
+         "the gap equals 'need' at 612 of these 616", "have pump = 'broken'")
     says(run("winner", a / "base/results.csv", "--per", "garden", "--option", "tank", "--by", "cost_per_year", "--job", "dry_days", "--chosen", "chosen"), 1,
          "small wins every case", "in 8 of 8 cases the winner is the worst of all at dry_days", "the choice turns with the level", no=("not the one recomputed",))
     says(run("winner", a / "base/results.csv", "--per", "garden", "--option", "tank", "--by", "dry_days"), 1, "2 of 8 cases are ties", "Cedar School (large=medium)")
@@ -89,6 +89,22 @@ def odd_tables(d: Path) -> None:
     says(run("balance", t, "--time", "t", "--balance", "0.9*inflow = out + change(store)"), 0, "holds at every step")
     says(run("balance", t, "--time", "t", "--balance", "0.9*inflow = out + lost + change(store)"), 1, "more goes out than came in", "the gap equals minus 'lost'")
     says(run("balance", t, "--time", "t", "--balance", "inflow - out"), 2, "needs one '='")
+    # In a rounded file the small gaps of rounding are counted apart, and the real ones keep their name. Whole numbers are exact.
+    for digits, broken, want in ((6, True, ("look: fails at 30 steps", "further steps are off by no more than the rounding", "the gap equals 'need' at 30 of these 30")),
+                                 (6, False, ("no gap is larger than what the rounding", "--rtol "))):
+        store, rows = 50.0, []
+        for i in range(200):
+            inflow, need = 3 + (i * 7 % 11) / 7, 3 + (i * 5 % 13) / 9
+            lost = broken and 100 <= i < 130
+            store += inflow - need
+            rows.append((i, *(f"{x:.{digits}g}" for x in (inflow, 0 if lost else need, need, store))))
+        t = write(d / "rounded.csv", "t,inflow,used,need,store", rows)
+        said = run("balance", t, "--time", "t", "--balance", "inflow = used + change(store)")
+        says(said, 1, *want)
+        if not broken:
+            says(run("balance", t, "--time", "t", "--balance", "inflow = used + change(store)", "--rtol", said[1].split("--rtol ")[1].split()[0]), 0, "holds at every step")
+    t = write(d / "whole.csv", "t,came,left,there", [(1, 5, 3, 10), (2, 4, 2, 12), (3, 6, 3, 14), (4, 5, 5, 14)])
+    says(run("balance", t, "--time", "t", "--balance", "came = left + change(there)"), 1, "fails at 1 steps", "largest +1", no=("rounding",))
     # Dust of rounding is not a negative value.
     t = write(d / "dust.csv", "t,A,B,C", ([i, shape[i], other[i], third[i] if i else -1e-13] for i in range(60)))
     says(run("sweep", t, "--time", "t", "--wide"), 0, no=("negative",))

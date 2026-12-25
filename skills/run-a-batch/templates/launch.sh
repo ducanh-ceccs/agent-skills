@@ -27,6 +27,9 @@ job() {                                # what one job does; {id} and {out} are f
 # -------------------------------------------------------------------------------------------------------------
 
 cd "$(dirname "$0")"
+case "${1:-}" in try | start | hand-out | status)               # stop and places work without the scripts
+    [ -f "$SKILL/run_job.py" ] || { echo "launch.sh: there is no run_job.py in $SKILL. Fill in SKILL= at the top of this file: the scripts folder of the skill run-a-batch" >&2; exit 2; } ;;
+esac
 me=$PWD/$(basename "$0")
 command=$(declare -f job | sed '1,2d;$d')                       # the body of job()
 one() {                                                         # "|| true": one failed or killed job must not end the list

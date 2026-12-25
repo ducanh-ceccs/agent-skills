@@ -53,7 +53,7 @@ If they told you what they are about to decide, say what your answer means for i
 
 ## They may be right
 
-Look first at what they take for granted, and whether it is so. Then at your own side: writing a reply forces you to say plainly what was done, and that is when faults come to light. If the explanation becomes laboured, stop and look at the thing itself. Repair it first and answer afterwards, so that the sentence in the reply is true, or say that it is wrong and when it will be right. Soothing words over a real fault come back.
+Look first at what they take for granted, and whether it is so. Then at your own side: writing a reply forces you to say plainly what was done, and that is when faults come to light. If the explanation becomes laboured, stop and look at the thing itself. Repair it first and answer afterwards, so that the sentence in the reply is true, or say that it is wrong and when it will be right. If the repair changes something they already use, say in the same place what stays as it was: "the spring totals are new, the ranking is the same". The new totals alone make them check everything. Soothing words over a real fault come back.
 
 If they are mistaken, look for what led them there. It can be your own table heading, or two pages that say different things. Repairing that helps every later reader, while explaining helps one. And when somebody tells you what they did themselves, that outweighs what you inferred from their files.
 
@@ -65,14 +65,14 @@ A suggestion offers an idea, which you may take in your own way or leave with a 
 
 ## Write it
 
-- **Begin with the answer,** or with whatever they need most. After it comes what they need in order to use it: the condition, and the place where they can see for themselves. Then who does what next, if anyone has to.
+- **Begin with the answer,** or with whatever they need most. After it comes what they need in order to use it: the condition, and the place where they can see for themselves. Then who does what next, if anyone has to. With several points, say what each one is: for information, something you need, or a request you take back. Two variants described without that word come back as "is this a question?".
 - **Let a comparison be seen.** If the answer rests on a few numbers, two short rows are read faster than a sentence that carries four of them.
 - **Leave out how you got there** and the announcements. In a mail to a colleague that includes thanks by formula. A letter to a reviewer or an authority has its own form, often a word of thanks and what you agree with before the answer, and there it belongs.
 - **Say whose error it was,** once and in ordinary words: "we sent you the wrong list on Monday". "There was some confusion" leaves them wondering whether it was theirs. They may have noticed one symptom only, so set right in the same message whatever else they have from the same source.
 - **Let them check.** Someone who will build on your numbers gets the file and how it was made. Someone who asked in passing gets the number. For every file you name there are three cases: they have it, so say where in terms they know; they do not need it, so leave it out; only you have it, so send it or say what is in it. The third is easy to miss, because on your side the path works.
 - **Names and codes.** Those the reader uses every day are the shortest way to say it. Those only you use have to be spelled out.
 - **Look at every sentence that binds somebody:** "we will", "by Friday", "we have checked", "it will not happen again". Is it true, and is it yours to promise? What needs another person's money, time or consent stays open, with the options laid out for the one who can grant it.
-- **Length** follows the channel and the need. A reply cut so far that they have to ask again was not short.
+- **Length** follows the question. When somebody who knows the matter asks a closed one ("is it uploaded?", "are forty enough?"), write one line first: yes or no, the place or the number, and the half sentence without which it would be misread. Often that line is the reply, and the rest goes into your note to the sender. A request with several parts needs more, and a reply cut so far that they have to ask again was not short.
 - **Voice** is that of the person who sends it. Earlier messages to the same reader show it. Ten mails that all open alike read like a form.
 
 ## Two layers

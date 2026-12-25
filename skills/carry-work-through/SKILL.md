@@ -139,7 +139,7 @@ Open each result the way they will open it, and hold it against its condition. T
 
 Put the results where they will look. If the one page they open has not changed, for them nothing has happened, however much lies in side folders.
 
-For somebody with little time, roughly in this order: whether they can use it; what is new, and which of the things they heard last time still stand (they will not work that out, and should not have to); what needs them, each a question with your lean; what you decided for them; what is running or half done and when it is back; what was set aside. A finding tells them something ("reminders help where attendance was low"), an activity does not ("five of six files done"). Use their words and not the labels that grew during the work.
+For somebody with little time, roughly in this order: whether they can use it; what you told them that has turned out wrong, the old sentence beside the new one, because a correction in the middle of a long answer is missed and the old sentence goes on being quoted; what is new, and which of the things they heard last time still stand (they will not work that out, and should not have to); what needs them, as a few numbered questions with your lean, so that each can be settled in a word; what you decided for them; what is running or half done and when it is back; what was set aside. A finding tells them something ("reminders help where attendance was low"), an activity does not ("five of six files done"). Use their words and not the labels that grew during the work.
 
 Asked "where does it stand?", take it from the files and logs now, and match the size of the question: "is it finished?" wants yes or no and a time.
 

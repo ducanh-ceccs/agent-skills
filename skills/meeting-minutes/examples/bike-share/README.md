@@ -28,9 +28,9 @@ An invented team of three looks after shared bikes. Ines leads, Omar and Lan do 
 - **The date is the final one.** June was withdrawn later in the meeting in favour of 30 April.
 - **The idea is an idea**, and the by-hour figure is a way of working, so neither is a decision or a task.
 - **The number nobody understood is not in the minutes as a fact.** "Fif- fifteen, or fifty" became 50 in the weak version.
-- **A statement is kept as a statement.** "Within a day" stands beside the observation that it does not fit.
+- **A statement is kept as a statement, with its name.** "Within a day" stands beside the observation that it does not fit, and beside Lan, because it still has to be checked and somebody has to know whom to ask.
 - **Tasks have a result and somebody to ask.** Where the machine's labels do not show who offered, the minutes say so.
-- **Who asked whom is gone**, and nothing people may look up went with it.
+- **Who asked whom is gone** everywhere else, and nothing people may look up went with it.
 
 ## What reading the notes again would not have shown
 

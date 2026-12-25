@@ -9,7 +9,7 @@ A paper holds more than its result. It also shows how someone turned a doubt int
 
 It gets lost in two ways. One is to mine papers: borrow a metric here and a figure there, run them on your own data, and collect pictures that repeat what you knew. The other is to cite papers as cover for what you had already decided.
 
-What follows is what usually helps, with the reason. Match the depth to the task: a paper that your decision rests on deserves all of this, a paper that sets the scene deserves a sentence.
+What follows is what usually helps, with the reason. Match the depth to the task: a paper that your decision rests on deserves all of this, a paper that sets the scene deserves a sentence. Finding papers, and reading one paper closely claim by claim, are done better by tools made for it (the skills `paper-lookup` and `nature-paper-xray`, if you have them); this page is about what you take from what you read.
 
 Three reference files go further, for when you want more than what stands here. `references/ways-to-show.md` lists the moves papers use to establish a claim, with what to watch for in each. `references/notes-and-review-record.md` is for writing a reading note that others can use and for keeping the record around a review. `references/examples.md` has worked cases.
 

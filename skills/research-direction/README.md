@@ -79,3 +79,5 @@ It has been run once on the invented case above, where it found the question in 
 ## Adapting it
 
 How much weight a question's practical use should have differs between fields. The skill asks who would think or do something differently; in basic research read it as what colleagues would understand differently. Put your group's fixed themes, and what is outside its scope, into your own instruction file or the project's notes, so that the assistant reads them as facts and not as part of the method.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

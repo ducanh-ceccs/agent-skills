@@ -28,7 +28,7 @@ python3 scripts/odd_places.py table.csv --value sold --by shop --order date
 
 goes through all of them and lists places that are the same, zero, flat, stepped, blank or never return, each with the question it raises. By hand one looks at a few series and the average. `--wide` takes one column per series, and `--block 24` evens out a daily rhythm in hourly data. It does not know what the numbers mean: a wrong unit or denominator passes unseen, and a full tank is flat for a good reason.
 
-A broken expectation is a reason to check, and no fault yet. The expectation itself may be wrong, or the drawing: a mean over cases that move in opposite directions is flat although none of them is. If it is a fault, find out what produced it, where else the same thing happened, and whether anything rests on it. Many end there, with one line.
+A broken expectation is a reason to check, and no fault yet. The expectation itself may be wrong, or belong to another case or quantity: storms come every year, and a damaged roof on one given house does not. Or the drawing misleads: a mean over cases that move in opposite directions is flat although none of them is. If it is a fault, find out what produced it, where else the same thing happened, and whether anything rests on it. Many end there, with one line.
 
 Treat bad news like good news. An alarm raised from a description, without opening the data, is still a guess.
 

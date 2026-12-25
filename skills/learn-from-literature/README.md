@@ -106,3 +106,5 @@ Not tried: papers in right-to-left scripts, and tables of several hundred studie
 ## Adapting it
 
 The headings that `study_table.py` knows are in the table `ROLES` near its top, in English and Vietnamese; add your language there, and the words for page and figure in `PLACE`. The columns of the study table are meant to be renamed after your question.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

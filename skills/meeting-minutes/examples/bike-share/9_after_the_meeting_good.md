@@ -16,7 +16,7 @@ Present: Ines, Omar, Lan.
 **Open**
 
 - A van run at 6:00. No decision without a price.
-- How fast the contractor repairs. "Within a day" was said in the meeting, which does not fit nine red lights on one morning. The number of repairs a week was not understood on the phone (15 or 50).
+- How fast the contractor repairs. Lan understands that it is normally within a day, which does not fit nine red lights on one morning. The number of repairs a week, which Lan was told on the phone, was not understood (15 or 50).
 
 **Idea, not assigned:** pay people to ride a bike uphill.
 

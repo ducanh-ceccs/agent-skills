@@ -80,6 +80,13 @@ def main() -> None:
         code, out = run("own.md", "--rules", "house.json", cwd=d)
         assert code == 1 and out.count("not wanted") == 2 and "to be confirmed" in out and "placeholder left: TBD" not in out, out
 
+        # A misspelt key was once ignored, and the file passed by rules nobody had read. The same for a list that is no list of texts.
+        for rules, said in (({"baned": [";"], "placeholders": ["to be confirmed"]}, "no key called baned"), ({"banned": "very"}, "banned takes a list of texts"), ({"banned": ["", "x"]}, "banned takes a list of texts"),
+                            ([";"], "takes an object with the keys")):
+            (d / "wrong.json").write_text(json.dumps(rules))
+            code, out = run("own.md", "--rules", "wrong.json", cwd=d)
+            assert code == 2 and said in out and "banned, banned_regex, placeholders" in out and "own.md:" not in out, out
+
         code, out = run("bad.md", "--section", "method", cwd=d)
         assert code == 0 and out.startswith("### Method") and "## Method" not in out.split("\n", 1)[1] and "| North |" in out, out
         code, out = run("bad.md", "--section", "nowhere", cwd=d)

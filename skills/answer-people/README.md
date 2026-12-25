@@ -91,3 +91,5 @@ From one researcher's exchanges with an AI assistant about messages to a lead, c
 - Your own expressions of commitment: `--binding "we aim to"`, repeatable.
 - A wiki or drive the reader has no access to: `--private wiki.example.org`.
 - Forms of address, languages and who may promise what are your team's business. Put them into your own instructions.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

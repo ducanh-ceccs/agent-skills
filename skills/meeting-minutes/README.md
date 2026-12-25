@@ -59,7 +59,9 @@ The commands on this page start in the folder of the skill. It opens by itself o
 | `scripts/transcript_gaps.py` | Lists the stretches of a transcript that no note points to |
 | `evals/` | Two exercises (`library-premeeting` in Vietnamese), with a list in English of what a good answer does |
 
-The script needs notes that carry the place of each point, as `[118]`, `[118]-[131]` or `[0:42:10]`:
+The script needs notes that carry the place of each point, as `[118]`, `[118]-[131]` or `[0:42:10]` (a time may also stand in round
+brackets). A place vouches for what stands near it: a time for 45 seconds on either side, a line number for 300 words of its line. So one
+note at the start of a six-minute turn does not hide a decision at its end.
 
 ```
 $ cd examples/bike-share && python3 ../../scripts/transcript_gaps.py 7_notes_with_places.md 6_transcript.txt --show 1
@@ -84,8 +86,11 @@ What we did with it:
 - **The whole skill on a real transcript of 70 minutes**, three runs of a strong model, two with the skill and one without. We had listed 16 requests of the lead. All three runs kept at least 15, and only one, with the skill, had the sixteenth. For a meeting of this length the skill does not find more. What still has to be looked up, such as a figure with an impossible unit, stood in the minutes themselves with the skill and only in the reply without it. In one of the two runs the model skipped the script, and in the other the test set-up blocked it, so ask for the check by name when it matters.
 - **Preparing a meeting, one invented case, one run**: it met nine of the ten points we had written down beforehand. No comparison was made this time.
 
-What nobody has tried: meetings of more than about eight people, transcripts in languages other than Vietnamese and English, and notes with times on a real recording (only on made-up captions).
+What nobody has tried: meetings of more than about eight people, transcripts in languages other than Vietnamese and English, and notes with times taken in a real meeting. How far a time reaches
+was checked on ten real recordings with places drawn at random: the share covered came out within 2 points of the captions on average.
 
 ## Making it yours
 
 Fill in `templates/team-profile.md` from your last three documents, save it as `references/team-profile.md`, and say in your instruction file that this is your team. The skill then gives way to it wherever the two differ. If your meetings are not about research, the part to look at first is "Choose what earns meeting time": in a team that runs a service, open incidents or priorities may take the place of new results.
+
+MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.
