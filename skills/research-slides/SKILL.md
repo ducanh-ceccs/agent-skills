@@ -1,6 +1,6 @@
 ---
 name: research-slides
-description: Turn research into a talk people can follow, that is the storyline, what to leave out, the order, the titles, what stands on a slide and what is said. Use this when planning, building, shortening or reviewing a deck for a check-in, a results talk, a conference, a defence or a class, when slides feel disconnected, crowded or like an internal report, when a deck needs a story, a script or something new, or when changing a deck that others have commented on. Use a slide tool alongside it for files, layout and export. Not for designing one figure, written reports, or a small wording fix.
+description: Build or rework a research talk: storyline, order, titles, what is cut, shown or said. For a check-in, results talk, conference, defence or class, slides that feel disconnected or like a report, "is this slide needed?", a script, or a deck others worked on. Not for one figure.
 ---
 
 # Research slides
@@ -9,9 +9,17 @@ A talk gives people one pass, in your order, at your speed. They cannot turn bac
 
 Four questions carry most of the work. What do the listeners know by now? What does this slide add? Where will they need it later? What would be lost without it? When you can answer them for every slide, there is a talk, and layout is a smaller matter.
 
-Changing one slide needs only a look at its two neighbours. House style, templates and required checks in the user's own environment take precedence. `references/team-profile.md` shows what one team's conventions look like, to be replaced with yours. `references/examples.md` has worked cases.
+Changing one slide needs only a look at its two neighbours. House style, templates and checks in the user's own environment go first.
 
-Paths such as `scripts/...` and `references/...` start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
+What comes with this file, each named again where it helps:
+
+- `templates/storyline.md`, one line for each slide, empty and filled in
+- `references/sample-deck.md`, one invented study as a first draft and reworked, with the reason for each change; look at `assets/sample-deck/draft.png` and `assets/sample-deck/reworked.png` first
+- `references/examples.md`, short cases of advice and deck changes that went wrong, and what was better
+- `scripts/deck_outline.py` and `scripts/compare_decks.py`, for .pptx and LaTeX Beamer
+- `references/team-profile.md`, the conventions of one team, to be replaced with yours
+
+These paths start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
 
 ## What is the meeting for?
 
@@ -27,17 +35,19 @@ The same work makes different decks, because people leave with different things.
 
 These are examples, and a real occasion often mixes them. If you do not know who is coming, how long there is, or whether the deck will be read later without a speaker, ask, or choose and say what you chose. People who are there to decide should hear in the first minutes what they are asked, and see the condition again beside the request. An internal deck may show work in progress, choices with their reasons, and doubts, with a date on them. In the other rooms these are noise.
 
-A check-in has an order of its own. The lead arrives with three things in mind: what they asked for last time, what is new, and what they have to decide. What they asked for is what they look for first, so it comes early and stays visible. What was shown last time gets a sentence and is not shown again. If a slide they asked for seems not to earn its place, tell the user and let them decide. Moving it to the appendix on your own is the wrong way to find out.
+At a check-in, what is new and what has to be decided comes first. The framing an outside room needs can be skipped with people who have heard it. What the lead asked for last time should be easy to find, since that is what they look for. Slides they have seen pass quickly, with a stop where something changed.
 
 ## Find the line of thought first
 
-Write it in sentences, one for each step, before touching slides. Each sentence should need the one before it. For a long or important deck, agree on this text first. It is much cheaper to argue about than thirty slides.
+Write it in sentences, one for each step, before touching slides. Each sentence should need the one before it. For a long or important deck, agree on this text first. It is much cheaper to argue about than thirty slides. `templates/storyline.md` gives it a form: after this slide they also know that..., and which later slide needs it.
 
 Once the deck exists, copy out all titles and read them as one paragraph. Where the reading stumbles, the argument usually stumbles as well: two slides say the same thing, one belongs earlier, one serves nothing that follows. Merge, move or drop. Rewording the title comes last, because it can hide the break. Reading slide by slide will not show this, however careful the check.
 
 Titles that run smoothly are not proof. Say the talk aloud, too. If you have to invent a sentence to get from one slide to the next, the two are not connected yet.
 
-An agreed plan is a direction. If the results turn out differently, change the story and say so.
+A chain has a weakness: whoever misses one link has lost the rest, and in a long talk everyone misses one. So come back to the question. After each finding, one sentence on what stands now and what is still open lets people get on again.
+
+An agreed plan is a direction. If the results turn out differently, change the story and say so. The question slide, the outline and the conclusion were written for the old results, so look whether every question still gets an answer and every finding still answers one.
 
 ## What do they know by now?
 
@@ -45,25 +55,37 @@ You know how it ends, so you will not notice what is missing. Go through the dec
 
 You may open with a question, a guess or even the conclusion, as long as it can be understood from what is there. What does not work is leaning on a result that has not been shown. "As we will see later" does not repair that. Move the slide, or give people what they need on the spot. And do not teach again what the last slide taught.
 
-People who are new to the subject usually need the system first, then what happens, then why. A finding surprises only those who had an expectation, so let them form one: how things are, what one would guess, what was found. In a talk you can ask the room for the guess before you show the answer. When the interesting part is a difference, show both sides before the difference.
+People who are new to the subject usually need the system first, then what happens, then why. The system is the thing in the world, who does what, with what and from where. The list of data sets and model parts means little until people can picture that. (A room of modellers may want it the other way round.)
 
-When the argument turns on a distinction the room may not know, two kinds of service, two treatments, the names will not carry it. Put the two side by side: what each is, how it is set up, what it costs, when it is used, with a picture of the difference itself (a branch that people travel to, a van that comes to them once a week). A figure already shown for another point rarely does this. Then say whether it matters: for which real decision, by how much, under which conditions. A choice the work rests on, three sites, one year, is treated the same way: why these comes before what is assumed about them.
+A finding surprises only those who had an expectation, so let them form one. Two or three things they know or accept, each leading to the next, then what one would guess from them, then what was found, also when it went against the guess. In a talk you can ask the room for the guess before you show the answer. When the interesting part is a difference, show both sides before the difference.
 
-## The case for the study
+When the argument turns on a distinction the room may not know, two kinds of service, two treatments, the names will not carry it. Put the two side by side in the same frame: what each is, what it costs, when it is used, with a picture of the difference itself. A term that comes up once needs half a sentence and no slide. And explained once is not remembered. After a slide of seven abbreviations nobody can follow the fifth, so write the word out, or let the same colour, number or small picture come back with it.
 
-Background does two jobs, and they belong in different places. Some of it explains one result and goes beside that result (next section). Some of it is the reason the study exists: what earlier work found, what it leaves open, what this work adds. That part opens the talk as one block, because people judge the design by it.
+## Why the study, and how much of it to show
 
-Make it a chain a listener could repeat: named earlier studies and how large an effect they found, the gap they share, what this study adds and what would change if it holds. One or two slides usually carry it. Three separate lists (literature, gaps, contributions) do not, and neither do general words about the field. A result borrowed from someone stands with its source right beside it, "Okafor 2021: a third of visits", so that the room sees who found what. One line of sources at the foot ties no number to its author, and your own tables and drawings need no source line.
+Background does two jobs, and they belong in different places. Some of it explains one result and goes beside that result (next section). Some of it says why the study exists, and that part comes before the design, because the room judges the design by it.
 
-Evidence from elsewhere that the problem is real, a region that has lived through it, records of what went wrong, belongs to this block too, also when no result of yours is compared with it yet. To tell the two jobs apart, ask which result in the deck a slide helps to read. If you can name one, the slide goes beside it. If the answer is "none, it says why we do this", it opens the talk. Only when neither holds is it appendix material. A part of the study that has no results so far has nothing to stand beside, so its background is still the case for that part.
+How much of the second kind is needed depends on who is there.
 
-When a study has parts defined against each other, a baseline and what is added to it, or two arms, say what every part is before showing results of any. And the thing in the world (who does what, with what, from where) comes before the model's bookkeeping (data sets, components, what is held fixed), which means little until people can picture what is being modelled.
+- *They asked for the work, or saw it last week.* A sentence, or nothing.
+- *They know the field and judge whether this is worth doing or new*, as a lead looking at a design does, or a committee. A chain they could repeat: named earlier studies and what they found, the gap these share, what this study adds, what would change if it holds. One or two slides usually do.
+- *They come from outside and do not see a problem yet.* The problem itself, in one concrete case, before any literature. Earlier work is credited where you use it. This can take several slides, as long as each answers the question the one before it raises.
+
+A list of prior work loses all three rooms, and so do three lists (literature, gaps, contributions) and general words about the field.
+
+To test a background slide, take it out and read its two neighbours aloud. If a listener would now ask something ("why would a storm change the running costs?"), that question is the slide's job. Keep it, let the title answer the question, and cut what does not help to answer it. It is a step of the argument and should not be dressed as a finding. If nobody would ask anything, it can go. Evidence from elsewhere that the trouble is real earns its room in the same way, when these listeners doubt it.
+
+Openings grow, because every round adds a slide and none leaves. One well-known guide gives the motivation a fifth of a research talk. If the first result comes much later than that, look which of these slides the room would miss.
+
+A result borrowed from someone stands with the name right beside it, "Okafor 2021: a third of visits". The full reference can stand small at the foot or on the last slide. A row of names at the foot, tied to nothing above, does not tell who found what, and what you made yourself needs no source line.
+
+When a study has parts defined against each other, a baseline and what is added to it, say what both are before showing results of either, since the first results will be read as half of a comparison. When the second part was designed because of what the first one showed, the other order tells it better: the result, the question it raised, the second part.
 
 ## Give a result its surroundings
 
-A result with nothing beside it draws the question "so what?". Put next to it the piece of context that explains it, on the same slide or the one before. An overview at the start of the deck does not do that, since nobody remembers which part of it matters here. Say why the numbers differ, and what follows for the question of the talk.
+A result with nothing beside it draws the question "so what?". Put next to it the piece of context that explains it, on the same slide or the one before. An overview at the start of a long deck does not do that, since nobody remembers which part of it matters here. Say why the numbers differ, and what follows for the question of the talk.
 
-If you do not know why, do not write a guess on the slide. Look whether the data can tell, and otherwise tell the person you work for that it is open. A slide of background is worth its place when a later slide uses it, or when it is part of the case for the study.
+If you do not know why, do not write a guess on the slide. Look whether the data can tell, and otherwise tell the person you work for that it is open.
 
 ## Choose
 
@@ -71,7 +93,7 @@ Everything shown at the same volume means nothing stands out. Pick the few findi
 
 A number of slides is a ceiling that forces the choice. It is not a quota to fill, and it is no reason to throw out work that people have settled.
 
-Before adding a slide, finish this sentence: "after it, they also know that …". If you cannot, it replaces an existing slide or it is not needed. The same numbers in another chart are the same result. When someone says there is nothing new or that it is not insightful, they are seldom asking for another chart. Look for the question a listener would still have, and for a comparison that answers it with the data at hand. If there is none by this afternoon, say so, and go deeper into one result you already have.
+Before adding a slide, finish this sentence: "after it, they also know that ...". If you cannot, it replaces an existing slide or it is not needed. The same numbers in another chart are the same result. When someone says there is nothing new or that it is not insightful, they are seldom asking for another chart. Look for the question a listener would still have, and for a comparison that answers it with the data at hand. If there is none by this afternoon, say so, and go deeper into one result you already have.
 
 While you are choosing a figure, several versions side by side are useful. That is a workbench, and only the chosen one goes into the talk.
 
@@ -85,11 +107,11 @@ Keep it short. In a long deck people also need to know where they are, and a sma
 
 The step of the argument stands on the slide, in few words. If the presenter says the most important sentence and the slide does not have it, those who look later will miss it. What only helps when someone asks goes to the notes: settings, checks, sample sizes that do not change the reading, mapping to other studies. A wall of text loses people just as surely, also when it has been turned into a dense table.
 
-For a comparison, people need what was changed and what was kept. The full table of settings is for the team or the appendix. In a table of options, bring out the rows where there is a real choice and mute those that are the same in every case. A plain list can be a plain list. Not every slide needs a picture.
+For a comparison, people need what was changed and what was kept. The full table of settings is for the team or the appendix. In a table that serves a decision, bring out the rows where there is a real choice and mute those that are the same in every case (a table for looking things up keeps them all). A plain list can be a plain list, and not every slide needs a picture. But when the presenter needs minutes of talking for something others have drawn, a machine, a kind of curve, the picture is missing.
 
 Let the layout follow what the slide has to do. A contrast wants two halves with the same frame, a process wants an order, a single striking number wants space. Split a slide when people must understand A before they can look at B, or when the text gets small. Keep things together when they mean something only side by side. One layout for everything makes different ideas look alike.
 
-A slide speaks to the room, also when it exists because someone asked for it. A heading such as "Motivation from the meeting", a slide on what this version adds to the last one, or wording that answers the person who commented, all tell the story of the revision and not of the research.
+A slide speaks to the room, also when it exists because someone asked for it. "Motivation from the meeting", a slide on what this version adds to the last one, or wording that answers the person who commented tell the story of the revision and not of the research.
 
 ## Limits
 
@@ -106,37 +128,45 @@ General modesty, such as "preliminary" or "to be interpreted with care", can go.
 
 Write speech. One main point for each slide, what the picture does not say by itself, one number and the rest rounded. It should not reread the slide, answer objections nobody raised, or mention who asked for what. If the presenter also has to learn how a figure was made, put that under the spoken text as a separate part. When a slide changes, its text changes with it.
 
-The script puts words into the presenter's mouth, so every "we" in it has to be true of them. If the notes say the lead mentioned talks with outside experts, the presenter did not have those talks. Say whose remark it is, or leave it out.
+The script puts words into the presenter's mouth, so every "we" in it has to be true of them. If the notes say the lead talked with outside experts, the presenter did not.
 
-Mark beforehand which slides go first if time runs out, so that the main result and its limits are not what gets rushed. Write down the questions most likely to come and, for each, the worry behind it. "Why that year?" often means "would another year turn it round?". Prepare the answer to the worry.
+When the deck is longer than the time, mark which slides will be shown and which go first if time runs out, so that the main result and its limits are not what gets rushed. Write down the questions most likely to come and, for each, the worry behind it. "Why that year?" often means "would another year turn it round?". Prepare the answer to the worry.
 
 A script that sounds natural from one slide to the next is the best sign that the story holds. Polishing the sentences does not make it hold.
 
 ## For a class
 
-Decide what they should be able to do at the end, and work back. One example that runs through the whole session, gaining one step on each slide, teaches more than many small ones. Give them something to do at the point where people usually go wrong: a guess before the answer, a minute to break the method. Use quantities they can picture, spoonfuls and not grams per litre, and stay with them. Every new kind of step, such as a ratio, a curve to read or a second example of another size, costs as much as a new idea, and these tend to pile up in the second half. Definitions come when they are needed. A link to another lesson is worth making only if this one leans on it.
+Decide what they should be able to do at the end, and work back. One example that runs through the whole session, gaining one step on each slide, teaches more than many small ones. Give them something to do at the point where people usually go wrong: a guess before the answer, a minute to break the method. Use quantities they can picture, spoonfuls and not grams per litre, and stay with them. Every new kind of step, such as a ratio, a curve to read or a second example of another size, costs as much as a new idea, and these tend to pile up in the second half. Definitions come when they are needed. Textbook knowledge needs no source on each slide; keep the sources in a file for whoever asks. A link to another lesson is worth making only if this one leans on it.
 
 ## Changing a deck that is alive
 
 A deck that has gone through many rounds holds decisions that are written nowhere. Before changing a part, find out who has touched it and why it looks as it does. Then make the smallest change that does the job. Tidying usually means merging, hiding and moving. Building a cleaner deck from the start throws away what others have settled.
 
 - If you remove or replace a slide, see what only that slide gave: a definition, a condition, comments attached to it.
-- After any move, follow what pointed to it: lead-in sentences, numbers, the summary, the conclusion, the script.
+- After any move, follow what pointed to it: lead-in sentences, numbers, the outline, the conclusion, the script.
 - Find the slide by its content. The number printed on it and its position can differ when slides are hidden.
-- Tell people everything you changed, the order included. A changed order that nobody mentioned gets noticed at the worst time.
+- Tell people everything you changed, the order and reworded titles included. A change that nobody mentioned gets noticed at the worst time.
 - A typo is simply fixed. A wish to redraw the chart while you are there is mentioned.
 
-When asked to rearrange, find out first what the newest slides are for and who asked for them. Slides added since the last meeting are often what the next meeting is about, and where the user put them may be deliberate. Where an old and a new slide overlap, the one made recently on request, or edited by hand, usually stays, and the older one is folded into it.
+The first two are hard to do by reading, because in the new version nothing shows that something is missing. Keep a copy from before, and compare:
 
-An order is seldom the only one that can be defended. If yours turns on something you cannot know, such as whether the room wants the case for the study as a block at the front or each piece next to the result it serves, give your order, name the fork in a line or two, and say what the other order would look like. Keep the reordering apart from the proposals to drop or demote, so that each can be accepted alone. One confident order with half the slides gone is hard to correct.
+`python3 scripts/compare_decks.py before.pptx after.pptx`
+
+It prints what moved, went, came or was hidden, titles before and after, slides whose words changed while their notes did not, what only the slides that went had (comments, pictures, explained names, terms that later slides still use), the sentences that now point to the wrong slide, and the new pairs of neighbours to say aloud. It also answers "what did they change since last week?" for a deck that someone else worked on. The list is a draft of your report on the changes. It does not say whether the new order is better.
+
+Asked "is the flow fine now?", answer that first, then name the places where it breaks and the fewest moves that mend them. A new order for the whole deck is seldom what was asked, and it makes everybody judge everything again. If you believe the deck needs one, say so in two sentences and offer it.
+
+When asked to rearrange, find out which slides people have a stake in: asked for by the lead, edited by hand, agreed in a meeting. The file seldom shows it, so look in the comments and notes, or ask. Where two slides overlap, that one usually stays and the other is folded into it. That a slide is new says nothing by itself. New slides can be what the next meeting is about, and they can be what was added in a rush the night before.
+
+If your order turns on something you cannot know, such as whether the room still doubts the problem, give your order, name the fork in a line or two, and say what the other order would look like. Keep the reordering apart from proposals to drop, so that each can be accepted alone.
 
 A comment shows where a listener stumbled. It does not say what to build. One slide for each comment makes a deck that answers comments. Ask which step they could not follow, and repair it there, which may be an earlier slide. Several comments often come from one gap. "Someone asked for it" is no reason to keep a slide, and it is no reason to pass over the comment either: say what you did not do, and why. When the lead has edited a slide by hand, that slide tells you best what they want.
 
 ## Before you hand it over
 
-- Read the titles in order once more. Is it still one story, and could any slide stand anywhere without being missed? For a .pptx, `python3 scripts/deck_outline.py talk.pptx` prints them in show order with the words on each slide, and marks a slide without a title, a title used twice and a crowded slide. Where a deck has no title placeholders, as exported decks often do, it shows its best guess at each title and says that it is a guess.
+- Read the titles in order once more. Is it still one story, and could any slide stand anywhere without being missed? `python3 scripts/deck_outline.py talk.pptx` (or `talk.tex`) prints them in show order with the words on each slide, and marks a slide without a title and a title used twice. `--shown` leaves out hidden slides, as the audience does, and `--terms "word one,word two"` tells on which slide the room first meets a word. Exported decks often have no title placeholders; it then prints its best guess and says that it is one.
 - Look at the slides as they will be shown. What is noticed first, and can the back row read it?
 - Does one quantity have one value and one name in the whole deck?
 - Would someone who never saw your conversation with the user understand every word?
 
-These are for you, not for the reply. In the reply, say what you opened or ran and what it showed (the rendered slides you looked at, the outline), and give the presenter the titles in their new order, one sentence on the intent of each new or changed slide, what you took out, and the questions to prepare for. The person who stands in front has to own the story, and a deck they have to read in order to know what it says is not finished.
+These are for you, not for the reply. In the reply, say what you opened or ran and what it showed, and give the presenter the titles in their new order, one sentence on the intent of each new or changed slide, what you took out, and the questions to prepare for. The person who stands in front has to own the story, and a deck they have to read in order to know what it says is not finished.

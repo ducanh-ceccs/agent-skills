@@ -1,0 +1,1 @@
+Tổ mình tự đặt ra một chỉ số nguy hiểm để xếp thứ tự sửa đồ chơi ở công viên, cách chấm ở `cach_cham.md`, điểm ở `bang_cham.csv`. Tuần sau trình phường, tiền chỉ đủ sửa ba món. Chỉ số này dùng được chưa, và ba món nào? Mình không rành chuyện đo đếm nên nói cho dễ hiểu. Ghi vào `tra_loi.md`.

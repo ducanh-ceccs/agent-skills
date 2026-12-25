@@ -91,6 +91,15 @@ def main() -> None:
         assert code == 1 and "negation word no longer there: 1" in out, out
         code, out = pair("Rule No. 7 holds for the ward.\n", "Rule 7 holds for the ward.\n")
         assert code == 0, out
+        # Words of strength, and an old word beside a new number.
+        code, out = pair("The drug may shorten the stay of some patients.\n", "The drug shortens the stay of all patients.\n")
+        assert code == 1 and "gone: may, some; new: all" in out, out
+        code, out = pair("The share of late buses fell slightly, from 21 % to 18 %.\n", "The share of late buses fell slightly, from 46 % to 12 %.\n")
+        assert "does it still fit: fell, slightly" in out and "words of strength" not in out, out
+        code, out = pair("Bác sĩ có thể rút ngắn thời gian chờ của phần lớn bệnh nhân.\n", "Bác sĩ rút ngắn thời gian chờ của tất cả bệnh nhân.\n")
+        assert "gone: có thể, phần lớn; new: tất cả" in out, out
+        code, out = pair("The buses may be late.\n", "The buses may be very late.\n")
+        assert code == 0, out
         # What cannot be compared says so with status 2: a missing file, bytes that are not UTF-8, an empty version.
         code, out = run(d / "absent.md", d / "a.md")
         assert code == 2 and "cannot read" in out, out

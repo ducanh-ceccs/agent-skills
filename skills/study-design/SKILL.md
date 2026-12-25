@@ -1,13 +1,15 @@
 ---
 name: study-design
-description: Decide how to answer a research question, that is what to compare with what, which method, measure, baseline, assumptions, values and runs, and how much detail is enough. Use this when planning an analysis, simulation or model change, when choosing between methods or settings, when asking which value to use for a parameter, whether a number from another country or paper can be borrowed, or whether a table of parameters is sound, when asking whether more runs are needed or whether a comparison can support the claim, when data are missing, or when a method question keeps coming back. Not for assigning or counting subjects, statistical tests, or choosing the question itself.
+description: Decide how to answer a research question: what to compare, which method, measure, baseline, values and runs, how much detail. For planning an analysis or simulation, "which value do I use?", "can we borrow this number?", "do we need more runs?", a new metric. Not for sample size.
 ---
 
 # Study design
 
 A design is good when you can say, for each choice, what the question needs it for. It goes wrong in two directions. One is too much: more runs, more detail, more criteria and more procedure than the question can use. The other is too little: taking what the code already does, what is easy to get or a value from somewhere else, and losing on the way the one property the question depends on.
 
-What follows is what usually helps, with the reason. Small and reversible choices need little of it. Rules in the user's own environment about approval, computing and required reviews take precedence. `references/examples.md` has worked cases, for when you want to see one carried through.
+What follows is what usually helps, with the reason. Small and reversible choices need little of it. `references/examples.md` has worked cases, for when you want to see one carried through.
+
+Paths such as `scripts/...`, `references/...` and `templates/...` start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
 
 ## From the question to what a method must do
 
@@ -23,6 +25,8 @@ A study with several questions or steps gains from a map on one page: each quest
 
 Before you design something new, look at what this project has tried, answered or turned down. Search for what that work wanted to find out, because an old file seldom carries the name you would give the problem today. Then take it apart: data, a method, an explanation and a framing do not stand or fall together, and an old run can still supply data after its explanation has been given up. Something turned down was turned down for a reason and under certain conditions, so bring it back when you can say what has changed. A small question needs a glance and not a survey.
 
+When a result hangs on a reference point that nothing in the model or a source supplies, leaving the analysis out is one of the options. Put it on the table beside the repairs, since people who are only offered repairs will repair.
+
 ## Simple enough
 
 When a design feels tangled, name the one thing you are worried about and look for the simplest approach that deals with it.
@@ -33,11 +37,13 @@ When a design feels tangled, name the one thing you are worried about and look f
 | the part is not what the question is about | the simple version behaves as the real thing never would, in the place you are looking |
 | the detail would need data nobody has, and guesses across its plausible range hardly move the answer | the property left out is the one being asked about |
 
-That a more realistic version exists is no reason to switch to it, and "good enough" is none until you have said for what.
+That a more realistic version exists is no reason to switch to it, and "good enough" is none until you have said for what. When your own estimate says that a part comes to one or two percent, draw the consequence and recommend leaving it out. That it would be correct in principle does not outweigh that, unless the small part is what the question is about.
+
+When a cheap model and an expensive one stand side by side, the expensive one earns its place with what the cheap one cannot show. Then ask what that result moves with. A figure that follows one input nearly one to one is that input read back, and the part worth telling is how the model turns the one into the other. Where both give the same, the expensive one has checked the cheap one, which is a line in the methods.
 
 ## Reasons that only sound like reasons
 
-It is already coded. We used it last time. It was approved. The lead mentioned it. These say how you got here and leave open whether it is right. Their opposites, "we do not do that" or "it was not planned", are no reason for rejecting something either.
+It is already coded. We used it last time. It was approved. The lead mentioned it. These say how you got here and leave open whether it is right. Their opposites, "we do not do that", "it was not planned" or "nobody has used such a measure", are no reason for rejecting something either. The last one is a reason to look closer: ask what the people who measure this for a living would object to, and find out whether they are right.
 
 A precedent is different. It is evidence when its purpose and conditions are close to yours. You do not need one in order to propose something. Look at how others met the same need, and say where your case differs. The mistake that is hard to notice is to start from what is running and then collect papers that support it. A useful order for presenting a choice is: what is required, what the options are, which one and why, and only at the end what already exists. Cost is a real reason of its own kind. Between two sound options take the cheaper one, and say that this was why. For a supporting step outside your own field, a published procedure taken whole spares you from arguing for a design of your own. It does not spare you from checking that it was meant for this use, that its assumptions hold for your data, and that your implementation reproduces a case with a known answer.
 
@@ -49,7 +55,7 @@ Most designs that fail could have been seen to fail before anything ran. Ask the
 - **Where would the rival explanation give the same result?** Runs in that place teach nothing, however clean they are. Look for the case, the quantity or the period in which the two part.
 - **What else moves?** If it moves because of what you changed, as when a model is solved again around a new tax, it is part of the effect, and only the route is unclear. Holding it still would remove part of what you want to measure. If it moves for another reason, the difference has several sources.
 - **Can the thing you vary come into play?** If a limit is never reached, "no difference" says nothing about the limit.
-- **How far does the result move when nothing is changed?** A simulation has its draws. An optimiser stops within a tolerance and may hold several plans that are equally good. A difference no larger than that may come from there, so find out its size before you plan to read small ones.
+- **How far does the result move when nothing is changed?** A simulation has its draws. An optimiser stops within a tolerance and may hold several plans that are equally good. A difference no larger than that may come from there, so find out its size before you plan to read small ones. Repeat the unchanged case a few times: from five repeats the true spread may still be anywhere from 0.6 to 2.9 times what they show, and from two you know next to nothing. With a spread s and n independent repeats on each side, a difference below about 2 x s x sqrt(2/n) cannot be told from chance. When this decides how many repeats to pay for, a tool for statistical power does it properly.
 - **Does a step take out, or put in, what you want to measure?** Grading each class on its own curve and then asking which class is better is an example.
 - **Do the criteria pick the winner in advance?** Scoring methods by how close they come to one method's own output is an example.
 
@@ -73,7 +79,17 @@ Settle the choices that come early in the chain first, because everything after 
 
 Two questions, and both need an answer. Does the measure capture the thing you will talk about? And once you have it, what will you understand? An average hides where something happens, so take it over the places, hours or cases the question is about. The mean rent of a whole country says little about what students pay. Two averages multiplied give the average of the product only when the two quantities are uncorrelated over the cases averaged, and both averages are taken over the same cases with the same weights. If breakdowns come in the busy season, more is lost than average breakdowns times average traffic, and if they come at night, less.
 
-A total can tell more about the baseline than about the thing added to it, though it may be the right measure for judging the whole. A measure of your own is fine when you can argue for it. An option that fails at its task can come out best when the measure does not charge for failing, so say beforehand, and for a reason outside the results, what counts as doing the task.
+A total can tell more about the baseline than about the thing added to it, though it may be the right measure for judging the whole. An option that fails at its task can come out best when the measure does not charge for failing, so say beforehand, and for a reason outside the results, what counts as doing the task.
+
+**When no measure in use fits, you can make one.** An argument for it is not enough, because a new measure usually fails in a way its inventor does not see: it gets better when things get worse, it follows the size of the case, or it repeats the old one under a new name. An established measure has had years of other people finding such faults. So do that work yourself, before the measure carries a claim:
+
+- Know those in use well enough to say, for two tiny cases, which one each would put higher and why. Often the established one was only taken over the wrong hours or cases, or two of them side by side do the job.
+- Show the need as a pair of cases that everyone would call different and that the measures in use call equal or put in the wrong order. Without such a pair there is no need yet.
+- Describe it with your field taken out, and search for that. It often exists elsewhere under another name, with its faults known.
+- Write down what must raise it, what must lower it and what must leave it alone, before the formula. These wishes can exclude each other. Then choose which one to give up, by what the figure is for, and say so.
+- Try to make it fail: cases with a known answer, those wishes on many cases, your own settings moved, the established measure beside it, and the dull things it might be following instead, such as size or count. The rule that you put in place of a faulty measure needs the same tests. Ranking by gravity first cures one fault of a danger score and brings its own, which show when it is applied to the cases at hand. Last, hold it against something outside it, since a measure can behave perfectly and measure something else.
+
+`references/a-measure-of-your-own.md` goes through these with one case and its numbers, and says where the tests come from. `python3 scripts/try_measure.py my_measure.py` runs them on thousands of cases and prints the simplest one on which the measure goes the wrong way, which is easy to miss by thinking alone. Start from `templates/measure_to_try.py`, a complete example that runs as it is. The same tests serve for an index or ratio that somebody else made up.
 
 ## Values, and data you do not have
 
@@ -83,7 +99,7 @@ A total can tell more about the baseline than about the thing added to it, thoug
 - Spend care where it counts. A value that only keeps a model acting in a sensible order needs a sensible range. A value that goes straight into the conclusion needs a source.
 - Missing inputs are normal, and a simple assumption, stated, will usually do when the conclusion does not rest on it. When people, samples or periods are missing, ask first why, since those that are missing often differ from those that are there. The worst damage comes from gaps that fill themselves, such as a blank read as zero. When values are borrowed, say which conclusions rest on them.
 - Half of one published procedure joined to half of another is a new method, whatever name it carries. The same holds for sets of values.
-- Say which values, steps and thresholds you set yourself. Nobody can question what they do not know about.
+- Some values, steps and thresholds you set yourself, often without noticing. Go down the set-up and ask of each number who chose it. Those with the answer "I did" belong in the text, because nobody can question what they do not know about.
 
 When the task itself is to find a value, to borrow one or to check a table of them, `references/choosing-a-value.md` goes further.
 
@@ -97,15 +113,13 @@ Before a long run, list the analyses you will want and what has to be saved for 
 
 ## Choose on grounds that do not depend on the answer
 
-Pick a representation, a measure or an adjustment for a reason you could have given before seeing the result. While you explore you may change course freely, as long as you say so. Afterwards ask whether the conclusion stands under other choices a reasonable person could have made. If it does, the conclusion does not hang on that choice. That says nothing yet about whether the choice was a good one, which needs grounds of its own, and it is worth saying how much the size moves. When the analysis is meant to answer a question of the study, `templates/design-note.md` is a short note to fill and commit before the first code, so that what was fixed beforehand can be shown later. A gap between two models is something to explain, and tuning one until the gap closes explains nothing by itself.
+Pick a representation, a measure or an adjustment for a reason you could have given before seeing the result. While you explore you may change course freely, as long as you say so. Afterwards ask whether the conclusion stands under other choices a reasonable person could have made. If it does, the conclusion does not hang on that choice. That says nothing yet about whether the choice was a good one, which needs grounds of its own, and it is worth saying how much the size moves. When the analysis is meant to answer a question of the study, `templates/design-note.md` is a short note to fill and commit before the first code, so that what was fixed beforehand can be shown later. `references/design-note-filled.md` shows one done well, with the entry one often sees first beside each. A gap between two models is something to explain, and tuning one until the gap closes explains nothing by itself.
 
 ## Settle it
 
 Before you recommend something, check that it can be done with the data and time at hand, and think through what could go wrong once it is chosen. Then give one answer to someone who asks which one to use, with the reason. When much hangs on the choice, or when it has come back before, add what you passed over, the assumption it leans on most, and what would reopen it. A choice recorded without its reason comes back every month.
 
-If they have already chosen and you see a problem, say so once with the reason, and then carry out the choice.
-
-Do not add standards nobody asked for. A strict rule made to cure one fault often brings on the opposite one, and when it makes the choice worse, say so.
+A strict rule made to cure one fault often brings on the opposite one. "Published methods only" ends home-made formulas, and soon a property that the question needs is dropped because no published method has it. When a rule makes the choice worse, go back to the worry that it was made for, and say so. This holds for standards that you added yourself.
 
 ## Before you propose it
 
@@ -117,4 +131,4 @@ Do not add standards nobody asked for. A strict rule made to cure one fault ofte
 - Was any of it done, answered or turned down before, also earlier in this conversation?
 - What is the smallest first step that would teach something?
 
-These questions are for you. In the reply, give the design in a few sentences first: what is compared with what, on which cases, measured how, and what each outcome would mean. Then the doubts that matter. What is sound, what is affordable and what is permitted are three questions, so do not present a proposal as if it could start.
+These questions are for you. In the reply, give the design in a few sentences first: what is compared with what, on which cases, measured how, and what each outcome would mean. Then the doubts that matter. What is sound, what is affordable and what is permitted are three questions, and a reader who has to decide needs to see which of them you have answered.

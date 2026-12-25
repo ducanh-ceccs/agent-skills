@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Print the titles of a .pptx in order, so they can be read as the argument, and flag what stands out.
+"""Print the titles of a deck in order, so they can be read as the argument, and flag what stands out.
 
     deck_outline.py talk.pptx
+    deck_outline.py talk.tex                       a LaTeX Beamer source works too
+    deck_outline.py talk.pptx --shown              leave out hidden slides, as the audience does
+    deck_outline.py talk.pptx --terms "dwell time,ward B"
     deck_outline.py talk.pptx --max-words 60 --strict
-    deck_outline.py talk.pptx --no-guess
 
-For each slide: its number, its title and the number of words on it.
+For each slide: its position, its title and the number of words on it. The position counts hidden slides,
+as the side panel of a slide editor does; the number printed on a slide can differ.
 
 Where the title comes from. A slide made in a presentation program has a title placeholder, and that is
 what is printed. Decks exported from a web editor or written by a program often have none: the title is
@@ -14,15 +17,20 @@ the slide, the one in the largest type (a small label above a headline is passed
 is stored, the first short text is taken. A guess can be wrong, so the last lines say how many titles
 are guesses. --no-guess prints "(no title)" for those slides and flags them.
 
-Flags, which count for --strict: no title, a title that an earlier slide already has, more words than
---max-words. Notes, which do not count: hidden, section header layout, a picture and no text, a chart
+--terms takes words the room may not know, separated by commas, and prints the slides each stands on.
+The first slide in that list is where the listeners meet the word: is it explained there?
+
+Flags, which count for --strict: no title, a title that an earlier slide already has, and, when
+--max-words is given, more words than that. Without a limit the last lines name the fullest slides
+instead. Notes, which do not count: hidden, section header layout, a picture and no text, a chart
 or a diagram (the words inside those are stored elsewhere and are not counted), words in boxes that lie
 wholly off the slide (not counted either). With --strict the status is 1 when anything is flagged,
-otherwise it is 0. A file that cannot be read as a .pptx ends with a message and status 1.
+otherwise it is 0. A file that cannot be read ends with a message and status 1.
 
 Counted as words: text boxes, placeholders, shapes inside groups and table cells, split at spaces and
 line breaks. Not counted: slide number, date and footer placeholders, speaker notes, charts, diagrams.
-Counting by spaces suits languages written with spaces.
+Counting by spaces suits languages written with spaces. In a Beamer source, files pulled in with \\input
+are followed, commands are dropped and what is in their braces is kept, so the count is a rough one.
 
 It reads the file as a zip of XML with the standard library, so nothing has to be installed and the deck
 is not changed. A library for .pptx files, where one is installed, finds the same placeholder titles
@@ -38,9 +46,11 @@ from __future__ import annotations
 import argparse
 import posixpath
 import re
+import statistics
 import sys
 import zipfile
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 P = "{http://schemas.openxmlformats.org/presentationml/2006/main}"
 A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
@@ -145,8 +155,8 @@ def guess_title(found: list[tuple[str, tuple | None, int]], height: int | None) 
 def read_slide(xml: bytes, size: tuple[int, int] | None = None, guess: bool = True) -> dict:
     root = ET.fromstring(xml)
     tree = root.find(f"{P}cSld/{P}spTree")
-    s = {"title": "", "guess": False, "words": 0, "hidden": root.get("show") in ("0", "false"), "off": 0, "pictures": 0, "charts": 0, "diagrams": 0}
-    candidates = []
+    s = {"title": "", "guess": False, "words": 0, "hidden": root.get("show") in ("0", "false"), "off": 0, "pictures": 0, "charts": 0, "diagrams": 0, "text": "", "typed": ""}
+    candidates, texts = [], []
     for shape, box in shapes(tree if tree is not None else root):
         if shape.tag == P + "pic":
             s["pictures"] += 1
@@ -174,13 +184,28 @@ def read_slide(xml: bytes, size: tuple[int, int] | None = None, guess: bool = Tr
             s["off"] += count
             continue
         s["words"] += count
+        if re.fullmatch(r"\d{1,3}", text) and size and box and box[1] > 0.85 * size[1]:
+            s["typed"] = text   # a slide number written by hand, which does not follow when the slide moves
+        elif text:
+            texts.append(text)
         if text and shape.tag == P + "sp":
             sizes = [int(r.get("sz")) for r in shape.iter(A + "rPr") if (r.get("sz") or "").isdigit()]
             candidates.append((text, box, max(sizes) if sizes else DEFAULT_SIZE))
     if not s["title"] and guess:
         s["title"] = guess_title(candidates, size[1] if size else None)
         s["guess"] = bool(s["title"])
+    s["text"] = "\n".join(texts)
     return s
+
+
+def notes_text(z: zipfile.ZipFile, part: str) -> str:
+    """The speaker notes, without the slide number and the date that a notes page also holds."""
+    found = []
+    for shape, _ in shapes(ET.fromstring(z.read(part)).find(f"{P}cSld/{P}spTree")):
+        ph, body = shape.find(f"{P}nvSpPr/{P}nvPr/{P}ph"), shape.find(P + "txBody")
+        if body is not None and (ph is None or ph.get("type") not in FURNITURE + ("hdr", "sldImg")):
+            found.append(text_of(body))
+    return "\n".join(t for t in found if t)
 
 
 def outline(path: str, guess: bool = True) -> list[dict]:
@@ -198,31 +223,153 @@ def outline(path: str, guess: bool = True) -> list[dict]:
                 except (KeyError, ET.ParseError):
                     layouts[layout] = ""
             s["section"] = layouts.get(layout or "", "") == "secHead"
+            s["part"], s["notes"], s["comments"], s["files"] = "", "", 0, set()
+            for _, kind, target in relations(z, part):
+                try:
+                    if kind == "notesSlide":
+                        s["notes"] = notes_text(z, target)
+                    elif kind == "comments":
+                        s["comments"] += sum(e.tag.endswith("}cm") for e in ET.fromstring(z.read(target)).iter())
+                    elif kind == "image":
+                        s["files"].add(z.getinfo(target).CRC)
+                except (KeyError, ET.ParseError):
+                    continue
             found.append(s)
     return found
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("deck")
-    ap.add_argument("--max-words", type=int, default=60, help="flag slides with more words than this (default 60)")
-    ap.add_argument("--strict", action="store_true", help="status 1 when anything is flagged")
-    ap.add_argument("--no-guess", action="store_true", help="do not guess a title where a slide has no title placeholder")
-    a = ap.parse_args()
+def braced(src: str, i: int) -> tuple[str, int]:
+    """The text inside the braces that open at src[i], and the place after them."""
+    depth = 0
+    for j in range(i, len(src)):
+        if src[j] in "{}" and src[j - 1] != "\\":
+            depth += 1 if src[j] == "{" else -1
+            if depth == 0:
+                return src[i + 1:j], j + 1
+    return src[i + 1:], len(src)
+
+
+def tex_source(path: Path, depth: int = 0) -> str:
+    """A LaTeX file without its comments, with the files it pulls in."""
+    src = re.sub(r"(?<!\\)%.*", "", path.read_text(encoding="utf-8", errors="replace"))
+    src = re.sub(r"\\begin\{comment\}.*?\\end\{comment\}", "", src, flags=re.S)
+
+    def pull(m: re.Match) -> str:
+        name = path.parent / m.group(1).strip()
+        name = name if name.suffix else name.with_suffix(".tex")
+        return tex_source(name, depth + 1) if depth < 5 and name.is_file() else ""
+    return re.sub(r"\\(?:input|include)\{([^}]*)\}", pull, src)
+
+
+def tex_plain(src: str) -> str:
+    """The words of a piece of LaTeX, roughly: commands go, what stands in their braces stays."""
+    src = re.sub(r"\\begin\{tikzpicture\}(.*?)\\end\{tikzpicture\}",
+                 lambda m: " ".join(re.findall(r"node[^{};]*\{((?:[^{}]|\{[^{}]*\})*)\}", m.group(1))), src, flags=re.S)
+    src = re.sub(r"\\(?:includegraphics|cite\w*|footcite\w*|ref|label|[vh]space\*?|begin|end|color|setlength|addtolength|bibliography|bibliographystyle|setbeamer\w*|usebeamer\w*|column|rule|hyperlink|href|url)"
+                 r"\s*(?:<[^>]*>)?(?:\[[^\]]*\])*(?:\{[^{}]*\})?(?:\[[^\]]*\])?", " ", src)
+    src = re.sub(r"\\(?:textcolor|colorbox|resizebox|scalebox|parbox)\s*(?:\[[^\]]*\])?\{[^{}]*\}", " ", src)
+    src = re.sub(r"\\\\(?:\[[^\]]*\])?", " ", src)
+    src = re.sub(r"(?<!\\)&", " ", src)                        # the columns of a table
+    src = src.replace("\\times", "x").replace("\\to", "->")
+    src = re.sub(r"\\([&%$#_{}])", r"\1", src)
+    src = re.sub(r"\\[A-Za-z]+\*?(?:<[^>]*>)?(?:\[[^\]]*\])?", " ", src)
+    return " ".join(src.replace("{", " ").replace("}", " ").replace("~", " ").replace("$", "").replace("---", "-").replace("--", "-").split())
+
+
+def beamer(path: str) -> list[dict]:
+    """One record per frame of a Beamer source, with the same fields as a slide of a .pptx."""
+    src = tex_source(Path(path))
+    m = re.search(r"\\title\s*(?:\[[^\]]*\])?\{", src)
+    talk = tex_plain(braced(src, m.end() - 1)[0]) if m else ""
+    found, part, appendix, i = [], "", False, 0
+    token = re.compile(r"\\begin\{frame\}|\\section\*?\s*(?:\[[^\]]*\])?\{|\\appendix\b")
+    while (m := token.search(src, i)):
+        i = m.end()
+        if m.group().startswith("\\app"):
+            appendix = True
+            continue
+        if m.group().startswith("\\sec"):
+            name, i = braced(src, i - 1)
+            part = tex_plain(name)
+            continue
+        end = src.find("\\end{frame}", i)
+        end = len(src) if end < 0 else end
+        body, i = src[i:end], end
+        head = re.match(r"\s*(?:<[^>]*>)?\s*(?:\[[^\]]*\]\s*)*", body).end()
+        title = ""
+        if body[head:head + 1] == "{":
+            title, after = braced(body, head)
+            body = body[after:]
+            rest = re.match(r"\s*", body).end()
+            if body[rest:rest + 1] == "{":   # a subtitle, which stays on the slide as text
+                sub, after = braced(body, rest)
+                body = sub + " " + body[after:]
+        else:
+            body = body[head:]
+        t = re.search(r"\\frametitle\s*(?:<[^>]*>)?\{", body)
+        if t:
+            title, after = braced(body, t.end() - 1)
+            body = body[:t.start()] + body[after:]
+        notes = []
+        while (n := re.search(r"\\note\s*(?:<[^>]*>)?(?:\[[^\]]*\])?\{", body)):
+            text, after = braced(body, n.end() - 1)
+            notes.append(tex_plain(text))
+            body = body[:n.start()] + body[after:]
+        title = tex_plain(title)
+        if not title and re.search(r"\\(?:titlepage|maketitle)\b", body):
+            title = talk
+        text = tex_plain(body)
+        files = set(re.findall(r"\\includegraphics\s*(?:<[^>]*>)?(?:\[[^\]]*\])?\{([^}]*)\}", body))
+        found.append({"title": title, "guess": False, "words": len((title + " " + text).split()), "hidden": False, "off": 0, "pictures": len(files),
+                      "charts": 0, "diagrams": 0, "text": (title + "\n" + text).strip(), "typed": "", "section": False,
+                      "part": part + (" (appendix)" if appendix else ""), "notes": "\n".join(notes), "comments": 0, "files": files})
+    if not found:
+        raise KeyError("no frame environment in it")
+    return found
+
+
+def load(path: str, guess: bool = True) -> list[dict]:
+    """The slides of a .pptx, or the frames of a .tex. Ends the program with a message when it cannot be read."""
     try:
-        slides = outline(a.deck, not a.no_guess)
+        return beamer(path) if path.lower().endswith(".tex") else outline(path, guess)
     except (OSError, KeyError, zipfile.BadZipFile, ET.ParseError) as e:
         why = str(e)
         try:
-            with open(a.deck, "rb") as f:
+            with open(path, "rb") as f:
                 if f.read(8) == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
                     why = "it is an old .ppt file or is protected by a password; save it as .pptx without a password"
         except OSError:
             pass
-        sys.exit(f"{a.deck}: not a readable .pptx ({why})")
+        sys.exit(f"{path}: not a readable .pptx or Beamer .tex ({why})")
+
+
+def ranges(numbers: list[int]) -> str:
+    """5, 6, 7, 9 as "5-7, 9"."""
+    out: list[list[int]] = []
+    for n in numbers:
+        if out and n == out[-1][1] + 1:
+            out[-1][1] = n
+        else:
+            out.append([n, n])
+    return ", ".join(str(a) if a == b else f"{a}-{b}" for a, b in out)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("deck", help="a .pptx, or the .tex source of a Beamer talk")
+    ap.add_argument("--shown", action="store_true", help="leave out hidden slides (positions still count them)")
+    ap.add_argument("--terms", default="", metavar="A,B", help="words the room may not know: print the slides each stands on")
+    ap.add_argument("--max-words", type=int, help="flag slides with more words than this (no limit by default)")
+    ap.add_argument("--strict", action="store_true", help="status 1 when anything is flagged")
+    ap.add_argument("--no-guess", action="store_true", help="do not guess a title where a slide has no title placeholder")
+    a = ap.parse_args()
+    slides = load(a.deck, not a.no_guess)
     seen: dict[str, int] = {}
-    flagged = total = 0
+    flagged, part, printed = 0, "", []
     for n, s in enumerate(slides, 1):
+        if a.shown and s["hidden"]:
+            continue
+        printed.append((n, s))
         flags, notes = [], []
         key = re.sub(r"\s+", " ", s["title"]).strip().lower()
         if not key:
@@ -231,7 +378,7 @@ def main() -> int:
             flags.append(f"same title as slide {seen[key]}")
         else:
             seen[key] = n
-        if s["words"] > a.max_words:
+        if a.max_words is not None and s["words"] > a.max_words:
             flags.append(f"over {a.max_words} words")
         if s["hidden"]:
             notes.append("hidden")
@@ -245,17 +392,29 @@ def main() -> int:
         if s["off"]:
             notes.append(f"{s['off']} words off the slide, not counted")
         flagged += bool(flags)
-        total += s["words"]
         said = flags + notes
+        if s["part"] != part:
+            part = s["part"]
+            print(f"     -- {part}")
         print(f"{n:>3}  {'(guess) ' if s['guess'] else ''}{s['title'] or '(no title)'}  [{s['words']} words]" + ("   <- " + "; ".join(said) if said else ""))
+    if not printed:
+        sys.exit(f"{a.deck}: every slide is hidden")
     hidden = sum(s["hidden"] for s in slides)
-    guesses = sum(s["guess"] for s in slides)
-    none = sum(not s["title"] for s in slides)
-    print(f"\n{len(slides)} slides" + (f" ({hidden} hidden)" if hidden else "") + f", {total} words, {flagged} flagged.")
-    print(f"Titles: {len(slides) - guesses - none} from a title placeholder, {guesses} guessed, {none} not found.")
+    guesses = sum(s["guess"] for _, s in printed)
+    none = sum(not s["title"] for _, s in printed)
+    words = [s["words"] for _, s in printed]
+    print(f"\n{len(slides)} slides" + (f" ({hidden} hidden{', left out here' if a.shown else ''})" if hidden else "") + f", {sum(words)} words, {flagged} flagged.")
+    full = sorted(printed, key=lambda p: -p[1]["words"])[:5]
+    print(f"Words on a slide: {statistics.median(words):.0f} in the middle of the range; the fullest are " + ", ".join(f"{n} ({s['words']})" for n, s in full) + ".")
+    print(f"Titles: {len(printed) - guesses - none} from a title {'line' if a.deck.lower().endswith('.tex') else 'placeholder'}, {guesses} guessed, {none} not found.")
     if guesses:
         print("A guess is the largest short text at the top of a slide whose title placeholder is missing or empty. It can be wrong: "
               "check the guessed lines against the slides. Such slides also have no title in the outline view or for a screen reader.")
+    for term in (t.strip() for t in a.terms.split(",")):
+        if term:
+            rx = re.compile(r"(?<!\w)" + r"\s+".join(map(re.escape, term.split())) + r"(?:e?s)?(?!\w)", re.I)
+            on = [n for n, s in printed if rx.search(s["title"] + "\n" + s["text"])]
+            print(f'"{term}": ' + (f"first on slide {on[0]}, in all on {ranges(on)}. Is it explained on slide {on[0]}?" if on else "on none of these slides (pictures and notes are not searched)."))
     print("Checked by the program: that a title exists, whether it repeats, the number of words. Not checked: text in pictures, "
           "charts and diagrams, and whether the titles make an argument. Read the titles above in order: do they carry the talk by themselves?")
     return int(a.strict and flagged > 0)

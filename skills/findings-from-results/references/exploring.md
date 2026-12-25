@@ -8,13 +8,13 @@ This is a set of ways to look, and few datasets need all of them. Worked cases a
 
 Before the first pattern, find out what one row stands for, in which unit and period, and which cases are there and which are not. Count the cases that are independent of one another: ten thousand hours from three winters are three winters when the question is about winters. Ask what was put in by hand, such as a monthly profile, a rule or a step in an input, because it will come out again looking like a discovery.
 
-Then follow one or two cases from beginning to end in their smallest unit: one patient's stay, one day at one station. Averages make more sense after that, and errors show early.
+Then follow one or two cases from beginning to end in their smallest unit: one patient's stay, one day at one station. Averages make more sense after that, and errors show early. If what you follow is a model and it does something you cannot account for, settle first whether the model does what you think. That is a job of its own, and no pattern is worth reading before it is done.
 
 ## Shape first, then size
 
 Ask where, when, for how long and in what form before you ask how much. Two clinics can lose the same number of hours, one in a few long breakdowns and the other a little every morning. They need different remedies, and the total cannot tell them apart.
 
-A total that stays put is no sign that nothing happened. Parts may have moved against each other, or the same amount may have moved to another place or season. Split it into the parts it is made of before you cut it by whatever column is at hand.
+A total that stays put is no sign that nothing happened. Parts may have moved against each other, or the same amount may have moved to another place or season. Split it into the parts it is made of before you cut it by whatever column is at hand. A rate has two ways to move: something changed inside the groups, or the groups changed their share. A school's average mark can fall while every class improves, because the weakest class doubled in size.
 
 When the question is how much, the size is the answer, and the shape tells you whether one number is a fair summary.
 
@@ -22,7 +22,7 @@ When the question is how much, the size is the answer, and the shape tells you w
 
 A threshold, a season, a region, a "top 20" are choices, and the result may be about the choice. Cut where two explanations would show different things, and at the grain at which the thing happens. If it comes in days, a year hides it. Four seasons can hide that one town has its peak in September and another in October.
 
-Then shift the cut and look at three things: what changes, what stays, and whether the group you picked contains the event you are studying at all. The twenty busiest hours need not include a single hour in which someone was turned away. A limit set by law or by the field needs its source and no sweep. Once you know whether the result hangs on the cut, move on, since the perfect threshold is seldom the question.
+Then shift the cut and look at three things: what changes, what stays, and whether the group you picked contains the event you are studying at all. The twenty busiest hours need not include a single hour in which someone was turned away. `scripts/claim_holds.py` does this for a table in one command (`--top "calls:5,20,100,500" --event "late>0"`), so there is no reason to stop at the first number that came to mind. A limit set by law or by the field needs its source and no sweep. Once you know whether the result hangs on the cut, move on, since the perfect threshold is seldom the question.
 
 ## Go back from where it happened
 

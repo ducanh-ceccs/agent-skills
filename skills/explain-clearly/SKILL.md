@@ -1,13 +1,13 @@
 ---
 name: explain-clearly
-description: Explain a method, figure, setting, result or proposal in conversation so that the other person really has it and can judge it, use it or pass it on. Use this when someone asks what something is, how it works, why it is done this way or how to read a figure, says "I don't follow" or "what do you mean?", wants it more simply, restates it in their own words to check, or has to decide on something technical. Not for a quick fact, line-by-line code, one paper in depth, or a written report.
+description: Explain a method, figure, setting, result or proposal so that the other person can judge, use or pass it on. For "what is this?", "how does it work?", "why this way?", "I don't follow", someone retelling it to check, or before asking for a decision. Not for quick facts or written reports.
 ---
 
 # Explain clearly
 
 People who ask about a method, a figure or a proposal want to do something with the answer: understand their own work, approve it, question it, tell somebody else. An answer can be correct and complete and still leave them unable to do that. Usually it began with the solution, in words that were coined while finding it. Sometimes the opposite happened, and someone who needed one line got a lecture.
 
-What follows is what usually helps, with the reason. Rules in the user's own environment about language and approval take precedence. `references/examples.md` has worked cases, useful when an explanation has already failed once.
+Two explanations are written out in full, with the attempts that failed before them: `examples/a-proposal.md` (somebody has to decide) and `examples/a-rule.md` (somebody has to use it). `references/examples.md` has short cases, useful when an explanation has already failed once. Paths start at the folder that holds this file.
 
 ## Find out what is missing
 
@@ -16,6 +16,8 @@ What follows is what usually helps, with the reason. Rules in the user's own env
 | "What is this?", "Why do I need to know?", "I don't follow" | the problem behind it | the original problem, with a small example |
 | "What do you mean?" | often one word or one step | that word or step in plain terms, and the problem behind it if this does not help |
 | "Which one?", "How much?", "Is it done?" | the answer | the answer, then the reason |
+| "Why is this in here?", "Do we need two of these?" | often nothing. They doubt that it does any work | what it does, if anything. If it does nothing, say so and offer to take it out, before you offer something else in its place |
+| "How do the others do it?" | the others' way | their way first, or that they have none and where you looked. What you would do comes after it |
 | "Are you sure?", "Why is it like that?" | the grounds, and perhaps they have noticed something wrong | the thing itself. Work out what they doubt, such as a number, the reading of a source, a step, the method, the conclusion or the premise. Check that, then say what came out and why it is so |
 | "So first A, then B, then C, right?" | confirmation of the picture in their head | their picture, step by step |
 
@@ -28,6 +30,8 @@ An order that often works: what we are trying to find out or do; what goes wrong
 **Show it on something small.** An example with a few round numbers that can be followed by hand shows how a rule works: 50 loaves in the morning, 20 are reserved, 10 more come at noon, so 40 can be sold.
 
 **Then show it on their own case.** Real figures from the work at hand show that the problem occurs here and how large it is. The two do different jobs. Often one is enough; use both when the rule is new to them and its size here matters.
+
+**Draw it when it moves or when sizes count.** A rule that acts at certain moments, a stock that fills and empties, an average of unequal things: such an explanation in sentences asks the reader to build the picture alone. A plain drawing with the two or three things in question is enough, or a table with one row per step. `python3 examples/make_figures.py out_folder` draws the two pictures of the examples (steps of a rule over time, bars whose width counts) and is a start for your own; it needs matplotlib.
 
 An analogy helps when it breaks in the same way as the real thing. Drop it when you have to explain the analogy.
 
@@ -46,7 +50,7 @@ When they want to learn it, or will have to explain it to others, build it in th
 
 Use the established terms of the field, and define one the person may not know. Leave out codes, abbreviations and names invented during the work. They cost effort, and they do something worse: two people can discuss "version B" for an hour while thinking of different things. Spelled out, "the one that uses last year's prices and leaves out returns" lets the other person say that this is not what they thought had been computed.
 
-For the same reason, say which choices were made on the way, and which numbers were measured, taken from a source, or set by you. The same goes for methods: say what a source did and what you added to it.
+For the same reason, say which choices were made on the way, and which numbers were measured, taken from a source, or set by you. The same goes for methods: say what a source did and what you added to it. And a warning has to name its object. "Not checked yet" makes people ask what exactly, so say what was not checked and what it could change.
 
 ## When they say it back to you
 

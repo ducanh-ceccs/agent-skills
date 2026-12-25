@@ -1,6 +1,6 @@
 ---
 name: trace-a-difference
-description: Find out why two results, versions or sources that should agree do not, why one result looks wrong, where a number came from, or what rests on something that changed. Use this when a new version gives different numbers, two reports disagree, a rerun does not reproduce, a total does not add up, someone asks "why did this change?", "where is this number from?" or "what has to be updated now?", or when results must be packed so that others can rebuild them. Not for explaining why scenarios that were meant to differ do so, or for software that crashes.
+description: Find out why two results, versions or tables disagree, why a number looks wrong, where it came from, or what must be updated after a change. For "why did this change?", "it does not add up", "where is this from?", a rerun that does not reproduce. Not for scenarios meant to differ.
 ---
 
 # Trace a difference
@@ -8,6 +8,14 @@ description: Find out why two results, versions or sources that should agree do 
 When two numbers disagree, people want to know what is different between the two sides, which of the differences is behind the gap, and whether what they believed still holds. The first story that fits is tempting and often wrong. It is just as easy to keep digging until every digit agrees, long after the answer has stopped mattering. When only one number is on the table and someone wants its origin, start at "Where does it come from?" below.
 
 What follows is what usually helps, with the reason. Rules in the user's own environment about runs, permissions and records take precedence. `references/examples.md` has worked cases.
+
+**If both sides are tables, begin with one command.** It needs no options and no look at the columns first:
+
+```bash
+python3 scripts/gap.py old.csv new.csv
+```
+
+It finds what names a case, says which cases only one side has, and shows for every column how much changed, in which direction and where most. It points at cases that are exactly 0 on one side only, which is how a missing value that was read as zero shows. Months or years as columns are recognised. For the column that matters, the line it prints at the end takes the gap apart into parts that add up, by group if you add `--by`. Comparing by hand is where cases without a partner drop out unseen, a decimal comma turns numbers into blanks, and two changes that cancel look like none. The script says what it assumed in its first lines and refuses what it cannot read safely. It cannot know whether the two columns mean the same thing.
 
 Paths such as `scripts/...` and `references/...` start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
 
@@ -19,7 +27,7 @@ Ask early how large the gap would have to be to change something that rests on t
 
 "It cannot be reproduced" and "it is not there" are claims too. Before making them, check that the tool you searched with can see the place. The reverse is a claim as well. That a script exists and looks right does not show that it made this file: run it on the same input and compare, or say that the link is missing.
 
-Agreement deserves the same suspicion. When two things ought to differ and come out equal, that is the oddity to trace.
+Agreement deserves the same suspicion. When two things ought to differ and come out equal, that is the oddity to trace: did the change reach the run at all, or did the program fall back to something it had?
 
 ## Say what to expect before looking for the cause
 
@@ -29,7 +37,8 @@ Neither side is the reference just because it is older, newer or published. A ne
 
 ## Take the gap apart
 
-- **Compare the cases both sides have,** and say how many that is. Part of a gap in the total is often only a gap in coverage. For two tables, `python3 scripts/gap.py old.csv new.csv --key site --value cost` prints this split: the cases only one side has, the change in the cases both have, the largest of those, and blanks apart, since a blank summed as zero looks like a change. It stops instead of guessing when a table cannot be read safely (a key that repeats, a row with a cell too many), and prints what it assumed about decimal signs and units.
+- **Compare the cases both sides have,** and say how many that is. Part of a gap in the total is often only a gap in coverage. `gap.py` with `--value` prints this split.
+- **Look at the ratio as well as the difference.** If new divided by old is nearly the same in most cases, one factor stands behind them, such as a unit, a rate or a share that is now taken off, and the few cases that lie elsewhere have a cause of their own. A gap that has both is the usual reason why an explanation "fits" and still leaves the interesting part out.
 - **Go to the smallest unit.** One hour, one household, one cell of the grid. An average tells you that there is a gap, the parts tell you where. When a run is long, shrink it to the smallest one that still differs, and keep the one command that shows the gap on it, so that every later idea can be tried in seconds. When the two sides are two versions of the code, `git bisect` finds the change that did it.
 - **Find a pair that differs in one thing.** Or walk from one side to the other, one change at a time, and note the gap at each step. When changes interact, the order affects the shares, so say which order you used.
 - **Follow the quantity.** Water, money, people and energy go somewhere. Where the flow changes, the cause is near. In a chain of steps, count at each hand-over from raw data to result (rows, blanks, range, total) on both sides, and the first step where the counts part is where to look.
@@ -58,13 +67,15 @@ Stop when the cause is known, or known well enough that nothing further could ch
 
 When a version changes, comparing totals is not enough. Go through what was said from the old one: where it happens, when, what kind, who is affected and why. For each statement that others have heard or that a decision rests on, say whether it stands, has changed or is gone, and which change did it. Old numbers that nobody uses can rest.
 
+For a statement that is gone, find out what it had rested on. A queue at the bridge that disappeared because the new version has a wider bridge was right for the narrow one, and now you know when it would come back. A queue that disappeared because one road had been counted twice was never there. The first is worth telling, the second has to be withdrawn, and "no longer holds" does not say which it is.
+
 If the change is what everyone expected from the repair, report it as progress.
 
-The same walk is due whenever an input, a script or a result is repaired. List what was made from it: tables, figures, sentences typed by hand, slides others have already seen, decisions. Begin with what other people rely on, and leave no mixture of old and new numbers in one text.
+The same walk is due whenever an input, a script or a result is repaired. List what was made from it: tables, figures, sentences typed by hand, slides others have already seen, decisions. `python3 scripts/stamp.py uses input.csv --in FOLDER` gives a first list, from the stamps where there are any and from every text that names the file. It finds no number that was typed by hand, so go through what other people rely on yourself, and begin there. Leave no mixture of old and new numbers in one text.
 
 ## Where does it come from?
 
-People ask this to learn how much the number may be trusted to do, and a file path does not tell them. Say what kind of number it is: measured, computed, taken from a source, set by hand, or inferred by a person or an assistant. Setting a value by hand is normal. Passing it on as something else is what does the harm.
+People ask this to learn what the number may be used for, and a file path does not tell them. Say what kind of number it is: measured, computed, taken from a source, set by hand, or inferred by a person or an assistant. Setting a value by hand is normal. Passing it on as something else is what does the harm.
 
 Then walk back link by link until you reach a measurement, a computation you can repeat or the original text. For each link say whether you saw it recorded, ran it, or assumed it because it fits. A README, a summary and a report that copied each other are one source, and "according to the standard" or "we decided" may have begun as a remark that was copied twice. If the chain breaks, say where and what lies on either side. A plausible bridge over the gap is worse than the gap, because the next reader will take it for a link.
 
@@ -75,14 +86,14 @@ Let a machine write down what a machine can: the command, the inputs with their 
 ```bash
 python3 scripts/stamp.py write fig.png fig.csv --input survey.csv --script plot.py --note "two sites removed by hand"
 python3 scripts/stamp.py check results/            # what has changed since?
-python3 scripts/stamp.py uses survey.csv --in .    # what was made from this?
+python3 scripts/stamp.py uses survey.csv --in .    # what was made from this, and where is it named?
 ```
 
 The script writes a small file beside the result and knows only the inputs it is told about. `check` ends with status 1 only when something has changed or gone since the stamp, so it can stand in front of a step that should not run on stale inputs. If the project already has a way of recording this, use that, and when stages are rerun often, a pipeline tool (Make, Snakemake, DVC) does more than stamps can.
 
 To pack results for someone else, ask what they will do with them: look a number up, redraw a figure, rerun, or change something and run again. Then try it as they would, in an empty folder without your settings. Say what cannot be rebuilt and why, and look for keys, personal data and private paths before it leaves.
 
-Trace and record what a conclusion, a number in use or a decision rests on. A trail serves the person who checks, so keep it out of the way of the person who reads.
+A trail is worth its keep where a conclusion, a number in use or a decision rests on it. Where nothing does, or where running it again is cheaper than writing about it, leave it. It serves the person who checks, so keep it out of the way of the person who reads.
 
 ## Tell it
 

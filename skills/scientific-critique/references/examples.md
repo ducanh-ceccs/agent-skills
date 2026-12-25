@@ -2,6 +2,24 @@
 
 All cases are invented.
 
+## A list of possible faults, and the question that decides (hospital falls)
+
+*The report:* "The new floor mats work. Falls went from 31 a month in spring to 12 in June and stayed there. We recommend mats for all 14 wards." A table by ward and month is attached.
+
+*First critique.* "The study has no control group. Other causes, such as staffing, were not considered. The sample is limited to one hospital. No confidence intervals are given. Data quality should be checked. A longer follow-up would be desirable."
+
+Six sentences, all true, and they fit any report from any hospital. The author will answer each with a promise. Nobody has opened the table.
+
+*Second critique.* Falls are rare and uneven, so one would expect 0 in one ward and 5 in another, and a different picture each month. The table shows that until May. From June on each ward has exactly one fall or none, and the hospital has 12 every month.
+
+"Why does the hospital have exactly 12 falls in June, in July and in August?"
+
+The column heading of the old file answers it: from June the table was filled from the annual plan, where 12 a month is the target. The mats came in June, and so did the target.
+
+*What it does to the claim:* there is no figure for the time with mats. The fall from 31 to 12 is no result, neither for the mats nor against them. *What would settle it:* the incident forms for June to August, which are kept on each ward.
+
+*What became of the six sentences:* none is needed. If the forms show a real fall, the missing comparison becomes the next question, since some wards can get their mats later than others.
+
 ## Seeing that something is off (retail)
 
 A report on 30 shops says that sales are "stable across branches" and gives an average. The table behind it shows that two branches, 200 km apart, have the same sales to the cent for eleven months.

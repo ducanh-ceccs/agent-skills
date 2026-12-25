@@ -145,6 +145,19 @@ def faults_met_on_real_folders(d: Path) -> None:
     assert code == 0 and ("note: script is not in a git repository" in out or "note: script was not committed" in out or "note: git could not be run" in out), out
 
 
+def places_that_only_name_the_file(tmp: Path) -> None:
+    """Without any stamp, `uses` still lists the texts that name the file, and says that this shows no use."""
+    d = tmp / "unstamped"
+    (d / "notes").mkdir(parents=True)
+    (d / "survey.csv").write_text("x\n1\n")
+    (d / "plot.py").write_text("import csv\nrows = open('survey.csv')\n")
+    (d / "notes" / "report.md").write_text("Table 2 comes from survey.csv.\n")
+    (d / "other.md").write_text("nothing here\n")
+    code, out = run("uses", "survey.csv", cwd=d)
+    assert code == 1 and "also stands in 2 text files" in out and "plot.py:2" in out and "report.md:1" in out and "other.md" not in out, out
+    assert "does not show that the file was read" in out and "no stamped result" in out, out
+
+
 def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         d = Path(tmp)
@@ -197,6 +210,7 @@ def main() -> None:
         assert "stamp again" in out and "result is not found: old.png" in out, out
     with tempfile.TemporaryDirectory() as tmp:
         faults_met_on_real_folders(Path(tmp))
+        places_that_only_name_the_file(Path(tmp))
     print("stamp.py: all checks passed")
 
 

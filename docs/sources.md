@@ -1,12 +1,12 @@
 # Where the ideas came from
 
-The skills are written from one team's experience. The published skills below contributed ideas, which were restated in our own words. No sentence was copied word for word.
+The skills are written from one team's experience. The sources below contributed ideas, which were restated in our own words. No sentence was copied word for word. Each skill's `README.md` says which of them matter most for it.
 
-Four files go further than an idea. They follow the structure of a published source closely, in shortened or translated form: `scientific-critique/references/complete-check.md`, `research-direction/references/checking-earlier-work.md`, `meeting-minutes/references/long-recordings.md` and part B of `scientific-critique/templates/independent-review-brief.md`. Each names its source near its top. The licence notices of those sources, and two shorter passages they also cover, are in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+Three files go further than an idea and follow a published source closely: `research-direction/references/checking-earlier-work.md`, part B of `scientific-critique/templates/independent-review-brief.md`, and the way `scientific-figures/scripts/figure_check.py` runs a plotting script. Each names its source. The licence notices of those sources, and two shorter passages they also cover, are in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
-The parts used are under the MIT licence unless the table says otherwise. The licence of each source was read in its licence file, except where a row says how it is known. Entries marked "idea only" come from a source with no licence, or with one that does not fit this repository, and nothing but the idea was taken.
+The parts used are under the MIT licence unless the table says otherwise. The licence of each source was read in its licence file, except where a row says how it is known. "Idea only" marks a source with no licence, or with one that does not fit this repository.
 
-Scripts in this repository were written here. Where a published script does a job well, the README points to it and does not copy it.
+## Published skills and tools
 
 | Source | What it contributed | Used in |
 |---|---|---|
@@ -66,10 +66,8 @@ Scripts in this repository were written here. Where a published script does a jo
 | [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-design` | A written plan with a rival for each claim, outcomes that support, refute or cannot decide, and where rivals predict the same | `study-design/templates/design-note.md` |
 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills), `hypothesis-generation` | Columns of the table of rival explanations, with a result that would count against each | `study-design/templates/design-note.md` |
 | [K-Dense-AI/science-superpowers](https://github.com/K-Dense-AI/science-superpowers), `requesting-red-team-review` | A fixed brief for attacking a stated claim, with what to send back. Part B is adapted closely, see THIRD_PARTY_NOTICES.md | `scientific-critique/templates/independent-review-brief.md` |
-| [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills), `devils-advocate`. That skill says it rebuilds the Devil's Advocate product of LinqAlpha from a prompt printed in an AWS blog post, and that original carries no open licence that we know of | Stated and unstated assumptions, keeping those that carry the conclusion, quoting with location, saying what was covered. Adapted closely, see THIRD_PARTY_NOTICES.md | `scientific-critique/references/complete-check.md` |
-| [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-idea` | Several routes for searching earlier work, bounded states of a search. Adapted closely, see THIRD_PARTY_NOTICES.md. The card for an idea set aside is ours | `research-direction/references/checking-earlier-work.md` |
+| [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-idea` | Several routes for searching earlier work, bounded states of a search, a card for an idea set aside. Adapted closely, see THIRD_PARTY_NOTICES.md | `research-direction/references/checking-earlier-work.md` |
 | [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-analysis` | Numerical error by kind, what an interval covers, a tally of planned against actual runs | `findings-from-results/references/what-the-calculation-leaves-open.md` |
-| [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills), `meeting-minutes-taker` | Working through a long transcript in pieces, testing the minutes on a reader who was not there, looking for a decision reversed later. Adapted closely, see THIRD_PARTY_NOTICES.md | `meeting-minutes/references/long-recordings.md` |
 | [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills), `continue-claude-code-work` | A short block to fill before changing anything when a session is resumed, most of its fields from that skill, see THIRD_PARTY_NOTICES.md | `build-on-past-work` |
 | [mattpocock/skills](https://github.com/mattpocock/skills), `diagnosing-bugs`, `handoff` | Keeping one command that shows the fault on the smallest case; marking what was only assumed in a handover | `trace-a-difference`, `build-on-past-work` |
 | [K-Dense-AI/science-superpowers](https://github.com/K-Dense-AI/science-superpowers), `investigating-anomalous-results` | Counting at each hand-over from raw data to result | `trace-a-difference` |
@@ -78,12 +76,26 @@ Scripts in this repository were written here. Where a published script does a jo
 | [brycewang-stanford/Auto-Empirical-Research-Skills](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills), `de-AIGC-skills` (CC BY-SA 4.0, idea only) | Comparing the numbers, citations and negations of a text before and after an edit. The script here was written from the behaviour wanted, with scanners and word lists of its own | `revise-existing-text/scripts/kept_facts.py` |
 | [obra/superpowers](https://github.com/obra/superpowers), `verification-before-completion` | Evidence for "done" is made now and not remembered; a helper's report of success is a claim to check | `carry-work-through` |
 | [github/awesome-copilot](https://github.com/github/awesome-copilot), `receipts`, `intent-drift` | Grades of evidence behind "done"; what was not named is not thereby out of scope | `carry-work-through` |
-| [wshobson/agents](https://github.com/wshobson/agents), `session-guard` | What exists only in the conversation is lost when it is summarised | `keep-work-on-course` |
-| [obra/superpowers](https://github.com/obra/superpowers), `executing-plans` | Working from the files and not from recollection | `keep-work-on-course` |
-| [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-memory` | A recorded decision carries its reason and what would reopen it | `keep-work-on-course` |
-| [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins), `status-report` (Apache-2.0) | A decision that is needed comes with a recommendation | `keep-work-on-course` |
+| [wshobson/agents](https://github.com/wshobson/agents), `session-guard` | What exists only in the conversation is lost when it is summarised | `carry-work-through` |
+| [obra/superpowers](https://github.com/obra/superpowers), `executing-plans` | Working from the files and not from recollection | `carry-work-through` |
+| [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-memory` | A recorded decision carries its reason and what would reopen it | `carry-work-through` |
+| [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins), `status-report` (Apache-2.0) | A decision that is needed comes with a recommendation | `carry-work-through` |
 | [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep), `experiment-queue`, `monitor-experiment` | Judging completion by the output that should exist; looking less often while a batch is healthy | `run-a-batch` |
 | [github/awesome-copilot](https://github.com/github/awesome-copilot), `batch-script-progress` | Giving no estimate of the time left that was not measured | `run-a-batch` |
 | [Light0305/Light-Science](https://github.com/Light0305/Light-Science), `light-experiment` | Submitted is not finished | `run-a-batch` |
 | [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills), `nature-paper-card` (Apache-2.0) | Saying where each line of a note comes from and how to find it again; contradictions inside one paper | `learn-from-literature/references/notes-and-review-record.md` |
 | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills), `literature-review` | Search strings with their dates; records against reports against studies; reports that could not be obtained | `learn-from-literature/references/notes-and-review-record.md` |
+| [cailmdaley/skills](https://github.com/cailmdaley/skills), `constitution` (Apache-2.0) | Writing how to see what is left, and not a count that goes stale | `carry-work-through` |
+| [daymade/claude-code-skills](https://github.com/daymade/claude-code-skills), `docs-cleaner` | Asking whether a fact can be looked up where it is defined | `keep-project-knowledge` |
+| [WUBING2023/PaperSpine](https://github.com/WUBING2023/PaperSpine), `figure_layout_probe.py` | Running a plotting script without its own output, and comparing text boxes. See THIRD_PARTY_NOTICES.md | `scientific-figures/scripts/figure_check.py` |
+
+## Papers, books and guides
+
+| Source | What it contributed | Used in |
+|---|---|---|
+| Anthropic, "Effective harnesses for long-running agents" (2025) and "Harness design for long-running application development" (2026) | Parts with a condition written before the work, one place for progress, looking at the state before going on | `carry-work-through` |
+| Michael Nygard on decision records, and [MADR](https://adr.github.io/madr/) | Keeping the reason and the rejected options with a decision | `keep-project-knowledge` |
+| Andy Matuschak on evergreen notes; *Software Engineering at Google*, chapter 10 | One idea to a note, titled as a statement; one canonical page | `keep-project-knowledge` |
+| The literature on measurement named at the end of `study-design/references/a-measure-of-your-own.md` | How a measure is shown to be sound, and how it fails | `study-design` |
+| Simon Peyton Jones on research talks, Jonathan Shewchuk on academic talks, Naegle's ten simple rules for slides | How much motivation a talk can carry, coming back to the question | `research-slides` |
+| Two openly published guides named in `scientific-critique/references/going-through-a-whole-piece.md` | Going through a whole piece so that the reader sees what was looked at | `scientific-critique` |

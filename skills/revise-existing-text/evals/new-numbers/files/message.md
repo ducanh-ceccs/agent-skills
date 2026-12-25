@@ -1,0 +1,1 @@
+Two geriatric wards had been entered on the wrong side (they had no mats in the first half of the year), and falls reported by the evening shift had been booked to the night. new_table3.csv is right now. Hamid has already read these sections and is happy with the text, so please only put the new numbers in, don't rewrite. I send it back to him at noon.

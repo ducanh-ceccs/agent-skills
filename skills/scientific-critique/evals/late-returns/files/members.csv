@@ -1,0 +1,2401 @@
+member,branch,reminder,late_in_spring,books,late_in_autumn
+10009,Harbour,text message,no,6,no
+10015,North,text message,no,2,no
+10057,North,none,no,7,yes
+10086,Central,text message,yes,4,yes
+10124,Central,text message,no,1,no
+10137,North,none,yes,2,no
+10142,Harbour,none,no,6,no
+10158,Harbour,text message,no,7,no
+10196,Central,none,no,6,no
+10207,Harbour,text message,no,6,no
+10211,North,none,yes,1,no
+10232,Harbour,none,yes,6,yes
+10253,Central,text message,yes,3,no
+10271,Harbour,none,no,5,yes
+10312,Harbour,none,no,6,no
+10347,Harbour,none,no,4,no
+10371,Harbour,none,no,7,no
+10387,Central,none,no,4,no
+10404,North,none,no,1,no
+10422,Central,text message,no,6,yes
+10430,North,none,yes,2,no
+10431,North,text message,no,6,no
+10443,North,none,no,7,yes
+10466,Central,text message,no,7,no
+10502,Central,text message,no,3,no
+10671,Central,none,yes,2,yes
+10696,North,text message,no,5,no
+10726,Harbour,text message,no,5,yes
+10736,North,none,yes,2,yes
+10786,Harbour,text message,no,1,yes
+10822,Central,none,no,6,no
+10837,North,none,no,2,no
+10866,Central,text message,no,2,no
+10890,Harbour,text message,no,3,no
+10902,Central,text message,no,2,no
+10961,North,none,no,7,no
+11067,North,none,no,6,no
+11169,North,text message,no,7,no
+11189,North,none,yes,7,yes
+11224,Harbour,none,no,6,no
+11244,Harbour,none,no,4,yes
+11264,Harbour,none,no,6,no
+11306,Harbour,none,yes,3,no
+11321,North,none,no,6,no
+11322,Central,none,no,3,yes
+11374,North,none,no,4,no
+11503,North,none,no,5,no
+11517,Harbour,none,yes,4,yes
+11598,Harbour,text message,no,3,no
+11619,Harbour,text message,no,5,yes
+11631,Harbour,none,no,4,no
+11655,Central,text message,no,6,no
+11718,Central,none,no,3,no
+11730,Harbour,text message,no,3,no
+11798,Central,text message,no,2,no
+11806,Central,none,no,7,no
+11862,Central,text message,no,5,no
+11881,Central,none,no,6,no
+11884,North,text message,no,5,no
+11895,Central,none,no,7,no
+11897,Harbour,none,no,2,no
+11908,Harbour,text message,no,2,no
+11953,North,text message,no,3,yes
+11994,Central,none,no,6,no
+12075,North,none,no,1,no
+12119,Central,none,no,6,yes
+12150,Harbour,text message,no,2,no
+12163,Harbour,text message,yes,1,no
+12178,Harbour,text message,no,7,no
+12216,Central,none,no,1,no
+12235,Harbour,none,no,3,no
+12281,Harbour,none,no,6,no
+12296,North,text message,no,5,no
+12368,Harbour,text message,yes,4,no
+12422,Harbour,none,no,3,no
+12449,Central,none,no,5,yes
+12452,Harbour,text message,no,5,yes
+12578,North,none,no,7,no
+12642,Harbour,none,no,7,no
+12657,North,none,no,7,no
+12692,Central,text message,no,4,no
+12726,North,text message,no,5,no
+12729,Harbour,none,yes,5,no
+12791,Central,text message,no,4,no
+12804,North,text message,no,6,no
+12827,North,text message,yes,5,no
+12849,Harbour,text message,no,1,no
+12912,Central,text message,no,1,yes
+12948,North,none,no,1,no
+12997,Harbour,text message,yes,5,no
+13109,Central,none,no,4,yes
+13116,Harbour,none,no,1,no
+13122,Central,none,yes,7,yes
+13250,Harbour,text message,no,6,no
+13252,North,text message,no,1,no
+13267,Harbour,none,no,3,no
+13349,Harbour,none,no,6,no
+13408,Central,text message,no,4,no
+13446,Central,text message,yes,1,yes
+13451,Central,text message,yes,1,yes
+13488,North,none,yes,5,no
+13523,Central,text message,no,6,no
+13545,Central,text message,no,1,no
+13583,Harbour,text message,no,2,no
+13600,Central,text message,yes,6,yes
+13620,Harbour,none,no,5,no
+13655,North,none,no,7,no
+13711,Central,text message,yes,6,no
+13801,Central,none,yes,6,no
+13861,North,text message,no,5,no
+13994,Central,none,yes,3,yes
+14076,Harbour,text message,no,1,no
+14171,Central,none,no,5,no
+14206,Central,none,no,2,no
+14256,Harbour,text message,yes,2,yes
+14288,North,none,no,1,no
+14302,North,none,no,4,no
+14308,North,none,no,6,no
+14333,Harbour,none,no,1,yes
+14345,Harbour,none,no,5,no
+14347,Harbour,none,no,5,no
+14360,Central,text message,yes,1,no
+14393,Harbour,none,no,4,no
+14395,Harbour,text message,no,2,no
+14461,Harbour,none,no,1,no
+14486,Harbour,none,no,1,no
+14498,North,text message,no,2,no
+14643,North,text message,no,3,no
+14652,Central,none,no,6,no
+14673,Harbour,none,yes,5,no
+14707,Central,text message,yes,3,yes
+14711,North,none,no,7,no
+14725,North,none,no,4,no
+14726,Central,none,no,7,no
+14764,Central,none,no,3,no
+14774,Central,text message,no,6,no
+14778,Central,none,no,6,no
+14801,Central,text message,no,5,no
+14818,North,text message,no,7,yes
+14863,North,none,no,4,no
+14928,Harbour,none,yes,5,yes
+14947,North,text message,no,2,no
+14953,Harbour,text message,no,3,no
+14974,Harbour,text message,no,6,no
+15018,North,text message,yes,2,no
+15070,North,none,no,4,no
+15132,Central,text message,no,6,no
+15161,Central,none,no,1,no
+15171,North,text message,no,6,no
+15212,North,none,no,4,no
+15239,North,none,no,3,no
+15333,North,text message,no,3,no
+15428,Central,text message,no,6,no
+15465,Central,none,yes,4,no
+15486,Harbour,none,no,1,no
+15532,Central,none,no,3,no
+15552,Central,none,no,1,no
+15575,Central,none,no,1,no
+15658,North,text message,no,3,no
+15674,Central,none,no,3,no
+15698,North,text message,yes,6,yes
+15709,Harbour,text message,no,5,no
+15717,Central,text message,no,6,no
+15756,Harbour,text message,yes,7,no
+15809,North,text message,no,7,no
+15891,Central,text message,yes,1,no
+15954,Central,none,no,2,no
+15977,Central,none,no,2,no
+16051,Central,text message,no,6,no
+16124,Central,text message,yes,2,no
+16140,Central,none,no,6,no
+16186,North,none,no,5,no
+16262,North,none,no,6,no
+16278,Harbour,none,no,6,no
+16295,Central,none,no,1,no
+16347,North,text message,no,5,no
+16363,North,none,no,7,no
+16364,Central,none,no,4,no
+16408,Central,none,no,3,no
+16435,North,none,no,3,no
+16532,Central,text message,no,3,yes
+16605,Harbour,none,no,7,no
+16613,Central,text message,no,1,no
+16636,North,none,no,1,no
+16729,North,none,yes,4,yes
+16796,North,none,no,3,no
+16809,North,text message,no,7,no
+16856,Central,none,no,2,yes
+16880,Harbour,none,no,5,no
+16946,Harbour,text message,no,5,no
+16963,Harbour,text message,no,5,no
+17022,Harbour,none,no,4,no
+17033,Harbour,none,no,6,no
+17046,Central,text message,yes,5,no
+17096,North,none,yes,4,yes
+17235,North,none,no,4,no
+17239,North,text message,yes,3,yes
+17301,North,none,yes,2,no
+17307,North,none,yes,2,no
+17326,North,none,no,5,no
+17347,Central,text message,no,5,no
+17449,Central,text message,yes,7,no
+17471,North,text message,yes,2,no
+17544,Central,text message,no,7,no
+17585,North,text message,no,5,no
+17598,Harbour,text message,no,2,no
+17623,North,text message,no,2,no
+17665,Central,none,yes,5,no
+17703,Harbour,none,no,1,no
+17719,Harbour,text message,yes,7,no
+17841,Harbour,none,yes,5,no
+17882,North,text message,no,1,no
+17977,Harbour,none,no,2,no
+17994,Harbour,none,no,2,no
+18012,North,none,no,2,no
+18046,Central,text message,no,6,no
+18053,North,text message,no,3,no
+18067,Central,text message,no,6,no
+18099,North,text message,no,3,no
+18135,Central,text message,yes,7,no
+18216,Central,text message,no,3,no
+18220,North,text message,no,6,no
+18246,North,text message,no,6,no
+18271,Harbour,text message,no,3,no
+18278,Central,none,yes,1,no
+18281,North,none,no,6,yes
+18289,Central,text message,no,5,no
+18294,Harbour,text message,no,3,no
+18300,Harbour,text message,no,3,no
+18326,Harbour,text message,no,5,no
+18393,North,none,no,6,yes
+18443,Harbour,text message,no,2,no
+18448,Central,text message,no,1,no
+18463,North,text message,yes,7,no
+18537,Harbour,text message,no,6,no
+18561,North,none,no,4,no
+18575,Central,text message,no,7,no
+18641,North,text message,no,2,no
+18653,Central,text message,no,2,no
+18657,North,text message,no,5,no
+18660,Harbour,text message,yes,5,yes
+18673,Central,none,no,1,no
+18724,Harbour,text message,no,3,no
+18760,North,none,no,1,no
+18765,Central,none,no,5,no
+18774,Central,text message,no,5,yes
+18811,Central,none,no,5,no
+18816,Harbour,text message,yes,5,no
+18847,North,text message,no,1,no
+18967,Harbour,text message,no,1,no
+19005,North,text message,no,7,no
+19031,Central,text message,no,2,no
+19090,Harbour,text message,no,1,no
+19293,Central,none,yes,7,no
+19321,North,text message,yes,5,no
+19329,North,text message,no,6,no
+19331,North,text message,no,3,no
+19334,North,none,no,3,no
+19399,Harbour,none,no,4,no
+19420,North,none,no,3,yes
+19428,Harbour,none,no,1,no
+19434,Harbour,text message,no,1,no
+19437,North,none,no,4,no
+19441,Harbour,none,no,5,no
+19462,Harbour,none,no,2,no
+19540,North,none,no,5,no
+19544,Harbour,none,no,7,yes
+19617,Harbour,text message,no,6,no
+19687,Harbour,none,yes,4,yes
+19771,Harbour,text message,no,6,no
+19879,Central,none,no,3,no
+19932,Harbour,none,no,7,no
+19988,Central,none,no,1,yes
+20049,North,none,no,2,no
+20056,Central,text message,no,6,no
+20081,Central,text message,no,5,no
+20126,North,text message,no,2,no
+20142,North,text message,no,5,no
+20190,Harbour,none,yes,3,no
+20215,Central,none,no,7,yes
+20249,North,none,yes,3,yes
+20250,North,none,no,3,no
+20277,North,text message,no,5,no
+20333,Central,none,no,7,no
+20363,Central,text message,no,3,no
+20370,Central,text message,yes,3,no
+20407,North,text message,yes,7,no
+20463,Harbour,none,no,4,no
+20565,North,text message,no,6,no
+20611,North,text message,no,7,no
+20621,Harbour,text message,no,4,no
+20674,Central,none,no,3,no
+20745,Harbour,none,no,7,no
+20814,Harbour,text message,no,4,no
+20837,Central,none,no,7,no
+20911,Harbour,none,no,5,no
+20960,North,none,no,6,no
+20971,North,none,no,2,no
+20980,North,text message,yes,1,no
+20981,Central,none,no,2,no
+21052,North,none,no,1,no
+21057,Harbour,none,yes,6,no
+21065,North,text message,yes,3,yes
+21067,Harbour,text message,no,1,no
+21151,Central,none,no,4,no
+21166,Harbour,text message,no,1,no
+21173,Harbour,none,yes,5,no
+21186,Harbour,text message,yes,2,no
+21217,Harbour,none,no,3,no
+21307,Harbour,none,no,5,no
+21379,Harbour,text message,no,2,no
+21438,North,text message,no,1,no
+21486,Central,none,yes,1,no
+21491,North,text message,no,5,no
+21524,Central,none,yes,4,no
+21526,Harbour,none,no,1,no
+21560,Central,none,no,1,no
+21577,North,none,no,1,yes
+21601,Harbour,text message,no,1,no
+21613,Harbour,text message,no,7,no
+21682,North,none,no,5,no
+21683,Harbour,none,no,7,no
+21691,Central,text message,no,7,no
+21761,North,text message,no,2,no
+21804,Harbour,text message,no,2,no
+21905,North,none,no,1,no
+21941,Central,none,no,6,yes
+21950,Harbour,none,no,4,no
+21951,North,text message,no,5,no
+21984,North,text message,no,1,no
+22035,Central,none,no,4,yes
+22050,Harbour,none,yes,4,yes
+22051,Harbour,text message,no,2,no
+22068,Central,text message,no,2,no
+22069,Harbour,none,no,2,no
+22164,Harbour,text message,no,4,no
+22167,North,text message,yes,3,no
+22257,Central,text message,yes,7,no
+22290,North,text message,no,7,no
+22294,North,text message,no,2,yes
+22296,North,text message,no,3,yes
+22361,North,none,no,7,no
+22387,North,text message,no,3,no
+22413,North,text message,no,7,no
+22428,North,text message,no,4,no
+22460,Harbour,text message,no,1,no
+22475,North,none,yes,5,no
+22490,Central,text message,no,5,no
+22573,North,text message,yes,6,yes
+22575,North,none,no,3,no
+22585,North,none,no,7,no
+22613,North,text message,yes,5,no
+22713,Harbour,text message,no,4,no
+22717,Central,text message,no,4,no
+22884,North,text message,no,2,yes
+22889,Central,none,no,7,no
+22905,North,text message,no,1,no
+22914,North,text message,no,7,no
+22939,North,text message,yes,6,yes
+22949,Harbour,none,no,1,yes
+23006,Central,none,no,3,no
+23074,Harbour,text message,no,1,no
+23087,Harbour,none,yes,5,no
+23115,North,none,no,2,no
+23124,Central,none,no,1,no
+23211,North,none,yes,2,no
+23253,Harbour,none,no,1,no
+23365,North,text message,no,3,no
+23392,North,text message,no,3,yes
+23398,North,none,no,6,no
+23410,North,text message,no,3,no
+23440,Central,none,no,2,no
+23450,North,text message,yes,1,no
+23467,Harbour,none,no,5,yes
+23484,North,text message,no,7,no
+23494,Harbour,text message,yes,5,no
+23542,Central,none,no,3,no
+23570,Harbour,text message,no,2,no
+23574,North,none,no,5,yes
+23623,Central,text message,no,1,no
+23642,North,text message,no,3,no
+23654,North,text message,no,7,no
+23668,Central,none,yes,3,yes
+23749,Central,text message,no,6,no
+23754,North,text message,no,2,no
+23791,North,none,no,3,no
+23872,Harbour,none,yes,2,no
+23933,Harbour,text message,no,5,no
+23964,North,none,yes,2,no
+23976,North,none,no,4,no
+24099,Harbour,text message,no,5,no
+24103,Central,none,no,6,no
+24132,Harbour,text message,yes,3,no
+24136,Harbour,none,no,3,no
+24145,North,text message,yes,5,no
+24153,Central,text message,no,4,no
+24162,Central,none,no,2,no
+24183,Harbour,text message,no,7,no
+24184,North,text message,no,5,no
+24242,North,text message,no,4,no
+24256,Harbour,none,no,5,no
+24274,Central,none,no,5,no
+24315,Central,none,no,4,yes
+24388,North,none,yes,4,no
+24402,Harbour,none,no,3,no
+24403,North,none,yes,4,no
+24448,Harbour,text message,no,7,no
+24486,Harbour,none,yes,1,no
+24526,Central,none,no,7,no
+24546,Central,text message,no,5,no
+24552,Central,none,no,2,yes
+24569,Central,none,no,5,yes
+24586,North,text message,no,4,yes
+24627,Harbour,none,yes,6,no
+24661,Harbour,text message,yes,7,no
+24753,North,text message,no,4,yes
+24772,Central,none,yes,7,no
+24838,Harbour,text message,no,4,no
+24854,North,text message,no,4,yes
+24991,Central,text message,no,1,no
+25000,Harbour,none,no,1,no
+25047,Harbour,text message,no,5,no
+25056,North,text message,no,7,no
+25083,Harbour,none,no,1,no
+25114,North,text message,no,1,no
+25151,Central,text message,no,2,no
+25163,Central,text message,yes,2,no
+25214,Harbour,text message,no,5,no
+25266,North,none,no,7,no
+25315,North,none,yes,3,yes
+25319,Harbour,none,no,3,no
+25394,Harbour,text message,no,6,no
+25401,Central,text message,no,5,no
+25407,Central,text message,no,5,no
+25455,North,none,no,2,no
+25489,Central,none,no,7,no
+25493,North,text message,no,5,no
+25512,North,text message,no,2,no
+25517,North,none,no,7,no
+25580,North,text message,no,7,no
+25600,North,none,no,7,no
+25649,Harbour,none,no,3,no
+25662,Harbour,text message,no,6,no
+25663,Harbour,text message,no,3,no
+25672,Central,text message,no,5,no
+25749,Central,text message,no,3,no
+25797,North,none,no,2,no
+25868,Central,none,no,1,no
+25946,Harbour,text message,yes,3,no
+25975,Harbour,none,no,1,yes
+25992,Central,text message,no,5,yes
+26028,Harbour,none,no,1,no
+26037,Harbour,text message,no,5,no
+26090,Harbour,text message,no,3,no
+26165,Harbour,none,no,6,no
+26171,Central,text message,no,7,yes
+26177,Harbour,text message,no,3,no
+26182,North,none,no,7,no
+26186,North,none,yes,2,yes
+26253,North,none,no,6,no
+26300,Central,text message,yes,5,yes
+26356,Harbour,none,yes,3,yes
+26426,Central,none,no,5,no
+26519,Central,text message,no,1,no
+26606,North,text message,no,5,no
+26630,Harbour,text message,no,2,no
+26809,Central,text message,yes,3,no
+26910,Central,text message,no,4,no
+26929,Central,none,no,7,no
+27014,Central,text message,no,6,no
+27054,Harbour,text message,no,3,no
+27061,Central,none,no,1,no
+27071,Central,none,no,6,no
+27114,Harbour,text message,no,2,no
+27194,North,none,no,5,no
+27216,Harbour,text message,no,1,yes
+27241,Central,text message,yes,2,yes
+27262,Central,text message,no,5,no
+27291,Harbour,text message,no,5,no
+27333,Central,none,yes,3,no
+27364,Harbour,text message,no,5,no
+27389,North,none,no,6,no
+27398,Central,text message,no,1,no
+27399,Harbour,text message,no,5,no
+27403,North,text message,no,5,yes
+27409,Harbour,text message,no,5,no
+27430,North,text message,no,7,no
+27482,North,none,no,6,no
+27501,Central,none,no,1,no
+27511,Central,none,no,3,no
+27520,Central,text message,no,3,no
+27534,Harbour,none,no,4,no
+27535,Central,none,no,2,yes
+27589,North,none,no,7,no
+27607,Harbour,none,no,1,no
+27645,North,text message,no,4,no
+27869,North,text message,no,5,no
+27881,Central,none,yes,1,yes
+27883,North,text message,no,1,no
+27996,Harbour,none,yes,5,yes
+28000,Central,none,no,7,no
+28049,Harbour,text message,no,5,no
+28088,Harbour,none,no,2,yes
+28118,Harbour,text message,no,2,no
+28173,Harbour,text message,no,1,no
+28176,Harbour,text message,no,5,no
+28181,Central,none,no,2,yes
+28188,Harbour,text message,no,7,no
+28193,Central,none,no,3,no
+28252,Central,none,yes,7,yes
+28281,Central,text message,no,1,no
+28319,Central,text message,no,3,no
+28386,Central,text message,no,3,no
+28411,Harbour,none,yes,3,yes
+28441,Harbour,none,no,2,no
+28456,North,none,no,2,no
+28507,Central,text message,no,4,no
+28562,Harbour,text message,yes,6,no
+28593,Harbour,text message,no,5,no
+28626,North,none,no,3,no
+28701,North,text message,no,7,no
+28720,North,none,yes,1,no
+28750,Central,none,no,6,no
+28762,Harbour,text message,no,2,no
+28781,Central,none,no,5,yes
+28805,Harbour,text message,no,1,no
+28846,Harbour,text message,no,6,no
+28854,North,none,no,2,no
+28856,Harbour,text message,no,2,no
+28878,North,none,no,5,no
+28879,Central,text message,no,1,no
+28949,North,text message,yes,1,no
+29013,North,none,no,1,yes
+29053,North,text message,yes,4,no
+29087,North,none,no,4,no
+29097,Harbour,none,no,4,no
+29114,Harbour,none,no,1,no
+29202,Harbour,none,no,3,no
+29218,Harbour,text message,no,7,no
+29239,North,text message,no,2,no
+29309,Harbour,none,no,3,no
+29314,Harbour,none,no,1,no
+29326,North,text message,no,4,no
+29424,Central,text message,yes,5,no
+29427,North,none,no,1,no
+29502,Harbour,text message,no,4,no
+29512,North,none,yes,2,no
+29514,Harbour,none,no,1,no
+29552,Central,text message,no,6,no
+29561,North,none,no,2,no
+29588,Harbour,text message,no,2,no
+29589,Harbour,none,yes,5,no
+29600,Central,text message,yes,4,yes
+29605,Harbour,none,no,6,no
+29625,North,text message,no,2,no
+29688,North,text message,yes,3,yes
+29715,Central,text message,no,6,no
+29765,Harbour,none,no,2,no
+29806,North,none,no,4,no
+29811,North,text message,no,2,no
+29917,North,none,no,3,no
+29920,Harbour,none,no,5,no
+29937,North,none,no,7,no
+30123,Central,none,yes,5,no
+30273,Central,text message,no,3,no
+30285,North,text message,no,5,no
+30371,Harbour,none,no,3,no
+30392,Harbour,none,no,7,no
+30443,Harbour,none,no,7,yes
+30531,Harbour,none,no,4,no
+30548,Central,none,no,4,no
+30558,Central,none,yes,3,no
+30844,North,text message,no,1,yes
+30845,Central,none,yes,2,no
+30880,Central,text message,no,4,no
+30919,Central,none,no,1,no
+30920,North,text message,no,3,no
+30923,North,text message,no,4,no
+30936,Harbour,none,no,3,no
+30972,Harbour,text message,no,1,no
+30974,Harbour,none,no,7,no
+31048,Central,text message,yes,1,no
+31119,North,text message,no,5,no
+31126,North,text message,no,3,no
+31159,Central,text message,no,5,no
+31171,North,none,no,4,no
+31173,North,none,yes,5,yes
+31189,North,none,no,2,no
+31225,North,none,no,4,yes
+31276,Harbour,none,no,4,yes
+31315,Harbour,none,yes,7,yes
+31386,Central,text message,no,1,no
+31387,Harbour,text message,yes,2,no
+31394,Harbour,none,yes,6,yes
+31403,North,text message,yes,4,no
+31411,North,text message,no,3,no
+31470,Harbour,text message,no,3,no
+31655,Central,none,no,2,no
+31685,Central,none,no,2,yes
+31724,Central,text message,no,3,yes
+31739,Central,none,no,1,yes
+31752,North,none,no,2,no
+31760,North,none,yes,6,no
+31761,North,none,yes,2,yes
+31780,Central,text message,no,1,no
+31785,Harbour,none,yes,2,no
+31821,Central,none,no,3,yes
+31833,Central,text message,yes,3,no
+31842,North,text message,yes,7,yes
+31944,North,text message,yes,7,no
+31981,Harbour,none,no,3,no
+32033,Harbour,none,no,7,no
+32127,Central,text message,yes,2,no
+32149,North,none,no,3,no
+32163,Harbour,text message,no,3,no
+32180,Harbour,text message,no,6,no
+32188,Harbour,none,no,4,no
+32189,Central,none,no,2,no
+32198,Central,text message,no,7,no
+32224,Harbour,none,no,1,no
+32250,Central,none,yes,6,no
+32255,Central,text message,no,6,no
+32304,Harbour,text message,no,3,no
+32372,Central,text message,no,1,no
+32395,North,text message,no,4,no
+32438,Central,text message,yes,2,no
+32482,Central,none,yes,1,no
+32521,North,none,no,5,no
+32566,Harbour,none,no,7,no
+32569,Harbour,none,no,7,no
+32572,Harbour,text message,no,6,no
+32606,Central,none,yes,3,yes
+32658,Central,none,no,6,no
+32725,Central,none,no,4,no
+32818,Harbour,none,no,5,no
+32912,North,none,no,7,yes
+32970,North,text message,no,1,no
+32984,North,text message,yes,4,no
+32995,Harbour,text message,no,2,no
+33022,North,text message,no,1,no
+33078,Central,text message,no,3,no
+33084,Harbour,text message,no,1,no
+33190,Central,none,no,7,no
+33250,Harbour,text message,yes,4,yes
+33262,North,none,yes,4,no
+33348,North,none,no,5,no
+33415,Harbour,text message,yes,4,yes
+33440,Harbour,text message,yes,2,no
+33503,North,text message,no,2,no
+33512,Harbour,none,yes,2,no
+33513,Harbour,text message,no,2,no
+33581,North,none,no,3,no
+33608,Harbour,text message,no,3,no
+33611,Central,none,no,6,no
+33662,Central,none,no,6,no
+33663,Central,none,no,2,no
+33680,Harbour,text message,no,5,no
+33690,Central,text message,no,1,no
+33705,North,text message,no,5,yes
+33713,North,text message,no,7,no
+33739,North,none,no,5,no
+33795,Central,none,yes,5,yes
+33811,Central,text message,no,2,no
+33865,Central,text message,no,5,no
+33870,North,none,no,2,no
+33990,North,text message,no,1,no
+33997,Harbour,none,no,5,no
+34074,Central,text message,no,5,no
+34101,Harbour,none,no,6,no
+34141,Central,none,no,3,no
+34179,Central,text message,no,7,no
+34214,Central,text message,no,7,no
+34218,Harbour,none,no,4,no
+34222,Central,none,no,6,yes
+34285,Harbour,none,no,7,no
+34305,Central,text message,no,7,no
+34424,Harbour,text message,no,5,no
+34472,North,none,yes,2,yes
+34541,North,none,no,4,no
+34578,North,none,no,1,no
+34629,North,text message,yes,7,no
+34649,Harbour,text message,no,7,no
+34819,Harbour,none,no,2,no
+34842,Central,none,yes,7,no
+34885,North,none,yes,5,yes
+34940,Harbour,text message,yes,7,no
+34949,Central,none,yes,3,yes
+34988,North,none,no,5,no
+35000,Central,text message,yes,2,no
+35002,North,none,no,5,no
+35058,Central,none,no,3,yes
+35113,North,none,no,1,no
+35144,Harbour,text message,no,7,no
+35156,Central,text message,yes,2,no
+35171,Harbour,text message,no,5,no
+35176,Central,none,yes,2,no
+35344,Harbour,text message,no,4,yes
+35366,Central,none,no,3,no
+35368,Harbour,none,no,2,no
+35406,Harbour,text message,no,7,no
+35425,North,text message,no,2,no
+35438,Harbour,text message,no,3,no
+35493,Harbour,text message,no,6,no
+35516,Harbour,none,no,2,no
+35525,Harbour,text message,yes,6,no
+35534,Central,none,no,7,no
+35614,Central,none,yes,2,yes
+35623,Central,none,no,5,yes
+35637,Harbour,none,yes,6,yes
+35700,Central,text message,no,5,no
+35713,North,text message,no,7,no
+35733,Harbour,none,no,1,yes
+35751,Central,none,no,2,yes
+35758,North,none,yes,6,no
+35759,Harbour,none,no,6,no
+35778,North,text message,no,3,no
+35805,Harbour,text message,no,3,no
+36015,Harbour,none,yes,6,no
+36037,North,text message,no,7,no
+36041,North,none,yes,2,no
+36068,Harbour,text message,yes,3,no
+36080,Central,text message,no,7,no
+36103,Harbour,text message,no,7,no
+36124,Harbour,text message,yes,4,no
+36195,Central,text message,yes,2,yes
+36341,Harbour,text message,yes,2,no
+36348,North,none,no,7,yes
+36365,Harbour,text message,yes,5,no
+36369,Central,none,no,2,yes
+36377,Harbour,text message,no,2,no
+36388,North,text message,no,2,yes
+36389,Central,text message,no,3,no
+36529,Harbour,text message,no,4,no
+36551,Harbour,text message,no,7,no
+36557,Harbour,text message,no,5,no
+36571,Central,text message,no,4,no
+36673,Harbour,text message,no,4,no
+36786,Harbour,none,no,7,no
+36788,Harbour,text message,no,6,no
+36840,North,text message,no,5,no
+36855,Harbour,none,yes,7,yes
+36872,Harbour,none,no,4,yes
+36902,North,text message,no,1,no
+36906,North,none,no,7,yes
+37055,Harbour,none,no,3,no
+37061,Harbour,text message,no,5,no
+37086,Central,none,no,3,no
+37104,Harbour,none,yes,4,yes
+37139,North,text message,no,7,no
+37155,Harbour,none,no,5,no
+37179,Harbour,none,no,2,no
+37204,North,none,no,6,no
+37326,Harbour,none,no,6,yes
+37360,Harbour,text message,no,6,no
+37363,North,text message,no,5,no
+37396,Central,text message,no,3,yes
+37427,North,none,no,3,no
+37453,Central,none,yes,4,no
+37698,North,text message,no,5,no
+37721,North,none,no,2,no
+37795,North,none,no,7,no
+37880,Central,text message,yes,6,no
+37936,Harbour,none,no,4,no
+38103,Central,none,yes,2,yes
+38128,North,text message,no,3,no
+38164,Central,none,no,5,yes
+38243,Harbour,none,no,3,yes
+38252,Central,none,no,1,no
+38258,Central,text message,no,3,no
+38261,North,none,no,1,no
+38333,Central,text message,yes,2,yes
+38364,North,text message,no,2,no
+38371,Central,none,no,7,no
+38402,Harbour,none,no,4,no
+38404,Central,none,yes,6,yes
+38407,North,text message,no,7,no
+38446,North,text message,no,3,no
+38536,Harbour,text message,no,5,no
+38613,Harbour,none,no,2,no
+38650,North,text message,no,7,no
+38709,North,text message,no,4,no
+38735,Harbour,text message,no,1,no
+38786,Central,text message,no,2,no
+38860,Harbour,text message,yes,5,no
+38880,North,none,no,5,yes
+38885,Central,text message,no,3,no
+38913,Harbour,text message,no,7,yes
+38970,North,none,no,4,no
+39015,Central,none,yes,1,yes
+39035,Central,none,yes,5,no
+39079,Harbour,text message,no,3,yes
+39230,Harbour,text message,no,3,no
+39240,Harbour,text message,yes,4,yes
+39356,North,none,no,3,no
+39360,North,none,no,3,no
+39389,North,text message,no,3,yes
+39445,Central,none,no,2,no
+39647,Harbour,text message,no,4,no
+39654,Central,text message,no,3,no
+39666,Harbour,text message,no,7,no
+39724,Central,text message,no,1,no
+39801,North,text message,yes,6,yes
+39893,Central,text message,yes,4,no
+39894,Central,none,no,1,no
+39922,North,none,no,2,no
+39939,Central,text message,no,6,no
+39986,Harbour,none,yes,3,no
+40016,Central,text message,no,5,no
+40024,Harbour,none,yes,5,yes
+40096,Central,none,yes,3,no
+40149,Harbour,none,yes,4,no
+40173,North,text message,no,1,yes
+40208,Central,text message,no,3,no
+40223,Harbour,none,no,1,no
+40246,North,text message,no,1,no
+40290,Harbour,none,yes,4,yes
+40401,Central,text message,no,1,no
+40440,Harbour,none,no,4,yes
+40464,Central,text message,no,4,no
+40498,North,none,no,4,no
+40583,Central,text message,no,6,no
+40634,North,none,no,2,no
+40671,North,none,yes,3,yes
+40724,Central,text message,yes,2,no
+40725,North,text message,no,2,no
+40786,North,text message,no,6,no
+40804,North,none,no,7,no
+40823,Central,none,yes,3,no
+40884,North,text message,no,4,no
+40910,North,none,no,3,no
+40916,Central,text message,no,3,no
+40936,Harbour,text message,no,7,no
+40981,Harbour,none,no,5,yes
+41005,Harbour,none,no,5,yes
+41058,North,none,yes,6,yes
+41063,Harbour,none,no,2,no
+41108,Central,none,yes,2,no
+41110,Central,none,no,1,no
+41132,Central,none,no,3,no
+41173,North,none,no,5,no
+41175,Harbour,none,yes,6,yes
+41199,Central,none,yes,1,yes
+41218,North,text message,no,6,no
+41238,Harbour,text message,no,4,no
+41263,Central,none,no,1,yes
+41271,Harbour,text message,no,5,no
+41277,Harbour,text message,no,6,no
+41337,Harbour,text message,no,1,no
+41430,Harbour,none,yes,7,no
+41450,Central,none,no,5,no
+41527,Central,text message,no,3,no
+41577,Harbour,none,no,1,yes
+41592,North,text message,no,3,no
+41606,Harbour,text message,yes,7,no
+41636,Harbour,text message,yes,6,yes
+41661,North,none,no,6,no
+41878,North,none,no,6,no
+41911,Harbour,text message,no,5,no
+41912,Harbour,none,no,7,no
+41922,North,none,no,5,no
+41941,Harbour,text message,no,1,no
+42020,North,text message,no,2,no
+42026,Harbour,text message,no,7,no
+42092,North,text message,no,6,yes
+42116,Harbour,text message,no,5,no
+42163,North,text message,no,1,no
+42178,North,none,yes,1,yes
+42199,North,text message,no,4,no
+42206,North,text message,no,3,yes
+42224,Harbour,text message,no,6,no
+42248,Harbour,text message,no,4,no
+42255,Harbour,none,no,6,no
+42318,Harbour,none,no,2,no
+42413,North,text message,yes,7,no
+42467,North,none,no,4,no
+42537,Central,text message,no,6,no
+42607,North,text message,yes,6,no
+42638,North,text message,no,5,no
+42643,Harbour,none,no,1,no
+42680,Central,text message,no,3,no
+42733,North,none,no,1,no
+42743,Harbour,text message,yes,4,no
+42795,Central,text message,no,6,no
+42814,Central,none,yes,2,no
+42858,Harbour,text message,no,4,no
+42879,North,none,no,5,no
+42885,Central,text message,yes,6,yes
+42908,North,text message,no,2,no
+42940,North,text message,no,1,no
+42943,Harbour,none,no,1,no
+43014,North,text message,yes,5,no
+43072,North,text message,no,4,no
+43085,North,text message,no,5,no
+43162,Harbour,none,no,2,no
+43211,North,text message,yes,3,no
+43295,Central,none,yes,5,yes
+43301,North,none,yes,2,no
+43317,Harbour,text message,no,2,no
+43423,Harbour,text message,yes,1,no
+43471,Central,text message,no,2,no
+43479,Central,none,no,7,no
+43481,Central,text message,no,3,no
+43528,Harbour,text message,no,1,yes
+43578,Harbour,none,yes,3,no
+43585,Central,text message,no,5,no
+43688,Central,text message,yes,6,no
+43757,North,none,no,3,no
+43838,North,none,no,2,yes
+43844,North,none,no,5,no
+43902,Harbour,text message,no,1,no
+43958,Harbour,text message,no,5,no
+43974,Central,none,no,4,no
+44008,Harbour,none,yes,2,no
+44055,North,text message,no,4,no
+44073,Harbour,none,no,6,no
+44141,North,none,no,2,no
+44167,North,none,yes,2,yes
+44354,North,text message,yes,2,yes
+44418,North,text message,yes,4,no
+44480,Central,none,no,4,no
+44504,Central,none,yes,6,no
+44511,North,none,yes,3,yes
+44519,Central,none,yes,1,no
+44523,Harbour,none,no,3,no
+44534,Harbour,none,no,3,no
+44578,North,text message,yes,4,no
+44647,North,none,yes,1,yes
+44681,Central,none,no,1,yes
+44684,North,none,no,1,no
+44695,North,text message,no,7,no
+44715,Central,text message,no,1,no
+44956,Harbour,text message,no,7,no
+45023,North,none,no,6,no
+45083,Central,text message,no,5,no
+45086,Harbour,none,no,2,no
+45087,North,text message,no,2,no
+45103,Central,none,no,2,yes
+45105,Central,text message,no,2,no
+45148,North,none,no,3,no
+45250,Central,none,no,7,no
+45379,North,none,no,6,no
+45384,Harbour,none,no,3,no
+45457,North,none,no,7,no
+45481,Central,none,no,3,no
+45482,Harbour,none,yes,5,yes
+45508,Harbour,none,no,3,no
+45525,North,none,yes,3,no
+45528,North,text message,no,7,no
+45675,North,none,yes,5,no
+45692,Harbour,none,no,2,no
+45828,North,none,no,3,no
+45829,Central,text message,no,4,no
+45831,North,text message,no,4,no
+45872,North,text message,yes,6,no
+45882,North,none,yes,3,no
+45885,Central,none,no,7,no
+45897,Harbour,none,no,7,no
+45901,North,none,no,5,no
+45918,Harbour,text message,no,2,no
+45992,Harbour,text message,no,5,no
+46130,Harbour,none,no,3,no
+46133,Central,text message,yes,2,no
+46142,Central,none,no,5,no
+46153,North,none,yes,3,no
+46312,Central,text message,no,1,no
+46330,Harbour,none,no,4,no
+46355,North,none,no,1,no
+46363,Central,none,no,7,no
+46424,Harbour,text message,no,7,no
+46442,Central,none,yes,5,no
+46467,Central,text message,yes,7,no
+46507,North,text message,no,3,no
+46582,North,none,yes,7,no
+46590,North,text message,no,6,no
+46632,North,none,no,6,no
+46683,Harbour,none,no,2,no
+46798,Central,none,no,6,no
+46811,Harbour,none,no,3,no
+46843,Central,none,no,3,yes
+46889,Harbour,none,yes,6,no
+46925,Harbour,text message,no,5,yes
+46971,Central,text message,no,2,no
+46977,North,none,no,4,no
+47007,Harbour,none,no,4,yes
+47018,Harbour,none,yes,5,yes
+47074,North,text message,yes,1,no
+47102,Harbour,text message,no,1,no
+47112,Harbour,none,no,4,no
+47151,Central,text message,no,3,no
+47177,North,text message,yes,1,no
+47242,North,none,yes,4,yes
+47247,Harbour,none,no,5,no
+47293,Harbour,text message,yes,7,yes
+47298,Central,text message,no,7,no
+47423,North,none,no,1,no
+47437,Central,text message,no,4,no
+47451,Harbour,text message,no,5,no
+47474,Harbour,text message,no,3,no
+47488,Central,text message,yes,4,yes
+47533,Harbour,none,no,7,no
+47534,Central,none,no,2,no
+47538,Harbour,text message,no,7,no
+47553,Central,text message,no,3,no
+47600,Central,none,no,6,no
+47624,Harbour,none,no,2,no
+47751,Harbour,none,no,1,no
+47831,Central,none,no,1,no
+47857,North,none,yes,7,yes
+47892,Harbour,text message,yes,4,no
+47919,Central,text message,no,1,yes
+47984,North,none,no,6,no
+47990,Central,none,no,6,no
+48008,Harbour,text message,no,5,yes
+48041,North,none,yes,4,yes
+48046,Central,none,no,1,no
+48088,North,none,yes,6,yes
+48144,Harbour,none,no,4,yes
+48155,Harbour,text message,no,5,no
+48206,Harbour,none,no,2,yes
+48249,Harbour,text message,no,1,no
+48295,North,text message,no,2,no
+48337,North,text message,no,1,no
+48360,Harbour,text message,no,4,no
+48417,North,text message,no,6,yes
+48428,North,text message,yes,6,no
+48429,Central,text message,no,6,no
+48440,Central,none,no,7,no
+48482,Central,text message,no,3,no
+48506,Harbour,none,yes,3,yes
+48515,Harbour,text message,no,5,no
+48516,Central,text message,yes,7,no
+48564,Harbour,none,yes,6,yes
+48621,Central,text message,no,7,no
+48623,Harbour,none,no,3,no
+48630,North,text message,yes,7,no
+48641,Harbour,none,no,2,no
+48655,Central,text message,no,2,no
+48699,Central,none,no,5,no
+48703,Harbour,none,no,7,no
+48752,Harbour,none,no,2,no
+48779,Central,text message,no,5,no
+48785,Harbour,none,no,3,no
+48787,Central,none,no,5,no
+48793,Central,none,no,6,no
+48856,Harbour,none,yes,4,yes
+48871,North,none,no,3,no
+48905,Harbour,none,no,6,no
+49025,North,text message,no,7,no
+49052,North,text message,yes,1,no
+49139,Central,text message,no,4,no
+49143,North,none,no,1,yes
+49162,Harbour,none,no,6,no
+49197,Central,none,no,4,yes
+49218,Harbour,none,no,1,yes
+49322,North,text message,no,1,yes
+49393,North,none,no,4,no
+49399,Harbour,text message,no,3,no
+49400,North,none,yes,3,no
+49412,North,none,no,2,no
+49426,Central,text message,yes,2,yes
+49499,North,text message,yes,6,no
+49502,Harbour,none,yes,1,yes
+49508,North,none,no,3,no
+49553,North,text message,yes,3,yes
+49590,North,none,no,6,yes
+49599,Harbour,none,no,4,no
+49626,Harbour,none,no,2,no
+49663,Harbour,text message,no,5,no
+49671,Harbour,none,no,2,no
+49711,Central,text message,no,2,no
+49744,North,none,no,6,no
+49792,North,none,yes,2,no
+49800,North,text message,yes,3,no
+49821,Central,none,no,3,no
+49825,Central,none,yes,4,no
+49932,Harbour,text message,no,3,no
+49940,Harbour,none,no,4,no
+50016,North,none,no,2,no
+50018,Harbour,none,no,3,no
+50052,Central,none,no,2,yes
+50068,Harbour,text message,yes,5,no
+50101,Central,text message,no,4,no
+50109,Central,text message,no,6,no
+50110,Harbour,none,yes,5,yes
+50116,Harbour,none,no,6,no
+50127,Central,none,no,1,no
+50130,Central,text message,no,2,no
+50141,Central,none,no,5,no
+50161,North,text message,no,1,no
+50162,Central,text message,yes,5,no
+50163,North,none,yes,5,no
+50166,Harbour,none,no,4,no
+50167,Harbour,none,no,5,no
+50202,North,none,yes,7,no
+50211,Central,none,yes,6,yes
+50225,North,text message,no,5,no
+50303,Central,none,no,1,yes
+50319,Central,none,no,7,no
+50326,Central,text message,no,5,no
+50541,Central,text message,no,5,no
+50567,Harbour,text message,no,7,no
+50571,Central,none,yes,3,no
+50626,North,text message,no,7,no
+50690,North,text message,no,5,no
+50756,North,text message,yes,4,no
+50854,Central,text message,yes,6,no
+50857,Central,none,no,6,no
+50867,Central,none,no,5,no
+50873,Central,text message,no,2,no
+50885,Central,none,no,2,no
+50904,Harbour,none,yes,4,yes
+50921,Central,text message,no,7,no
+50952,Central,text message,no,3,no
+50953,North,none,no,6,no
+51009,North,text message,no,2,yes
+51092,Harbour,none,no,1,no
+51110,North,text message,no,1,no
+51140,Central,none,no,6,yes
+51141,Central,text message,no,6,no
+51147,Harbour,text message,no,5,no
+51152,Harbour,none,no,4,yes
+51214,Harbour,none,no,1,yes
+51231,North,text message,no,1,no
+51232,Harbour,none,no,3,yes
+51233,Central,none,no,3,no
+51238,Central,none,no,3,yes
+51346,Harbour,text message,no,2,no
+51391,Harbour,none,no,6,yes
+51427,Central,none,no,2,no
+51523,Harbour,none,no,1,no
+51559,Central,none,no,3,no
+51570,North,none,no,2,no
+51581,Central,text message,no,4,no
+51595,North,text message,no,7,no
+51636,Harbour,text message,no,4,no
+51641,Harbour,none,no,7,no
+51739,Central,text message,yes,4,no
+51778,North,text message,no,4,no
+51831,Central,text message,no,4,no
+51885,Harbour,text message,no,1,no
+51911,Harbour,text message,no,7,no
+52032,Harbour,text message,no,5,no
+52110,North,text message,yes,7,no
+52127,Harbour,text message,no,4,no
+52232,Central,text message,no,1,no
+52304,North,none,yes,2,no
+52305,Harbour,text message,no,3,no
+52309,Central,text message,yes,4,yes
+52364,Central,none,no,7,no
+52365,Central,text message,no,3,no
+52370,Central,none,no,7,no
+52373,North,text message,no,1,no
+52374,North,none,yes,6,no
+52437,Harbour,none,no,5,no
+52475,North,none,yes,5,no
+52490,Central,text message,no,2,no
+52495,Harbour,text message,yes,7,no
+52505,Harbour,none,no,1,yes
+52600,North,text message,yes,5,no
+52634,Harbour,none,no,4,no
+52656,Central,none,no,4,no
+52688,Central,text message,no,2,no
+52717,North,text message,yes,6,no
+52728,Central,none,no,7,yes
+52734,North,text message,no,7,no
+52736,North,none,no,6,no
+52749,Central,text message,no,3,no
+52921,Central,none,no,1,no
+52971,Harbour,none,no,5,no
+53004,Harbour,none,no,4,yes
+53075,Harbour,text message,no,4,no
+53150,Central,text message,no,3,no
+53163,Central,none,no,2,no
+53267,Central,none,yes,3,no
+53272,North,text message,no,2,no
+53302,North,none,yes,4,no
+53345,Central,none,no,3,no
+53350,Harbour,none,no,3,no
+53372,Harbour,text message,yes,7,no
+53496,Central,text message,no,4,no
+53540,Central,text message,no,7,no
+53653,North,text message,no,3,no
+53681,Harbour,text message,no,4,no
+53710,Central,text message,yes,1,yes
+53728,Harbour,text message,no,7,no
+53751,North,none,yes,5,no
+53796,Harbour,text message,no,2,no
+53802,Harbour,none,yes,1,yes
+53822,Harbour,none,yes,6,yes
+53868,Harbour,text message,no,1,no
+54005,North,text message,no,5,no
+54056,Central,text message,no,2,no
+54094,Harbour,text message,no,3,no
+54101,Central,none,no,1,no
+54146,Central,none,no,7,yes
+54164,North,none,no,3,no
+54189,Central,none,no,4,no
+54195,Harbour,none,no,1,yes
+54197,Central,text message,no,5,no
+54288,North,text message,no,4,no
+54357,Harbour,none,no,7,no
+54365,North,none,no,4,no
+54398,Central,none,yes,4,no
+54482,Harbour,none,no,4,no
+54534,Harbour,none,no,3,no
+54544,Harbour,text message,yes,1,no
+54558,Harbour,none,no,6,yes
+54559,North,none,no,3,no
+54564,Central,none,no,3,yes
+54574,North,none,yes,1,yes
+54661,Harbour,none,no,7,no
+54667,Central,text message,no,4,no
+54774,Central,text message,no,2,no
+54821,Harbour,text message,no,1,no
+54840,Central,none,no,3,no
+54888,North,none,no,2,no
+54905,Harbour,none,no,7,yes
+55041,North,text message,no,3,no
+55066,North,text message,no,7,no
+55095,Central,text message,no,6,no
+55127,Harbour,none,no,6,no
+55138,North,none,yes,1,no
+55296,North,none,no,4,yes
+55318,Harbour,text message,no,4,no
+55322,Central,text message,no,7,no
+55427,Harbour,text message,no,7,no
+55448,Harbour,text message,no,2,no
+55565,Harbour,none,no,6,yes
+55597,Harbour,none,no,3,no
+55680,North,none,no,5,no
+55701,Central,text message,no,6,yes
+55766,Central,none,no,7,no
+55844,North,none,no,3,yes
+55876,North,none,no,5,no
+55881,Central,text message,no,4,yes
+55927,Central,none,no,2,no
+55943,Harbour,none,no,7,no
+56001,North,none,no,3,no
+56004,Central,text message,no,7,no
+56019,Harbour,none,no,1,no
+56021,North,text message,no,3,no
+56058,Central,none,no,6,no
+56087,Harbour,text message,no,7,no
+56094,North,none,yes,1,yes
+56107,North,none,no,7,no
+56233,Central,none,no,6,no
+56303,Central,text message,no,4,no
+56321,Central,none,no,5,no
+56417,Harbour,none,yes,4,no
+56435,Central,none,no,1,no
+56437,Harbour,none,no,3,no
+56438,North,text message,no,4,no
+56503,Central,text message,no,2,no
+56540,Harbour,none,no,2,no
+56576,North,text message,yes,7,no
+56622,Harbour,none,no,3,no
+56631,North,none,no,1,no
+56644,North,none,no,6,no
+56686,North,text message,yes,2,no
+56696,North,text message,no,6,no
+56736,Harbour,text message,no,5,no
+56791,Central,none,yes,1,no
+56812,Harbour,text message,no,7,no
+56832,Harbour,text message,yes,3,no
+56867,North,text message,yes,1,yes
+56873,North,none,yes,6,no
+56877,North,none,no,4,yes
+56955,Central,text message,no,3,no
+56964,North,none,no,2,no
+56993,Central,none,no,5,no
+57322,North,none,no,5,no
+57341,Central,none,yes,7,no
+57359,Central,none,yes,5,no
+57377,North,none,no,3,no
+57451,Central,none,no,7,yes
+57470,Harbour,text message,yes,6,yes
+57476,Central,none,no,2,no
+57499,Harbour,text message,yes,4,yes
+57501,Harbour,text message,yes,7,no
+57530,Harbour,none,yes,3,no
+57552,Harbour,text message,no,6,no
+57624,Central,text message,no,6,no
+57633,North,text message,no,1,no
+57635,Central,text message,no,6,no
+57685,North,none,no,5,no
+57743,North,none,no,6,no
+57746,Central,none,yes,6,no
+57818,Central,none,no,6,no
+57868,Central,none,no,6,no
+57885,Central,none,no,7,no
+57904,Harbour,text message,no,6,no
+57923,Harbour,none,yes,7,no
+57996,Harbour,text message,no,6,no
+58057,North,none,no,1,no
+58142,Central,text message,no,7,no
+58179,North,none,no,4,no
+58194,Harbour,none,no,4,no
+58208,Harbour,none,no,4,no
+58251,North,text message,no,5,no
+58253,Harbour,text message,no,1,no
+58325,Harbour,text message,no,2,no
+58361,North,none,no,3,no
+58411,North,none,yes,7,no
+58423,Harbour,text message,no,3,no
+58430,North,none,no,1,yes
+58450,North,none,no,7,no
+58552,North,none,no,3,no
+58555,Central,text message,no,6,no
+58560,Central,none,no,3,no
+58655,Central,text message,no,7,no
+58731,North,none,no,5,yes
+58862,Central,text message,no,2,no
+58882,Harbour,text message,no,1,no
+58889,North,none,no,5,no
+58902,Harbour,text message,yes,6,no
+58911,Harbour,text message,no,1,no
+58913,North,text message,yes,7,no
+58989,Harbour,text message,no,6,no
+59005,North,text message,no,6,no
+59022,Harbour,none,no,2,no
+59023,Central,none,no,7,no
+59043,Harbour,none,no,2,no
+59046,Central,text message,yes,1,no
+59074,North,none,no,4,no
+59078,North,none,no,3,no
+59104,North,text message,no,2,no
+59150,Harbour,none,no,6,no
+59175,North,none,yes,2,no
+59263,Harbour,none,yes,7,no
+59265,North,none,no,3,no
+59330,North,none,no,3,yes
+59340,Central,none,no,5,no
+59353,North,text message,no,7,no
+59365,North,none,no,2,no
+59414,Central,none,yes,5,no
+59521,Harbour,none,no,2,no
+59542,Harbour,none,no,5,no
+59563,North,none,yes,2,no
+59566,North,none,no,5,no
+59615,Harbour,text message,no,7,no
+59641,Central,text message,yes,4,no
+59669,Central,text message,no,3,no
+59702,Central,none,no,5,yes
+59778,Central,none,no,2,no
+59789,Central,none,yes,5,yes
+59843,Central,none,yes,3,yes
+59846,Central,none,yes,2,yes
+59883,Harbour,none,no,3,no
+59906,Central,none,no,1,no
+59918,Central,none,no,7,yes
+59947,Harbour,text message,no,5,no
+59961,Harbour,none,no,5,no
+60013,Harbour,none,no,5,no
+60039,North,text message,no,2,no
+60050,North,none,no,7,no
+60081,North,text message,no,2,no
+60122,North,none,no,1,no
+60167,Central,none,no,3,no
+60176,Harbour,text message,no,3,no
+60179,North,text message,no,2,no
+60185,North,text message,no,1,no
+60204,North,none,no,3,no
+60229,Central,none,yes,6,yes
+60239,Central,text message,yes,7,no
+60241,North,none,no,5,no
+60313,Central,text message,no,7,no
+60317,North,none,yes,3,no
+60348,Harbour,text message,yes,5,no
+60412,Central,none,yes,1,no
+60450,Central,text message,no,7,no
+60496,Central,text message,no,4,no
+60524,Harbour,text message,no,5,no
+60526,Harbour,text message,no,2,no
+60548,Central,text message,yes,7,yes
+60560,Central,none,no,3,no
+60631,Harbour,none,no,6,no
+60680,Central,text message,yes,5,no
+60936,North,none,no,7,no
+60953,North,text message,no,6,no
+60974,North,text message,no,3,no
+60999,Harbour,text message,no,3,no
+61044,North,text message,no,5,no
+61058,North,text message,no,3,no
+61098,Harbour,none,no,7,no
+61139,North,none,no,7,no
+61144,Central,text message,no,2,no
+61187,Central,text message,no,4,no
+61288,North,none,no,3,yes
+61307,North,none,no,7,no
+61362,Harbour,none,no,5,no
+61431,Central,none,no,5,yes
+61466,Harbour,text message,no,1,no
+61474,Central,text message,yes,4,yes
+61539,Harbour,text message,no,1,no
+61565,North,none,yes,7,yes
+61587,Central,text message,no,5,no
+61732,Harbour,none,yes,4,no
+61766,North,text message,yes,7,no
+61820,North,none,no,5,no
+61840,Harbour,none,no,4,no
+61850,Harbour,none,no,7,no
+62034,Harbour,text message,no,6,no
+62077,Harbour,none,yes,3,no
+62154,Central,none,no,6,no
+62236,Central,text message,no,1,no
+62311,North,none,no,6,no
+62351,Central,text message,no,1,no
+62353,Harbour,text message,no,3,no
+62453,Harbour,text message,no,2,no
+62541,Central,none,no,4,yes
+62569,Harbour,text message,no,1,no
+62685,Central,none,no,4,yes
+62689,Harbour,none,no,3,yes
+62737,Central,text message,yes,3,no
+62769,North,text message,no,7,no
+62772,Harbour,text message,no,7,no
+62854,Central,text message,no,5,no
+62925,North,none,no,1,yes
+62946,North,text message,no,4,yes
+62991,North,none,no,3,yes
+63102,North,none,no,1,no
+63118,Central,text message,no,2,no
+63133,Harbour,none,no,4,no
+63148,Harbour,text message,no,2,no
+63187,Central,none,no,2,yes
+63200,Central,none,no,6,yes
+63222,North,none,no,5,no
+63295,Central,none,no,5,yes
+63348,North,text message,no,5,yes
+63385,North,text message,no,4,yes
+63408,Central,text message,no,7,no
+63490,Harbour,text message,no,5,no
+63497,North,none,no,5,no
+63523,Central,text message,no,6,no
+63538,Central,none,no,6,no
+63549,Central,none,no,7,no
+63570,Harbour,none,no,7,no
+63640,North,text message,no,2,no
+63683,Harbour,none,no,4,no
+63745,Harbour,none,no,4,no
+63761,Harbour,none,no,1,yes
+63809,Harbour,none,yes,6,no
+63845,Harbour,text message,no,2,no
+63923,North,none,no,3,no
+63958,Harbour,none,yes,5,no
+64058,Central,none,no,4,no
+64080,North,none,no,4,yes
+64129,Central,none,no,3,no
+64137,North,text message,no,3,no
+64146,Central,none,no,2,no
+64166,North,text message,no,5,no
+64220,Harbour,text message,yes,2,no
+64240,Central,text message,no,3,no
+64255,North,none,no,1,no
+64308,Harbour,none,yes,2,yes
+64348,Central,text message,no,4,no
+64382,Central,none,yes,5,yes
+64459,Central,none,no,7,no
+64538,North,text message,no,5,no
+64545,North,none,yes,4,yes
+64608,Harbour,none,no,7,yes
+64614,Central,none,no,1,no
+64637,Central,text message,no,1,no
+64656,Harbour,text message,no,5,no
+64720,Harbour,text message,no,1,no
+64740,Central,text message,yes,2,no
+64824,Harbour,none,no,1,no
+64896,Central,text message,no,1,no
+64899,Harbour,none,no,5,no
+64932,Harbour,none,no,7,no
+64979,Central,text message,no,6,no
+64998,Central,text message,no,5,no
+65058,Central,none,no,6,no
+65125,Harbour,text message,yes,5,no
+65134,Harbour,none,no,7,no
+65149,North,text message,yes,4,no
+65154,Central,text message,no,7,no
+65156,Harbour,none,no,4,no
+65186,North,text message,no,2,no
+65235,North,text message,no,1,no
+65264,Central,none,yes,2,yes
+65275,Central,none,no,6,no
+65280,North,text message,no,1,no
+65288,Harbour,none,no,1,no
+65330,Central,none,yes,1,no
+65383,Central,text message,no,3,no
+65414,Central,none,no,2,no
+65467,Harbour,text message,yes,4,yes
+65519,North,text message,yes,5,no
+65566,North,none,no,3,no
+65599,Harbour,none,no,1,no
+65607,Central,none,no,6,no
+65732,North,none,no,4,no
+65749,Harbour,text message,no,2,no
+65757,Harbour,text message,no,5,no
+65758,North,text message,yes,4,no
+65779,Central,text message,yes,7,no
+65800,Central,text message,no,6,no
+65878,Harbour,none,yes,3,yes
+65880,Central,none,no,2,yes
+65902,Harbour,none,yes,2,yes
+65929,Central,none,no,1,no
+65966,North,none,no,3,no
+66045,Central,none,no,6,no
+66063,Harbour,none,no,7,no
+66082,Harbour,text message,no,2,no
+66183,Harbour,none,yes,6,no
+66184,North,none,no,5,no
+66186,North,text message,no,6,no
+66217,North,text message,no,3,no
+66232,Harbour,none,no,1,yes
+66256,Central,none,no,3,no
+66273,Harbour,text message,no,4,no
+66289,North,text message,no,3,no
+66317,Central,text message,no,2,no
+66445,North,text message,no,7,no
+66518,Harbour,text message,no,2,no
+66543,Central,text message,yes,4,yes
+66579,Harbour,text message,no,5,no
+66581,Central,none,no,1,yes
+66616,Harbour,text message,no,2,no
+66668,North,text message,no,5,no
+66674,Central,none,no,7,no
+66681,Harbour,text message,yes,7,yes
+66730,Central,none,no,4,no
+66751,Harbour,none,no,2,yes
+66754,North,text message,yes,4,no
+66805,Central,text message,no,3,no
+66819,Central,none,yes,6,yes
+66862,Central,none,no,3,no
+66866,Harbour,none,no,3,no
+66905,Harbour,text message,no,5,no
+66958,North,text message,no,6,no
+66976,North,text message,no,7,no
+66998,Harbour,text message,no,6,no
+67121,Central,text message,no,6,no
+67141,North,none,no,6,no
+67179,Harbour,none,no,6,no
+67272,Central,none,no,3,no
+67326,Central,text message,yes,5,no
+67340,North,none,no,1,no
+67367,Central,none,no,1,no
+67377,Central,none,no,6,no
+67405,Central,none,yes,3,yes
+67465,Central,text message,no,4,no
+67493,North,none,yes,3,no
+67550,North,text message,no,4,no
+67562,Harbour,text message,no,1,no
+67582,Harbour,none,no,2,no
+67616,North,text message,no,1,no
+67714,Central,none,no,6,no
+67811,North,none,no,1,no
+67816,Central,text message,yes,7,no
+67821,Harbour,text message,yes,7,no
+67830,Central,none,no,7,yes
+67858,Harbour,none,yes,3,yes
+67946,Central,none,yes,2,yes
+67957,Harbour,none,no,1,no
+68018,Harbour,text message,no,1,no
+68027,Central,none,no,6,no
+68065,North,text message,yes,5,yes
+68071,Harbour,none,no,7,no
+68088,North,none,no,4,no
+68112,Harbour,text message,yes,5,no
+68118,North,text message,no,3,no
+68126,Central,text message,no,3,no
+68190,North,none,no,5,no
+68265,Central,none,no,1,no
+68305,Harbour,none,no,6,no
+68354,Harbour,text message,yes,4,yes
+68435,Harbour,text message,no,1,no
+68441,North,none,no,7,no
+68446,North,text message,no,6,no
+68461,Central,text message,no,3,yes
+68475,Harbour,none,no,7,no
+68486,Central,text message,no,4,no
+68509,Central,text message,no,4,no
+68609,North,text message,no,5,no
+68815,Harbour,none,yes,3,yes
+68856,Harbour,none,no,2,no
+68899,Harbour,none,no,7,no
+68919,Central,none,no,5,no
+68949,Central,none,no,5,no
+68954,Harbour,none,no,2,yes
+68985,Harbour,text message,no,5,no
+69113,Harbour,none,no,7,no
+69147,North,text message,no,2,no
+69171,Harbour,text message,no,5,no
+69305,Harbour,none,yes,6,no
+69352,Central,text message,no,6,no
+69353,North,text message,no,1,no
+69376,North,none,no,5,no
+69380,North,none,no,1,no
+69395,Harbour,none,yes,7,no
+69419,Central,none,no,7,no
+69431,Harbour,text message,no,4,no
+69433,Harbour,none,no,1,no
+69441,Harbour,none,no,1,no
+69446,North,none,no,1,no
+69490,North,none,no,5,no
+69493,Harbour,none,no,4,no
+69498,Central,text message,no,4,no
+69571,North,none,no,5,no
+69718,Harbour,none,no,2,no
+69724,Central,text message,yes,1,yes
+69730,Central,text message,no,5,yes
+69754,Central,text message,no,7,yes
+69775,Harbour,none,no,4,yes
+69795,Harbour,text message,no,5,no
+69841,Harbour,none,yes,2,yes
+69855,Harbour,text message,no,7,no
+69858,Harbour,text message,yes,5,no
+69919,North,none,no,6,yes
+69978,North,none,no,2,no
+69980,Central,text message,no,7,no
+69987,Harbour,none,no,1,no
+69994,North,text message,no,7,no
+70043,Central,none,no,3,no
+70046,North,text message,no,6,no
+70061,Harbour,none,no,3,no
+70119,Central,none,no,4,yes
+70283,Central,none,no,6,no
+70331,North,none,no,5,no
+70416,Harbour,text message,no,2,no
+70423,North,text message,no,4,no
+70505,Harbour,text message,no,2,no
+70525,Harbour,text message,yes,6,yes
+70541,Central,none,no,3,no
+70544,Harbour,text message,no,5,no
+70582,North,text message,no,1,no
+70638,Central,none,no,3,no
+70666,Harbour,text message,no,7,no
+70678,Central,none,no,1,no
+70756,North,none,no,6,yes
+70812,Central,text message,no,1,yes
+70842,Harbour,none,no,7,no
+70861,North,text message,yes,4,yes
+70959,Central,none,yes,3,yes
+70984,Harbour,text message,no,6,no
+70991,North,text message,yes,5,no
+71018,Central,text message,no,1,no
+71023,Central,none,no,7,no
+71030,Central,text message,yes,4,no
+71039,Central,none,no,6,yes
+71041,Harbour,none,yes,4,yes
+71047,Harbour,text message,no,3,no
+71078,North,none,no,5,no
+71079,North,none,no,3,no
+71095,Harbour,none,no,7,no
+71111,Harbour,text message,no,3,no
+71158,Central,none,no,6,no
+71272,Central,text message,no,2,no
+71340,North,none,no,3,no
+71346,Harbour,none,no,5,no
+71360,Central,text message,no,7,no
+71362,Central,none,no,1,no
+71371,Harbour,none,no,7,no
+71481,North,text message,no,6,no
+71527,Central,none,no,1,no
+71539,North,none,no,2,no
+71559,North,text message,no,2,yes
+71582,North,text message,no,2,yes
+71583,Central,none,no,3,no
+71614,Harbour,text message,no,1,no
+71622,Central,text message,yes,5,yes
+71628,North,text message,no,6,no
+71650,Harbour,text message,no,5,no
+71656,North,text message,yes,5,yes
+71672,Central,none,no,5,yes
+71769,Central,none,no,4,no
+71811,Harbour,none,no,3,no
+71814,Harbour,none,no,7,no
+71830,Harbour,text message,no,2,no
+71851,North,text message,no,7,no
+71924,North,text message,no,7,no
+71936,Central,text message,no,6,no
+72037,Harbour,text message,no,6,no
+72095,Central,none,yes,2,no
+72164,Harbour,text message,no,4,no
+72167,North,text message,no,1,no
+72194,Central,text message,no,1,no
+72210,North,none,yes,3,no
+72278,North,none,no,6,yes
+72301,Central,none,no,4,yes
+72313,North,none,no,2,no
+72353,Central,none,yes,3,no
+72403,North,none,no,2,no
+72471,Harbour,text message,yes,3,no
+72483,Harbour,text message,no,4,no
+72497,North,text message,no,3,no
+72512,Central,text message,yes,3,yes
+72525,Harbour,text message,no,7,yes
+72541,North,text message,no,4,no
+72552,North,none,no,5,yes
+72555,North,text message,no,5,yes
+72594,North,text message,no,4,no
+72609,Central,none,yes,3,no
+72610,Harbour,none,yes,7,yes
+72706,North,none,no,6,no
+72730,Harbour,none,no,1,no
+72744,Central,text message,no,4,no
+72785,Harbour,none,no,6,no
+72789,Central,text message,yes,3,no
+72852,North,text message,no,7,no
+72858,North,text message,yes,1,no
+72906,Harbour,none,yes,1,no
+72939,Central,text message,no,4,no
+72953,North,text message,no,5,no
+72963,Harbour,none,yes,7,no
+72975,North,none,no,3,no
+73012,North,text message,yes,7,no
+73044,North,text message,no,6,no
+73065,North,none,yes,4,yes
+73068,Harbour,text message,no,5,yes
+73074,Central,none,no,6,no
+73080,Central,text message,no,4,no
+73152,Harbour,none,yes,1,no
+73160,Central,text message,no,1,no
+73175,Central,none,no,2,no
+73181,North,text message,no,6,no
+73263,Central,text message,no,6,no
+73274,Harbour,text message,no,5,no
+73319,Central,text message,no,1,no
+73336,Central,text message,yes,1,yes
+73338,Central,text message,no,4,no
+73411,North,text message,yes,7,no
+73432,Harbour,none,no,7,no
+73448,Central,none,no,6,no
+73497,Harbour,text message,yes,2,no
+73530,North,text message,no,4,no
+73587,Harbour,none,no,6,yes
+73659,Central,none,yes,5,yes
+73771,Central,text message,no,6,no
+73772,Central,none,no,4,no
+73791,Central,none,yes,6,no
+73829,North,none,no,5,no
+73843,Harbour,none,no,2,yes
+73855,North,none,no,1,no
+73895,Central,text message,no,2,no
+73933,North,none,no,1,yes
+73983,Central,text message,no,6,no
+74056,Harbour,text message,yes,2,no
+74152,North,none,no,5,no
+74170,Central,text message,no,5,no
+74229,Harbour,text message,no,1,no
+74240,Central,none,no,3,no
+74307,North,none,no,2,no
+74315,Central,text message,yes,3,no
+74361,Harbour,text message,no,6,no
+74377,North,text message,no,2,no
+74383,Central,none,yes,1,yes
+74411,Harbour,text message,no,5,no
+74414,North,none,no,1,no
+74455,Central,none,no,4,no
+74469,Central,none,no,3,no
+74501,Central,none,no,3,yes
+74522,Central,none,no,7,no
+74573,Central,text message,yes,2,no
+74672,Harbour,text message,yes,3,no
+74684,North,none,no,5,no
+74689,Harbour,none,no,7,no
+74692,Central,none,yes,2,yes
+74718,Harbour,none,no,7,no
+74727,Harbour,none,no,1,no
+74786,Central,text message,yes,3,no
+74798,Central,none,yes,7,no
+74820,Harbour,text message,no,3,no
+74947,Central,text message,no,4,no
+75043,North,none,no,6,no
+75051,North,none,no,1,no
+75081,Harbour,none,yes,5,yes
+75197,Central,text message,no,3,no
+75232,North,none,no,7,no
+75237,Harbour,text message,no,5,no
+75278,Harbour,text message,no,2,yes
+75359,Central,text message,yes,3,yes
+75373,North,text message,yes,1,no
+75447,North,text message,no,3,no
+75449,Harbour,none,no,5,no
+75473,Central,none,no,1,no
+75486,Central,none,no,3,yes
+75558,North,text message,no,1,no
+75581,Harbour,none,no,4,no
+75607,Central,text message,no,2,no
+75691,Harbour,text message,no,5,no
+75820,Central,text message,yes,2,no
+75851,Central,text message,no,2,no
+75852,North,none,no,2,no
+75881,Central,text message,yes,2,no
+75906,Harbour,none,no,2,yes
+75934,Central,none,no,6,yes
+76004,Central,none,no,2,no
+76031,North,text message,no,6,no
+76081,Harbour,text message,yes,2,no
+76206,Harbour,none,no,6,no
+76211,Central,text message,no,1,no
+76301,Harbour,none,no,7,no
+76371,Harbour,none,no,5,no
+76383,North,none,yes,4,yes
+76435,North,none,yes,7,yes
+76493,North,none,no,2,no
+76528,North,none,yes,3,yes
+76560,Harbour,none,no,3,no
+76667,Harbour,text message,yes,1,no
+76853,Harbour,text message,no,7,no
+76903,North,text message,no,6,no
+77052,Harbour,text message,yes,2,no
+77075,North,none,no,3,yes
+77144,Central,text message,no,1,no
+77173,North,none,yes,2,yes
+77193,Harbour,text message,no,3,yes
+77224,North,text message,no,5,no
+77257,North,none,no,6,no
+77282,Harbour,none,no,1,no
+77293,Harbour,none,no,2,no
+77317,North,none,no,2,no
+77377,North,text message,yes,4,no
+77457,Harbour,text message,no,7,no
+77525,Harbour,none,no,7,no
+77600,North,none,no,4,no
+77610,Central,text message,no,3,no
+77621,Central,none,no,7,no
+77666,North,text message,no,3,no
+77692,Harbour,text message,no,4,yes
+77720,Harbour,none,yes,3,yes
+77723,Central,text message,no,2,no
+77733,North,none,yes,5,yes
+77763,Harbour,text message,no,1,no
+77828,Central,none,no,4,no
+77913,North,text message,yes,1,no
+77916,Central,text message,no,2,no
+77924,Central,text message,yes,4,no
+77937,Central,none,no,1,yes
+78010,Harbour,text message,no,6,no
+78018,Harbour,text message,yes,1,no
+78053,Harbour,text message,no,2,no
+78058,Harbour,none,no,3,no
+78070,Harbour,none,yes,7,no
+78133,Central,none,no,7,no
+78225,Harbour,text message,yes,3,no
+78236,Central,text message,no,6,no
+78290,Harbour,text message,no,5,no
+78328,Central,text message,no,2,no
+78329,Central,text message,no,3,no
+78390,Central,text message,yes,6,no
+78393,North,text message,no,3,no
+78418,North,text message,no,6,yes
+78445,Central,text message,no,4,no
+78446,Central,none,yes,7,no
+78461,North,none,yes,2,no
+78633,North,none,yes,6,no
+78650,Central,none,no,2,no
+78652,Central,none,no,2,no
+78671,Central,text message,no,1,no
+78710,North,none,no,2,no
+78748,North,none,yes,6,no
+78773,Harbour,text message,no,4,no
+78788,Harbour,text message,no,5,no
+78884,Harbour,text message,yes,2,yes
+78941,Harbour,none,no,6,yes
+78951,Harbour,none,no,3,no
+79132,Harbour,text message,no,2,no
+79207,North,none,yes,1,no
+79249,North,text message,no,7,no
+79303,North,text message,no,5,no
+79306,Harbour,text message,no,5,no
+79338,Harbour,none,yes,6,no
+79381,Harbour,text message,yes,3,no
+79450,North,text message,yes,6,no
+79473,Central,text message,no,2,yes
+79476,North,text message,no,7,no
+79509,North,none,no,6,no
+79551,North,text message,no,5,no
+79560,North,none,no,7,no
+79629,North,none,no,7,no
+79639,North,text message,no,6,no
+79667,North,none,no,4,no
+79691,Harbour,text message,no,4,yes
+79697,Central,none,yes,2,no
+79804,Central,none,no,4,no
+79809,Central,none,no,3,no
+79923,Harbour,none,no,2,yes
+79926,Central,text message,yes,2,yes
+79930,North,none,no,4,no
+79961,North,text message,no,6,no
+80003,Harbour,none,no,7,no
+80154,Harbour,none,no,5,no
+80269,Harbour,text message,no,4,no
+80308,North,none,yes,3,yes
+80348,Central,text message,no,5,no
+80354,Central,none,no,2,yes
+80379,Central,none,yes,2,no
+80381,North,none,no,2,no
+80438,Central,none,no,5,no
+80509,Central,none,no,7,no
+80567,Central,none,no,2,no
+80651,Harbour,none,yes,5,no
+80677,Harbour,none,no,4,no
+80703,Central,none,no,3,no
+80730,Harbour,text message,yes,3,no
+80741,Central,text message,no,2,no
+80924,Central,text message,no,7,no
+80928,North,none,yes,7,yes
+80957,North,none,no,4,no
+80963,Central,none,yes,7,yes
+81032,North,none,no,1,no
+81054,Harbour,none,no,1,no
+81078,Harbour,text message,no,3,no
+81092,North,none,no,6,no
+81108,Central,none,yes,2,yes
+81136,Harbour,text message,no,1,no
+81149,Central,none,no,6,no
+81182,Central,text message,yes,7,no
+81233,North,text message,no,3,no
+81271,North,text message,no,6,no
+81297,North,none,no,7,no
+81328,Harbour,text message,no,7,yes
+81453,North,text message,no,6,no
+81463,North,text message,no,7,no
+81467,Harbour,none,no,4,no
+81480,Central,none,yes,7,no
+81511,Harbour,none,no,4,yes
+81520,Central,text message,no,2,no
+81554,Harbour,text message,no,7,no
+81601,Harbour,none,yes,1,no
+81695,North,text message,no,4,no
+81728,North,text message,no,6,no
+81770,Central,text message,no,6,no
+81830,North,none,no,3,no
+81840,Central,text message,no,5,no
+81869,North,text message,no,6,no
+81882,Harbour,text message,no,2,no
+81967,Harbour,text message,no,2,no
+81969,North,none,no,5,no
+81971,Harbour,none,no,3,no
+82074,North,text message,no,2,no
+82080,Central,text message,no,7,no
+82085,Harbour,text message,yes,7,yes
+82212,North,text message,no,6,no
+82222,Harbour,none,yes,6,yes
+82309,Harbour,text message,no,1,no
+82315,Harbour,none,yes,6,no
+82360,North,none,no,2,no
+82386,North,text message,no,2,no
+82470,Central,none,yes,4,no
+82510,Harbour,none,yes,4,yes
+82512,Central,text message,no,3,no
+82528,Harbour,none,no,3,yes
+82538,Central,none,no,1,no
+82653,Central,text message,no,1,no
+82674,Harbour,text message,no,6,no
+82680,Central,none,no,3,no
+82730,Central,text message,yes,3,yes
+82746,Harbour,none,no,4,yes
+82784,Central,text message,no,1,no
+82807,Central,text message,yes,2,no
+82811,Harbour,none,yes,4,no
+82887,North,none,no,6,no
+83029,Central,text message,no,7,no
+83036,Harbour,none,no,5,no
+83067,North,none,no,7,no
+83082,North,text message,no,7,no
+83083,Central,text message,yes,5,yes
+83106,Central,text message,no,5,no
+83236,North,none,no,1,no
+83254,Central,none,no,5,no
+83310,Harbour,none,yes,5,no
+83369,North,text message,no,6,no
+83435,North,none,yes,2,yes
+83441,Central,none,no,3,yes
+83448,Central,text message,no,2,no
+83492,Central,none,no,6,yes
+83560,North,text message,no,5,no
+83635,North,text message,yes,2,no
+83653,Central,none,no,2,no
+83658,North,text message,no,7,no
+83705,North,text message,no,7,no
+83719,North,none,yes,5,no
+83737,Harbour,text message,no,7,no
+83818,Harbour,text message,no,3,no
+83842,Central,text message,no,7,no
+83906,North,text message,yes,1,no
+83914,Harbour,none,yes,5,no
+83918,Central,text message,yes,4,no
+83930,Harbour,text message,no,5,no
+83944,Central,text message,no,6,no
+83963,Harbour,none,no,4,no
+84017,Harbour,text message,yes,6,yes
+84052,Harbour,text message,no,5,no
+84081,Central,text message,no,5,no
+84137,North,text message,no,7,no
+84162,Harbour,text message,no,3,no
+84172,Harbour,none,no,6,no
+84176,Harbour,text message,no,3,no
+84191,North,text message,no,2,no
+84246,North,text message,yes,7,yes
+84295,North,none,no,2,no
+84398,North,none,no,3,no
+84416,Central,none,yes,1,no
+84497,North,none,no,2,yes
+84533,Central,none,no,1,no
+84536,North,text message,no,7,no
+84542,Harbour,text message,no,7,no
+84676,North,text message,no,4,no
+84700,Harbour,none,no,6,no
+84855,North,text message,no,6,no
+84897,Harbour,text message,no,5,no
+84912,Harbour,none,no,2,no
+85025,Harbour,text message,no,3,no
+85130,Harbour,text message,yes,2,no
+85133,Central,text message,no,4,no
+85138,Harbour,none,no,2,no
+85139,North,none,no,5,yes
+85227,North,none,no,3,yes
+85232,North,none,no,1,no
+85329,Central,none,no,3,no
+85330,North,none,yes,4,no
+85362,Central,text message,no,4,no
+85399,Central,none,no,7,no
+85450,Central,text message,no,7,no
+85455,Central,text message,no,6,no
+85618,Harbour,text message,no,7,no
+85626,Central,none,no,2,no
+85627,Central,text message,no,6,no
+85635,North,none,yes,3,no
+85708,North,text message,no,4,no
+85827,North,text message,no,7,yes
+85940,Central,text message,no,4,no
+86071,Central,text message,no,7,no
+86073,Harbour,text message,no,2,no
+86075,Central,text message,no,3,no
+86108,North,none,no,6,no
+86132,Harbour,text message,no,1,no
+86139,North,text message,no,2,no
+86142,North,text message,no,1,no
+86206,Harbour,none,no,5,no
+86244,Harbour,text message,no,7,no
+86289,North,text message,no,5,no
+86298,Central,none,yes,5,no
+86308,Harbour,text message,no,7,no
+86346,Central,none,no,5,no
+86424,North,none,yes,1,no
+86427,Harbour,none,no,3,yes
+86541,Central,text message,no,6,no
+86591,Harbour,text message,no,7,no
+86601,Harbour,text message,no,6,no
+86608,North,none,yes,2,no
+86614,Harbour,text message,no,5,no
+86788,Central,none,no,6,no
+86826,North,text message,no,4,no
+86866,Central,none,no,6,no
+86896,Central,text message,no,5,no
+86957,North,text message,no,7,no
+87002,Harbour,text message,no,5,no
+87004,Harbour,text message,no,3,no
+87182,Harbour,text message,no,3,no
+87297,North,text message,yes,7,yes
+87301,North,none,no,3,no
+87308,Central,text message,no,4,no
+87330,Central,none,no,2,no
+87354,Central,none,no,6,no
+87392,North,text message,no,5,no
+87437,North,text message,no,4,no
+87447,Central,text message,no,7,no
+87523,Central,text message,no,5,no
+87555,Central,none,yes,2,no
+87557,Central,none,yes,7,yes
+87577,Harbour,none,no,5,no
+87594,Central,none,no,3,no
+87596,Harbour,none,yes,7,no
+87645,Harbour,text message,yes,4,no
+87676,North,text message,yes,5,no
+87796,Harbour,text message,no,5,no
+87798,North,text message,yes,5,no
+87840,Central,text message,no,2,no
+87850,Harbour,text message,yes,2,no
+87851,North,none,no,6,no
+87853,Harbour,text message,yes,2,no
+87885,Harbour,text message,yes,6,no
+87910,Central,text message,yes,4,no
+87925,Central,none,yes,6,no
+87973,North,none,no,3,no
+87978,Harbour,text message,no,6,no
+88094,Harbour,text message,no,5,no
+88110,North,none,no,5,no
+88113,Central,none,no,7,no
+88116,Central,none,no,1,no
+88120,Harbour,none,no,4,no
+88144,Central,text message,no,3,no
+88148,Central,text message,yes,3,no
+88217,North,text message,no,4,yes
+88220,North,none,no,7,no
+88261,Central,text message,no,3,no
+88409,Harbour,text message,no,4,no
+88418,Harbour,text message,yes,3,yes
+88426,Harbour,text message,yes,4,no
+88500,North,text message,yes,2,no
+88671,Central,text message,no,6,no
+88728,North,text message,yes,3,no
+88777,North,text message,no,3,no
+88881,Central,none,yes,1,yes
+89050,Central,text message,no,6,no
+89075,Harbour,none,no,6,yes
+89095,Harbour,text message,no,1,no
+89126,Harbour,text message,no,6,no
+89148,Harbour,text message,yes,6,yes
+89150,Harbour,none,yes,6,no
+89199,Harbour,none,no,1,no
+89280,Harbour,text message,no,5,no
+89342,Harbour,text message,no,3,no
+89346,North,text message,no,4,no
+89348,Harbour,none,yes,3,no
+89358,Central,text message,yes,3,yes
+89377,Harbour,none,no,2,no
+89383,Central,text message,no,1,no
+89394,North,text message,no,3,no
+89419,Central,none,no,1,no
+89423,Harbour,none,no,3,no
+89693,Harbour,none,yes,6,no
+89696,Harbour,none,no,4,no
+89771,Harbour,none,no,2,no
+89781,Harbour,none,no,2,no
+89985,Harbour,text message,no,6,no
+90020,Central,none,yes,3,no
+90034,Central,text message,no,3,no
+90039,Harbour,text message,no,6,no
+90043,Harbour,none,no,2,no
+90062,Harbour,text message,no,6,no
+90082,Harbour,text message,yes,6,yes
+90085,Harbour,none,no,2,yes
+90127,North,none,yes,4,yes
+90178,North,text message,yes,7,no
+90187,North,none,no,4,no
+90189,Harbour,text message,no,5,no
+90216,North,text message,no,1,yes
+90222,Harbour,none,no,6,no
+90289,North,text message,no,2,no
+90321,Harbour,text message,no,2,no
+90416,Central,none,yes,5,no
+90419,North,text message,no,2,no
+90421,Central,text message,no,2,no
+90422,Central,none,yes,6,no
+90446,North,text message,no,2,no
+90487,Central,text message,no,3,yes
+90493,Harbour,text message,no,1,no
+90500,Harbour,none,no,2,no
+90527,North,none,no,3,no
+90541,Central,text message,yes,6,no
+90551,North,none,no,1,no
+90615,Central,text message,no,6,no
+90619,North,text message,no,7,no
+90621,North,text message,no,2,no
+90631,North,text message,yes,3,no
+90646,North,text message,yes,5,no
+90668,Harbour,text message,no,4,no
+90705,Central,none,no,6,no
+90748,Harbour,none,yes,4,no
+90796,Harbour,text message,no,6,no
+90842,North,none,no,3,no
+90865,North,text message,yes,7,yes
+90918,Central,none,no,4,no
+90930,North,none,yes,2,no
+90947,Central,text message,yes,6,no
+90992,Harbour,text message,yes,1,yes
+91022,Harbour,text message,no,3,no
+91028,North,none,no,5,no
+91063,North,none,yes,7,no
+91124,Central,none,no,7,no
+91161,North,text message,no,3,no
+91168,Harbour,text message,no,5,no
+91186,Central,text message,no,6,no
+91191,Central,text message,no,6,yes
+91194,Central,text message,yes,6,no
+91215,Central,none,yes,3,no
+91317,Harbour,text message,no,2,no
+91321,North,text message,yes,5,no
+91379,Central,text message,yes,7,no
+91388,Central,text message,no,6,yes
+91431,Central,none,no,5,no
+91476,Central,text message,no,6,no
+91485,Central,none,no,6,no
+91549,North,none,yes,1,no
+91579,North,text message,no,6,no
+91644,North,none,no,2,no
+91671,Harbour,text message,no,4,no
+91724,North,none,no,6,no
+91751,Harbour,text message,no,4,no
+91752,Central,none,yes,6,no
+91754,Harbour,none,no,7,no
+91798,Central,text message,yes,7,no
+91893,Central,text message,yes,1,yes
+91908,Harbour,none,no,4,no
+91913,Harbour,none,yes,3,yes
+91919,Harbour,text message,no,1,no
+91933,North,text message,no,1,no
+92014,Central,text message,yes,6,no
+92015,Central,none,no,6,no
+92039,Central,none,no,1,no
+92112,North,text message,no,3,no
+92127,Central,none,no,3,no
+92156,Central,text message,no,6,no
+92177,Harbour,text message,no,1,no
+92219,Harbour,text message,no,3,no
+92264,Central,text message,no,2,no
+92277,Central,none,no,6,yes
+92306,Central,none,no,5,no
+92387,Harbour,text message,no,3,no
+92419,North,text message,no,5,no
+92445,Central,none,yes,1,yes
+92462,Central,none,yes,1,no
+92494,Harbour,none,no,5,no
+92504,Harbour,text message,no,3,no
+92507,Harbour,text message,no,2,no
+92579,Harbour,text message,no,7,yes
+92627,Harbour,none,no,2,no
+92649,North,none,no,4,no
+92688,Harbour,none,yes,3,yes
+92702,Central,none,no,1,no
+92742,Harbour,text message,no,4,yes
+92751,North,none,yes,7,no
+92842,Harbour,text message,no,1,no
+92868,Central,text message,no,4,no
+92943,Central,text message,no,7,no
+93003,Central,none,no,7,yes
+93017,North,text message,no,7,no
+93080,Central,none,no,7,no
+93142,Harbour,none,no,5,no
+93146,Central,none,yes,2,no
+93301,Central,none,yes,6,yes
+93342,Harbour,none,yes,3,no
+93402,Central,text message,no,4,no
+93405,North,none,no,6,yes
+93475,Harbour,text message,no,7,no
+93555,North,none,no,1,no
+93666,Central,none,yes,3,yes
+93766,North,none,no,3,no
+93858,Harbour,none,no,5,no
+93863,North,text message,no,6,no
+93872,Central,none,no,3,no
+93877,Harbour,text message,yes,5,no
+93950,Harbour,text message,no,7,no
+93958,Central,none,no,2,no
+93968,North,text message,no,6,no
+93986,Harbour,text message,yes,1,no
+94047,Harbour,text message,no,3,no
+94091,Central,none,no,6,no
+94187,North,text message,no,5,no
+94211,Central,text message,no,5,no
+94224,Central,none,no,5,no
+94294,Central,text message,yes,6,no
+94345,Central,none,no,5,no
+94418,Central,none,no,5,yes
+94442,Central,text message,no,6,no
+94497,Harbour,none,no,3,yes
+94498,North,text message,yes,4,no
+94506,North,text message,yes,6,no
+94525,Harbour,none,no,5,no
+94558,Harbour,text message,no,4,no
+94565,North,text message,no,5,no
+94619,North,none,no,7,no
+94638,Central,text message,no,6,no
+94655,North,text message,no,4,no
+94719,North,text message,no,5,no
+94743,Central,text message,no,3,no
+94860,North,text message,no,4,no
+94920,Central,none,no,4,no
+94956,Harbour,text message,no,4,no
+94986,Central,text message,no,3,no
+95047,North,text message,no,4,no
+95049,North,none,no,7,no
+95062,North,none,no,3,yes
+95143,Central,none,no,7,no
+95156,North,text message,no,2,yes
+95203,North,text message,no,3,no
+95212,Harbour,none,no,6,no
+95278,Central,none,no,1,no
+95287,North,none,yes,4,yes
+95323,Harbour,text message,no,2,no
+95326,Harbour,text message,no,4,no
+95331,North,text message,yes,6,no
+95382,Harbour,none,no,2,no
+95398,Harbour,text message,no,7,no
+95440,Central,text message,no,7,no
+95454,Central,none,no,6,no
+95463,Harbour,text message,no,7,no
+95602,North,none,no,6,no
+95637,Harbour,text message,yes,1,no
+95702,North,none,no,5,no
+95733,North,none,yes,5,no
+95812,Central,none,no,1,no
+95836,Harbour,text message,yes,1,no
+95845,Central,text message,yes,4,no
+95853,North,text message,yes,3,yes
+95860,Central,none,no,6,no
+95903,Harbour,none,no,6,no
+95912,Harbour,none,no,5,no
+95966,Harbour,text message,no,5,no
+95982,Harbour,none,no,5,no
+96003,Harbour,text message,no,4,no
+96018,Central,none,no,5,no
+96044,North,none,yes,2,no
+96051,North,text message,no,4,no
+96067,Harbour,none,yes,5,no
+96093,North,text message,no,2,no
+96171,Harbour,text message,no,1,no
+96192,North,text message,no,7,no
+96278,Central,text message,no,1,no
+96375,Harbour,text message,yes,6,yes
+96475,Central,text message,no,2,no
+96515,Central,none,no,7,no
+96531,Central,none,no,4,no
+96535,North,none,yes,3,yes
+96640,Central,none,no,7,no
+96671,Central,text message,no,1,no
+96683,North,text message,no,7,no
+96724,North,none,yes,6,yes
+96803,Harbour,none,no,5,no
+96819,Central,none,no,4,no
+96838,Central,text message,yes,5,yes
+96918,Central,text message,no,1,no
+96979,Central,none,no,6,no
+97003,North,text message,yes,2,yes
+97034,North,text message,no,2,no
+97082,North,none,no,7,no
+97166,Central,none,yes,7,yes
+97171,Central,none,no,1,no
+97180,Central,none,no,7,no
+97185,Harbour,text message,no,7,no
+97235,North,none,no,1,no
+97284,Harbour,none,no,2,no
+97319,North,text message,yes,2,yes
+97333,North,text message,no,5,no
+97360,Central,none,yes,2,no
+97434,Central,text message,no,3,no
+97459,Central,none,no,1,no
+97487,North,text message,yes,4,no
+97488,Harbour,none,yes,6,yes
+97533,Harbour,text message,no,7,no
+97549,Harbour,text message,no,3,no
+97553,Harbour,none,no,1,no
+97596,North,text message,no,6,no
+97630,Central,none,yes,2,no
+97740,Central,text message,yes,2,no
+97810,Harbour,text message,no,5,no
+97820,Harbour,text message,no,3,no
+97841,Central,none,no,6,no
+97930,North,text message,no,7,yes
+97969,Harbour,none,no,7,no
+98033,North,text message,no,7,no
+98078,North,text message,no,6,no
+98104,Central,text message,yes,5,no
+98126,Central,none,no,5,yes
+98147,North,text message,no,4,no
+98249,Harbour,none,yes,7,yes
+98295,North,none,no,6,no
+98318,Harbour,none,no,6,no
+98345,North,none,yes,1,yes
+98392,Central,text message,yes,5,no
+98403,Central,text message,no,7,no
+98511,Harbour,none,no,4,yes
+98575,North,text message,yes,5,no
+98591,Harbour,text message,yes,2,no
+98639,Central,text message,no,4,no
+98704,Harbour,none,yes,6,yes
+98710,Central,none,no,4,no
+98786,Central,none,no,4,no
+98831,Harbour,none,yes,3,yes
+98844,Central,text message,no,6,no
+98857,North,text message,yes,2,no
+98858,North,text message,no,6,no
+98859,Central,text message,no,6,no
+99052,North,none,no,5,no
+99058,Central,none,no,4,no
+99101,Harbour,text message,no,1,no
+99194,Central,text message,no,4,no
+99197,North,text message,no,5,no
+99274,North,none,no,5,no
+99302,Central,text message,yes,4,no
+99331,Harbour,text message,no,4,no
+99342,Central,none,no,3,no
+99359,Central,text message,no,7,no
+99366,Central,none,no,5,no
+99379,Harbour,none,no,6,no
+99434,North,text message,no,2,no
+99441,Central,text message,no,2,no
+99494,North,text message,yes,6,yes
+99509,North,text message,no,1,no
+99513,Harbour,text message,no,3,no
+99588,Harbour,text message,yes,2,no
+99617,Harbour,text message,no,2,no
+99659,Harbour,none,no,1,no
+99687,Harbour,none,no,3,no
+99846,Central,text message,no,4,no
+99849,Harbour,text message,no,7,no
+99873,Harbour,none,no,6,no
+99880,Harbour,none,yes,5,no
+99909,North,none,no,7,yes
+99910,Central,none,no,2,no
+99924,North,none,no,2,no
+99933,Central,text message,yes,3,yes

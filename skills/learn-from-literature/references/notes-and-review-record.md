@@ -53,11 +53,40 @@ The prose of a review can be good while nobody can tell what it stands on. Four 
 
 **What was found, sought and read.** Keep the counts apart: what the searches returned, what you tried to get in full, what you got, what you read and to which depth. Several reports of one study (a preprint, the article, a follow-up) are one study and are counted once. An identifier that resolves shows that a paper exists. It does not show that the paper supports the sentence it is cited for.
 
-**The study table.** One row per study, columns named by the scientific idea (what was held fixed, what varied, on what system, measured how). A cell is filled only from a paper that was opened, with the place it came from, by whoever opened it. A cell taken from another review, an abstract or memory is marked as that or left empty. An empty cell is information. A filled one that nobody can trace is the most expensive thing in a review, because it will be copied.
+**The study table.** One row per study, columns named by the scientific idea (what was held fixed, what varied, on what system, measured how). A cell is filled only from a paper that was opened, with the place it came from, by whoever opened it. A cell taken from another review, an abstract or memory is marked as that or left empty. An empty cell is information. A filled one that nobody can trace is the most expensive thing in a review, because it will be copied. `templates/study-table.md` is such a table, blank and filled. `python3 scripts/study_table.py table.md --papers pdfs/` finds the cells without a place and the numbers that do not stand where the table says.
 
 **What could not be obtained.** For each paper, dataset or page: the reference, why it was wanted, which routes were tried, and what a person would have to do to get it. Keep these in one place. A review that leaves out the paper it could not get reads as if that paper did not matter.
 
 A municipal library asks whether longer opening hours raise the number of loans. The review finds eleven studies. Its record says that two searches were run in one catalogue on one day, that fourteen reports were sought and twelve obtained, that two of the twelve describe the same trial, that seven were read in full and four only in their methods and results, and that the one national study everybody cites sits behind a paywall and was not read. The reader of the review now knows what "most studies find a small rise" rests on, and what to fetch before deciding.
+
+## A note, filled in
+
+The paper is invented. The form is `templates/reading-note.md`.
+
+> **Petrov 2016, Benches and boardings**
+>
+> *Read by* an assistant on 3 May, journal version without the supplement. *Read for* a comparison with our own stop counts. *Parts read:* all but the regression appendix (p. 11-13). *Checked by a person:* no.
+>
+> *In the authors' words.* They ask "whether a bench brings riders to a stop" (p. 2) and conclude that "benches raise ridership modestly" (p. 9).
+>
+> *What the claim stands on.*
+>
+> | Set against each other | In what they differ | What came out (place) | What that lets them say | What else differs |
+> |---|---|---|---|---|
+> | 20 stops before and after the bench | the bench, and a year | boardings up 3 % (Table 2) | nothing yet: the year may have done it | everything that changed in the city |
+> | the change there against the change at 20 stops without a bench | the bench | 1 point more (Table 2; the interval runs from -1 to 3, p. 7) | that the bench did little, or something too small to see here | drivers chose which stops got one (p. 9), perhaps the busier ones (ours) |
+>
+> *Worth taking over exactly.* A boarding is counted when the front door opens and the weight rises (p. 4). Our counters count people who pass.
+>
+> *Limits.* Theirs: one city, drivers chose the stops (p. 9). Ours: the interval includes no change, and the conclusion on p. 9 does not say so.
+>
+> *Not there.* How long people sat is not reported (p. 3-9 read). Whether the supplement has counts by hour was not looked at.
+>
+> *For us (ours).* The second group of stops is what to copy. The 3 % in the abstract is the number everybody cites, and it is the one without the comparison.
+>
+> *Later.* 20 June, the same assistant: appendix read. The interval on p. 7 is for all hours; at noon alone it is wider (p. 12).
+
+What makes this note useful in a year is in four places. It says that a part was not read, and later that it was. It keeps the authors' "modestly" beside an interval that includes no change, and marks which of the two remarks is ours. The fifth column of the table holds the doubt. And the last line for us says why the famous number is the wrong one to cite.
 
 ## Would it work for a stranger, months later
 

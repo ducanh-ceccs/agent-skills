@@ -1,0 +1,4 @@
+tank,capacity_m3,cost_per_year
+large,12,340
+medium,6,190
+small,3,110

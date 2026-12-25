@@ -6,6 +6,8 @@ Usage:
     python3 batch_status.py --jobs jobs.txt --results 'out/{id}/summary.json' --min-bytes 200 --stall-minutes 45
     python3 batch_status.py --jobs jobs.txt --results 'out/{id}.csv' --logs 'logs/{id}.log' --log-times --now '2026-03-12 14:20'
     python3 batch_status.py --jobs jobs.txt --results 'out/{id}.csv' --joblog parallel.log --list failed,short
+    python3 batch_status.py --jobs jobs.txt --results 'out/{id}.csv' --logs 'logs/{id}.log' --records records
+    python3 batch_status.py ... --watch 5 --alive watch.alive          # stays, and speaks only when something happened
 
 --jobs is a text file with one job name per line (the first word counts, lines starting with # are skipped).
 {id} in a pattern is replaced by the job name. Each job is put in one of six states:
@@ -23,10 +25,24 @@ results are written bit by bit. --joblog reads the job log of GNU parallel (its 
 line number in --jobs). --log-times takes times from the date and time at the start of log lines and not
 from the files, for folders that were copied and lost their file times; give --now with it.
 
+With --records (the folder run_job.py writes to) the states rest on the records. A job whose record says running
+is alive when it still holds its lock; when nobody holds the lock, it died without an end and counts as failed. A
+result that has another size than when it was finished counts as short. Usual duration, peak memory, paused
+processes and jobs that read another version of the code or the inputs are shown too. For a job started by
+another machine only the log can speak.
+
+--watch MINUTES looks again and again and prints one line each time something happened: a job failed or came out
+short, a job takes far longer than the others, nothing has moved for longer than --stall-minutes, nothing runs
+although jobs are left, fewer than --places jobs run although others wait, the batch has ended. It says nothing
+else, repeats nothing, and stops at the end. --until-event ends it at the first event, for a helper that is woken
+when a program ends. --alive FILE gets the time of every look; a later call with the same --alive says whether
+the watch still lives. An error while looking is printed and the watch goes on. It reports and repairs nothing.
+
 Then it prints the measured rate of completion, over the whole batch and over the last third of the time
 since the first completion, and what that gives for the end if everything not done is run (again).
 --list STATES prints only the names in those states, one per line, to feed a rerun.
-Exit status: 0 when every job is done, 1 when not, 2 when the input cannot be read.
+Exit status: 0 when every job is done, 1 when not (or, with --until-event, when something happened), 2 when the
+input cannot be read.
 
 What it cannot tell you: whether a silent job is dead, stopped or only in a long quiet phase (look at the
 process on the machine where it runs, and compare with how long such a job normally takes); whether a
@@ -37,9 +53,14 @@ the jobs still to come are longer than those already done.
 from __future__ import annotations
 
 import argparse
+import fcntl
+import json
+import os
 import re
+import socket
 import statistics
 import sys
+import time
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -81,51 +102,60 @@ def hours(x: float) -> str:
     return f"{x * 60:.0f} min" if x < 1.5 else f"{x:.1f} h"
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description="Where a batch stands, from job list, results and logs.")
-    ap.add_argument("--jobs", required=True)
-    ap.add_argument("--results", required=True, help="pattern with {id}")
-    ap.add_argument("--logs", help="pattern with {id}")
-    ap.add_argument("--joblog")
-    ap.add_argument("--min-bytes", type=int)
-    ap.add_argument("--min-lines", type=int)
-    ap.add_argument("--short-ratio", type=float, default=0.5)
-    ap.add_argument("--done-pattern")
-    ap.add_argument("--error-pattern", default=ERRORS)
-    ap.add_argument("--stall-minutes", type=float, default=30)
-    ap.add_argument("--log-times", action="store_true")
-    ap.add_argument("--now")
-    ap.add_argument("--list", dest="only")
-    a = ap.parse_args()
-
+def held(lock: Path) -> bool:
+    """Does somebody hold the lock of this job? (Only asked for jobs of this machine.)"""
     try:
-        ids = [ln.split()[0] for ln in Path(a.jobs).read_text(encoding="utf-8").splitlines()
-               if ln.strip() and not ln.lstrip().startswith("#")]
-        now = parse_time(a.now) if a.now else datetime.now()
-        exits = read_joblog(Path(a.joblog)) if a.joblog else {}
-        err_re = re.compile(a.error_pattern)
-        done_re = re.compile(a.done_pattern) if a.done_pattern else None
-    except (OSError, ValueError, re.error) as e:
-        print(f"batch_status: {e}", file=sys.stderr)
-        return 2
-    if not ids or "{id}" not in a.results or (a.logs and "{id}" not in a.logs):
-        print("batch_status: no jobs in the list, or a pattern without {id}", file=sys.stderr)
-        return 2
-    if len(set(ids)) != len(ids):
-        print("batch_status: the job list names a job twice", file=sys.stderr)
-        return 2
-    if a.log_times and not a.logs:
-        print("batch_status: --log-times needs --logs", file=sys.stderr)
-        return 2
+        f = os.open(lock, os.O_RDWR)
+    except OSError:
+        return False
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return False
+    except BlockingIOError:
+        return True
+    finally:
+        os.close(f)
+
+
+def paused(pid) -> bool:
+    try:
+        return Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[0] in ("T", "t")
+    except (OSError, IndexError):
+        return False
+
+
+def lasting(s: float) -> str:
+    return f"{s:.3g} s" if s < 120 else f"{s / 60:.0f} min" if s < 7200 else f"{s / 3600:.1f} h"
+
+
+def minutes(a: datetime, b: datetime) -> str:
+    return f"{(a - b).total_seconds() / 60:.0f} min"
+
+
+def look(a: argparse.Namespace, ids: list[str], now: datetime) -> dict:
+    """The state of every job, and why."""
+    exits = read_joblog(Path(a.joblog)) if a.joblog else {}
+    err_re = re.compile(a.error_pattern)
+    done_re = re.compile(a.done_pattern) if a.done_pattern else None
+    host = socket.gethostname()
 
     # First pass: what is on disk for each job.
     seen = {}
     for n, i in enumerate(ids, 1):
         res, log = Path(a.results.replace("{id}", i)), Path(a.logs.replace("{id}", i)) if a.logs else None
-        rec = {"size": None, "lines": None, "rtime": None, "log": None, "ltime": None, "exit": exits.get(n)}
+        rec = {"size": None, "lines": None, "rtime": None, "log": None, "ltime": None, "exit": exits.get(n), "rec": {}}
+        if a.records:
+            try:
+                rec["rec"] = json.loads((Path(a.records) / f"{i}.json").read_text())
+            except (OSError, ValueError):
+                pass
         if res.is_file():
             data = res.read_bytes()
             rec["size"], rec["lines"] = len(data), data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
+            rec["rtime"] = datetime.fromtimestamp(res.stat().st_mtime)
+        elif res.is_dir():
+            files = [p for p in res.rglob("*") if p.is_file()]
+            rec["size"], rec["lines"] = sum(p.stat().st_size for p in files), len(files)
             rec["rtime"] = datetime.fromtimestamp(res.stat().st_mtime)
         if log is not None and log.is_file():
             lines = log.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -137,12 +167,30 @@ def main() -> int:
     floor = None
     if a.min_bytes is None and a.min_lines is None and a.short_ratio > 0 and len(sizes) >= 5:
         floor = a.short_ratio * statistics.median(sizes)
+    stall = timedelta(minutes=a.stall_minutes)
 
     state, why, finished = {}, {}, []
     for i in ids:
-        r = seen[i]
+        r, w = seen[i], seen[i]["rec"]
         text = "\n".join(r["log"][-50:]) if r["log"] else ""
         has = r["size"] is not None
+        if w.get("state") == "running":
+            begun = parse_time(w["started"])
+            if w.get("host") == host and not held(Path(a.records) / f"{i}.lock"):
+                state[i], why[i] = "failed", f"died without an end, started {w['started'][5:16]}"
+            elif w.get("host") == host and paused(w.get("pid")):
+                state[i], why[i] = "silent", f"paused, process {w.get('pid')} was stopped by a signal"
+            else:
+                quiet = r["ltime"] is not None and now - max(r["ltime"], begun) > stall
+                away = "" if w.get("host") == host else f" on {w.get('host')}"
+                state[i] = "silent" if quiet else "running"
+                why[i] = (f"{'alive but ' if not away else ''}quiet {minutes(now, max(r['ltime'], begun))}" if quiet else f"{minutes(now, begun)}") + away
+            continue
+        if w.get("state") in ("failed", "timeout", "stopped") and not (has and w["state"] == "failed" and r["rtime"] and r["rtime"] > parse_time(w["ended"])):
+            how = {"timeout": f"over its limit of {w.get('limit_s') or 0:.0f} s", "stopped": "stopped from outside"}.get(w["state"])
+            state[i] = "failed"
+            why[i] = how or w.get("note") or (f"ended by {w['signal']}" if w.get("signal") else f"exit {w.get('exit')}")
+            continue
         if has and done_re and not (r["log"] and done_re.search("\n".join(r["log"]))):
             has, why[i] = False, "partial result"
         if has:
@@ -150,36 +198,82 @@ def main() -> int:
                 state[i], why[i] = "short", f"{r['size']} bytes, limit {a.min_bytes}"
             elif a.min_lines is not None and r["lines"] < a.min_lines:
                 state[i], why[i] = "short", f"{r['lines']} lines, limit {a.min_lines}"
+            elif w.get("bytes") is not None and w["bytes"] != r["size"]:
+                state[i], why[i] = "short", f"{r['size']} bytes, had {w['bytes']} when it was finished"
             elif floor is not None and r["size"] < floor:
                 state[i], why[i] = "short", f"{r['size']} bytes, median {statistics.median(sizes):.0f}"
             elif r["exit"]:
                 state[i], why[i] = "failed", f"result present but exit {r['exit']}"
             else:
                 state[i] = "done"
-                t = r["ltime"] if a.log_times else r["rtime"]
-                if t:
-                    finished.append(t)
+                when = parse_time(w["ended"]) if w.get("ended") else r["ltime"] if a.log_times else r["rtime"]
+                if when:
+                    finished.append(when)
             continue
-        if r["exit"] is not None:
+        if w.get("state") == "done":
+            state[i], why[i] = "failed", "was done, and the result is gone"
+        elif r["exit"] is not None:
             state[i], why[i] = "failed", f"exit {r['exit']}, no result"
         elif r["log"] is None:
             state[i] = "not started"
         elif err_re.search(text):
             state[i], why[i] = "failed", err_re.search(text).group(0)
-        elif r["ltime"] is not None and (now - r["ltime"]) <= timedelta(minutes=a.stall_minutes):
+        elif r["ltime"] is not None and (now - r["ltime"]) <= stall:
             state[i] = "running"
         else:
-            quiet = f"quiet {(now - r['ltime']).total_seconds() / 60:.0f} min" if r["ltime"] else "no time in the log"
+            quiet = f"quiet {minutes(now, r['ltime'])}" if r["ltime"] else "no time in the log"
             state[i], why[i] = "silent", (why.get(i, "") + ", " if i in why else "") + quiet
+    finished.sort()
+    return {"state": state, "why": why, "finished": finished, "seen": seen, "by": {s: [i for i in ids if state[i] == s] for s in STATES}}
 
-    by = {s: [i for i in ids if state[i] == s] for s in STATES}
+
+def last_words(log: list[str] | None) -> str:
+    """The last line the job itself printed, not the lines run_job.py puts around it."""
+    return next((x.strip()[-160:] for x in reversed(log or []) if x.strip() and not re.match(r"[\d-]{10} [\d:]{8} (start|end) ", x)), "")
+
+
+def from_records(b: dict, now: datetime) -> list[str]:
+    """What the records add: how long a job takes, how much memory, and whether all read the same files."""
+    done = [r["rec"] for i, r in b["seen"].items() if b["state"][i] == "done" and r["rec"].get("seconds") is not None]
+    out = []
+    if done:
+        took = sorted(r["seconds"] for r in done)
+        peak = [r["peak_mb"] for r in done if r.get("peak_mb")]
+        out.append(f"a finished job took {lasting(statistics.median(took))} (middle), {lasting(took[-1])} at most" + (f"; peak memory up to {max(peak):,.0f} MB" if peak else ""))
+    versions: dict[str, dict[str, list[str]]] = {}
+    for i, r in b["seen"].items():
+        for f, sha in (r["rec"].get("uses") or {}).items():
+            if b["state"][i] in ("done", "running"):
+                versions.setdefault(f, {}).setdefault(sha, []).append(i)
+    for f, by in versions.items():
+        if len(by) > 1:
+            out.append(f"look: the jobs did not all read the same {f}: " + ", ".join(f"{len(v)} read {sha} ({v[0]}{' ...' if len(v) > 1 else ''})" for sha, v in by.items()))
+    return out
+
+
+def watch_alive(path: str, now: datetime) -> str:
+    """Does the watch that writes this file still look?"""
+    try:
+        text = Path(path).read_text().strip()
+        last, every = parse_time(text[:19]), float(re.search(r"every ([\d.]+) min", text).group(1))
+    except (OSError, ValueError, AttributeError):
+        return f"watch: no sign of one in {path}"
+    if text.endswith("ended"):
+        return f"watch: ended at {last:%H:%M}, when the batch did"
+    age = (now - last).total_seconds() / 60
+    return f"watch: last looked {age:.0f} min ago" + (f", and it should look every {every:g} min: it is dead, start it again" if age > 2 * every + 1 else "")
+
+
+def report(a: argparse.Namespace, ids: list[str], now: datetime) -> int:
+    b = look(a, ids, now)
+    by, why, finished = b["by"], b["why"], b["finished"]
     if a.only:
         wanted = [s.strip().replace("_", " ") for s in a.only.split(",")]
         if any(s not in STATES for s in wanted):
             print(f"batch_status: states are {', '.join(STATES)}", file=sys.stderr)
             return 2
         for i in ids:
-            if state[i] in wanted:
+            if b["state"][i] in wanted:
                 print(i)
         return 0 if len(by["done"]) == len(ids) else 1
 
@@ -191,6 +285,17 @@ def main() -> int:
             shown = "   " + "  ".join(f"{i} ({why[i]})" if i in why else i for i in names[:8])
             shown += f"  +{len(names) - 8} more" if len(names) > 8 else ""
         print(f"  {s:<12}{len(names):>4}{shown}")
+    if by["failed"] and a.logs:
+        print("last words of the failed ones:")
+        for i in by["failed"][:8]:
+            print(f"  {i}: {last_words(b['seen'][i]['log']) or '(the log is empty)'}")
+    if a.records:
+        for line in from_records(b, now):
+            print(line)
+        if (Path(a.records) / "STOP").exists():
+            print(f"{Path(a.records) / 'STOP'} is there: no launcher starts another job until it is removed")
+    if a.alive:
+        print(watch_alive(a.alive, now))
 
     left = len(ids) - len(by["done"])
     if left == 0:
@@ -199,7 +304,6 @@ def main() -> int:
     redo = len(by["silent"]) + len(by["short"]) + len(by["failed"])
     print(f"left: {left} (not started {len(by['not started'])}, running {len(by['running'])}, "
           f"{redo} to run again if the silent, short and failed ones are redone)")
-    finished.sort()
     if len(finished) < 3:
         print("rate: fewer than three finished jobs with a time, so no rate and no estimate")
         return 1
@@ -209,7 +313,8 @@ def main() -> int:
     recent_n = sum(1 for t in finished if now - t <= timedelta(hours=window))
     since_last = (now - finished[-1]).total_seconds() / 3600
     if span * 3600 < 60 or window <= 0:
-        print("rate: the finished jobs all carry nearly the same time (were the files copied? try --log-times), so no estimate")
+        print("rate: all jobs that are done ended within a minute, too short a time for an estimate" if a.records else
+              "rate: the finished jobs all carry nearly the same time (were the files copied? try --log-times), so no estimate")
         return 1
     use, label = overall, "the rate since the first completion"
     if recent_n >= 3:
@@ -226,6 +331,119 @@ def main() -> int:
         if since_last > 3 * max(statistics.median(gaps), 1 / 60):
             print(f"  but nothing has finished for {hours(since_last)}, far longer than the usual gap: check that work goes on")
     return 1
+
+
+
+def watch(a: argparse.Namespace, ids: list[str]) -> int:
+    told: set[str] = set()
+    started, last_move, moved, idle, empty = datetime.now(), datetime.now(), None, 0, 0
+
+    def say(key: str, text: str) -> int:
+        if key in told:
+            return 0
+        told.add(key)
+        print(f"{datetime.now():%m-%d %H:%M} {text}", flush=True)
+        return 1
+
+    n = 0
+    while True:
+        n, now, events, over = n + 1, datetime.now(), 0, False
+        try:
+            b = look(a, ids, now)
+            by, why = b["by"], b["why"]
+            if n == 1:
+                print(f"{now:%m-%d %H:%M} watching {len(ids)} jobs every {a.watch:g} min: " + ", ".join(f"{len(by[s])} {s}" for s in STATES if by[s]), flush=True)
+            for s, word in (("failed", "FAILED"), ("short", "SHORT RESULT")):
+                for i in by[s]:
+                    tail = last_words(b["seen"][i]["log"]) if s == "failed" else ""
+                    events += say(f"{s} {i} {b['seen'][i]['rec'].get('started')}", f"{word} {i} ({why[i]})" + (f": {tail}" if tail else ""))
+            took = [r["rec"]["seconds"] for i, r in b["seen"].items() if b["state"][i] == "done" and r["rec"].get("seconds")]
+            for i in by["silent"]:
+                if "paused" in why[i]:
+                    events += say(f"paused {i}", f"PAUSED {i}: {why[i]}")
+            for i in by["running"] if len(took) >= 3 else ():
+                begun = b["seen"][i]["rec"].get("started")
+                if begun and (now - parse_time(begun)).total_seconds() > max(60, a.slow * statistics.median(took)):
+                    events += say(f"slow {i} {begun}", f"SLOW {i}: {minutes(now, parse_time(begun))} so far, the finished ones usually took {lasting(statistics.median(took))}")
+            # Has anything moved since the last look: a state, a log, a result?
+            sign = (tuple(b["state"][i] for i in ids), max((r["ltime"] for r in b["seen"].values() if r["ltime"]), default=None))
+            if sign != moved:
+                moved, last_move = sign, now
+                told.discard("stalled")
+            busy, waiting = len(by["running"]) + len(by["silent"]), len(by["not started"])
+            stop = bool(a.records) and (Path(a.records) / "STOP").exists()
+            if busy and now - last_move > timedelta(minutes=a.stall_minutes):
+                events += say("stalled", f"STALLED: no log, result or state has changed for {minutes(now, last_move)}; {busy} jobs look alive: {', '.join((by['running'] + by['silent'])[:6])}")
+            idle = idle + 1 if a.places and waiting and not stop and len(by["running"]) < a.places else 0
+            if idle == 3:
+                events += say(f"idle {len(by['running'])}", f"IDLE: {len(by['running'])} of {a.places} places in use while {waiting} jobs wait")
+            empty = empty + 1 if not by["running"] and not (a.records and by["silent"]) else 0
+            if empty and not waiting and not by["silent"]:
+                over = True
+            elif empty >= 2:
+                over = True
+            if over:
+                bad = [i for s in ("failed", "short", "silent") for i in by[s]]
+                word = "ENDED" if not waiting else "STOPPED as asked" if stop else "STOPPED: nothing runs although jobs are left (is the launcher gone?)"
+                events += say("over", f"{word}. {len(by['done'])} of {len(ids)} done" + (f", {len(bad)} not sound: {', '.join(bad[:8])}{' ...' if len(bad) > 8 else ''}" if bad else "")
+                              + (f", {waiting} never started" if waiting else ""))
+            if a.alive:
+                tmp = Path(a.alive + ".part")
+                tmp.write_text(f"{now:%Y-%m-%d %H:%M:%S} look {n}, every {a.watch:g} min: " + ", ".join(f"{len(by[s])} {s}" for s in STATES) + (", ended" if over else "") + "\n")
+                os.replace(tmp, a.alive)
+            if over:
+                return 0 if len(by["done"]) == len(ids) else 1
+        except Exception as e:                     # a watch that dies of a surprise leaves a silence that looks like health
+            events += say(f"error {type(e).__name__} {e}", f"WATCH ERROR, still watching: {type(e).__name__}: {e}")
+        if events and a.until_event:
+            return 1
+        time.sleep(a.watch * 60)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--jobs", required=True)
+    ap.add_argument("--results", required=True, help="pattern with {id}")
+    ap.add_argument("--logs", help="pattern with {id}")
+    ap.add_argument("--records", help="folder of the records written by run_job.py")
+    ap.add_argument("--joblog", help="job log of GNU parallel")
+    ap.add_argument("--min-bytes", type=int)
+    ap.add_argument("--min-lines", type=int)
+    ap.add_argument("--short-ratio", type=float, default=0.5)
+    ap.add_argument("--done-pattern")
+    ap.add_argument("--error-pattern", default=ERRORS)
+    ap.add_argument("--stall-minutes", type=float, default=30)
+    ap.add_argument("--log-times", action="store_true")
+    ap.add_argument("--now")
+    ap.add_argument("--list", dest="only", help="print only the names in these states, for example failed,short")
+    ap.add_argument("--watch", type=float, metavar="MINUTES", help="stay, look this often, speak only when something happened")
+    ap.add_argument("--until-event", action="store_true", help="with --watch: end at the first event")
+    ap.add_argument("--alive", metavar="FILE", help="sign of life of the watch: written by --watch, read without it")
+    ap.add_argument("--places", type=int, help="with --watch: how many jobs should run at once")
+    ap.add_argument("--slow", type=float, default=3, help="with --watch: a job this many times longer than usual is named (3)")
+    a = ap.parse_args()
+
+    try:
+        ids = [ln.split()[0] for ln in Path(a.jobs).read_text(encoding="utf-8").splitlines()
+               if ln.strip() and not ln.lstrip().startswith("#")]
+        now = parse_time(a.now) if a.now else datetime.now()
+        for pattern in (a.error_pattern, a.done_pattern):
+            re.compile(pattern or "")
+        if a.joblog:
+            read_joblog(Path(a.joblog))
+    except (OSError, ValueError, re.error) as e:
+        print(f"batch_status: {e}", file=sys.stderr)
+        return 2
+    if not ids or "{id}" not in a.results or (a.logs and "{id}" not in a.logs):
+        print("batch_status: no jobs in the list, or a pattern without {id}", file=sys.stderr)
+        return 2
+    if len(set(ids)) != len(ids):
+        print("batch_status: the job list names a job twice", file=sys.stderr)
+        return 2
+    if a.log_times and not a.logs:
+        print("batch_status: --log-times needs --logs", file=sys.stderr)
+        return 2
+    return watch(a, ids) if a.watch else report(a, ids, now)
 
 
 if __name__ == "__main__":

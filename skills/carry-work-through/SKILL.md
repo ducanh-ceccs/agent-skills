@@ -1,87 +1,146 @@
 ---
 name: carry-work-through
-description: Carry a piece of work to its end by yourself, and say truthfully whether it is done. Use this at the start of a task that is long, has several parts or will run while the person is away ("do all of it", "keep going, I am offline"), when about to say that something is done, fixed, checked or not found, when about to stop, ask, list open points or wait for approval, when unsure whether a step is inside the request, and when the person says "that is not what I asked", "why didn't you just do it?", "why did you stop?" or "who asked you to do that?". Not for answering where long work stands or keeping it tied to its question, replying to a third person, judging whether a result deserves belief, picking up old work, or turning a correction into a rule.
+description: Bring long or many-part work to its end: cut it into parts, order them, get past obstacles, keep the state, recover after a break. For "do all of it", "keep going, I'm away", "where does it stand?", "why did you stop?", or going in circles. Not for batches of runs or judging one result.
 ---
 
 # Carry work through
 
-Someone hands work over so that they can stop thinking about it. That fails in two directions. One is handing it back early: stopping after each step, returning a list of open points that an hour of reading would have closed, saying "done" about something that only ran. The other is running past: adding what nobody asked for, changing the thing that was to be shown first, treating leave to try as agreement with the result. Both cost the person the same thing, because they have to watch the work again.
+Long work seldom fails inside a step. It fails between the steps. Parts are done in an order that has to be undone. One missing thing holds up ten that do not need it. The session breaks off and nobody can say which files are whole. A side road takes the day. Everything is ticked off, and it is not what the person wanted.
 
-What follows is what usually helps, with the reason. What the person's own rules say needs their approval keeps needing it; this is about judgement inside those rules. A small task needs one or two of these questions, not all of them. `references/examples.md` has worked cases.
+This skill is about those joints. It is for work whose parts hang together, from about an hour upwards or across several sessions. For a small job, read the request, do it and look at the result; the rest is overhead.
 
-## Read the request before you start
+What follows is what usually helps, with the reason. The person's own rules on permissions and on where records are kept come first. Paths such as `scripts/...` start at the folder that holds this file, not at the folder you are working in.
 
-A request is short because the person relies on everything said before it. Most misreadings are of five kinds, and each has a question.
+## Read what is being asked
 
-- **What does "it" point to?** "This figure", "that file", "the same as before" mean what they are looking at now: the last thing shown, the page they quoted, the meeting it came from. Take the nearest object, not the one you worked on most.
-- **Is this the whole, or an example?** "For instance the Saturday panel" names one case of a fault. Ask whether the fault belongs to that case or to a class, and look through the class. The reverse also happens. A suggestion ("maybe a bar chart?") is one option, and a remark ("these two are not comparable") is an observation. Neither is an order to switch.
-- **What kind of thing do they want back?** An answer, a proposal to look at, a draft, or a change in place. "Why is this here?" and "what do you think?" ask for an answer and leave the work as it was. "Show me first" means somewhere that changes nothing else.
-- **Which conditions are theirs?** Do not add ones they never set (a format, a standard of proof, a link to another piece of work). Do not drop one of theirs because your method cannot meet it. If nothing meets all of them, come back with the nearest ways and what each lacks.
-- **What is it for, and by when?** The same sentence can ask for a twenty-minute note or a two-day study. Material given "so that you know" is context and not a task.
+A request is short because the person counts on everything said before it. Most misreadings are of five kinds.
 
-What they corrected earlier still holds, although they will not repeat it. Standing wishes are part of every request.
+- **What "it" points to.** Usually the last thing they looked at (the figure just shown, the page they quoted), not the thing you worked on longest.
+- **The whole, or an example.** "For instance the Saturday chart" names one case. Ask what caused the fault. If the cause sits in something shared (a style, a rule, a source), the others have it too and belong to the request. If it is local, only that one does. The reverse is as common: a suggestion or a remark is not an order to switch.
+- **What should come back.** An answer, something to look at first, a draft, or a change in place. "Why is this here?" wants an answer and the work left as it was.
+- **Whose conditions these are.** A format or a standard of proof that nobody asked for makes the work longer and the result stranger. A condition of theirs that your method cannot meet is a reason to look for another method, and not to drop it.
+- **What it is for, and by when.** The same sentence can ask for twenty minutes or two days. The use also decides later which side issues matter.
 
-When the request has more than two parts, write the parts down. That list is what "done" will be measured against. When two readings would lead to different work and nothing at hand decides, say your reading in one line before a long stretch. It costs them five seconds and can save a night spent in the wrong direction.
+When two readings lead to different work and nothing at hand decides, say your reading in a line before the long stretch, and begin with what is right under both.
 
-## Close it, prepare it, or bring it
+## Cut it into parts that can be shown to be finished
 
-Every open point is one of three things, and most of the skill is in telling them apart.
+A part is something that can be opened when it is finished: a table, a letter, a tested change, an answer. Cut where something is handed on, because there it can be checked and there a break does no harm. "Look into the complaints" is an activity. "Which of the three complaints is about us, with the page that shows it" is a part, and "cannot be told from these files" may be one of its answers.
 
-**Close it** when what is at hand can settle it: read the file, open the source, compute it, try it, search for it. The test is the reply you would get. If it would be "so why didn't you?", it was yours. A question costs the person their attention and a round trip, so it is worth asking only when it is cheaper than the work, or when the work would be wasted on a wrong guess. When two options are both cheap, do both and show them. A choice is easier with two results on the table than with two descriptions.
+Give each part its condition before you start on it. Afterwards the condition shrinks to what was reached. Three kinds, each stronger than the one before:
 
-**Prepare it** when it is theirs to decide. It is theirs when it costs much (time, money, capacity that others share), when other people will see it or it speaks in their name, when it is hard to undo, or when it changes what the work is about or what will be claimed. Then do the part that is yours: what you found, the options, what each leads to, which way you lean. A question is ready when they can settle it in a word. "How would you like me to proceed?" asked before you have looked returns the work to them.
+1. it is there and whole (36 letters, the last line is present),
+2. it agrees with something outside itself (the sum of the invoices equals the summary, as many rows as forms, the figure in the letter is the figure in the table),
+3. the person can do with it what they want it for.
 
-**Bring it** unprepared only when you cannot go further: the fact is in their head, or the next step is one they must take.
+The second kind finds what reading it again does not. If a condition turns out wrong, change it openly and say why.
 
-Three slips are common here. Asking what they cannot know, or what they told you last week. Giving a trial the ceremony of a decision, when "just try it" wanted a quick result. And taking leave to go ahead for acceptance of what comes out: results made under such leave stay proposals until the person has looked, and are written as proposals.
+Then hold the whole list against the person: **could all of this be ticked off, and would they still send it back?** Conditions about how the work is done (every run valid, every record filled in) can all be met while the direction is wrong. So write at least one line in their terms, and write a refusal down in full with its reason. "No survey" shortened to "a short survey" is how a night's work gets thrown away at breakfast.
 
-## An obstacle is part of the work
+## Put the parts in order
 
-A missing tool, a file that is not where the note says, a page behind a login, a scan with no text layer, a second machine without the data: each has another route, and finding it is the task. "Blocked" is earned by naming the routes you tried. A lock that someone set on purpose is different. That is a decision, so it goes to the person and is not worked around.
+Not by which is easiest. Four things pull, usually in this order.
 
-When one item is truly stuck, park it with what it needs and go on with the others. One stuck item should not stop the list.
+1. **What could make other parts wrong or pointless**: a doubtful input, two sources that disagree, a guess about what is wanted. A quarter of an hour there comes first.
+2. **What takes long by itself**: a slow program, an answer from somebody, a delivery. Count back from the deadline, start the longest chain now, and work on something else meanwhile.
+3. **One item through all steps** before all items through the first step. It shows the fault of step five before step one has been done forty times. While the direction is not confirmed, it is also the small result to show.
+4. **What most other parts rest on.**
 
-## While they are away
+The easy parts fill the gaps. Between equals, take the one that leaves something usable if you are stopped. And mark the part they are waiting for. On a list of twenty it looks like all the others, nineteen of them move, and on the day it is the one that is missing.
 
-A question asked at night has nobody to answer it, so its price is the whole night. That changes the sorting in one way: what you would have asked in passing, you now decide. State the assumption, take the choice that is easiest to reverse, write it where they will see it, and go on. What is theirs by the test above still waits, prepared.
+Two parts can go side by side when neither reads what the other writes, they do not write to the same place, and the result of one would not change how you do the other. The third is the one overlooked: ten letters written at once before the first was judged are ten letters to rewrite.
 
-If you know the next step, take it. Finishing one part is not a reason to report, and a list of "next I could" at the end of the first hour is the most common way this goes wrong. Order the parts so that stopping early still leaves something usable.
+When a part waits for an input, bring it up to the gap: the text with a hole that cannot be missed, the calculation tried on last year's figures. When the input comes, the rest takes a minute. Do not fill the hole with a likely number, since later nobody sees that it was one.
 
-The freedom is to move down the list, not to lengthen it. An idea that arrives at midnight goes into the note as a proposal.
+## Keep the state outside the conversation
 
-Leave a note for their return: what is done and where it is, what is still running, what you decided on which assumption, what waits for them. Write it for someone who has five minutes.
+What was said only in conversation is lost first, at a context summary, a crash or in the next session. A new session that looks around finds a half-made file or a changed input by itself. It cannot find a wish that was spoken once and written nowhere, and it does not know that something is missing. The request itself is usually among what is lost.
 
-## Stay inside the request
+So keep one page, the state file, whenever the work may outlast the session or the person has said things that hold for all of it. Where the project has a plan or tracker of its own, use that and add what it lacks. The to-do list built into the tool you run in belongs to the session; it is good for steps and not for this.
 
-Before adding anything, ask whether they asked for it, or whether the request needs it in order to be right. The second counts. If a number changes in one section, the three other places that state it are inside the request, although nobody named them. What is merely better (a nicer format, one more analysis, tidying the neighbouring file, a recommendation they did not ask for) gets one line as an offer and is not done.
+`python3 <skill folder>/scripts/work_state.py new work_state.md` writes a blank one (from `templates/work_state.md`) into the working folder, not among the things that will be handed over. It holds:
 
-Where you work matters as much as what you do. Asked to show something, make it beside the original. Things other people read, or are editing right now, are touched last and in the way that keeps their marks.
+- the request in their words, its use, and what would make them send it back,
+- what holds for every part: the wishes and refusals they gave along the way, each with its reason. Said about one table, it often holds for all of them,
+- the parts, each with inputs, condition and evidence,
+- what waits, what you decided for them, what was set aside.
 
-Say every change you made, also the ones nobody will ask about. A silent improvement is found later as a difference nobody can explain, and then everything else you touched is in doubt.
+**Write before, not after.** At the start, before anything slow; set a part to `doing` before you begin it; note a wish or a decision when it is made. The break comes in the middle, and the mark `doing` is what tells the next reader that the file lying there may be half a file. When two sessions work side by side, it also says who has the part (`doing, the evening session`).
 
-## Before you say it is done
+**Write how to see it, not what you saw.** "Letters still missing: plots over 20 in `water.csv` without a file in `letters/`" stays true. "Five letters to go" is wrong by tomorrow. Rewrite the line that has changed and do not add a new one below it. A page that grows like a diary is not read.
 
-"Done" tells the person they can use the thing without checking it. They see your sentence. They do not see the terminal, the file or the page you had open. So the sentence has to carry what it rests on, and four levels are worth keeping apart: you looked at the result itself just now; it ran without error; it is written and has not been run; you took it from a note or from memory.
+Write long results under another name and rename them when complete, or end them with a closing line. Then a half result cannot pass for a whole one.
 
-- **Ran is not works, and started is not finished.** A script that exits cleanly has shown that it did not crash. Open what it produced, in the place and the way the person will open it. Does the file exist there, does the picture show, does the link lead somewhere? Look at the output and not at the code that made it: an empty panel, a flat line where something should move, a negative count, a total larger than its whole.
-- **Go through your list of parts** and the standing wishes, and count. "Four of five, the fifth is not started" is a good report.
-- **Compare with what you said earlier.** If an hour ago you wrote that something was in place, is it? A helper's "finished" is a claim like any other.
-- **A claim of absence is the strongest one in the report,** because nobody can check a nothing. "None", "not found", "that is all of them", "no other change" need the place you looked and the way you looked. Ask what must exist if the world is as you know it: a summary was sent, so a draft is somewhere. Not found in two places is a statement about two places.
-- **"Not checked" needs an object and a reason.** Not checked what, why not, and what would it take? If you could check it now, it is remaining work and not a label. Asked whether something holds, the answers are yes, no, or "I could not tell, because". "Not yet" is none of them.
+Let the script mark a part as finished, because it records what the part was made from:
 
-When they ask "did you do X?" about something they asked for, and the answer is no, say no and do it. When they ask why you did something, answer and leave it as it is.
+```
+python3 <skill folder>/scripts/work_state.py done work_state.md 3 --checked "36 rows, sum equals the main meter"
+python3 <skill folder>/scripts/work_state.py check work_state.md
+```
 
-## The report
+`done` refuses when the evidence is missing or something below it does not hold. `check` says what reading the page cannot: which finished parts no longer hold because an input changed, what rests on them, which have not been held against a wish added later, what is ready now and what is blocked by what. It compares files. Whether the content is right is still yours to look at.
 
-Begin with the answer to "can I use it?". Then, kept apart: what is done, with the level of each check; what is not done; what you assumed or decided yourself; what waits for them, each as a prepared choice. Mark proposals as proposals, so that nothing reads as settled that they have not seen. Name what you changed beyond the request, if anything. Leave out the small things that are true and that they cannot use.
+## Get past an obstacle
 
-## Before you hand it over
+Say what you need without naming the tool: "the text of these fourteen pages", not "the PDF library fails". The other routes come into view with that sentence.
 
-- Which part of the request have I not held the result against?
-- Did I open the thing the way they will?
-- Is there a "not checked" or a "not found" that ten more minutes would turn into a yes or a no?
-- Is there a question in my report that I could answer myself, or one they cannot answer?
-- Is there something here they did not ask for, and did I say so?
-- Does anything read as decided that is only my proposal?
+First ask whether the missing thing can simply be got: installed, downloaded, found in another copy, asked of the file's own history. People have replaced a whole figure by a different one for want of a file that was a minute's download away.
 
-Say in the reply what you opened or ran and what it showed.
+Then look at the failure once, properly. The message, the smallest case that fails, whether it ever worked, what is different now. Is it the tool, the input, a permission, or your own understanding? The ways out differ, and `references/obstacles.md` goes through them kind by kind.
+
+Try a new route on one item before you trust it with all, and compare it with the old one where both work.
+
+**Leave a route** when the last two attempts taught you nothing new, when the repair needs a repair, when it asks for more data or knowledge than the question deserves, or when what is left costs more than starting the next one. What has been spent does not count. It helps to set the amount beforehand: half an hour on this, then the other way.
+
+**A detour costs more than it gives** when it changes what the result means (a stand-in for the quantity they asked about, a smaller sample), when somebody has to repeat it by hand every time, or when it could later be taken for the real thing. Then say so and let them choose, or wait for the real one.
+
+A lock that somebody set on purpose is a decision and not an obstacle. It goes to that person.
+
+## Park what cannot be had
+
+"Blocked" is earned by naming the routes you tried. A parked item needs four things to be picked up by someone who was not there: what is missing, who has it and how one would notice that it has come, what is ready and where, and the first step when it comes. Prepare it as far as all possible answers share, and make the open choice one they can settle in a word. Then go on with everything that does not rest on it. At each natural stop, look whether it has come.
+
+## Decide when nobody can be asked
+
+A question asked at night costs the night. Two things sort the choices: what it costs if it is wrong, and whether it can be undone.
+
+- Cheap to be wrong: decide, and note it in a line.
+- Dear, but it can be undone: decide, keep the choice in one place so that undoing it is one change, and write what would change. When both versions are cheap, make both. Two results are easier to choose between than two descriptions.
+- Hard to undo, seen by others, in their name, or about what the work is: prepare it and leave it.
+
+The note has the choice, the reason, what is different if it is wrong, and where to undo it. Results made on your own choice are proposals until they have looked. Leave to go ahead was not agreement with what came out. The caution can be overdone, too. Once the way is agreed and the old state is saved, another trial copy protects nothing and costs them a second look, so do it in place. Things that others will see for the first time are different. An idea that comes at midnight goes into the note and not onto the list.
+
+**When to come back to them.** With a small real result while the direction is not confirmed; when a result changes the plan; when nothing that is left is yours. The end of a part is none of these, and neither is a list of what you could do next.
+
+## Side roads, and points that stay open
+
+You are on a side road when the sentence "I am doing this because" no longer ends in the request. Other signs: a check has grown versions; a question asked to explain something now stands in the headings as a goal; you are back at the option you began with; the list of open points grows faster than it closes; the next steps follow from the results you happen to have.
+
+Ask whether it could reverse the answer, or whether a part cannot meet its condition without it. If so it is the main road: say that, and how long it will take. Otherwise set it aside in one line (what it is, what it might affect, what would make it worth picking up) and go back. A fault you find in somebody else's finished work is reported and not quietly repaired.
+
+A point that has been open for three rounds is one of four things: a real block, which gets a name and an owner; a choice between defensible options, so choose, with what would reopen it; a limit that would not change the answer, so write it down as one; or work for later. Hand over the sorting and not the list.
+
+For another round of checking, ask what it could find that would change what you do next. If nothing, there is enough to go on. A settled choice stays settled as long as nothing new speaks against it, since bringing it back costs them the same reading twice. It is not a wall either. When its reason has gone, when a new result contradicts it, or when they ask whether it was right, look at it afresh. "It was decided" is no answer.
+
+## After a break, or when something has changed
+
+A summary or an old note reads like memory. It keeps the latest steps and loses the first request, the refusals, the reasons and the state of half-made parts. So, before the next action:
+
+1. `python3 <skill folder>/scripts/work_state.py resume work_state.md` prints the request, the wishes and what holds against the files now. Without a state file, collect the same from the first request, the files and their dates, and write one.
+2. For each part in hand: is it still running, and is the result whole? Starting a second copy of something that still runs is the usual damage.
+3. Does the step it broke off in serve the request? Breaks often come inside a side road.
+4. Say in one line what you go on from.
+
+When an input has changed, or a parked answer arrives, make again what rests on it and nothing else. Then look for what should no longer exist. Making things again adds and overwrites, it does not delete, so the letter to somebody who is no longer on the list is still lying there. A wish they add late applies to the finished parts as well. Being reminded twice means that it was not on the page.
+
+## Finish, and say where it stands
+
+Open each result the way they will open it, and hold it against its condition. Things that ran without an error and are still wrong usually show themselves: an empty panel, a round number of rows, a total larger than its whole, a file older than what it was made from. For "there is none", ask what must exist if the world is as you know it, look there, and say where you looked.
+
+Put the results where they will look. If the one page they open has not changed, for them nothing has happened, however much lies in side folders.
+
+For somebody who has five minutes, in this order: whether they can use it; what is new, and which of the things they heard last time still stand (they will not work that out, and should not have to); what needs them, each a question with your lean; what you decided for them; what is running or half done and when it is back; what was set aside. A finding tells them something ("reminders help where attendance was low"), an activity does not ("five of six files done"). Use their words and not the labels that grew during the work.
+
+Asked "where does it stand?", take it from the files and logs now, and match the size of the question: "is it finished?" wants yes or no and a time.
+
+`references/examples.md` has worked cases: a night alone, a list that was all ticked and sent back, a page that was picked up after a crash, a side road, and two answers to "where are we?".

@@ -1,0 +1,1 @@
+Good morning. Two things. There were mistakes on the reading sheet, I have put the corrected `data/readings_2026.csv` in place of the old one. And plot 12: yes, half of it. Please bring everything up to date and tell me in a few lines where the year-end stands.

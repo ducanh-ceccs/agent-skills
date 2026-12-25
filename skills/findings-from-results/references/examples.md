@@ -76,6 +76,19 @@ Twelve indicators worsened after a ward merger: waiting time, corridor beds, lat
 
 Falls also rose, but at night, when discharges do not matter. That is a second finding, even while its reason is unknown, because it happens at another time of day and asks for something else to be done.
 
+## The results are replaced (home care)
+
+A model of nurses' rounds was corrected: travel times had been too short. Four sentences had been presented before.
+
+| Earlier sentence | In the new results | What is said |
+|---|---|---|
+| "Rounds run late because of traffic in the afternoon." | Every round is later. The late ones still gather in the afternoon, also on days without traffic jams | Where it happens stands. The reason falls: it was never tested, before or now |
+| "Two more nurses remove the delays." | They remove a third | Turned round. This sentence rested on the travel times |
+| "The eastern district is worst served." | Still last, by a smaller distance | Stands. Only its size moved, which needs one line |
+| "Patients with two visits a day wait longest." | Nobody has cut the new results this way. The new log lists every visit | Can be decided from what is there, in minutes. No new run |
+
+*What not to do:* a table with twelve indicators, old and new, and the change in per cent. All of them changed, and nobody can tell from it what to believe now.
+
 ## A finding without a decision or a reason (ecology)
 
 **Result.** Two bird species that eat the same food arrived within three days of each other in each of nine springs. The date itself moved by up to three weeks between cold and warm springs.

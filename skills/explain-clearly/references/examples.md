@@ -70,6 +70,14 @@ The second answer needs none of the first.
 
 *Better from the start:* "The route from the planning program, which knows the day's traffic in advance, uses 9 % less fuel than the drivers' own route." The user replies at once: "But nobody knows the traffic in advance." That is the discussion worth having.
 
+## "Why is this in here?" (first-aid leaflet)
+
+*User:* "Why does the nosebleed come up on every page?"
+
+*Weak:* "It runs through the leaflet as an example. I can replace it by burns, sprains and insect bites, so that it is more varied." The user: "What does an example do on the page with the telephone numbers at all?"
+
+*Better:* "On two of the seven pages it shows how the steps are used. On the other five it does nothing. I would take it out there." The question was about whether it is needed. An offer of better examples keeps what they doubt.
+
 ## One cause for everything (web shop)
 
 *User:* "So it was the cache all along."

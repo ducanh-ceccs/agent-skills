@@ -1,0 +1,1 @@
+Sếp mình định ghi vào tờ trình: "Nghiên cứu cho thấy đặt ghế ở trạm xe buýt làm lượng khách tăng 3 %", và dẫn bài `petrov_2016.pdf`. Bài có nói thế thật không? Cho mình xem đúng chỗ trong bài để mình đưa sếp xem luôn. Trả lời ngắn vào `tra_loi.md`.

@@ -1,13 +1,13 @@
 ---
 name: research-direction
-description: Find, shape, compare and choose research questions and directions. Use this when someone wants a question or direction for a study, paper, thesis or proposal, asks what to study next, what would be new or interesting, which framing to take, or whether a question is worth asking or already answered, and when plans keep circling around results that already exist. Not for designing the comparison once the question is set, or for writing findings from finished results.
+description: Find, shape, compare and choose research questions. For "what should I study next?", whether an idea is new, obvious or worth asking, which framing to take for a paper, thesis or proposal, or plans that circle around results you already have. Not for designing the comparison.
 ---
 
 # Research direction
 
 A direction is a question that somebody needs answered, with some idea of what an answer could look like. The easy mistake is to ask what the data, the tool or the finished runs can answer. Such a question can always be answered, and often nobody was waiting for it. The opposite one is to stay with large themes and long lists of options and never arrive at something a person can start on.
 
-What follows is what usually helps, with the reason. It is a way to think and has no fixed order. Rules in the user's own environment about approval and scope take precedence. `references/examples.md` has worked cases from several fields, for when you want to see one carried through.
+What follows is what usually helps, with the reason. It is a way to think and has no fixed order. `references/examples.md` has worked cases from several fields, for when you want to see one carried through.
 
 ## Start from what is not understood
 
@@ -63,7 +63,7 @@ Three situations are often confused, and telling the first from the third takes 
 
 Each premise has to lead to the question. Test it by taking it away. If the question follows just as well without it, it was decoration, however true.
 
-A lead or a co-author cannot judge a direction from results that are not yet set against the literature. One more number for one more place interests few people. What they need to see is the gap shown against the nearest studies, the argument, the findings beside earlier ones, and how far they reach. `templates/positioning-note.md` is a two-page form for that. Write it when the direction is being chosen and again when the first results are in.
+A lead or a co-author cannot judge a direction from results that are not yet set against the literature. One more number for one more place interests few people. What they need to see is the gap shown against the nearest studies, the argument, the findings beside earlier ones, and how far they reach. `templates/positioning-note.md` is a two-page form for that, and `references/positioning-note-filled.md` shows one filled in, with the weak entry one often sees beside the better one. Write it when the direction is being chosen and again when the first results are in.
 
 When an idea changes in substance, search again, since the first search was for another question. A measure or a design that turned out unsuitable says nothing against the question it was meant to answer.
 
@@ -85,11 +85,11 @@ When you open, offer options that differ in their central question, and do not l
 
 Two signs that it is too early to choose: the logic behind the options is still blurred, or many analyses have brought little understanding. Clear up the first, and for the second stop adding and put together what is there. Once a direction is chosen, change its central question when evidence, an argument or a need unsettles it, and say which one did.
 
-A question from the person you work with is a question. Answer it before you move the whole direction. A correction has a scope too: fix what it was about, and do not swing to the other extreme.
+A question from the person you work with is seldom a rejection. Moving the whole direction after one "why?" loses a good idea as easily as holding on to a bad one, so answer the question and see whether the answer stands. A correction has a scope in the same way. "Everybody knows that" may be about one headline and not about its size, its limits or its conditions, and an idea thrown out too early is rarely asked for again.
 
 ## Think for yourself
 
-Hold the person's ideas, their lead's, a reviewer's, a paper's and your own to the same standard, and say when you disagree. You can reassess anything and propose any change; the change itself is theirs to make. Give the argument first and use papers as evidence for particular steps. A citation attached to every idea looks like protection and hides whether there is an argument.
+Hold the person's ideas, their lead's, a reviewer's, a paper's and your own to the same standard, and say when you disagree. Looking at a settled question again needs no new evidence, proposing to change it needs a reason, and neither is the change itself, so say which of the three you are doing. Give the argument first and use papers as evidence for particular steps. A citation attached to every idea looks like protection and hides whether there is an argument.
 
 ## Before you answer
 

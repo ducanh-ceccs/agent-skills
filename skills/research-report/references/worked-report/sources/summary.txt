@@ -1,0 +1,42 @@
+all days: 84 days, 396 lunches a day
+   yesterday + 5 %                              short on 13 days, by 176 at most;   42 thrown away a day
+   same day last week + 5 %                     short on  8 days, by 112 at most;   23 thrown away a day
+   mean of the last four same weekdays + 5 %    short on  7 days, by  66 at most;   22 thrown away a day
+   admission list of 4 pm + 3 %                 short on  2 days, by   2 at most;   12 thrown away a day
+   the same, public holidays left out of it     short on  3 days, by  66 at most;   24 thrown away a day
+without week 9: 77 days, 398 lunches a day
+   yesterday + 5 %                              short on 11 days, by 161 at most;   40 thrown away a day
+   same day last week + 5 %                     short on  6 days, by 112 at most;   21 thrown away a day
+   mean of the last four same weekdays + 5 %    short on  6 days, by  20 at most;   19 thrown away a day
+   admission list of 4 pm + 3 %                 short on  1 days, by   2 at most;   12 thrown away a day
+   the same, public holidays left out of it     short on  2 days, by  11 at most;   21 thrown away a day
+week 9: 7 days, 378 lunches a day
+   yesterday + 5 %                              short on  2 days, by 176 at most;   65 thrown away a day
+   same day last week + 5 %                     short on  2 days, by  73 at most;   55 thrown away a day
+   mean of the last four same weekdays + 5 %    short on  1 days, by  66 at most;   51 thrown away a day
+   admission list of 4 pm + 3 %                 short on  1 days, by   2 at most;   10 thrown away a day
+   the same, public holidays left out of it     short on  1 days, by  66 at most;   51 thrown away a day
+Mondays: 12 days, 461 lunches a day
+   yesterday + 5 %                              short on 12 days, by 161 at most;    0 thrown away a day
+   same day last week + 5 %                     short on  0 days, by   0 at most;   24 thrown away a day
+   mean of the last four same weekdays + 5 %    short on  0 days, by   0 at most;   24 thrown away a day
+   admission list of 4 pm + 3 %                 short on  0 days, by   0 at most;   13 thrown away a day
+   the same, public holidays left out of it     short on  0 days, by   0 at most;   24 thrown away a day
+Saturdays: 12 days, 315 lunches a day
+   yesterday + 5 %                              short on  0 days, by   0 at most;  117 thrown away a day
+   same day last week + 5 %                     short on  2 days, by   7 at most;   17 thrown away a day
+   mean of the last four same weekdays + 5 %    short on  0 days, by   0 at most;   16 thrown away a day
+   admission list of 4 pm + 3 %                 short on  0 days, by   0 at most;   10 thrown away a day
+   the same, public holidays left out of it     short on  0 days, by   0 at most;   16 thrown away a day
+not Mon or Sat: 60 days, 400 lunches a day
+   yesterday + 5 %                              short on  1 days, by 176 at most;   36 thrown away a day
+   same day last week + 5 %                     short on  6 days, by 112 at most;   25 thrown away a day
+   mean of the last four same weekdays + 5 %    short on  7 days, by  66 at most;   23 thrown away a day
+   admission list of 4 pm + 3 %                 short on  2 days, by   2 at most;   12 thrown away a day
+   the same, public holidays left out of it     short on  3 days, by  66 at most;   25 thrown away a day
+
+short days of the four-week rule: week 2 Tue by 11, week 3 Sun by 2, week 9 Fri by 66, week 10 Thu by 2, week 11 Thu by 11, week 12 Wed by 16, week 12 Thu by 20
+the same with the margin at 8 %: short on 3 days, thrown away a day 33
+present rule on Mondays: short by 144 on average
+usual weeks, lunches below a Monday: Sat 147, Sun 158
+week 9 against usual weeks: Wed -114, Thu -133, Fri +91

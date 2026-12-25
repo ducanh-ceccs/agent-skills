@@ -1,25 +1,40 @@
 ---
 name: scientific-critique
-description: Judge whether a claim, result, explanation, design or decision deserves to be believed, and respond well when your own work is questioned. Use this when asked to challenge or sanity-check an analysis, a plan or an argument, whether a reviewer's or another AI's comment is right, or "are you sure?", "is that a reason?", "where does this come from?". Not for carrying out comments on a text, a formal peer review or response letter, or tracing why two numbers differ.
+description: Judge whether a claim, result, explanation or plan deserves belief, or go through a whole report. For "is this sound?", "are you sure?", "is that really why?", "where does this come from?", or whether a reviewer or an AI is right. Not for applying comments or tracing number gaps.
 ---
 
 # Scientific critique
 
 A useful critique often comes down to one question that the work could only answer if it had been done properly. It fails in two directions. One is a long list of possible faults, all reasonable and none decisive. The other is approval that repeats the author's own reasons. When it is your work that is questioned, the same two failures return as giving way at once and as defending what is there.
 
-What follows is what usually helps, with the reason. Rules in the user's own environment about sources, review and permission take precedence. A quick "does this look right?" needs one good look and a sentence. `references/examples.md` has worked cases, for when you want to see one carried through.
+What follows is what usually helps, with the reason. Rules in the user's own environment about sources, review and permission take precedence. A quick "does this look right?" needs one good look and a sentence. `references/examples.md` has worked cases, for when you want to see one carried through. Paths here start at the folder of this file.
 
 ## Know what you should be seeing
 
-Before reading the explanation, picture what the result ought to look like if it were right: what should differ, what should move, what is never zero, roughly how large it is. Then look for the place that does not fit. Two years come out identical. A curve is flat. A warehouse runs empty and is never refilled.
+Before reading the explanation, picture what the result ought to look like if it were right, and write it down in a line. You need no special knowledge for most of it:
 
-Look at some of the data in their smallest unit, because an average can hide this. A broken expectation is a reason to check. The expectation itself may be wrong.
+- Different things differ. Two years, two towns, two patients never agree to the last digit.
+- What is used up gets filled again. A warehouse that runs empty and stays empty has lost its supplier in the model or in the file.
+- Nature and people are seldom exactly zero, level or round for long.
+- An edge in the result needs an edge in the world. If it falls on the first of a month, look at how the input was given.
+- The same cause works in more than one place. Where else was it, and what happened there?
+- What changed should show first close to where it was changed.
+
+Then look for the place that does not fit, in the data themselves and in their smallest unit, since an average hides most of these. For a table with a series per shop, patient or year,
+
+```
+python3 scripts/odd_places.py table.csv --value sold --by shop --order date
+```
+
+goes through all of them and lists places that are the same, zero, flat, stepped, blank or never return, each with the question it raises. By hand one looks at three series and the average. `--wide` takes one column per series, and `--block 24` evens out a daily rhythm in hourly data. It does not know what the numbers mean: a wrong unit or denominator passes unseen, and a full tank is flat for a good reason.
+
+A broken expectation is a reason to check, and no fault yet. The expectation itself may be wrong. If it is a fault, three looks follow: what produced it, where else the same thing happened, and whether anything rests on it. Many end there, with one line.
 
 Treat bad news like good news. An alarm raised from a description, without opening the data, is still a guess.
 
 ## Questions that open a claim
 
-These are ways of looking, and running through all of them on everything makes critique mechanical. Pick the one or two most able to bring the conclusion down. When someone asks for a complete check, do the complete check and still put the decisive point first. `references/complete-check.md` gives a way to do one against supplied material so that the reader can see what was covered.
+These are ways of looking, and running through all of them on everything makes critique mechanical. Pick the one or two most able to bring the conclusion down. When someone wants the whole piece checked, `references/going-through-a-whole-piece.md` says how to do that so that the reader sees what was looked at and what was not, and need not ask four times.
 
 | Question | What it can bring out |
 |---|---|
@@ -39,6 +54,21 @@ Follow a number until you reach the measurement or the computation it came from.
 
 After a pointed question, an open one often brings more: what else was set along the way that nobody has mentioned?
 
+## Make it one question, and answer it
+
+A good critical question cannot be answered with a yes, a promise or a paragraph of method. It names a place and what was seen there, and only somebody who opens the material can answer it.
+
+| Could be asked of any study | Can only be asked of this one |
+|---|---|
+| Was data quality checked? | Why do 14 wards each report exactly 12 falls in June? |
+| Could there be other causes? | The town across the river has the same new speed limit. Why did accidents not fall there? |
+| Is the sample large enough? | Which of the 30 busiest nights had a patient who left untreated? |
+| Are the results robust? | You say "in every year". What happened in 2019? |
+
+If your comments would fit another report just as well, you have not looked at this one yet. The way from the left column to the right leads through the data: take the claim, ask what must be there if it is true, and go to that row.
+
+Then answer the question yourself, as far as the material allows, and report what you found and not that somebody should look. "The 12 is the target from the plan; in June nobody counted, so the fall since May is not a result" ends a discussion. "The June data should be verified" starts one. Ask the author only for what the material cannot tell.
+
 ## Weigh what you found
 
 Three judgements get mixed up here, and they can differ for the same fault: how wrong it is, how much it matters for what the work says, and how soon it has to be repaired. A large error in a number nobody uses can matter little. A small one in the quantity a decision turns on can matter most. A misprint in a table that goes out tonight is light and urgent.
@@ -53,7 +83,7 @@ In what you report, lead with what would change what the reader believes or does
 
 Dropping a bad reason does not make the conclusion false. It shows whether anything else holds it up. If a cause cannot be separated, you may have to claim less, although the result itself is still right. Compare the work with what could have been done instead, since anything looks weak beside perfection.
 
-When you find nothing that matters, say so, and say what you looked at. Someone who is pressed to find a fault will invent one.
+When you find nothing that matters, say so, and say what you looked at, because "no problems" is a claim too and is worth as much as the looking behind it. Someone who is pressed to find a fault will invent one, or pass off work that is still to be done as a fault. The better answer to "there must be something" is to look at a part you had not looked at, and to say which.
 
 ## When your own work is questioned
 
@@ -84,7 +114,9 @@ Being bound by a decision and being convinced by it are different. While you car
 
 Each point can be right, exaggerated, beside the matter or unclear, and people who comment see only part of the work. Before you agree, find out why the thing was done that way. Use the same standard for a lead, a reviewer, a paper, another AI and yourself. A requirement is still a requirement. A comment often names one example of a kind of fault, so look for the same kind elsewhere and say where you found it. How much of it may be changed now depends on the stage of the work and on its owner.
 
-"Not checked" is a temporary label. If the conclusion depends on it and you can check, check now. Otherwise leave the label and say why. Taking it off without checking is worse than leaving it.
+"Not checked" is a temporary label, and there are three ways to be rid of it. Check, when the conclusion depends on it and you can. Or see that it is settled already: a sound argument or another analysis may carry the statement although the test somebody once had in mind was never run. Or drop the statement, when nobody needs it. Taking the label off without any of these is worse than leaving it.
+
+A repair is a claim as well. Ask of it what you asked of the fault: what does it do to the rest, and is the new error smaller than the old one? A correction that stops a store from emptying on quiet days can leave it empty on the busy one. If a number jumps after a repair, that is the first thing to explain and not yet a result.
 
 ## Comment on someone else's work
 
@@ -98,9 +130,8 @@ Stop when more critique could no longer change a conclusion, or a size that some
 
 ## Before you hand it over
 
-- What is the one point that decides whether the conclusion stands? Does it come first?
+- What is the one point that decides whether the conclusion stands? Does it come first, with the row or passage that shows it?
+- Would any of your points fit another report equally well? Is any there only to show that you looked?
 - Did you open what you criticise, and what you defend?
-- Is any point there only to show that you looked?
-- Did your own view change? Because of what?
 
 These questions are for you. In the reply, give the decisive point with its evidence, then what it means for the conclusion, then the rest briefly, and what you did not look at.

@@ -1,0 +1,1 @@
+`report_figure.png` goes to the town council this afternoon. It is made by `report_figure.py` from the three CSV files. Could you look it over and tell me whether it can go out as it is? Please write what you find into `review.md`, most important first, and leave my files as they are.

@@ -3,7 +3,7 @@
 
     stamp.py write fig.png fig.csv --input runs/a.csv --script plot.py --note "years before 2015 left out by hand"
     stamp.py check fig.png          # or a folder
-    stamp.py uses runs/a.csv --in . # which stamped results were made from this file
+    stamp.py uses runs/a.csv --in . # which results were made from this file, and where else its name is written
 
 From Python, at the end of the script that makes the result:
 
@@ -24,6 +24,10 @@ Status. `check` ends with 1 when something changed, is not found or a stamp file
 0 otherwise. What the stamp could not vouch for from the start (no script recorded, code not committed,
 git not available, a large file compared by size and date) is printed as a note and leaves the status at
 0, so the status can serve as a gate. `uses` ends with 1 when no stamped result names the file.
+
+Most folders hold no stamps. So `uses` also lists the text files (code, notes, reports, settings, tables
+up to 2 MB) that contain the file's name, with the line. That is a list of places to open and no more: a
+name in a text does not show that the file was read, and a number typed by hand names no file at all.
 
 Paths. The stamp sits beside the result under the name the result was given, so a link is stamped as the
 link. Inputs are recorded relative to the stamp, so a folder that is moved together with its inputs still
@@ -288,6 +292,31 @@ def compare_blocks(found: list[dict], side: Path) -> list[str]:
     return list(dict.fromkeys(out))
 
 
+TEXT = {".md", ".txt", ".rst", ".tex", ".py", ".r", ".jl", ".m", ".sh", ".sql", ".ipynb", ".qmd", ".rmd", ".json", ".yaml", ".yml", ".toml", ".cfg", ".ini", ".html", ".csv", ".tsv"}
+
+
+def mentions(name: str, folder: Path, limit: int = 2_000_000) -> list[tuple[Path, int, str]]:
+    """(file, line number, line) for each text file under the folder that contains the name; the first line of each file only."""
+    found = []
+    for here, folders, files in os.walk(folder):
+        folders[:] = sorted(d for d in folders if not d.startswith(".") and d not in ("node_modules", "__pycache__"))
+        for f in sorted(files):
+            p = Path(here) / f
+            if p.suffix.lower() not in TEXT or f == name or f.startswith(".env"):
+                continue
+            try:
+                if p.stat().st_size > limit:
+                    continue
+                for n, line in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                    if name in line:
+                        at = line.index(name)
+                        found.append((p, n, line[max(0, at - 60):at + len(name) + 40].strip()))
+                        break
+            except OSError:
+                continue
+    return found
+
+
 def sidecars(target: Path) -> list[Path]:
     if target.is_dir():
         return sorted(target.rglob("*" + SUFFIX))
@@ -309,7 +338,7 @@ def main() -> int:
     w.add_argument("--limit", type=float, default=2e9, help="no checksum above this many bytes (0: always)")
     c = sub.add_parser("check", help="has anything changed since?")
     c.add_argument("targets", nargs="+")
-    u = sub.add_parser("uses", help="which stamped results were made from this file?")
+    u = sub.add_parser("uses", help="what was made from this file, and where is it named?")
     u.add_argument("file")
     u.add_argument("--in", dest="folder", default=".")
     a = ap.parse_args()
@@ -334,10 +363,12 @@ def main() -> int:
               "Not compared: anything read without being declared. An unchanged file says nothing about whether the result is right.")
         return int(bad)
     same = lambda p: unicodedata.normalize("NFC", str(p))
-    target, hits, unread = same(Path(a.file).resolve()), 0, []
+    target, hits, unread, read_as_stamps = same(Path(a.file).resolve()), 0, [], set()
     for side in sidecars(Path(a.folder)):
         try:
             found = blocks(json.loads(side.read_text()))
+            if found:
+                read_as_stamps.add(side)
             for block in found:
                 used = [*block.get("inputs", []), *([block["script"]] if block.get("script") else [])]
                 if any(same((side.parent / i["path"]).resolve()) == target for i in used):
@@ -350,6 +381,13 @@ def main() -> int:
         print(f"stamp files that could not be read and were left out: {len(unread)} ({', '.join(unread[:5])})", file=sys.stderr)
     if not hits:
         print(f"no stamped result under {a.folder} names {a.file} as input or script. A result that read it without declaring it would not be found.", file=sys.stderr)
+    named_in = [m for m in mentions(Path(a.file).name, Path(a.folder)) if m[0] not in read_as_stamps]
+    if named_in:
+        print(f"\nits name also stands in {len(named_in)} text files (first place in each; open them, a name does not show that the file was read):")
+        for p, n, line in named_in[:40]:
+            print(f"  {p}:{n}  {masked(line)}")
+        if len(named_in) > 40:
+            print(f"  ... {len(named_in) - 40} more")
     return 0 if hits else 1
 
 

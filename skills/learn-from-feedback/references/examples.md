@@ -34,6 +34,26 @@ In the next weeks every offer opens with half a page on visas, also those for pl
 
 The guess goes back to the owner once, with what would follow from it.
 
+## Wide here, narrow there (campsite signs)
+
+The owner walks past the washhouse with the printed signs. "This one, for instance, nobody can read from the path. Make it bigger, forty-point or so. And only put up what is new, they know the rest."
+
+| What he gave | Too narrow | Too wide | What he meant |
+|---|---|---|---|
+| "this one, for instance" | one new sign | | every sign that is read from a path |
+| "forty-point or so" | | forty-point everywhere, also on the card beside the washing machine | legible from where people stand |
+| "only what is new" | | the sign about the deep water comes down, since it is five years old | he had just counted three signs about the same opening hours |
+
+One remark was carried too short a way and two too far, in the same minute. What travels each time is the thing that bothered him: standing on the path and not being able to read, and reading the same hours three times.
+
+## The right words and the wrong meaning (bicycle workshop)
+
+*Note in the assistant's file of preferences:* "He likes short job cards: 'There, that is how to write it' (9 May)."
+
+*What happened on 9 May:* the assistant had shown a card with every step and the mechanic's name. The master typed his own version, "Check brakes, replace what is worn", and added, "There, that is how to write it." He was not praising a card. He was replacing it, and the thing he had taken out was the mechanic's name and the steps, not the length.
+
+The quotation is correct to the letter. It had been found by searching for approving words, and nobody had read the message above it.
+
 ## The repair that broke something else (school survey)
 
 *Head teacher about a report:* "That pupils are tired on Mondays, we knew."

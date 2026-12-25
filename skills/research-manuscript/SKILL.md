@@ -1,41 +1,52 @@
 ---
 name: research-manuscript
-description: Write or rebuild a journal or conference manuscript, a thesis chapter or a section of one, so that a reader outside the project can follow and believe it. Use this when drafting or restructuring an abstract, introduction, methods, results or discussion, when turning a report or AI draft into a paper, when choosing between main text and supplement, or when co-authors find a draft confusing, repetitive or full of numbers. Not for deciding what the findings are, light edits to a settled text, proofs, response letters or journal formatting.
+description: Write or rebuild a paper, thesis chapter or section so that outsiders follow and believe it. For an abstract, introduction, methods, results or discussion, turning a report or AI draft into a paper, or checking that a paper agrees with itself. Not for light edits or reviewer replies.
 ---
 
 # Research manuscript
 
 A manuscript is read by people who do not know the project and owe it nothing. A first draft usually fails them in a particular way, above all when an AI wrote it from a model and its output. It is correct, it has every section, and it describes the model to itself: it lists values, explains distinctions of its own making, answers objections nobody raised and reports the state of the code. The opposite failure comes after many rounds of trimming. The text is smooth, and nobody can tell any more how much, where, or compared with what.
 
-What follows is what usually helps, with the reason. The journal's instructions, the decisions of the authors and the rules in the user's own environment take precedence. For a single paragraph, use the part that concerns it. `references/before-and-after.md` shows weak passages rewritten.
+Both have one cure. Somebody has to stop at each phrase as a stranger would and ask what it is there for. Most of this page is about where to stop and what to do with the answer. The journal's instructions, the decisions of the authors and the rules in the user's own environment take precedence. For a single paragraph, use the part that concerns it.
+
+Paths such as `scripts/...` and `references/...` start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
+
+| To see | Open |
+|---|---|
+| a whole short paper rebuilt, with its data, its sources and the reasons for each change | `references/worked-section/notes.md`, then `draft.md` and `rebuilt.md` beside it |
+| one passage of a kind (a results paragraph, a gap that was none, fourteen sensitivity tests, a measure of your own, text trimmed to nothing) | `references/before-and-after.md` |
 
 ## Know what the paper says
 
 Try to write the answer of the paper in a sentence or two, and beside it the results that carry it, each with the figure or table that shows it. Everything in the main text then has a task: it leads to one of these, supports it, speaks against it, or says how far it reaches. If the sentences will not come, polishing paragraphs will not help. Go back to the results.
 
-The results can be drafted before the last runs are in, and that is a good way to see which figure or run is still missing. Give each part its question, analyse what exists, mark every open place, and word the text around it so that an unwelcome result would fit as well. A figure borrowed to hold a place is not evidence, so remove it before anyone outside reads the text.
+The results can be drafted before the last runs are in, and that is a good way to see which figure or run is still missing. Give each part its question, analyse what exists, mark every open place, and word the text around it so that an unwelcome result would fit as well. A story written early pulls the numbers towards it. A figure borrowed to hold a place is not evidence, so remove it before anyone outside reads the text.
 
-Before building a whole paper or section, read a few recent papers from the target journal that do a similar job. See what each section does for the argument, how much is explained, what the figures carry and what is always there, such as a closing paragraph on how the paper is organised. Take over what works, and do not pour your content into their mould.
+Before building a whole paper or section, read a few recent papers from the target journal that do a similar job. Look for what each paragraph does for the argument, how much is explained and what the figures carry. What you want is how they reason. Copying the shape gives a text that has every part and no thread.
 
 ## What each part has to do
 
 Reviews, theory papers and some journals divide the work differently. The tasks are much the same.
 
-**The introduction is an argument.** What people need to know or decide, what earlier work has achieved, what is still missing, why that matters, and therefore the question and the way this paper answers it. A gap has to pass two tests. It must be real: open the studies you say lack something and see whether they do. It need not be that nobody has looked. That a result was never repeated, that its size is unknown or that nobody knows where it stops are gaps too. And this paper must close it, or say which part it closes. Earlier work is there to lead to the gap, so group it by what it shows and not by paper. State the question where the reader can find it. Come back to the contributions once the discussion is written, since what was learned is seldom quite what was expected. If the question itself changed after the results were seen, tell the authors, and call that part exploratory in the text.
+**The introduction is an argument.** What people need to know or decide, what earlier work has achieved, what is still missing, why that matters, and therefore the question and the way this paper answers it. Earlier work is there to lead to the gap, so group it by what it shows. A sentence for each paper leaves the reader to find out why it is there.
 
-**The motivation starts from the problem, not from the thing you study.** Say why the problem matters, with a real event and its numbers, why it is harder under the new conditions, what the setting of this study is, and only then bring in the thing studied, which now enters as a candidate to be tested. "The flood shows that drainage has to be assessed with care, and permeable paving is being laid across the city, so what it contributes has to be measured" leaves the question open. "The flood happened, so permeable paving is needed" has answered it before the study began.
+Test the gap by opening the studies that are said to lack something. Three things turn up often. They did it after all, in a footnote or a supplement. They set out to do another step, such as detailed design where you do early screening, and then they lack nothing. Or the gap is real and this paper does not close it, only a part, which it should then name. A gap need not be that nobody has looked. That a result was never repeated, that its size is unknown or that nobody knows where it stops are gaps too, and often better ones.
 
-**The methods have to be believed on a first pass.** A competent reader goes from top to bottom and wants to feel that each step follows, before giving an hour to the equations. Say for the choices that matter what was chosen, what else was possible and on what grounds. A standard method needs its source. A measure of your own needs its definition, what a high and a low value mean, what it could be mistaken for, and a word that it is yours. Separate what was tested from what was only considered. The laborious step on which the conclusion rests deserves its space, and routine conversions do not. Models go on changing after the methods were written, so hold every equation, threshold and data version in the text against what was actually run. Where they differ, find out which of the two departed from what was decided.
+When the paper weighs a candidate, such as a treatment, a technology or a policy, watch where it enters. An introduction that opens with its promise has answered the question before any result is shown, and readers take what follows for advocacy. Start from the problem it is meant for, and let it come in as something whose effect is not known. "The flood shows that drainage has to be assessed with care, and permeable paving is being laid across the city, so what it contributes has to be measured" leaves the question open. "The flood happened, so permeable paving is needed" does not. A methods paper or a description of something new has no such candidate and may start from the thing itself.
 
-**The results say what is the case.** A paragraph usually reads best when it opens with that and then gives the observations that show it. A closing sentence that says it again helps only in a long one. State the result and point to the figure in brackets, since "Figure 4 shows the distribution of" delays it. A small point can be one sentence. Put the findings in an order in which each can be pictured from what came before, for instance the whole, then time, then place, then how firm it is. A term or a measure that a result depends on is defined before that result, so look for words that are used a page before they are explained. The order in which the work was done is seldom that order. Unless the journal joins the two, leave recommendations and untested reasons for the discussion. A reason that the study itself tested is a result.
+Come back to the contributions once the discussion is written, since what was learned is seldom quite what was expected. If the question itself changed after the results were seen, tell the authors, and call that part exploratory in the text.
 
-**The discussion starts where the results stop.** It says what they mean beside what was known. If they agree with earlier work, that is the beginning: what does your resolution, your measure or your setting show that the known pattern did not? If they disagree, why might that be? Then say what someone should now understand or do differently, and under which condition. Do not go through the numbers again. Repeat one where it is set beside something new, such as the size an earlier study found. A sentence for every possible user of the study is a list, and it hides the one implication that really follows.
+**The methods have to be believed on a first pass.** A competent reader goes from top to bottom and wants to feel that each step follows, before giving an hour to the equations. For the choices that matter, say what was chosen, what else was possible and on what grounds. When somebody asks "is this a standard method?", there are two good answers: a source, or a definition with what a high and a low value mean, what the measure could be mistaken for, and a word that it is yours. Separate what was tested from what was only considered. The laborious step on which the conclusion rests deserves its space, and routine conversions do not. Models go on changing after the methods were written, so hold equations, thresholds and data versions against what was actually run. Where they differ, find out which of the two departed from what was decided. It is not always the text.
 
-**Limits tell the reader what not to conclude**, and what would lift the limit. A limit that matters also leads into the outlook: say which method would lift it, what would change and what you expect to find. If an unfinished check could change a result, do it before submission. If that is impossible, lower the claim and tell the reader why. Unfinished work that changes nothing for the reader stays in your notes.
+**The results say what is the case.** A paragraph usually reads best when it opens with that and then gives the observations that show it, because the reader then knows what each number is for. A closing sentence that says it again helps only in a long one, and a small point is one sentence. "Figure 4 shows the distribution of" delays the result; state it and put the figure in brackets. Order the findings so that each can be pictured from what came before. From the whole to the place where there is enough data to go deep is often right, with the tests of firmness last, unless the conclusion hangs on one assumption, and then that test comes early. A term or a measure that a result depends on has to be explained before the result, and drafts that grew piece by piece often have it three paragraphs later.
 
-**The abstract is read alone.** It needs the problem, what was done, the main answer, with a number where it carries the point, how firm it is, and what follows, without terms that only the paper explains.
+A reason that the study itself tested is a result. An untested one belongs to the discussion, unless the journal joins the two.
 
-**Headings say what the section holds.** Where the journal leaves the choice, name a section for what is in it and not with a textbook label, and change the heading when the content changes. A method that would serve for any case is named for what it does, without this paper's case in its heading, so that readers can see it is general.
+**The discussion starts where the results stop.** That your results agree with earlier work is the beginning: what does your resolution, your measure or your setting show that the known pattern did not? If they disagree, why might that be? Then go in this order: what is now understood that was not, which decision that bears on, and only then who takes that decision. Drafts start at the end, with a sentence for planners, one for operators and one for insurers, and the reader never learns what any of them should do differently. Do not go through the numbers again. Repeat one where it is set beside something new, such as the size an earlier study found.
+
+**Limits tell the reader what not to conclude,** and what would lift the limit. If an unfinished check could change a result, do it before submission. If that is impossible, lower the claim and tell the reader why. Unfinished work that changes nothing for the reader stays in your notes.
+
+**The abstract is read alone.** It needs the problem, what was done, the main answer, with a number where it carries the point, how firm it is, and what follows, without terms that only the paper explains. It is also the part that is most often left behind when the numbers change.
 
 ## Read it as a stranger
 
@@ -50,13 +61,14 @@ This often does the most for a draft. Go slowly, stop at each phrase that you wo
 | Does this source exist, and does it say this, about this place and this thing? | change the sentence to what the source supports, or find the right source. A source about one country does not speak for three |
 | Would anyone have thought otherwise? (ask this of statements, not of results) | it is common knowledge or a defence against nobody |
 
-The authors go over such phrases without noticing, because they know what is meant. An AI goes over them because they sound right.
+The authors go over such phrases without noticing, because they know what is meant. An AI goes over them because they sound right. When two people stop at the same sentence for different reasons, one asking what it means and one asking whether it was tested, the sentence is usually the problem and not its wording.
 
 ## Signs of a draft that talks to itself
 
 - It announces distinctions: "we distinguish four notions of attendance". The reader needs the one that prevents a misreading, once, beside the number it concerns.
 - It qualifies by denial: "an indicative figure, not an observed cost". Say what it is. A denial earns its place where readers would otherwise take the number for something else, and then once is enough. If it contradicts the heading it stands under, such as "applies to all schools" in a table about one school, the item is in the wrong place.
 - It tells its own repair: what was corrected, what an earlier version did, why the new way is safer. Keep the weakness of an earlier way where it is the reason for the present one, or where published numbers change.
+- It gives thoughts to people it did not study: "planners may prefer", "what a decision-maker holds fixed". Say the condition itself: "at a fixed budget".
 - It comments on its own figures: which colours were used, why values should be compared from the labels. If a figure needs that, change the figure.
 - It gives an inventory first, such as areas, counts, medians and percentiles for every case, and the message last or never.
 - It uses the project's words: names of versions, files and runs, the code's word for an area, a scenario called by its label with no word on what it is like.
@@ -64,25 +76,34 @@ The authors go over such phrases without noticing, because they know what is mea
 
 ## Numbers
 
-Keep the numbers that let the reader see how large, where or when, and leave the others to the table or figure. A number that carries a point needs something to be measured against: a limit, a typical value, the other case. Cutting all of them is as bad as listing all, because "substantially higher" cannot be weighed. The word next to a number has to match it, since a third is not "slightly". A number that carries a claim keeps its interval or spread, if it has one, and the number of cases where readers need it. Say what an average is taken over. A number that appears in several places has to be the same in all of them, so check abstract, text, tables and captions together after every change. Check too which run each figure was drawn from, since a figure can be right and belong to an earlier version.
+Keep the numbers that let the reader see how large, where or when, and leave the others to the table or figure. A number that carries a point needs something to be measured against: a limit, a typical value, the other case. Cutting all of them is as bad as listing all, because "substantially higher" cannot be weighed. The word next to a number has to match it, since a third is not "slightly". A number that carries a claim keeps its interval or spread, if it has one, and the number of cases where readers need it.
 
-## One name for one thing
+## Does the paper agree with itself?
 
-Two names make the reader look for two things, and one name for two things hides a difference that matters. Settle the main terms early in a short list, with what each one covers and which names it replaces. Choose words a specialist outside the project would use. Replace by reading each place, because the same word can mean something else two pages later. Leave spelling, punctuation and other conventions until the content has settled.
+After a few rounds it seldom does, because each change was made in one place. The abstract still has the figure from the run before last, the text says fifteen models and the table lists seventeen, one area goes by three names, and an abbreviation lost its explanation when a paragraph was cut. Reading does not find these well, since every sentence is right by itself.
+
+```
+python3 scripts/consistency.py paper.docx supplement.docx table2.csv --names "study area|study region"
+```
+
+reads Word, LaTeX, Markdown and tables, and lists with line numbers: counts of the same thing that differ, numbers in the abstract or conclusion that the paper does not have, one value in two precisions, abbreviations used and not explained, two spellings of a word, figures without a mention and mentions without a figure, gaps in the numbering, marks such as [CITE] and "Fig. XX", and sentences that stand in two places. On the drafts of one real paper it listed faults that a co-author had been marking by hand, such as a target in two precisions and a passage pasted twice, and an abstract number that no longer matched the text in the version the authors took for final. Run it before the text goes to somebody else, and again after their round. It points at places and does not judge them: two counts may be counts of two things. It cannot see that two unlike names mean one thing, so give it the names you suspect with `--names`.
+
+The names are worth settling early in a short list, with what each covers and which ones it replaces, because two names make the reader look for two things and one name for two things hides a difference that matters. Choose words that a specialist outside the project would use, and replace by reading each place. Leave spelling, punctuation and other conventions until the content has settled.
+
+What it does not look at: whether each figure was drawn from the same run as the numbers beside it. A figure can be right and belong to an earlier version.
 
 ## What goes where
 
-The main text holds what the conclusion rests on and what speaks against it. The supplement holds what someone needs to check or repeat the work, and does not retell the paper. For a model that means what differs from the default, what varies between cases and what is held fixed, in words and not in variable names. Show the default beside your own value where the change matters for the conclusion. The rest stays in the project's own files.
+The main text holds what the conclusion rests on and what speaks against it. The supplement holds what someone needs to check or repeat the work, and does not retell the paper. For a model that means what differs from the default, what varies between cases and what is held fixed, in words and not in variable names. Show the default beside your own value where the change matters for the conclusion. How the settings were found, checked and filtered stays in the project's own files.
 
-When the text has to get shorter, look first at the long passages that were added along the way. Keep the equations and the explanation the conclusion rests on, and move how the data were processed to the supplement, with one sentence that points there.
+When the text has to get shorter, look first at the long passages that were added along the way, and at how the data were processed, which can move to the supplement and leave one sentence behind. The equations and the explanation the conclusion rests on stay.
 
-Sensitivity tests are the usual place where a paper grows. Keep apart tests of a different nature, such as changing one step and changing the baseline itself, because they answer different doubts. Lead with the ones that move something, and with the one a critic would ask about first. Say what moves, the ranking or the size, because that matters differently to someone choosing a region and to someone pricing one project. Give the rest one sentence and a pointer to the supplement, which holds the full definitions of the cases. For any single check the question is what it does to the reading: if the reader would understand the conclusion the same way without it, it belongs in the supplement, and if it changes the direction, the size that matters or the reach, it stays in the main text, however minor it was meant to be. A check on the model itself, or a fault met and repaired on the way, is no finding. It takes a few lines with the assumptions or the sensitivity tests, and a figure only when it changes how a result is read. Set among the findings, it will be read as one.
+Sensitivity tests are the usual place where a paper grows. For any single one the question is what it does to the reading. If the reader would understand the conclusion the same way without it, it belongs in the supplement. If it changes the direction, the size that matters or the reach, it stays in the main text, however minor it was meant to be. Say what moves, the ranking or the size, because that matters differently to someone choosing a region and to someone pricing one project. Tests that change one step and tests that change the baseline answer different doubts, so do not mix them in one list. A check of the model itself tells the reader how far to trust the results and says nothing about the world, so a few lines beside the assumptions usually do. It is a result of its own when the method is the question, or when others face the same choice and would decide differently for knowing it.
 
 ## Working on it with others
 
 - A comment usually names one example of a fault, or shows what the text led someone to misunderstand. Look for the same fault in the whole section, and change no more than it requires.
 - When you drop an idea, say so and say why. Authors find out later that a point has gone, and then trust the whole revision less. That you found no support yet is a reason to word it as open, not to delete it.
-- Remove the obvious faults before a senior author reads. Their hour should go to the argument.
 - Read the whole section again from the top after a round of changes. Added sentences often repeat what was there, answer a question the text no longer raises, or only defend against one reviewer. Before adding one, see whether a sentence already there can carry the point.
 
 Do not fill a hole with an invented number, reason or reference. Leave a visible mark that says what is missing.
@@ -94,4 +115,4 @@ Do not fill a hole with an invented number, reason or reference. Leave a visible
 - Does the paper do what the introduction says about each gap, and has every claim in the conclusion a result behind it?
 - What did the earlier version say that this one no longer says?
 
-These questions are for you. Hand over the text itself, and after it a short note: what you changed in meaning, what you cut, and what the authors have to supply or decide.
+These questions are for you. Hand over the text itself, and after it a short note: what you changed in meaning, what you cut, what the checker listed that you left as it is, and what the authors have to supply or decide.

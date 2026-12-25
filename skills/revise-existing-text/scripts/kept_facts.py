@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""After revising a text, list the numbers, citations and negation words that are no longer the same.
+"""After revising a text, list the numbers, citations, negations and words of strength that are no longer the same.
 
     kept_facts.py before.md after.md
     kept_facts.py draft_v1.docx draft_v2.docx --ignore-years
@@ -23,16 +23,23 @@ or new is, with a changed sentence it stood in.
   "isn't" (and the Vietnamese "không", "chưa", "chẳng", "đừng") than the closest changed sentence of the
   other version has.
   A sentence with a negation word that has no close partner at all is counted, not listed.
+- Words of strength: a changed sentence in which words such as "may", "likely", "suggests", "all", "only",
+  "most", "always" or "caused" (and "có thể", "tất cả", "chỉ", "chứng minh" ...) came or went, shown beside
+  its closest partner. This is where a claim quietly becomes firmer or weaker.
+- Old words beside new numbers: a changed sentence whose numbers differ while its words of size or order
+  ("slightly", "most", "twice", "largest", "falls") are the same. After a rerun the number is right and
+  the word may no longer be.
 
 Status 0 when nothing was lost or added, 1 otherwise, 2 when a file cannot be read. Only the standard
 library is used. A .docx is read from its XML, so text in text boxes, headers and footers is not seen,
 and text marked as deleted by tracked changes is left out.
 
-What was checked is that the same digits, citation marks and negation words are in both versions. What
-was not checked is everything about meaning: a number can keep its digits and change what it is said
-about, its unit or its sign in words ("fell by" to "rose by"); a citation can stay and move to a claim it
-does not support; and words such as "may", "all", "only" and "most" are not followed. A clean result is
-a reason to read the changed sentences with less worry, not a reason to skip them.
+What was checked is that the same digits, citation marks and listed words are in both versions. What was
+not checked is everything about meaning: a number can keep its digits and change what it is said about, its
+unit or its sign in words ("fell by" to "rose by"); a citation can stay and move to a claim it does not
+support; a claim can change with words that are on no list, and a sentence rewritten so far that it has no
+close partner is not compared. A clean result is a reason to read the changed sentences with less worry,
+not a reason to skip them.
 """
 from __future__ import annotations
 
@@ -350,12 +357,58 @@ def negations(b: list[str], a: list[str]) -> int:
     return found
 
 
+STRENGTH = re.compile(r"""(?<!\w)(?:may|might|could|should|must|will|likely|unlikely|probably|possibly|perhaps|seems?|appears?|suggests?|suggested|indicates?|indicated
+    |shows?|showed|demonstrates?|demonstrated|proves?|proved|confirms?|confirmed|all|every|each|any|always|only|mainly|mostly|most|largely|partly|entirely|some|several|few
+    |typically|usually|generally|often|sometimes|significantly|significant|clearly|caus(?:e|es|ed|ing)|associated
+    |có\ thể|có\ lẽ|có\ khả\ năng|dường\ như|tất\ cả|mọi|chỉ|phần\ lớn|hầu\ hết|luôn|thường|đôi\ khi|chứng\ minh|cho\ thấy|gợi\ ý|gây\ ra|chắc\ chắn|đáng\ kể)(?!\w)""", re.I | re.X)
+SIZE = re.compile(r"""(?<!\w)(?:slight(?:ly)?|small(?:er|est)?|little|modest(?:ly)?|moderate(?:ly)?|substantial(?:ly)?|large(?:r|st|ly)?|strong(?:er|est|ly)?|sharp(?:ly)?|mark(?:ed|edly)
+    |considerabl[ey]|marginal(?:ly)?|minor|most|majority|minority|half|third|quarter|twice|double[ds]?|triple[ds]?|few|many|high(?:er|est)|low(?:er|est)|more|less|fewer|nearly|almost
+    |exceed(?:s|ed|ing)?|above|below|within|ris(?:e|es|ing)|rose|fell|falls?|increas(?:e|es|ed|ing)|decreas(?:e|es|ed|ing)|first|second|last|similar|equal|unchanged
+    |hơi|nhẹ|mạnh|đa\ số|phần\ lớn|hầu\ hết|một\ nửa|gấp\ đôi|gần\ như|cao\ nhất|thấp\ nhất|cao\ hơn|thấp\ hơn|tăng|giảm|vượt|dưới|trên)(?!\w)""", re.I | re.X)
+
+
+def wording(b: list[str], a: list[str], opts) -> int:
+    """Pairs of changed sentences in which words of strength differ, or numbers differ beside the same words of size."""
+    index: dict = {}
+    for i, s in enumerate(a):
+        for w in set(re.findall(r"\w+", s.lower())):
+            index.setdefault(w, []).append(i)
+    index = {w: ids for w, ids in index.items() if len(ids) <= 200}
+    values = lambda s: Counter(v for _, _, v in scan_numbers(s, opts.decimal_comma))
+    firm, stale = [], []
+    for s in b:
+        if s.lstrip().startswith("|"):
+            continue
+        close = closest(s[:2000], a, index)
+        if close is None:
+            continue
+        w0, w1 = (Counter(m.lower() for m in STRENGTH.findall(x)) for x in (s, close))
+        if w0 != w1:
+            firm.append((", ".join(sorted((w0 - w1).elements())) or "nothing", ", ".join(sorted((w1 - w0).elements())) or "nothing", s, close))
+        z0, z1 = (Counter(m.lower() for m in SIZE.findall(x)) for x in (s, close))
+        if z0 & z1 and values(s) - values(close) and values(close) - values(s):
+            stale.append((", ".join(sorted(set(z0 & z1))), s, close))
+    cut = lambda s: s[:220] + ("..." if len(s) > 220 else "")
+    if firm:
+        print(f"\nwords of strength that differ: {len(firm)}")
+        for lost, new, s, close in firm[:opts.limit or None]:
+            print(f"  gone: {lost}; new: {new}\n      before: {cut(s)}\n      after:  {cut(close)}")
+    if stale:
+        print(f"\nnew numbers beside the same words of size or order: {len(stale)}")
+        for words, s, close in stale[:opts.limit or None]:
+            print(f"  does it still fit: {words}\n      before: {cut(s)}\n      after:  {cut(close)}")
+    if opts.limit and max(len(firm), len(stale)) > opts.limit:
+        print(f"\n(the first {opts.limit} of each are shown; --limit 0 shows all)")
+    return len(firm) + len(stale)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("before")
     ap.add_argument("after")
     ap.add_argument("--decimal-comma", action="store_true", help="read 3,514 as three and a half, and 1.240 as 1240")
     ap.add_argument("--ignore-years", action="store_true", help="leave out four-digit numbers that look like years")
+    ap.add_argument("--limit", type=int, default=15, help="pairs shown in each of the two lists of wording (default 15, 0 for all)")
     a = ap.parse_args()
     b, c = sentences(read(a.before)), sentences(read(a.after))
     nb, _ = numbers(b, a)
@@ -376,10 +429,11 @@ def main() -> int:
     (xb, wb), (xc, wc) = citations(only_b), citations(only_c)
     n += report("citations", xb, xc, wb, wc, cb, cc)
     n += negations(only_b, only_c)
+    n += wording(only_b, only_c, a)
     if n:
-        print(f"\n{n} places to look at. Only digits, citation marks and negation words were compared, not what they are said about.")
+        print(f"\n{n} places to look at. Digits, citation marks and listed words were compared, not what they are said about.")
     else:
-        print("\nthe same numbers, citation marks and negation words are in both versions. "
+        print("\nthe same numbers, citation marks, negations and words of strength are in both versions. "
               "Whether each still says the same thing was not checked.")
     return int(n > 0)
 

@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 SCRIPT = Path(__file__).with_name("in_source.py")
@@ -185,6 +186,30 @@ def main() -> None:
         assert code == 2 and "cannot be read" in out, out
         code, out = run("doc.md", "--source", "src.txt", "--what", "ids", cwd=d)
         assert code == 2 and "--id-pattern" in out, out
+
+        # Word and Excel files, written here from their XML so that no library is needed.
+        w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+        x = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+        rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+        with zipfile.ZipFile(d / "draft.docx", "w") as z:
+            z.writestr("word/document.xml", f'<w:document xmlns:w="{w}"><w:body><w:p><w:r><w:t>Visits rose by 12.5 to </w:t></w:r><w:r><w:t>1,340.</w:t></w:r></w:p>'
+                       '<w:p><w:r><w:t>The nurse said \u201cwe had no chairs left in March\u201d.</w:t></w:r><w:del><w:r><w:delText>777</w:delText></w:r></w:del></w:p></w:body></w:document>')
+        with zipfile.ZipFile(d / "book.xlsx", "w") as z:
+            z.writestr("xl/workbook.xml", f'<workbook xmlns="{x}" xmlns:r="{rel}"><sheets><sheet name="Visits" r:id="a"/><sheet name="Notes" r:id="b"/></sheets></workbook>')
+            z.writestr("xl/_rels/workbook.xml.rels", '<R><Relationship Id="a" Target="worksheets/s1.xml"/><Relationship Id="b" Target="/xl/worksheets/s2.xml"/></R>')
+            z.writestr("xl/sharedStrings.xml", f'<sst xmlns="{x}"><si><t>total</t></si><si><r><t>we had no chairs </t></r><r><t>left in March</t></r></si></sst>')
+            z.writestr("xl/worksheets/s1.xml", f'<worksheet xmlns="{x}"><sheetData><row><c t="s"><v>0</v></c><c><v>1340</v></c><c><v>12.499999999999998</v></c></row></sheetData></worksheet>')
+            z.writestr("xl/worksheets/s2.xml", f'<worksheet xmlns="{x}"><sheetData><row><c t="s"><v>1</v></c></row></sheetData></worksheet>')
+        code, out = run("draft.docx", "--source", "book.xlsx", cwd=d)
+        assert code == 0, out
+        assert "in book.xlsx, sheet Visits" in row(out, "line 1 number 1,340"), out
+        assert row(out, "line 1 number 12.5"), out
+        assert "sheet Notes" in row(out, "line 2 quote") and "777" not in out, out
+        code, out = run("draft.docx", "--source", "src.txt", cwd=d)
+        assert code == 1 and "NOT FOUND" in row(out, "line 2 quote"), out
+        (d / "bad.docx").write_text("no zip", encoding="utf-8")
+        code, out = run("bad.docx", "--source", "src.txt", cwd=d)
+        assert code == 2 and "cannot be read" in out, out
 
         # A PDF source without pdftotext on the path: a clear message and status 2.
         make_pdf(d / "paper.pdf", [

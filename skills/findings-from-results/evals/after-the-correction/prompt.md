@@ -1,0 +1,1 @@
+The courier model was corrected and the new results are in files/new.csv. Our five findings from September are in files/earlier_findings.md, and files/what_changed.md says what was corrected. Which of them still stand? Write it to status.md so that I can send it to the group tonight, one go.

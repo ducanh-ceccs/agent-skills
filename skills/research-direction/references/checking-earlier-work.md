@@ -2,7 +2,7 @@
 
 For when you are about to say that a question has or has not been answered, and for when an idea is set aside. Memory of the literature is no search, and one phrase typed into two search boxes is one search. The aim is a search someone else could repeat, with its limits in view.
 
-Adapted from `references/novelty.md` of the `light-idea` skill in Light0305/Light-Science (MIT). The search routes, the four bounded statements and the questions for the nearest work come from there, reordered and cut for this skill. The example and the direction card are ours.
+Adapted from the `light-idea` skill in Light0305/Light-Science (MIT, (c) 2026 Light0305). The search routes, the four bounded statements and the questions for the nearest work come from its `references/novelty.md`, reordered and cut for this skill. The card at the end is a short form of its `templates/idea-card.md`. The example is ours.
 
 ## Start from the sentence you want to write
 

@@ -1,6 +1,6 @@
 ---
 name: revise-existing-text
-description: Correct, tighten or comment on an existing text whose argument is meant to stand, such as a submitted or accepted manuscript, proofs and author queries, a co-author's draft, a shared proposal or form, or a document your lead has commented on. Use this when someone asks to proofread, tighten, clean up or apply comments to such a text. It settles how far to change it, what to leave alone and how to show it. Not for a new text, rebuilding an argument or structure from the ground up, judging the science, removing AI-sounding style, or a response letter to reviewers.
+description: Correct, tighten or update a text whose argument stands, and know how far to go. For proofreading, an accepted paper, proofs, a co-author's draft, applying comments, new numbers in old sentences, or seeing what a revision changed. Not for a new text or rebuilding an argument.
 ---
 
 # Revise an existing text
@@ -57,11 +57,19 @@ In a proposal, an application or a contract, a verb is a promise. Ask who will d
 
 Then read the whole paragraph, and any text that must agree with it, such as the form that goes with the proposal. Added words often repeat what stood two lines below, and a corrected term often survives somewhere else. After a pass against overclaiming, go once from the original to your version and ask what was cut too far.
 
+## New numbers in old sentences
+
+Results are computed again, and the text has to follow. The author has settled these sentences, so change the numbers and leave the rest, as long as the sentence still says the same thing. Rewriting them all makes everybody read the section as if it were new.
+
+What needs your attention is the word next to the number. "A slight increase" was written for 4 % and now stands beside 19 %. "The largest share" may belong to another town. "All four", "twice", "remained below", an order of names, a figure mentioned for what it no longer shows: these do not change by themselves, and the sentence with the right number and the old word is the hardest error to see. Where the meaning did change, say so to the owner before the wording, since a conclusion further on may rest on it.
+
+`python3 scripts/kept_facts.py before.docx after.docx` lists exactly these places after the update: new numbers beside unchanged words of size or order. The abstract, the conclusion, captions and any second document that repeats the number need the same update.
+
 ## Show it so that the owner can decide
 
 Let the owner see where something changed, from what, to what and why. Tracked changes do this, and so does a short table. For plain text, `git diff --no-index --word-diff old new` shows it word by word, and `latexdiff` does it for LaTeX. Changes of wording can be grouped, changes of meaning have to be seen one by one. Keep apart what you changed, what you propose, and what you noticed and left alone. Say what you deleted. Do not present something as new that was already there. When the text you check is itself a revision, say of each remark whether the sentence is new, changed or old, since the old ones may have been through review already.
 
-When the owner turns a change down, drop it everywhere it occurs, including the places that followed from it.
+When the owner turns a change down, drop it everywhere it occurs, including the places that followed from it, and drop only that. "You changed my column headings" asks for the headings back and not for the whole table as it was. If you cannot tell how far an objection reaches, name what you will restore and what you will keep.
 
 ## Answer questions and comments about the text
 
@@ -74,11 +82,19 @@ Before writing the answer, be able to say what is being asked, what is wrong if 
 ## Before you hand it over
 
 - Can you point to the request, requirement or error behind each change? Which ones are there only because you like them better?
-- Does any changed sentence claim more, less or something else than before? `python3 scripts/kept_facts.py before after` lists the numbers, citations and negations that are no longer the same in the two versions (Markdown, LaTeX, text, .docx). It shows where to look first. A clean result does not show that the meaning survived.
+- Does any changed sentence claim more, less or something else than before? The author will not reread all of them, and neither did you.
 - Would the author still recognise their own argument and arrangement?
 - Did you say plainly what is wrong, also where the author is senior?
-- Does the paragraph around each change still read as one piece?
 
-When you apply many replacements at once, `python3 scripts/apply_edits.py` takes them as a list and writes nothing unless each one fits exactly as often as expected, which catches the replacement that matched nothing and the one that also hit a place nobody looked at.
+Two commands do what rereading does badly:
+
+```
+python3 scripts/kept_facts.py before after
+python3 scripts/apply_edits.py text.md edits.json --dry-run
+```
+
+`kept_facts.py` sets the two versions side by side (Markdown, LaTeX, text, .docx) and lists numbers and citations that are gone or new, a "not" that disappeared, sentences where "may", "some" or "suggests" gave way to something firmer or the other way round, and new numbers beside old words. It shows where to look first. A clean result does not show that the meaning survived.
+
+`apply_edits.py` is for many replacements at once. It takes them as a list and writes nothing unless each one fits exactly as often as expected, which catches the replacement that matched nothing and the one that also hit a place nobody looked at.
 
 These questions are for you. In your reply, say which of these checks you ran and what they returned, and give the number and kind of changes, the few that affect meaning first, and what you saw and did not touch.

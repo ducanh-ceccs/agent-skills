@@ -2,6 +2,8 @@
 
 For a table that others will search, compare across or decide from: a table of studies, a comparison of options, a list of design decisions. A table of numbers inside a report needs little of this. A team's own conventions on column names, language, colours and status values take precedence.
 
+A table earns its place when there are many things to compare or when people will come back to look something up. Three things that differ in one respect are quicker told in a sentence.
+
 Such a table is read one cell at a time, by someone who filtered for a row or ran down a column. That reader has no paragraph around the cell. Most of what follows comes from that.
 
 ## Decide what one row is, before filling anything
@@ -14,9 +16,9 @@ Changing the unit halfway is the usual reason a table stops adding up: one row c
 
 ## Columns for filtering, columns for reading
 
-A category column is there to be filtered. It works when its values are short, few and closed, that is taken from a fixed list. Where a row belongs to several groups, put them in the one cell, separated by commas, so that a filter still finds each. One overall category column is often worth having for a quick first cut.
+A category column is there to be filtered. It works when its values are short, few and closed, that is taken from a fixed list. Where a row belongs to several groups, put them in the one cell, separated by commas, so that a filter still finds each.
 
-A category cannot carry a judgement. When a category column holds an important decision, such as "kept" or "dropped", give it a column beside it with the grounds, in two to four short points.
+A category cannot carry a judgement. When a category column holds an important decision, such as "kept" or "dropped", give it a column beside it with the grounds. Without them the next reader can only trust the word or start again.
 
 Where a fact came from, and whether anyone has checked it, are questions about the row and not part of its content. Give the source or link its own column and the state of checking its own column, so that the content can be read without them and each can be filtered alone.
 
@@ -46,7 +48,7 @@ When two parts of one source contradict each other and that is what the row has 
 
 ## How much goes in a cell
 
-Short points, one idea each, starting with the content. About 25 words is a good upper size, because longer ones are no longer taken in at a glance. A longer sentence is worth keeping when it carries several numbers together with what each is a share of, since splitting it would part the numbers from their base.
+Short points, one idea each, starting with the content, because a cell is taken in at a glance or not at all. A longer sentence is worth keeping when it carries several numbers together with what each is a share of, since splitting it would part the numbers from their base.
 
 When a cell wants a paragraph, the analysis belongs in a document, and the cell holds its conclusion and the link.
 

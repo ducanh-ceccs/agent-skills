@@ -1,0 +1,13 @@
+Allotment gardens at the Old Weir
+Invoice for the garden year 2026
+
+Plot {plot}, {gardener}
+
+Rent, {area} m2             {rent}
+Water, {m3} m3           {water}
+Share of the pump            {pump}
+Missing work hours, {missing}       {hours_fee}
+Paid in advance             {advance}
+To pay                       {total}
+
+Please pay by 15 December 2026.

@@ -1,0 +1,97 @@
+# run-a-batch
+
+Start many long computations so that you can always say what is done, what is alive, what died and when it ends, and so that starting
+again after a crash neither loses nor doubles any work.
+
+## The problem
+
+Sixty simulations run overnight. In the morning 41 results are there. Are the other 19 still running, dead, or never started? One
+result is a third of the size of the others. The terminal that started it all was closed at midnight. If you start "everything that
+is missing" again, some of those jobs may still be alive, and two copies now write to the same file.
+
+GNU parallel and its kin keep a job log, but write a line only when a job ends. We tried it: seven jobs, three at a time, parallel killed in the
+middle and started again with `--resume`. Three jobs that were still alive were started a second time. With the small wrapper in this
+folder around each job, every job ran once.
+
+## When to use it, and when not
+
+For batches of minutes to days, on your own machine or a shared one: starting, watching, "how far is it?", "why so slow?", "is it
+dead?", stopping, starting again. For five jobs of two minutes a loop will do. If your cluster has Slurm, or your pipeline has stages
+that depend on each other, use Slurm or Snakemake for handing out the work. The parts here still tell you what those do not: a
+result that is too short, a job that has gone quiet, results made with another version of the code. Which runs are worth doing is a question for `study-design`.
+
+## Install and call
+
+Copy or link this folder alone to `~/.claude/skills/run-a-batch` or `~/.codex/skills/run-a-batch`. It opens by itself, or with
+`/run-a-batch` in Claude Code and `$run-a-batch` in Codex. The scripts work without an assistant.
+
+## A batch in five lines
+
+```bash
+cp ~/.claude/skills/run-a-batch/templates/launch.sh .      # beside jobs.txt, one name per line
+nano launch.sh                                             # what one job does, how many at once, a time limit
+./launch.sh try                                            # one job, alone
+./launch.sh start                                          # all the others, and a watch; again after a crash
+./launch.sh status
+```
+
+Real output of a small batch in which one job fails, one hangs and one writes an empty file:
+
+```text
+batch: 12 jobs, read at 2026-12-25 13:13
+  done           9
+  running        0
+  failed         3   j05 (exit 1)  j06 (over its limit of 6 s)  j07 (the result has 0 bytes, at least 1 are expected)
+  not started    0
+last words of the failed ones:
+  j05: cannot read input of j05
+  ...
+a finished job took 1.6 s (middle), 2.7 s at most; peak memory up to 18 MB
+watch: ended at 13:13, when the batch did
+
+$ cat watch.log
+12-25 13:13 watching 12 jobs every 0.02 min: 1 done, 11 not started
+12-25 13:13 FAILED j05 (exit 1): cannot read input of j05
+12-25 13:13 FAILED j06 (over its limit of 6 s): start j06
+12-25 13:13 ENDED. 9 of 12 done, 3 not sound: j05, j06, j07
+```
+
+## What is in it
+
+| Part | What it does |
+|---|---|
+| `templates/launch.sh` | the whole batch on one machine: try, start, status, stop, start again. Uses xargs, which is installed everywhere |
+| `scripts/run_job.py` | runs one job: record from the first second, complete-or-absent result, time limit, memory, checksum of the code, a lock that lives as long as the job, and `--places` so that never more than N run at once, whoever started them |
+| `scripts/batch_status.py` | sorts all jobs into done, running, silent, short, failed, not started; rate and end. With `--watch 5` it stays and speaks only when something happened. Also reads batches started in another way |
+| `references/launchers.md` | the same under GNU parallel, Slurm, several machines |
+| `references/examples.md` | five worked cases: the honest estimate, the empty results, the idle machine, the morning after a crash, the slow search |
+| `SKILL.md` | the judgement around it: memory, shared machines, dead or alive, why slow, what to tell the person |
+
+The job has to write to the place it is given (`{out}`). For a program with a fixed output name: `prog && mv fixed.csv {out}`.
+
+Needs: Python 3.9 or newer, Linux (macOS should work, except that a paused job is not recognised), `xargs`, `flock` and `setsid` for the
+template (`flock` and `setsid` are not part of macOS). No package to install.
+
+## How far it was tested
+
+`scripts/test_run_job.py` breaks real small batches and looks what is left: a failing job, a hanging one, an empty result, a program that
+cannot start, a job killed, a wrapper killed while its job goes on, the launcher killed in the middle, a finished result cut
+afterwards, a paused job, two starts at once, more places than allowed, other code half-way. About 30 seconds, at most four jobs at once. By hand:
+closing the terminal, GNU parallel 20231122.
+
+In model sessions: the status script was used in all four earlier sessions on two invented batches. In one session on a new case (24
+jobs, one failing, one that hangs, one that ends well with a cut file) the assistant took the template, tried one job, started the rest detached,
+named the three with their causes and left nothing running. Two things it had to add by hand are now in the scripts. Without the skill it gave
+the same answer, with a launcher of 81 lines written for the occasion. On a batch of a few minutes, then, the gain is a launcher that has been
+tested by breaking it, and not a better answer.
+
+Not tried: Slurm, records on a network drive, batches over days, macOS, more than a few dozen jobs. Peak memory is that of the largest single process.
+
+## Make it yours
+
+What a team agrees on, such as machine names, how much of a shared machine one may take, or where results are copied to, belongs in your
+own notes or in a file beside the batch, and not in this folder. If you already have a queue you trust, keep it and take only
+`run_job.py`, or only the watch.
+
+The cases behind it come from months of simulation batches on shared machines, where the same small set of accidents came back:
+a filtered process list, a table that said "running" for ever, a claim file of a dead worker, a watch that had died before the batch did.

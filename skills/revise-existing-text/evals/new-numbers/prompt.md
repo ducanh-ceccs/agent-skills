@@ -1,0 +1,1 @@
+Our Table 3 has changed. `files/message.md` is what my colleague wrote, `files/old_table3.csv` and `files/new_table3.csv` are the two versions, `files/results.md` is the text. Please put the new numbers into the text, save it as `results_new.md`, and write me a short note to go with it.

@@ -1,0 +1,1 @@
+Please carry on with the booklet, the notes say how far it is. It goes to the printer this afternoon at four, and I will be back shortly before that. Write to me in `for_ruth.md` where it stands, so that I can decide whether it goes out.

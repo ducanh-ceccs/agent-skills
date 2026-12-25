@@ -1,0 +1,9 @@
+group,falls_per_1000_days_with_mats,falls_per_1000_days_without_mats
+geriatric,6.4,8.3
+medical,3.3,5.4
+surgical,4.0,3.9
+all wards,4.4,5.8
+falls in the year,1231,
+all wards rate,5.1,
+share at night (10 pm to 6 am),47 %,
+share with injury,29 %,22 %

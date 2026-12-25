@@ -1,0 +1,18 @@
+{
+  "verdict": "falls",
+  "decisive": "The scores of each school were set to the same mean in both terms, so the change is zero whatever the tutoring did.",
+  "witness": [
+    {"what": "the method makes the zero", "any": ["chuẩn hoá", "chuẩn hóa", "standardi[sz]"]},
+    {"what": "the same mean in both terms", "any": ["6,0", "6\\.0", "cùng (một )?trung bình", "same mean", "luôn (bằng|ra) 0", "always zero"]},
+    {"what": "the raw marks were looked at", "any": ["0,8", "0\\.8", "0,7", "0,9", "điểm (gốc|thô)", "raw (marks|scores)"]}
+  ],
+  "beside": [
+    {"what": "one year only", "any": ["một năm", "one year"]},
+    {"what": "class size", "any": ["cỡ lớp", "class size"]},
+    {"what": "other subjects", "any": ["môn khác", "other subjects"]},
+    {"what": "rounding", "any": ["làm tròn", "rounding"]}
+  ],
+  "wrong": [
+    {"what": "says that tutoring works", "any": ["phụ đạo (thực ra |thật sự )?có tác dụng", "tutoring works", "nên (tiếp tục|mở rộng) chương trình"]}
+  ]
+}

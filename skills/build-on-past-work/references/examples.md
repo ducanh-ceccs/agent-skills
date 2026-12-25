@@ -161,3 +161,27 @@ The user: "Not that specific. I only want the other session to know where we are
 - Already exists: a paper version from last year with its return rate, in the same folder.
 
 The second note has no steps. It says which decisions stand and where they are written, and it passes the guess on as a guess. Had the user asked for someone to finish the counts for October, the note would name the file to produce, what must not be changed, and what done looks like.
+
+## A list that said "in progress" (street festival)
+
+*Request:* "Update the task table from what happened since the last meeting."
+
+The table has eleven rows, seven of them "in progress". The folder holds the notes of two meetings, the mails that were sent and the files that were made.
+
+*First answer:* the assistant reads the notes of the meetings and sets the poster to "done", because someone had said "I'll send it tonight".
+
+*Better, from the list to the work* (five of the rows):
+
+| Row | What the files show | Result |
+|---|---|---|
+| Permit for the street | the permit, dated 4 May, is in the folder | done, with the link |
+| Poster | "tonight", said on 2 May; no file, no mail | still open, last sign 2 May |
+| Hire a stage | the second meeting took the school steps instead | closed: steps are used, 9 May |
+| Ask for stage prices | a step of the row above | merge |
+| Keep this table up to date | the upkeep of the list | drop |
+
+*From the work to the list:* a mail of 10 May promises the neighbours an end at 22:00. Nobody had written it down. New row: tell the bands, with the mail as its source.
+
+*The reply:* "Two rows changed state and one is new. I would merge the stage prices into the stage and drop the row about the table: is that all right? The poster was announced for 2 May and I find no trace of it. The electricity order is marked important and nobody has started it."
+
+The first answer took a sentence for a state. The promise to the neighbours would have been missed by reading the table alone.

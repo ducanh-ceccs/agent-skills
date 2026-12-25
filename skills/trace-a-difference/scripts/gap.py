@@ -1,12 +1,21 @@
 #!/usr/bin/env python3
 """Take the gap between two result tables apart: which cases each side has, and where the rest comes from.
 
+    gap.py old.csv new.csv                                  # start here: every column, no options needed
     gap.py old.csv new.csv --key site --key year --value cost
     gap.py old.csv new.csv --key site --value cost --value-b cost_total --by region --top 20 --tol 0.005
     gap.py old.csv new.csv --key id --value cost --number-keys --decimal comma --sep ";"
 
-Each table has one row per case, the key columns name the case, and the value column holds the number.
-The gap is new minus old. It is printed as three parts that add up to it exactly:
+With two files and nothing else it finds the columns that name a case, says which it took, and prints one
+line per column: in how many shared cases it changed, up or down, by how much in total, how many cases went
+from a number to exactly 0 or from 0 to a number (often a missing value that a program filled in), and
+where the change is largest. It then prints the command that takes the column that changed most apart.
+When the columns are one quantity spread over time or place (month_1 ... month_12, 2020 ... 2025), the table
+is wide: every cell is then a case, named by its row and its column, and the gap is taken apart at once.
+--wide says so when the names do not show it, --value or --long says the opposite.
+
+With --value, one column is taken apart. Each table has one row per case, the key columns name the case,
+and the value column holds the number. The gap is new minus old, in three parts that add up to it exactly:
 
     cases only the new table has  -  cases only the old table has  +  change in the cases both have
 
@@ -29,8 +38,8 @@ read as zero: its case is left out of the sums on both sides, counted and listed
 the other side holds for those cases.
 
 Ends with status 0 when the two tables agree within --tol (and --rtol, a share of the larger value), 1
-when they differ, 2 when a table cannot be used: a key that repeats, a column that is missing or named
-twice, rows with more or fewer cells than the header, a number format that can be read two ways ("1,234"
+when they differ, 2 when a table cannot be used: a key that repeats, no columns that name each case once,
+a column that is missing or named twice, rows with more or fewer cells than the header, a number format that can be read two ways ("1,234"
 with nothing else to go by), or a value column with no readable number. Only the standard library is
 used, and both tables are held in memory (about half a gigabyte and five seconds per million rows). For tables far
 larger than that, an outer join in pandas, polars or duckdb is the better tool.
@@ -49,6 +58,8 @@ import heapq
 import io
 import math
 import re
+import shlex
+import statistics
 import sys
 import unicodedata
 from collections import defaultdict
@@ -62,6 +73,9 @@ ONE_POINT_3 = re.compile(r"[+-]?[1-9]\d{0,2}\.\d{3}$")      # "1.234": a decimal
 COMMA_DEC = re.compile(r"[+-]?(?:\d{1,3}(?:\.\d{3})+|\d+),\d+(?:[eE][+-]?\d+)?$")
 POINT_GROUPS = re.compile(r"[+-]?\d{1,3}(?:\.\d{3}){2,}$")
 COMMA_GROUPS = re.compile(r"[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?$")
+
+
+quote = shlex.quote
 
 
 class Unusable(Exception):
@@ -143,6 +157,214 @@ def read(path: str, keys: list[str], value: str, by: str | None, sep: str | None
     if not raw:
         raise Unusable(f"{path}: no rows under the header")
     return {"path": path, "raw": raw, "groups": groups, "sep": sep, "encoding": encoding, "column": value}
+
+
+def open_text(path: str) -> str:
+    with open(path, "rb") as f:
+        first = f.read(2)
+    if first in (b"\xff\xfe", b"\xfe\xff"):
+        return "utf-16"
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            for _ in f:
+                pass
+        return "utf-8-sig"
+    except UnicodeError:
+        return "cp1252"
+
+
+def read_all(path: str, sep: str | None) -> dict:
+    """The whole table as text, with the same refusals as read(): used when no value column was named."""
+    encoding = open_text(path)
+    with open(path, newline="", encoding=encoding) as f:
+        start = "".join(f.readline() for _ in range(30))
+        f.seek(0)
+        sep = sep or find_sep(start)
+        reader = csv.reader(f, delimiter=sep)
+        header = [h.strip() for h in next(reader, [])]
+        if not header:
+            raise Unusable(f"{path}: the file is empty")
+        while header and not header[-1]:      # a separator at the end of every line
+            header.pop()
+        n, rows, ragged = len(header), [], []
+        for r in reader:
+            if not r:
+                continue
+            if len(r) != n and (len(r) < n or any(x.strip() for x in r[n:])):
+                ragged.append((reader.line_num, len(r)))
+            else:
+                rows.append(r)
+    if ragged:
+        raise Unusable(f"{path}: {len(ragged)} rows do not have the {n} cells of the header, first at line {ragged[0][0]} ({ragged[0][1]} cells). "
+                       f"A cell may hold the separator {sep!r} without quotes, or the separator is another one (--sep).")
+    if not rows:
+        raise Unusable(f"{path}: no rows under the header")
+    names = [h or f"(column {i + 1})" for i, h in enumerate(header)]
+    twice = sorted({h for h in names if names.count(h) > 1}) if len(set(names)) < len(names) else []
+    if twice:
+        raise Unusable(f"{path}: columns with the same name: {', '.join(twice[:5])}; rename them so that it is clear which one is meant")
+    return {"path": path, "sep": sep, "encoding": encoding, "at": {h: i for i, h in enumerate(names)}, "lines": rows}
+
+
+def number_like(text: str) -> bool:
+    s = text.strip().replace("\u2212", "-")
+    if plain(s) is not None:
+        return True
+    u = split_unit(s) if s else None
+    return bool(u and re.search(r"\d", u[0]))
+
+
+def sort_columns(tables: list[dict]) -> tuple[list[str], list[str]]:
+    """Columns of both tables: those that could name a case, and those that hold numbers."""
+    names, nums = [], []
+    for c in (c for c in tables[0]["at"] if c in tables[1]["at"]):
+        cells = [r[t["at"][c]].strip() for t in tables for r in t["lines"]]
+        filled = [x for x in cells if x]
+        readable = sum(map(number_like, filled))
+        whole = all(re.fullmatch(r"[+-]?\d{1,10}(?:\.0+)?", x) for x in filled)
+        if not filled or readable < 0.5 * len(filled):
+            names.append(c)
+        else:
+            nums.append(c)
+            # Whole numbers with no blank and few distinct values can name a case too (year, month, seed, id).
+            if whole and len(filled) == len(cells):
+                names.append(c)
+    return names, nums
+
+
+def guess_key(tables: list[dict], names: list[str], nums: list[str]) -> list[str]:
+    """The fewest columns, from the left, that name each row once in both tables. Text goes before whole numbers."""
+    def once(cols):
+        return all(len({tuple(r[t["at"][c]].strip() for c in cols) for r in t["lines"]}) == len(t["lines"]) for t in tables)
+    order = [c for c in names if c not in nums] + [c for c in names if c in nums]
+    for c in order:
+        if once([c]) and (c not in nums or c == next(iter(tables[0]["at"])) or re.search(r"(?i)(^|_)(id|key|no|nr|code|year|date|time|hour|day|month|step|seq)$", c)):
+            return [c]
+    # Add whole-number columns only when their names say that they count or name something, or they stand left of the first measure.
+    measures = [c for c in nums if c not in names]
+    left = list(tables[0]["at"]).index(measures[0]) if measures else len(tables[0]["at"])
+    order = [c for c in order if c not in nums or list(tables[0]["at"]).index(c) < left]
+    if not order or not once(order):
+        return []
+    kept = list(order)
+    for c in reversed(order):                 # drop what is not needed
+        less = [x for x in kept if x != c]
+        if less and once(less):
+            kept = less
+    return kept
+
+
+def stem(name: str) -> str:
+    """The column name with every number and month replaced: "month_1" and "month_12" have one stem."""
+    return re.sub(r"(?i)\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|\d+", "#", name)
+
+
+def spread(nums: list[str]) -> list[str]:
+    """The columns that look like one quantity spread over several columns: names equal but for a number or a month."""
+    groups: dict[str, list[str]] = defaultdict(list)
+    for c in nums:
+        if "#" in stem(c):
+            groups[stem(c)].append(c)
+    best = max(groups.values(), key=len, default=[])
+    return best if len(best) >= 4 and len(best) >= 0.8 * len(nums) else []
+
+
+def column(t: dict, keys: list[str], value: str, by: str | None = None) -> dict:
+    ki, vi = [t["at"][c] for c in keys], t["at"][value]
+    out = {"path": t["path"], "sep": t["sep"], "encoding": t["encoding"], "column": value,
+           "raw": {tuple(r[i].strip() for i in ki): r[vi] for r in t["lines"]}, "groups": {}}
+    if by:
+        out["groups"] = {tuple(r[i].strip() for i in ki): r[t["at"][by]].strip() for r in t["lines"]}
+    return out
+
+
+def melt(t: dict, keys: list[str], cols: list[str]) -> dict:
+    ki = [t["at"][c] for c in keys]
+    raw, groups = {}, {}
+    for r in t["lines"]:
+        k = tuple(r[i].strip() for i in ki)
+        for c in cols:
+            if c in t["at"]:
+                raw[(*k, c)] = r[t["at"][c]]
+                groups[(*k, c)] = " / ".join(k)
+    return {"path": t["path"], "sep": t["sep"], "encoding": t["encoding"], "column": "every cell", "raw": raw, "groups": groups, "wide": len(cols)}
+
+
+def overview(old: dict, new: dict, keys: list[str], nums: list[str], names: list[str], a: argparse.Namespace) -> int:
+    """One line per column. Status 1 when anything differs."""
+    where = {n: {tuple(r[t["at"][c]].strip() for c in keys): r for r in t["lines"]} for n, t in (("old", old), ("new", new))}
+    both = [k for k in where["old"] if k in where["new"]]
+    only_a, only_b = [k for k in where["old"] if k not in where["new"]], [k for k in where["new"] if k not in where["old"]]
+    name = lambda k: " / ".join(k)
+    print(f"cases: old {len(where['old'])}, new {len(where['new'])}; in both {len(both)}, only old {len(only_a)}, only new {len(only_b)}")
+    for label, ks in (("only in old", only_a), ("only in new", only_b)):
+        if ks:
+            print(f"  {label}: {', '.join(map(name, ks[:6]))}{' ...' if len(ks) > 6 else ''}")
+    for label, x, y in (("old", old, new), ("new", new, old)):
+        miss = [c for c in x["at"] if c not in y["at"]]
+        if miss:
+            print(f"columns only in {label}: {', '.join(miss[:12])}{f' and {len(miss) - 12} more' if len(miss) > 12 else ''}")
+    if not both:
+        print("no case is in both tables: look at the key columns first (--key, and --fold-keys or --number-keys with --value)")
+        return 1
+    rows, same, unread, text = [], [], [], []
+    for c in nums:
+        if c in keys:
+            continue
+        x, y = column(old, keys, c), column(new, keys, c)
+        x["label"], y["label"] = "old", "new"
+        try:
+            said = numbers([x, y], a.decimal)
+        except Unusable as e:
+            unread.append(f"{c}: {str(e).split(': ', 1)[-1]}")
+            continue
+        A, B = x["vals"], y["vals"]
+        pairs = [(k, A[k], B[k]) for k in both]
+        moved = [(k, p, q) for k, p, q in pairs if p is not None and q is not None and abs(q - p) > max(a.tol, a.rtol * max(abs(p), abs(q)))]
+        blank = sum((p is None) != (q is None) for _, p, q in pairs)
+        zeros = [k for k, p, q in moved if (q == 0) != (p == 0)]
+        if not moved and not blank:
+            same.append(c)
+            continue
+        big = max(moved, key=lambda m: abs(m[2] - m[1]), default=None)
+        rows.append({"c": c, "n": len(moved), "up": sum(q > p for _, p, q in moved), "net": math.fsum(q - p for _, p, q in moved),
+                     "base": math.fsum(p for _, p, q in pairs if p is not None and q is not None), "zeros": zeros, "blank": blank, "big": big, "said": said})
+    for c in names:
+        if c not in nums and c not in keys:
+            i, j = old["at"][c], new["at"][c]
+            d = [k for k in both if where["old"][k][i].strip() != where["new"][k][j].strip()]
+            (text.append((c, d)) if d else same.append(c))
+    rows.sort(key=lambda r: (-abs(r["net"]) / (abs(r["base"]) or 1), -r["n"]))
+    if rows:
+        print(f"\ncolumns with numbers that differ in the {len(both)} shared cases, largest relative change first:")
+        print(f"  {'column':28} {'changed':>9} {'up/down':>11} {'sum of old':>16} {'change':>16} {'':>8}  largest at")
+        for r in rows[:a.top + 10]:
+            k, p, q = r["big"] or (("",), 0.0, 0.0)
+            share = f"{100 * r['net'] / abs(r['base']):+.1f} %" if r["base"] else ""
+            at = f"{name(k)}: {num(p)} -> {num(q)}" if r["big"] else ""
+            print(f"  {r['c'][:28]:28} {r['n']:>9} {str(r['up']) + '/' + str(r['n'] - r['up']):>11} {r['base']:>16,.6g} {r['net']:>+16,.6g} {share:>8}  {at}")
+        if len(rows) > a.top + 10:
+            print(f"  ... {len(rows) - a.top - 10} more columns (--top shows more)")
+        for r in rows:
+            if r["zeros"]:
+                k = r["zeros"][0]
+                print(f"  look: {r['c']}: {len(r['zeros'])} cases are exactly 0 on one side and not on the other, for example {name(k)}. A real zero, or a blank that was read as zero?")
+            if r["blank"]:
+                print(f"  look: {r['c']}: {r['blank']} cases have a number on one side only")
+    for c, d in text:
+        k = d[0]
+        print(f"  text differs in {c}: {len(d)} cases, for example {name(k)}: {where['old'][k][old['at'][c]].strip()!r} -> {where['new'][k][new['at'][c]].strip()!r}")
+    for u in unread:
+        print(f"  not read: {u}")
+    if same:
+        print(f"unchanged in all shared cases: {', '.join(same[:15])}{f' and {len(same) - 15} more' if len(same) > 15 else ''}")
+    differ = bool(rows or text or unread or only_a or only_b)
+    print("\n" + ("the two tables differ" if differ else "the two tables agree in every shared column"))
+    if rows:
+        flags = " ".join(f"--key {quote(k)}" for k in keys)
+        print(f"next: gap.py {quote(old['path'])} {quote(new['path'])} {flags} --value {quote(rows[0]['c'])}     (add --by <column> to split the change by group)")
+    print("not in the tables: whether a column means the same quantity in the same unit on both sides, and which side is right.")
+    return int(differ)
 
 
 def load(path: str, keys: list[str], value: str, by: str | None, sep: str | None) -> dict:
@@ -256,8 +478,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("old")
     ap.add_argument("new")
-    ap.add_argument("--key", action="append", required=True, help="column that names a case, repeatable")
-    ap.add_argument("--value", required=True, help="column with the number")
+    ap.add_argument("--key", action="append", help="column that names a case, repeatable (found when not given)")
+    ap.add_argument("--value", help="column to take apart; without it, every column is compared")
+    ap.add_argument("--wide", action="store_true", help="every number column is the same quantity (months, years, sites as columns)")
+    ap.add_argument("--long", action="store_true", help="the columns are different quantities, even if their names look alike")
     ap.add_argument("--value-b", help="its name in the new table, when it differs")
     ap.add_argument("--by", help="column to split the change of shared cases by")
     ap.add_argument("--tol", type=float, default=0.0, help="differences up to this size count as equal (default 0)")
@@ -271,8 +495,47 @@ def main() -> int:
 
     sep = {"\\t": "\t", "tab": "\t"}.get(a.sep, a.sep)
     try:
-        old = load(a.old, a.key, a.value, a.by, sep)
-        new = load(a.new, a.key, a.value_b or a.value, a.by, sep)
+        if a.value and a.key:
+            old = load(a.old, a.key, a.value, a.by, sep)
+            new = load(a.new, a.key, a.value_b or a.value, a.by, sep)
+        else:
+            old, new = read_all(a.old, sep), read_all(a.new, sep)
+            names, nums = sort_columns([old, new])
+            for c in [*(a.key or []), *([a.value] if a.value else []), *([a.by] if a.by else [])]:
+                for t in (old, new) if c != a.value or not a.value_b else (old,):
+                    if c not in t["at"]:
+                        raise Unusable(f"{t['path']}: no column {[c]}; it has {', '.join(list(t['at'])[:30])}")
+            if a.value_b and a.value_b not in new["at"]:
+                raise Unusable(f"{new['path']}: no column {[a.value_b]}; it has {', '.join(list(new['at'])[:30])}")
+            keys = a.key or (guess_key([old, new], names, nums) if a.wide else [])
+            cols = [] if a.value or a.long else [c for c in nums if c not in keys] if a.wide else spread([c for c in nums if c not in keys])
+            keys = keys or guess_key([old, new], [c for c in names if c not in cols], [c for c in nums if c not in cols])
+            if not keys:
+                raise Unusable("no columns were found that name each row once in both tables. Say which with --key (repeatable), or sum the rows first. "
+                               f"Columns in both: {', '.join(c for c in old['at'] if c in new['at'])[:600]}")
+            for t in (old, new):
+                seen = [tuple(r[t["at"][c]].strip() for c in keys) for r in t["lines"]]
+                if len(set(seen)) < len(seen):
+                    again = next(k for k in seen if seen.count(k) > 1)
+                    raise Unusable(f"{t['path']}: {len(seen) - len(set(seen))} keys occur more than once, for example {again}. Add a key column or sum the rows first.")
+            if not a.key:
+                print(f"key, found by trying: {', '.join(keys)} (--key sets it)")
+            if a.value:
+                old, new = column(old, keys, a.value, a.by), column(new, keys, a.value_b or a.value, a.by)
+            elif cols:
+                # A month or a site that only one table has is a case only one side has.
+                alone = [c for x, y in ((old, new), (new, old)) for c in x["at"] if c not in y["at"]
+                         and (stem(c) in {stem(k) for k in cols if "#" in stem(k)} or (a.wide and all(number_like(r[x["at"][c]]) or not r[x["at"][c]].strip() for r in x["lines"])))]
+                cols = [*cols, *alone]
+                print(f"read as a wide table: {len(cols)} columns hold one quantity ({', '.join(cols[:3])} ... {cols[-1]}), so a case is a row and a column (--long if they are different quantities)")
+                rest = [c for c in nums if c not in cols and c not in keys]
+                if rest:
+                    print(f"left out, look at them with --value: {', '.join(rest)}")
+                old, new, a.by = melt(old, keys, cols), melt(new, keys, cols), "/".join(keys)
+            else:
+                for label, t in (("old", old), ("new", new)):
+                    print(f"{label}: {t['path']}, {len(t['lines'])} rows, {len(t['at'])} columns, separated by {t['sep']!r}" + ("" if t["encoding"] == "utf-8-sig" else f", read as {t['encoding']}"))
+                return overview(old, new, keys, nums, names, a)
         old["label"], new["label"] = "old", "new"
         said = numbers([old, new], a.decimal)
         for t in (old, new):
@@ -378,6 +641,19 @@ def main() -> int:
         tiny = sum(1 for k in changed if abs(diffs[k]) <= 1e-9 * max(abs(A[k]), abs(B[k])))
         if tiny and not a.rtol:
             print(f"  {tiny} of them are smaller than a billionth of the value, the size of rounding in the last digits; --rtol 1e-9 counts those as equal")
+        zeros = [k for k in changed if (A[k] == 0) != (B[k] == 0)]
+        if zeros:
+            back = sum(A[k] == 0 for k in zeros)
+            print(f"  look: {len(zeros)} cases are exactly 0 on one side only ({len(zeros) - back} in new, {back} in old), adding to {fmt(math.fsum(diffs[k] for k in zeros))}: "
+                  + ", ".join(map(name, zeros[:6])) + (" ..." if len(zeros) > 6 else "") + ". A real zero, or a blank that was read as zero?")
+        ratios = sorted((B[k] / A[k], k) for k in both if A[k] and B[k])
+        if len(ratios) >= 8:
+            r = [x for x, _ in ratios]
+            low, mid, high = r[len(r) // 4], statistics.median(r), r[(3 * len(r)) // 4]
+            away = [k for x, k in ratios if abs(x - mid) > max(3 * (high - low), 1e-6 * abs(mid))]
+            print(f"  new / old: middle value {mid:.5g}, half of the cases between {low:.5g} and {high:.5g}"
+                  + (f"; {len(away)} far from that: " + ", ".join(f"{name(k)} ({B[k] / A[k]:.4g})" for k in sorted(away, key=lambda k: -abs(diffs[k]))[:4])
+                     + (" ..." if len(away) > 4 else "") if away and len(away) < 0.25 * len(ratios) else ""))
         for k in largest:
             print(f"  {name(k):40} old {num(A[k])}  new {num(B[k])}  {fmt(diffs[k])}")
         if len(changed) > len(largest):

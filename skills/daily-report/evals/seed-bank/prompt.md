@@ -1,0 +1,1 @@
+Write my update for today, 3 March, and save it as update.md. The raw session files of the assistant are in sessions/ (Claude Code format). previous_update.md is what I sent yesterday, team_updates.md shows how the others write. I will read it before I send it. One pass, please.

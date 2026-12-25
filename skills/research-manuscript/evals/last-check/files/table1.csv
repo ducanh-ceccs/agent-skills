@@ -1,0 +1,15 @@
+pool,cafe,bottles_per_week_before,bottles_per_week_after,litres_refilled_per_100_visitors
+P01,yes,516,351,21
+P02,yes,517,379,24
+P03,yes,589,439,19
+P04,yes,470,330,26
+P05,yes,556,399,22
+P06,yes,472,328,20
+P07,no,338,325,9
+P08,no,328,310,7
+P09,no,280,259,11
+P10,no,366,352,8
+P11,no,312,290,10
+P12,no,331,306,6
+P13,no,322,299,12
+P14,no,371,363,9

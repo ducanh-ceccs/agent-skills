@@ -1,6 +1,6 @@
 ---
 name: findings-from-results
-description: Look through results to find out what is going on, and turn them into findings that hold up and that outsiders understand. Use this when results or a dataset have just come in and someone asks what is interesting or what they say, when many charts have brought no insight, when writing, ranking or reviewing findings, takeaways, captions, discussion or conclusions, when about to write "no difference" or "no effect", when explaining why scenarios, groups or sites differ, or when judging whether a result is robust. Not for planning a study, choosing a statistical test, or tracing a suspected error.
+description: Look through results to see what is going on, and turn them into findings that hold and that outsiders understand. For new results, "what do these say?", charts without insight, writing or ranking findings, "no difference", old findings after a rerun. Not for planning or choosing a test.
 ---
 
 # Findings from results
@@ -9,7 +9,7 @@ A result is what came out of the run. A finding is what someone else can now kno
 
 What follows is what usually helps, with the reason. Where a line would make this finding less true or less useful, set the line aside. Rules and required reviews in the user's own environment take precedence.
 
-Match the depth to the request. A short question about one number deserves a direct answer, not the whole path. `references/examples.md` has worked cases from several fields, for when you want to see one carried through.
+Match the depth to the request. A short question about one number deserves a direct answer, not the whole path. `references/examples.md` has short worked cases from several fields. `examples/canteens/from_table_to_findings.md` carries one invented study from the table to the text that goes out, with its data and six candidate sentences of which two survive. Paths here start at the folder of this file.
 
 ## Look before you judge
 
@@ -21,7 +21,8 @@ Looking needs no hypothesis. Say that it was seen while looking around, in how m
 
 Ask what a reader could understand, believe or do differently after hearing this.
 
-- **Built in.** If a model rule, a definition or the way the sample was drawn puts the pattern in directly, seeing it checks your code and is no evidence about the world. Say so, then look at what remains once that part is accounted for. In a model, an output that merely passes one input through is close to this.
+- **Built in.** If a model rule, a definition or the way the sample was drawn puts the pattern in directly, seeing it checks your code and is no evidence about the world. Say so, then look at what remains once that part is accounted for.
+- **Knowable without the study.** If someone could write the sentence from the inputs alone, or from another field's data, it is a sentence about those. "Hill towns get more snow" needs no study of their bus service. Ask what your analysis added to it, and write that.
 - **Already known.** What specialists take as settled can explain a finding but seldom headlines one, unless your setting gave a real reason to doubt it. A known result in a new figure is still a known result. What stands out among your own results is often what the field knows already, so compare before you choose a headline.
 - **Expected.** A result that matches expectations still counts when the expectation was in doubt.
 
@@ -41,9 +42,9 @@ When a result is surprising, or conveniently pleasing, separate code error, data
 
 ## Explain why cases differ
 
-Start from how the cases are built: what changed between them, and what that change should do. Following the transition from one case to the next often explains more than a list of separate cases. Tables side by side are not an argument. A few cases that differ in several things at once can show a pattern. Which difference produced it has to come from elsewhere, for instance from what happened inside one of the cases, or from cases built to vary one thing at a time.
+Start from how the cases are built: what changed between them, and what that change should do. When the cases form a series, in time or in steps of a plan, follow the step from one to the next: what was taken away, what came instead, and what that does to the outcome. This usually explains more than a list of separate cases, and it gives you an expectation before you look at the numbers. Cases that form no series are better compared by the trait that sets them apart. Tables side by side are not an argument. A few cases that differ in several things at once can show a pattern. Which difference produced it has to come from elsewhere, for instance from what happened inside one of the cases, or from cases built to vary one thing at a time.
 
-When a result needs an argument, set out the premises that lead to what you expected, in order, each one something a critic could point at and dispute. Mark which are established, which are assumed, and which you added yourself. If the author has already written the steps, keep their points and order, and check for missing links. If the expectation was written after seeing the result, say so. This exposes hidden assumptions; a finding that is already plain does not need it.
+When a result needs an argument, set out the premises that lead to what you expected, in order, each one something a critic could point at and dispute. There is a simple test: if every line were true, would the conclusion have to follow? If it could still be false, a line is missing, often a leap from what was seen to a general statement. Mark which are established, which are assumed, and which you added yourself. If the author has already written the steps, keep their points and order, and check for missing links. If the expectation was written after seeing the result, say so. This exposes hidden assumptions; a finding that is already plain does not need it.
 
 Ask for another run or more data when some outcome would change the finding or how far it reaches. If every outcome leaves it as it is, do not ask. When two explanations both fit, say which test would tell them apart, or that none can.
 
@@ -64,7 +65,7 @@ What was seen, how a total divides, what a factor does and by which route it doe
 
 The wordings are examples; what counts is that a reader can tell them apart. A simulation can support any of these about the model. That the real thing behaves the same way is a further claim, which rests on something outside the model, such as measurements, or on how well the part that matters here is represented. Let the reader see once, where it counts, which of the two you are claiming. That nothing contradicts an explanation is not support for it. A result it was shaped to fit counts for little, and one it was not shaped for counts even if it was known before. Ask what else the explanation implies, and look there.
 
-Look for the reason, since readers will ask, but a finding does not need one. A clear pattern with its conditions is complete. Place an untested reason beside it, in the evidence or the discussion, named as a hypothesis, with the strongest rival and what would tell the two apart. Keep it out of the lines people quote, which are the finding sentence, the heading and the caption, and do not hang "but this has not been tested" on the end of the sentence. When a draft contains such a reason, move it there and do not delete it. Where the evidence is strong, say so without hedging.
+Look for the reason, since readers will ask, but a finding does not need one. A clear pattern with its conditions is complete. Place an untested reason beside it, in the evidence or the discussion, named as a hypothesis, with the strongest rival and what would tell the two apart. Keep it out of the lines people quote, which are the finding sentence, the heading and the caption, and do not hang "but this has not been tested" on the end of the sentence. Where a warning is due, it names what was not checked and what that could change. When a draft contains such a reason, move it there and do not delete it. Where the evidence is strong, say so without hedging.
 
 ## "No difference" needs its own evidence
 
@@ -76,6 +77,8 @@ Failing to find a difference is not finding that there is none.
 | excludes a benefit of the size claimed, but not harm | no benefit of that size |
 | lies wholly inside a range too small to matter, set with a reason | no difference that matters |
 | excludes zero | a difference exists; whether it matters depends on where the whole interval lies |
+
+Most rows are adapted from Light0305/Light-Science, `light-analysis` (MIT, (c) 2026 Light0305).
 
 The table is for results with chance in them: samples, random draws, noisy measurements. When you have every case there is, or a model that gives the same answer each time, such an interval has little to say. Give the size of the difference, hold it against a size that matters, and say how far it moves under other settings one could defend. Hold it also against what the calculation itself leaves open: a model that optimises stops within a tolerance, and two plans of equal cost can look very different on a map. `references/what-the-calculation-leaves-open.md` says how to size each kind of numerical error before a small difference is read as real, and has a tally of planned against actual runs. A sentence that compares two numbers does not need a test for that reason alone.
 
@@ -95,10 +98,19 @@ A finding is robust when the sentence stays true under the other choices a reaso
 - A few cases do not set a threshold. "Works in firms above 50 staff" is not shown by three firms with 60, 80 and 90 staff and one with 12; describe the firms.
 - If it holds only under some choices, say which, and ask what kind of thing it depends on. Something in the world, such as the season, the place or the make-up of the system, belongs in the sentence as a condition and may be the more useful finding. Your own calibration, baseline or measure is a limit on the claim, unless the method is what you study. It tells readers how far to trust it, and it still goes into the sentence when the sentence would be false without it. If it depends on something the model leaves out, say for which part of the results it still holds.
 - A pass rate hides which choice breaks it, and means little across checks that measure different things.
+- When the thing you study depends on its surroundings, say whose property the sentence describes. "Night buses are used by shift workers" may be true of the bus or only of the one town with a hospital on the line.
+
+For a table of results the trying-out can be done in one command, which is worth it because by hand one or two choices get tried, and seldom the one that hurts:
+
+```
+python3 scripts/claim_holds.py results.csv --case rule --value late,late/calls --claim "new < old" --unit year,site --within season --cut "calls>=5,10,20" --event "late>0"
+```
+
+It makes the comparison again under every measure, way of summing and cut-off you name, in each season, and with each year or site left out, and lists the ones that change the answer. It keeps breaks that come from the measuring apart from those that come from the place or the time. It also says whether the rows a cut-off picks contain the event at all, and when two equal totals hide parts that moved in opposite directions. `--help` has the other kinds of claim ("A highest", "A = B" with a margin, "peak month same"). It tries only what you name and cannot tell whether a choice is defensible, so naming the choice most able to break the sentence remains your part.
 
 ## Write it for someone outside the project
 
-Name a case by a trait an outsider can recognise, because a scenario label tells them nothing. A new name for the old scenario is still a label. Choose the trait you think matters to the result and check that it really separates this case from the others. In the sentence it is a description; it becomes a reason only with the evidence above. Define a coined term once. Keep scenario names in tables where readers look things up.
+Name a case by a trait an outsider can recognise, because a scenario label tells them nothing. A new name for the old scenario is still a label. Choose the trait you think matters to the result and check that it really separates this case from the others. In the sentence it is a description; it becomes a reason only with the evidence above. Define a coined term once. Keep scenario names in tables where readers look things up. The other side of a comparison needs the same care: "as good as standard care" or "better than arm B" says nothing until the reader knows what that is and why the two may be compared.
 
 Call something a type when it has appeared in more than one place and you can say what would exclude a case. Until then it is a candidate.
 
@@ -110,13 +122,23 @@ Do not run every finding through one template; a set of identical sentences usua
 
 Many analyses usually hold a few findings. Merge results that say the same thing, even when they come from different metrics or figures, and keep two apart when a reader would conclude or do something different from each. Rank by what would change a reader's understanding or decision, not by how striking the figure is. Useful background goes to the evidence.
 
-When you start from someone else's list or draft, know what became of every item, including the comparisons, explanations and limits inside it, which are easily lost in a rewrite. Tell its author which ones you merged, corrected or dropped, and why, in your reply unless the text itself is meant to carry it. If readers may already have heard something wrong, correct it in the text. When new results overturn an earlier finding, say what fell: the pattern itself, or only its size, place or time. Those call for different corrections.
-
+When you start from someone else's list or draft, know what became of every item, including the comparisons, explanations and limits inside it, which are easily lost in a rewrite. Tell its author which ones you merged, corrected or dropped, and why, in your reply unless the text itself is meant to carry it. If readers may already have heard something wrong, correct it in the text. 
 Work from the team's own list where there is one. When you see something new, offer it as a proposal with its basis, and do not slip it in as if it were already agreed.
+
+## When the results are replaced
+
+A new version of the model, a corrected input or another year of data raises the question which findings still stand. Go through the sentences and not through the numbers, since every number will have moved and most of that is of no interest.
+
+- Ask first whether the old method could ever have shown the sentence. A finding that rested on a comparison that cannot carry it was not established before either, and repeating the comparison on new data confirms nothing.
+- Then look at what the new results already say. The old test need not be run again in the same form. If another analysis or a sound argument on the new version supports the sentence, it is supported, and "not checked" is the wrong label for it. Ask for a run only when what exists cannot decide and the answer matters.
+- For each sentence say which it is: stands; stands under a narrower condition; only its size, place or time moved; turned round; cannot be decided from what there is. "No longer true" by itself leaves the reader asking what fell.
+- Do not set out to save the old list. Where the new results say something else, that may be the better finding.
+
+With the sentences in a file, `python3 scripts/claim_holds.py old.csv new.csv --case rule --value late --claims claims.txt` goes through all of them on both tables and ends with a line for each.
 
 ## Beside earlier work, and what follows
 
-Say how the finding relates to earlier work: same direction, different, or the same under new conditions, with the setting each source studied. Cite only what you have read far enough to describe, and do not call anything first or new before searching. Novelty is one kind of value; a careful replication, a boundary condition or a well-measured size is another.
+Say how the finding relates to earlier work: same direction, different, or the same under new conditions, with the setting each source studied. "First" and "new" are claims about everything you have not read, so they need a search behind them. Novelty is one kind of value; a careful replication, a boundary condition or a well-measured size is another.
 
 When a claim is meant to be about your case in particular, ask whether it would hold for any similar thing. If it would, present it as the general point it is, or compare your case with what people would use instead.
 

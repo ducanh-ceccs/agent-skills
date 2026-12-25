@@ -59,6 +59,10 @@ def main() -> None:
     assert mod.plain("cafe\u0301") == mod.plain("caf\u00e9")
     assert mod.plain("h\u00f2a b\u00ecnh, th\u1ee7y tri\u1ec1u") == mod.plain("ho\u00e0 b\u00ecnh, thu\u1ef7 tri\u1ec1u")
     assert mod.plain("12 beds per km\u00b2") == "12 beds per km2"
+    # The printed number is believed when it runs on over neighbouring pages, and a year on every page is not one.
+    book = [f"Annals 2016 text of 30 wards {n}" for n in range(211, 218)]
+    assert mod.seen_numbers(book) == [str(n) for n in range(211, 218)], mod.seen_numbers(book)
+    assert mod.seen_numbers(["in 2016", "with 5 of", "and 12", "or 2016", "no"]) == [""] * 5
 
     with tempfile.TemporaryDirectory() as tmp:
         d = Path(tmp)

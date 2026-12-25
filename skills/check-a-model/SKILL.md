@@ -1,25 +1,40 @@
 ---
 name: check-a-model
-description: Find out whether a model, simulation or data pipeline really does what you think it does. Use this when one was just built or changed, when a new mechanism, input or scenario must be shown to have arrived, before a large batch of runs, when first results look fine and nobody has looked inside yet, or when someone asks whether the model is ready to use. Not for tracing why two numbers differ or one result looks wrong, for choosing what to run, or for software that crashes.
+description: Find the quiet faults of a model, simulation or data pipeline that runs without error and still does something else than you think. For one just built, changed or taken over, a new input or scenario, "is it ready to run?", "can we use this output?". Not for why two numbers differ, or crashes.
 ---
 
 # Check a model before you believe it
 
 The costly faults are quiet. Nothing crashes, the tests pass, the figures look plausible, and the model answers a slightly different question from the one you have in mind. Such faults tend to come out late, after thousands of runs, when somebody asks about one odd detail. The opposite failure is to check everything line by line until the checking becomes the project, or to trust nothing until the model matches the world in every respect.
 
-What follows is what usually helps, with the reason. A small change to a model you know needs one or two of these. Rules in the user's own environment about runs and permissions take precedence. `references/examples.md` has worked cases, for when you want to see one carried through.
+What follows is what usually helps, with the reason. A small change to a model you know needs one or two of these. Rules in the user's own environment about runs and permissions take precedence. `references/examples.md` has worked cases. `examples/rain-tanks/` is a small model that runs, with eight such faults in it, and `WALK.md` there shows how each comes to light.
+
+Paths such as `scripts/...` and `examples/...` start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
+
+## Begin with the saved tables
+
+If there is any saved output or input as a table, let a program look at every series before you have a theory. A person draws the series they are thinking of, and the fault sits in another one.
+
+```bash
+python3 scripts/model_checks.py sweep   daily.csv --unit garden --time day      # or --wide when each column is one series
+python3 scripts/model_checks.py balance daily.csv --unit garden --time day --balance "rain_in = used + overflow + change(store)"
+python3 scripts/model_checks.py arrived base.csv changed.csv --unit garden --time day --from 152
+python3 scripts/model_checks.py winner  results.csv --per garden --option tank --by cost --job dry_days
+```
+
+`sweep` needs to be told nothing: it holds every series against the others and names the one that is zero all year, stands still for months, or is a copy of its neighbour. On an input table of a real model with some hundred measuring stations it listed, in a second, the few whose zeros came from missing data, among them one that had been in use for weeks. Run it on the inputs the model reads as well as on what it writes. The other three belong to the sections below. What they print are places to open. Most turn out to be true and harmless, such as a store that really is empty in the dry season, and faults that all series share do not show.
 
 ## Know what the tool does with what you give it
 
 Be able to say in plain words what happens between the input and the output. Where the documentation is silent or may be out of date, read the code or give the tool a tiny case whose answer you know. Notes tell you where to look. A note by you or by an earlier AI session does not show what the tool does, however official the folder looks, and three notes copied from one are one note. Whether something was a decision or a mistake is shown by a record from the time it was decided.
 
-**In a model built by others, say whose behaviour it is.** Between a published tool and your result there are usually three layers: the tool as its authors designed it, the settings and inputs you gave it, and the code your own side put around it. Something that looks wrong can sit in any of them, and each calls for different words. A design choice of the tool, such as working in whole hours or serving the oldest order first, is a property to state, and a limit of the study if the question depends on it. A setting or an input of yours is a choice to defend or to change. Only what is left is a fault, and then say in whose code. Find out by reading the documentation and the code of the version that ran, which may be neither the newest one nor the one a note describes. Where the code is open, "I have not read it" is no answer to "does it do this?". Before you write a way around something, look whether the tool has its own mechanism for it. And keep a short list of what your side added or altered, each with its reason, beside the tool's own behaviour. An adaptation nobody announced will be read as the published method.
+**In a model built by others, say whose behaviour it is.** Between a published tool and your result there are usually three layers: the tool as its authors designed it, the settings and inputs you gave it, and the code your own side put around it. Something that looks wrong can sit in any of them, and each calls for different words. A design choice of the tool, such as working in whole hours or serving the oldest order first, is a property to state, and a limit of the study if the question depends on it. A setting or an input of yours is a choice to defend or to change. Only what is left is a fault, and then say in whose code. The code of the version that ran settles it, which may be neither the newest one nor the one a note describes. Before you write a way around something, look whether the tool has its own mechanism for it. And keep a short list of what your side added or altered, each with its reason. An adaptation nobody announced will be read as the published method.
 
 **Every slot has a definition.** Before filling one, find out what it includes, what the model adds by itself, and at which height, scale and period it applies. Begin with those that go straight into the result and those that can be read in more than one way. A slot that asks for hours of work, filled with six weeks that include waiting for a crew, counts the waiting twice, because the model adds its own. The same name in two models can stand for two quantities. A limit taken over from an earlier model may have been a physical limit, a rule, or only a shortcut, so find out which before you keep it. An assumption taken over raises two questions: was it reasonable in the model it comes from, and what does it do in yours?
 
 **Inputs that occur together in reality belong together.** Demand of one year on the weather of another makes a case that never existed. That is acceptable when the link between the two does not matter for the answer, or when an invented case is what you want. Say which it is.
 
-**Know where blanks go.** Programs that find no data often use zero, a default or last year's value, and do not mention it. A zero and a blank are different facts. Look for such places before the results lead you to them, and ask which conclusions rest on the filled values. If the output is finer than the input, find the assumption that split it.
+**Know where blanks go.** Programs that find no data often use zero, a default or last year's value, and do not mention it. A zero and a blank are different facts. Look for such places before the results lead you to them, and ask which conclusions rest on the filled values. How many cells were filled says little: a tenth of the stations can hold most of the water, or the whole signal you are after. If the output is finer than the input, find the assumption that split it. The lasting repair is an import step that stops at a blank or marks what it filled.
 
 **Ask what is left out.** Go through the job in your mind as somebody who does it, and note each step that takes time, space or money. Then look for that step in the model. A ferry that never has to refuel gives no error message. An input column that changes nothing in the output is often the trace of such a step. Leaving something out can be right. What matters is whether it would change the answer you want from the model.
 
@@ -29,7 +44,7 @@ The code looks right, the tests pass, the scenarios have different names. None o
 
 - Open the input that the model actually read, not the one you meant to give it.
 - Put in one event you can recognise, and find it in the log at the right time and place.
-- Run with it and without it, and look first close to where it should act, in single rows and not in the total. If nothing moves there either, it may not have arrived, or it never comes into play: a ban on driving during storms does nothing if nobody drives at that hour anyway. If something moves there and the result does not, two effects may cancel, the measure may not register it, or the average may run mostly over places it never touches. Several of these can hold at once, so repairing one can still leave the numbers unchanged. Where the model draws random numbers, something always moves. Use the same draws in both runs, which takes more than the same seed once the change adds or removes a draw (a separate stream for each source of chance helps), or first see how far two runs without the change lie apart.
+- Run with it and without it, and look first close to where it should act, in single rows and not in the total. `model_checks.py arrived` lists which series and columns moved, which stayed the same to the last digit, and whether anything moved before the change begins. If nothing moves there either, it may not have arrived, or it never comes into play: a ban on driving during storms does nothing if nobody drives at that hour anyway. If something moves there and the result does not, two effects may cancel, the measure may not register it, or the average may run mostly over places it never touches. Several of these can hold at once, so repairing one can still leave the numbers unchanged. Where the model draws random numbers, something always moves. Use the same draws in both runs, which takes more than the same seed once the change adds or removes a draw (a separate stream for each source of chance helps), or first see how far two runs without the change lie apart.
 - At the other end, open what was saved. Does it still have the time step, the units and the cases that the next step needs?
 
 ## Follow one case, then several
@@ -44,13 +59,13 @@ What people already know about the real system is a good test, and often the fir
 
 If it does not, find out why before you touch a value. It can be a fault, an input, a mechanism that is missing or represented wrongly, the way the outcome is measured or added up, or an expectation that belongs to other conditions. The first of these that fits is not yet the answer. A match that came after adjusting a price or switching the measure says little more about that behaviour. The model has been calibrated to it, and should be described that way. Repairing a mechanism or a measure is different when the reason would stand without the match. Either way, say before the rerun which cases should get better. If the average improves and those do not, the explanation was probably wrong. And test the repaired model on something you did not use.
 
-Balances are different. What goes in must come out, be kept or be lost, and checking that finds errors even where the equation was written in.
+Balances are different. What goes in must come out, be kept or be lost, and checking that finds errors even where the equation was written in, because the saved numbers may come from another place than the equation. `model_checks.py balance` checks each step of each series and, where it fails, says on which rows and which column the gap resembles.
 
 Estimate from the inputs roughly how large the result should be, if you can before you open it. When you cannot run the model but its rules are simple, recompute a few saved rows from the description, chosen so that they use different rules. If they match, the arithmetic is fine for cases like these, and what remains is the inputs, the way the winner is chosen and whatever was left out. Extremes help where the answer is known: no demand, no storage, far more crews than there is work.
 
 ## Look at who wins
 
-When the model ranks or chooses, ask whether the winner does the job. A repair crew that never arrives is cheap. If the measure does not charge for failing, an option that fails can come out best, and the measure is what needs attention. Removing the embarrassing cases with a cut-off of your own hides this, and if the winner changes with the cut-off, the cut-off is your result. A level of service that a law, a contract or the people responsible require is something else. Use it, say where it comes from, and show at which level the choice would turn. Doing nothing can really be the best option. Then it should be possible to say why.
+When the model ranks or chooses, ask whether the winner does the job. A repair crew that never arrives is cheap. If the measure does not charge for failing, an option that fails can come out best, and the measure is what needs attention. `model_checks.py winner` puts the two side by side and shows at which level of the job the choice turns. Removing the embarrassing cases with a cut-off of your own hides the trouble, and if the winner changes with the cut-off, the cut-off is your result. A level of service that a law, a contract or the people responsible require is something else. Use it, say where it comes from, and show at which level the choice would turn. Doing nothing can really be the best option. Then it should be possible to say why.
 
 Where options tie, see what the program does. Often it takes the first in the list, and the map then shows a preference that nobody has.
 
@@ -60,11 +75,15 @@ Where options tie, see what the program does. Often it takes the first in the li
 
 The data may be wrong, or the model, or the drawing, or your own idea of the thing. Each leads to different work, so open the case before you explain it. A fluent explanation from sound theory has covered many faults. Ask first whether it explains the odd detail itself and not only something like it. Then ask what else it would have to predict, and look there.
 
+An alarm is a claim too. "These three years have no data of their own" can come from a comment at the top of a script while the file holds three different years. Open the data before you pass the bad news on.
+
 When a value turns out to be wrong, ask which calculations use it. Ask the same of the labels derived from it: the wrong floor area may only be printed on a plan, while the number of occupants that was derived from it decides how many exits are built.
 
 ## How much is enough
 
-Spend the effort where the conclusion rests, where something is new, and where numbers were carried from one source or model to another. A check that could not have failed adds nothing. One fault found does not mean it was the only one, so in a new or inherited model go once through the inputs, the scenarios, a single case and the winner. Stop when no further check could change a conclusion, a size that others will use, or what someone will do.
+Spend the effort where the conclusion rests, where something is new, and where numbers were carried from one source or model to another. A check that could not have failed adds nothing. One fault found does not mean it was the only one, so in a new or inherited model go once through the inputs, the scenarios, a single case and the winner. Stop when no further check could change a conclusion, a size that others will use, or what someone will do. A fault that is small because it touches one small unit is only small if it is alone, so look for its like before you let it rest.
+
+A check made by hand is gone with the conversation, and the next change to the model brings the fault back. Turn the two or three checks that could really have failed into a test beside the model: the balance, the planted event, the import that refuses a blank.
 
 **Sort the faults by what repairing them takes.** Some need a new run, others only a new calculation. A wrong repair time changes what happens, so the batch has to wait for it. A wrong price, or a wrong rule for picking the winner, can be put right afterwards from the saved results, as long as every option was saved, the counts are right and nothing inside the model reacts to that value. And ask what a wrong batch would cost. If it runs in minutes, let it run as a draft and say what it may not be used for. If it takes a week, or somebody will act on it, repair first.
 

@@ -2,7 +2,7 @@
 
 Two briefs to hand to a reviewer (a colleague or a fresh assistant session). A finds out whether someone else arrives at the same reading, B has a stated claim attacked. When you want both, send A first, since a reviewer who has seen the claim can no longer work blind. Fill the brackets, delete the lines that do not apply, and send the brief with the material and nothing else: the reviewer has none of your conversation.
 
-Part B is adapted from the reviewer prompt of the `requesting-red-team-review` skill in K-Dense-AI/science-superpowers (MIT). Part A is ours.
+Part B is adapted from K-Dense-AI/science-superpowers, reviewer prompt of `requesting-red-team-review` (MIT, (c) 2026 K-Dense, Inc.). Part A is ours.
 
 ## A. Blind re-derivation
 

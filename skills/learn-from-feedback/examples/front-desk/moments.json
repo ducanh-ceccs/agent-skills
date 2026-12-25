@@ -1,0 +1,34 @@
+[
+ {
+  "id": "lift",
+  "kind": "notice in the foyer",
+  "before": ["the lift is out until six, please write a notice"],
+  "reply": "Due to maintenance work that has become necessary at short notice, the lift is out of service until 18:00. The stairs are on the left. We ask for your understanding.",
+  "reaction": "By the time they get to the stairs they have been standing at the lift for a minute. Stairs first.",
+  "point": "put what the visitor needs, the stairs or the closing, at the start instead of the reason"
+ },
+ {
+  "id": "prices",
+  "kind": "letter to season-ticket holders",
+  "before": ["draft the letter about next year's prices"],
+  "reply": "From January the season ticket costs 184 instead of 170. Please pay by 10 December. The reason is the new stage floor and higher wages.",
+  "reaction": "This reads like a bill. Tell them about the floor first, half of them gave money for it.",
+  "point": "in the letter the reason comes before the amount"
+ },
+ {
+  "id": "umbrellas",
+  "kind": "notice in the cloakroom",
+  "before": ["people leave umbrellas everywhere, do something"],
+  "reply": "I added a third sign next to the two about bags and coats: \"Umbrellas in the stand by the door.\"",
+  "reaction": "Fine, and make one sign of all three.",
+  "point": "accepts the text, wants the signs merged into one"
+ },
+ {
+  "id": "bar",
+  "kind": "sign outside",
+  "before": ["sign for the new bar please"],
+  "reply": "\"Bar open from seven. Come in, no ticket needed.\"",
+  "reaction": "Good, hang it up.",
+  "point": "approves as it stands"
+ }
+]

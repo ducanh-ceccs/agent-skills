@@ -2,12 +2,14 @@
 r"""Check that the quotations, numbers and identifiers of a document occur in its sources.
 
     in_source.py report.md --source paper.pdf --source table.csv
+    in_source.py report.docx --source results.xlsx --source notes.docx
     in_source.py note.tex --source interview.txt --what quotes --min-quote-words 6
     in_source.py report.md --source runs.csv --what ids,numbers --id-pattern 'RUN-\d+' --decimal-comma
     in_source.py ghi_chu.md --source paper.pdf --decimal-comma document
     in_source.py report.md --source paper.pdf --what ids --id-pattern '(Table|Figure|Section) \d+(\.\d+)*'
 
-The document is Markdown, LaTeX or plain text. A source is text, Markdown, CSV, or a PDF, read with the
+The document is Markdown, LaTeX, plain text or .docx, where the paragraph number stands in for the line
+number. A source is text, Markdown, CSV, .docx, .xlsx (the stored values, not the formats), or a PDF, read with the
 program `pdftotext` (poppler) or, when that is not on the path, with the Python library PyMuPDF if it is
 installed. Three kinds of items are taken from the document:
 
@@ -76,6 +78,8 @@ import shutil
 import subprocess
 import sys
 import unicodedata
+import xml.etree.ElementTree as ET
+import zipfile
 from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal, InvalidOperation
 from functools import lru_cache
 from pathlib import Path
@@ -206,6 +210,46 @@ def read_text(path: Path) -> str:
     return ""
 
 
+def office(path: Path) -> tuple[list[str], list[str]]:
+    """The text of a .docx (body, footnotes, endnotes; one line for each paragraph) or of each sheet of an .xlsx,
+    with the names of the sheets. Text deleted by tracked changes is not in it."""
+    w, x = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}", "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    rid = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+    try:
+        with zipfile.ZipFile(path) as z:
+            have = set(z.namelist())
+            tree = lambda n: ET.fromstring(z.read(n))
+            if path.suffix.lower() == ".docx":
+                parts = [n for n in ("word/document.xml", "word/footnotes.xml", "word/endnotes.xml") if n in have]
+                line = lambda p: "".join((e.text or "") if e.tag == w + "t" else " " for e in p.iter() if e.tag in (w + "t", w + "tab", w + "br"))
+                return ["\n".join(line(p) for n in parts for p in tree(n).iter(w + "p"))], []
+            shared = ["".join(e.text or "" for e in s.iter(x + "t")) for s in tree("xl/sharedStrings.xml")] if "xl/sharedStrings.xml" in have else []
+            target = {r.get("Id"): r.get("Target") for r in tree("xl/_rels/workbook.xml.rels")}
+            pages, names = [], []
+            for s in tree("xl/workbook.xml").iter(x + "sheet"):
+                rows = []
+                for row in tree("xl/" + target[s.get(rid)].removeprefix("/xl/")).iter(x + "row"):
+                    cells = []
+                    for c in row.iter(x + "c"):
+                        v = c.find(x + "v")
+                        if c.get("t") == "s" and v is not None:
+                            cells.append(shared[int(v.text)])
+                        elif c.get("t") == "inlineStr":
+                            cells.append("".join(e.text or "" for e in c.iter(x + "t")))
+                        elif v is not None and v.text:
+                            try:  # 1.2E-3 and 0.30000000000000004 as a reader would see them
+                                cells.append(f"{float(v.text):.12g}" if "e" not in f"{float(v.text):.12g}" else f"{float(v.text):.20f}".rstrip("0"))
+                            except ValueError:
+                                cells.append(v.text)
+                    rows.append("\t".join(cells))
+                pages.append("\n".join(rows))
+                names.append(s.get("name") or "")
+            return pages, names
+    except (OSError, KeyError, zipfile.BadZipFile, ET.ParseError, IndexError) as e:
+        stop(f"{path}: cannot be read ({e})")
+    return [], []
+
+
 def pdf_pages(path: Path) -> list[str]:
     if not path.is_file():
         stop(f"{path}: cannot be read (no such file)")
@@ -234,7 +278,11 @@ class Source:
         self.name = self.path.name
         self.paged = self.path.suffix.lower() == ".pdf"
         self.note = ""
-        if self.paged:
+        self.sheets: list[str] = []
+        if self.path.suffix.lower() in (".docx", ".xlsx"):
+            self.pages, self.sheets = office(self.path)
+            self.note = f"{len(self.sheets)} sheets" if self.sheets else ""
+        elif self.paged:
             self.pages = pdf_pages(self.path)
             empty = [i + 1 for i, p in enumerate(self.pages) if not p.strip()]
             self.note = f"{len(self.pages)} pages"
@@ -255,6 +303,8 @@ class Source:
         self._joined: dict = {}
 
     def where(self, p1: int, p2: int | None = None) -> str:
+        if self.sheets:
+            return f"{self.name}, sheet {self.sheets[p1]}"
         if not self.paged:
             return self.name
         return f"{self.name} p.{p1 + 1}" if p2 in (None, p1) else f"{self.name} p.{p1 + 1}-{p2 + 1}"
@@ -637,8 +687,8 @@ def line_of(item: dict) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("document", help="Markdown, LaTeX or plain text")
-    ap.add_argument("--source", action="append", required=True, metavar="FILE", help="text, Markdown, CSV or PDF; repeat for more sources")
+    ap.add_argument("document", help="Markdown, LaTeX, plain text or .docx")
+    ap.add_argument("--source", action="append", required=True, metavar="FILE", help="text, Markdown, CSV, .docx, .xlsx or PDF; repeat for more sources")
     ap.add_argument("--what", default=None, help="comma-separated: quotes, numbers, ids (default: quotes,numbers, and ids when --id-pattern is given)")
     ap.add_argument("--id-pattern", metavar="REGEX", help="regular expression whose matches in the document are identifiers to look up")
     ap.add_argument("--decimal-comma", nargs="?", const="both", default="", choices=["both", "document", "sources"], metavar="WHERE",
@@ -660,7 +710,7 @@ def main() -> int:
             stop(f"--id-pattern is not a regular expression: {e}")
 
     doc_path = Path(a.document)
-    raw = read_text(doc_path).replace("\r\n", "\n")
+    raw = office(doc_path)[0][0] if doc_path.suffix.lower() == ".docx" else read_text(doc_path).replace("\r\n", "\n")
     if not raw.strip():
         stop(f"{doc_path}: the document has no text, so nothing could be checked")
     tex = doc_path.suffix.lower() == ".tex"

@@ -1,0 +1,3 @@
+# The candidate sentences that can be put as a comparison. Used in from_table_to_findings.md
+total hardly differs        :: sign-up = last week
+second batch helps          :: second batch < sign-up

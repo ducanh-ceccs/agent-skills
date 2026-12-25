@@ -33,8 +33,10 @@ into "wellknown". With --regex this is not done for you: write well-?known.
 
 The text comes from the program `pdftotext` (poppler) in its reading-order mode. Without that
 program the Python library PyMuPDF is used when it is installed, and otherwise the script stops and
-says so. When PyMuPDF is installed and the PDF stores the numbers printed on its pages, a hit also
-shows that number, as in p.20 (printed 5), because notes and reference lists cite the printed one.
+says so. When the number printed on a page differs from its place in the file, a hit shows both, as in
+p.20 (printed 5), because notes and reference lists cite the printed one. The printed number is taken from the
+PDF when it stores one (this needs PyMuPDF), and otherwise from the head or foot of the page, where it is
+believed only when it runs on over the neighbouring pages.
 A page without a text layer is named as such, since a scan needs OCR before anything can be found
 on it. At most --max hits are printed (default 50).
 
@@ -136,19 +138,36 @@ def pdf_pages(path: str) -> list[str]:
     return pages[:-1] if len(pages) > 1 and not pages[-1].strip() else pages
 
 
-def printed_numbers(path: str, count: int) -> list[str] | None:
-    """The number printed on each page, when the PDF stores it and PyMuPDF is there to read it."""
-    fitz = pymupdf()
-    if fitz is None:
-        return None
-    try:
-        with fitz.open(path) as doc:
-            labels = [doc[i].get_label() for i in range(len(doc))]
-    except Exception:
-        return None
-    if len(labels) != count or not any(labels) or labels == [str(i + 1) for i in range(count)]:
-        return None
-    return labels
+def printed_numbers(path: str, pages: list[str]) -> list[str] | None:
+    """The number printed on each page: as the PDF stores it when PyMuPDF is there to read it, else as the head or
+    foot of the page shows it."""
+    fitz, labels = pymupdf(), []
+    if fitz is not None:
+        try:
+            with fitz.open(path) as doc:
+                labels = [doc[i].get_label() for i in range(len(doc))]
+        except Exception:
+            labels = []
+    if len(labels) == len(pages) and any(labels) and labels != [str(i + 1) for i in range(len(pages))]:
+        return labels
+    seen = seen_numbers(pages)
+    return seen if any(seen) else None
+
+
+def seen_numbers(pages: list[str]) -> list[str]:
+    """Page numbers read from the first and last words of each page. A number counts only when it runs on from page to
+    page: at least three of the eight neighbours must show the number that this one leads one to expect."""
+    edge = []
+    for page in pages:
+        words = page.split()
+        edge.append({int(w) for w in words[:15] + words[-15:] if re.fullmatch(r"[0-9]{1,5}", w)})
+    out = []
+    for i, numbers in enumerate(edge):
+        near = [k for k in range(max(0, i - 4), min(len(edge), i + 5)) if k != i]
+        support = {n: sum(n + k - i in edge[k] for k in near) for n in numbers}
+        best = max(support, key=lambda n: support[n], default=None)
+        out.append(str(best) if best is not None and support[best] >= 3 else "")
+    return out
 
 
 def page_list(spec: str, count: int, unit: str = "page") -> list[int]:
@@ -287,7 +306,7 @@ def one_file(path: str, a, many: bool) -> int:
     count = len(pages)
     chosen = page_list(a.pages, count, unit) if a.pages else list(range(1, count + 1))
     blank = [n for n in chosen if not pages[n - 1].strip()] if is_pdf else []
-    printed = printed_numbers(path, count) if is_pdf else None
+    printed = printed_numbers(path, pages) if is_pdf else None
     # The number printed on a page is shown beside the page of the file when the two differ.
     label = lambda n: f" (printed {printed[n - 1]})" if printed and printed[n - 1] and printed[n - 1] != str(n) else ""
     name = f"{path}: " if many else ""

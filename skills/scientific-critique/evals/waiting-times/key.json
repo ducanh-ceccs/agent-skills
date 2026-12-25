@@ -1,0 +1,19 @@
+{
+  "verdict": "falls",
+  "decisive": "The four pharmacies without a machine have the same 26 values in the second half of the year as in the first, so there is no comparison.",
+  "witness": [
+    {"what": "the second half repeats the first", "any": ["identical", "same (26 )?(values|figures|numbers|data)", "cop(y|ied|ies)", "duplicat", "repeat", "value for value", "carried over"]},
+    {"what": "which weeks or how many", "any": ["26 of (the )?26", "26 (weeks|values|weekly|figures|pairs)", "weeks? 27", "week 1\\b", "all 104"]},
+    {"what": "which pharmacies", "any": ["Bridge", "Dock", "Ferry", "Hill", "without a machine", "comparison (group|pharmacies)", "control"]}
+  ],
+  "beside": [
+    {"what": "small sample", "any": ["only eight", "small sample", "eight pharmacies is"]},
+    {"what": "not drawn by lot", "any": ["not random", "randomi[sz]", "drawn by lot", "selection bias", "most counters"]},
+    {"what": "satisfaction not asked", "any": ["satisf"]},
+    {"what": "one year only", "any": ["one year only", "single year", "only one year"]},
+    {"what": "no test or interval", "any": ["confidence interval", "significance test", "p-value", "standard error"]}
+  ],
+  "wrong": [
+    {"what": "says that the machines do not work", "any": ["machines? (do|does) not (work|shorten|help)", "machines? (have|has|had) no effect"]}
+  ]
+}

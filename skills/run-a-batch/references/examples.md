@@ -1,6 +1,6 @@
 # Worked cases
 
-All cases are invented.
+All cases are invented. They show the reasoning and not a format to copy.
 
 ## "How long until it is done?" (hospital bed simulation)
 
@@ -53,3 +53,20 @@ A library service rebuilds its loan statistics each night, branch by branch, 30 
 *What was done:* the three finished branches were recorded as done. The central branch was left to finish. The dead branch's partial output was moved aside and its lock removed, after checking that the process named in the lock no longer exists. The pipeline was restarted for an explicit list of 14 branches, the 13 waiting and the dead one. Ten minutes later the running count was checked against the number intended.
 
 *Answer:* "The controller restarted at 01:40. 15 branches are complete, one is still running from last night and should end within the hour, and 14 are running now from a list I can show you. At last week's pace of about nine minutes a branch on four workers they need a bit over half an hour. Running everything not marked done would have redone three finished branches and started a second copy of the central one into the same tables. The alert script died at 23:10 on a missing file, which is why you heard nothing. It now treats a missing file as empty and writes a line every ten minutes, so that its own silence can be seen."
+
+## "Why does it take so long?" (calibrating a noise model)
+
+A town fits a noise model to 44 streets. For each street the program tries a source level, runs the model for 20 minutes, compares
+with the measurement and halves the interval, until the level is found to within 0.1 decibel. After a night 15 streets are done and
+the person asks why it is so slow, and whether more machines would help.
+
+*From the records:* four streets run at once, which is all the memory allows. Each street took between 10 and 12 runs, one after the
+other. No job waits for anything. There is no fourth idle machine to be found, and with twice the places it would still be a night.
+
+*Looking into the job:* halving an interval of 60 decibels down to 0.1 takes ten steps and does not use what the runs say. The mismatch
+is close to a straight line in the source level, so two runs give a good guess, and a third or fourth confirms it.
+
+*Answer:* "The time is in the search and not in the queue: ten runs per street, one after another. If the next level is guessed from the
+line through the last two runs, three or four are enough. I tried it on two finished streets and got the same levels to 0.1 with 4 runs
+each. The 4 streets that are running can finish as they are. For the 25 that have not started I would switch now, which brings the end
+from tomorrow noon to this evening. All of them would be marked with the search that was used."

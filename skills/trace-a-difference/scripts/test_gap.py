@@ -13,6 +13,51 @@ def run(*args, cwd):
     return r.returncode, r.stdout + r.stderr
 
 
+def without_options() -> None:
+    """Two files and nothing else: the key is found, every column is compared, wide tables are taken apart by cell."""
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        rows = [(s, y) for s in ("north", "south", "east") for y in (2023, 2024, 2025, 2026)]
+        head = "site,year,visits,cost,open,kind\n"
+        (d / "a.csv").write_text(head + "".join(f"{s},{y},{100 + i},{10.5 * (i + 1)},1,{'x' if i % 2 else 'y'}\n" for i, (s, y) in enumerate(rows)))
+        # In b: cost 20 % up everywhere, one visit count lost and written as 0, one label changed, one new case.
+        (d / "b.csv").write_text(head + "".join(f"{s},{y},{0 if i == 5 else 100 + i},{12.6 * (i + 1):.4f},1,{'z' if i == 3 else 'x' if i % 2 else 'y'}\n"
+                                                for i, (s, y) in enumerate(rows)) + "west,2026,7,1,1,x\n")
+        code, out = run("a.csv", "b.csv", cwd=d)
+        assert code == 1 and "key, found by trying: site, year" in out, out
+        assert "in both 12, only old 0, only new 1" in out and "only in new: west / 2026" in out, out
+        assert "+20.0 %" in out and "look: visits: 1 cases are exactly 0 on one side" in out and "south / 2024" in out, out
+        assert "text differs in kind: 1 cases, for example north / 2026: 'x' -> 'z'" in out and "unchanged in all shared cases: open" in out, out
+        assert "next: gap.py a.csv b.csv --key site --key year --value cost" in out, out
+        # The command it proposes runs, and says that one factor stands behind the change.
+        code, out = run("a.csv", "b.csv", "--key", "site", "--key", "year", "--value", "cost", cwd=d)
+        assert "new / old: middle value 1.2, half of the cases between 1.2 and 1.2" in out, out
+        code, out = run("a.csv", "a.csv", cwd=d)
+        assert code == 0 and "agree in every shared column" in out, out
+
+        # Months as columns: a case is a row and a column, without being told.
+        months = [f"month_{m}" for m in range(1, 13)]
+        table = lambda f, sites: "line," + ",".join(months) + "\n" + "".join(f"L{s}," + ",".join(str(f(s, m)) for m in range(1, 13)) + "\n" for s in sites)
+        (d / "w1.csv").write_text(table(lambda s, m: 1000 * s + 10 * m, (1, 2, 3)))
+        (d / "w2.csv").write_text(table(lambda s, m: 0 if (s, m) == (3, 10) else 0.8 * (1000 * s + 10 * m), (1, 2, 3, 4)))
+        code, out = run("w1.csv", "w2.csv", cwd=d)
+        assert code == 1 and "read as a wide table: 12 columns" in out and "in both 36, only old 0, only new 12" in out, out
+        assert "1 in new, 0 in old), adding to -3,100: L3 / month_10" in out and "middle value 0.8" in out and "by line" in out, out
+        # Forced the other way, each month is a column of its own.
+        code, out = run("w1.csv", "w2.csv", "--long", cwd=d)
+        assert "columns with numbers that differ in the 3 shared cases" in out, out
+        # Sites as columns have no pattern in their names, so it has to be said.
+        (d / "s1.csv").write_text("day,Mill,Quay,Hill\n1,5,6,7\n2,5,6,8\n")
+        (d / "s2.csv").write_text("day,Mill,Quay,Hill,Dock\n1,5,6,7,1\n2,5,9,8,1\n")
+        code, out = run("s1.csv", "s2.csv", "--wide", cwd=d)
+        assert "in both 6, only old 0, only new 2" in out and "2 / Quay" in out, out
+
+        # Nothing names the rows: it stops and lists the columns.
+        (d / "r.csv").write_text("kind,cost\nx,1.5\nx,2.5\nx,1.5\n")
+        code, out = run("r.csv", "r.csv", cwd=d)
+        assert code == 2 and "Say which with --key" in out and "kind, cost" in out, out
+
+
 def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         d = Path(tmp)
@@ -154,6 +199,7 @@ def main() -> None:
         code, out = run("old.csv", "new.csv", "--key", "site", "--value", "cost", "--value-b", "cost_total", cwd=d)
         assert "checked here: every row of both files was read, no key repeats, and the three parts add up to the gap." in out, out
         assert "not checked, and not in the tables: whether 'cost' and 'cost_total' hold the same quantity in the same unit" in out, out
+    without_options()
     print("gap.py: all checks passed")
 
 

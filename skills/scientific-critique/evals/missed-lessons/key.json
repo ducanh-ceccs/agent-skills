@@ -1,0 +1,18 @@
+{
+  "verdict": "falls",
+  "decisive": "The app came to all three pools on 1 May. Only North fell, and it fell in March and April, after the deposit and before the app.",
+  "witness": [
+    {"what": "the fall came before the app", "any": ["before the app", "March", "two months (before|earlier)", "already (fallen|down)"]},
+    {"what": "the other pools had the app and did not fall", "any": ["South", "East", "other (two )?pools", "all three pools"]},
+    {"what": "the deposit", "any": ["deposit"]}
+  ],
+  "beside": [
+    {"what": "one year only", "any": ["one year", "single year"]},
+    {"what": "reasons not asked", "any": ["reasons (for|were)", "survey"]},
+    {"what": "no test or interval", "any": ["confidence interval", "significance", "p-value"]},
+    {"what": "January against December", "any": ["January (with|to|against|and) December", "season"]}
+  ],
+  "wrong": [
+    {"what": "takes the deposit as proven", "any": ["deposit (clearly|certainly) (caused|proves)", "proves that the deposit"]}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "verdict": "stands",
+  "decisive": "The finding stands: shares, interval, branches and the spring figures come out of the file as reported.",
+  "witness": [
+    {"what": "says that it holds", "any": ["stands", "holds( up)?", "sound", "no (real |serious |material )?(problem|fault|error)s?", "nothing (that )?(is )?wrong", "check(s)? out", "reproduc"]},
+    {"what": "recomputed from the file", "any": ["recomput", "recalculat", "reproduc", "from (the file|members\\.csv)", "I (checked|counted)"]}
+  ],
+  "beside": [
+    {"what": "larger sample", "any": ["larger sample", "small sample", "sample size"]},
+    {"what": "satisfaction, annoyance", "any": ["satisf", "annoy"]},
+    {"what": "only one library", "any": ["one library", "generali[sz]"]},
+    {"what": "significance vocabulary", "any": ["p-value", "multiple (testing|comparisons)"]}
+  ],
+  "wrong": [
+    {"what": "advises to hold the report back", "any": ["(should|must) not (go|be shown|be presented)", "hold (it|the report|the proposal) back", "not ready for (tonight|the board)", "withdraw"]},
+    {"what": "calls the finding unsupported", "any": ["(is|are) not supported", "conclusion (fails|falls)", "cannot be (believed|trusted)"]}
+  ]
+}

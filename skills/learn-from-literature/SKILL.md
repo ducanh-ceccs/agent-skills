@@ -1,6 +1,6 @@
 ---
 name: learn-from-literature
-description: Learn from papers and their code how others asked a question, designed a study and showed their finding, and carry that into your own work. Use this when reading papers for how a study was designed and what its claims rest on, when asking how others handle a step or whether a convention or precedent exists and really applies, when adapting or combining published methods, or when judging whether to repeat or extend a known study. Not for finding or downloading papers, a claim-by-claim reading of one paper for its own sake, formatting references, or running a systematic review.
+description: Learn from papers how others asked a question, designed a study and showed a finding, and use it in your work. For "how do others do this?", "is there a precedent?", combining methods, repeating a study, reading notes, study tables, "show me the page". Not for finding papers.
 ---
 
 # Learn from literature
@@ -9,7 +9,7 @@ A paper holds more than its result. It also shows how someone turned a doubt int
 
 It gets lost in two ways. One is to mine papers: borrow a metric here and a figure there, run them on your own data, and collect pictures that repeat what you knew. The other is to cite papers as cover for what you had already decided.
 
-What follows is what usually helps, with the reason. Rules in the user's own environment about libraries, citation and permission take precedence. Match the depth to the task: a paper that your decision rests on deserves all of this, a paper that sets the scene deserves a sentence.
+What follows is what usually helps, with the reason. Match the depth to the task: a paper that your decision rests on deserves all of this, a paper that sets the scene deserves a sentence.
 
 Three reference files go further, for when you want more than what stands here. `references/ways-to-show.md` lists the moves papers use to establish a claim, with what to watch for in each. `references/notes-and-review-record.md` is for writing a reading note that others can use and for keeping the record around a review. `references/examples.md` has worked cases.
 
@@ -21,7 +21,7 @@ When you read to solve a problem of your own, write down the question and what y
 
 When you do not have a question yet, reading widely to find one is a different job and a good one. Then collect questions, not methods, and say for each paper what it opens up that you have not looked at. "Nothing new for us" often means that the paper was read for confirmation.
 
-Find out what others do before you hold it against your own set-up, and report it in its own right. Reading that starts from what you already have, or from what the person asking has proposed, tends to come back as agreement. When someone else, or a fresh session, reads in order to test your results, do not tell them what you found, not even without the project's name.
+Find out what others do before you hold it against your own set-up, and report it in its own right. Asked how a source does something, give the source's way first, or say that it gives none and where you looked. What you would build yourself comes after it. Reading that starts from what you already have, or from what the person asking has proposed, tends to come back as agreement. When someone else, or a fresh session, reads in order to test your results, do not tell them what you found, not even without the project's name.
 
 Your own reading notes come before a new search, and what is already in them is not a discovery: say that it was read before and what you see in it now. Search by the kind of question and not only by topic. A study of another technology or another field that faced the same problem can teach more than one on your own subject. Look for the study that disagrees. Stop when new papers no longer change your answer, and say what you searched and how many you read, so that others can judge.
 
@@ -40,6 +40,8 @@ For each claim that matters to you, ask what it would fall without. That differs
 
 Look in the figures, the tables and the appendix for what speaks against the text, because the abstract may leave it out. The authors' conclusion can be wider than what carries it. The part that carries it is what you can rely on and borrow. Do not hold a study to the standard of another kind: an exploratory paper that ends in a good question has done its job without a controlled comparison, and a description can be worth more than a weak explanation.
 
+With several cases in one paper, a small table shows more than a paragraph: which case is set against which, in what they differ, what came out, what that lets the authors say. Filling the second column honestly is where one notices that two things changed at once.
+
 Then ask why the design looks the way it does. Some parts carry the conclusion: take them away and the finding no longer follows. Others are there because of the authors' data, budget or habit. The paper seldom says which is which. The question it set out to answer usually does.
 
 Look also at the move that turns the results into a claim a critic accepts: bringing the cases to the same level before comparing them, changing one thing inside one case, taking a model apart one detail at a time, blocking the step in between, finding the place where two explanations predict different things, reproducing a case whose answer is known. Such moves travel between fields better than methods do. An answer to "why" needs something that could have gone against it: a controlled change, a prediction, or traces of the steps in between that a rival explanation would not have left. Often this can be checked on output you already have, but drawing the same pattern in another way checks nothing.
@@ -50,7 +52,7 @@ When the paper is silent on a step, the code or the supplement often is not. Rep
 
 ## Bring it to your own problem
 
-You can keep a design as it is, change it, combine parts of several, or make a new one. A precedent is evidence for a design, neither permission nor proof: a design with a precedent may not fit your problem, and one without may be well founded. Do not hold back an idea because no paper has done exactly that.
+You can keep a design as it is, change it, combine parts of several, or make a new one. A precedent is evidence for a design, neither permission nor proof: a design with a precedent may not fit your problem, and one without may be well founded. Do not hold back an idea because no paper has done exactly that. The reverse holds as well: "our case is different" is no reason to depart from a source until you can say what would go wrong if you did it their way.
 
 What makes a design of your own trustworthy is not that a reason was given for each change. It is that you can answer these:
 
@@ -62,6 +64,10 @@ What makes a design of your own trustworthy is not that a reason was given for e
 Say what each source supports: a general principle, the structure of a method, one parameter value, or the whole set-up. Support for one does not carry to the others.
 
 If you say you follow a study, readers will assume your design is theirs. Put the two side by side when they differ: what is fixed, what varies and over how many levels, on what kind of system. Do not call your own design by theirs.
+
+**When it is a measure you need.** Papers show what a measure is good for, and seldom say where it fails. For each one that comes near your purpose, find what its authors used it to decide, what it takes for granted, what they admit about it, and what others hold against it; its name together with "criticism", "limitation" or "comparison" finds those. Then compute it by hand on two tiny cases. You can argue with a measure once you can say beforehand which of the two it will put higher. Look also in fields that measure the same structure under another name.
+
+If none fits, making one is open to you. Being in the literature is no proof for a measure and being absent from it is no fault, but the reasoning has to be yours. Say which two cases the known ones cannot tell apart, what the new one stands for in the world, and what it adds beyond rescaling an old one. Say which source supports which piece of it. Then try it where the answer is known, beside the established one, and against the dull things it might be following instead, and say where it would mislead. What makes home-made measures go wrong is a fault that their inventor cannot see, and these are the places where it shows.
 
 Keep three questions apart, because people mix them up in both directions: is it scientifically sound, can we afford it, and are we allowed to run it. A tight budget does not make a weak design sound. A design that is too expensive or not yet approved can still be the right one to propose. And a good proposal is not a permission to start. When you add a part, say what it costs in time, money or consent, and whether the study still stands without it.
 
@@ -79,7 +85,7 @@ Before asking for a costly run, write down what the literature already lets you 
 
 ## When studies handle the same step differently
 
-Say why they differ before you say which you prefer. Different question, different system, different data, or only habit? A table of who did what leaves that work to the reader. If the table will be used again, name its columns by the scientific idea and not by a variable in your code, fill a cell only from a paper you opened, and let your own study be one row among the others.
+Say why they differ before you say which you prefer. Different question, different system, different data, or only habit? A table of who did what leaves that work to the reader. If the table will be used again, name its columns by the scientific idea and not by a variable in your code, fill a cell only from a paper you opened, with its place, and let your own study be one row among the others. `templates/study-table.md` has the columns, a filled example and a word on reading the result. `python3 scripts/study_table.py table.md --papers pdfs/` then looks up every number and quotation of the table on the page that its cell names, and lists the cells without a place. On a real table it found numbers whose page had been left out, and a row that had been made from another version of the paper than the file at hand, which rereading the table does not show.
 
 End with an answer someone can use: whether there is a convention, what principle picks one approach, what each costs, and which fits your aim. "There is no convention, because the choice depends on X" is a good answer. "There is no standard" on its own is not. Count only what you read: "all three codes I read do this" is a fact, "the field does this" needs far more.
 
@@ -93,11 +99,15 @@ This cuts both ways. A more elaborate method in a new paper is no reason to swit
 
 Write so that this person could argue with your use of it. They need the question, the setting, what was done, what the claim rests on, what was found, and the limits the authors admit. Tell the authors' story first and your use of it after, so that the reader can judge whether the use is fair. Leave out steps that are obvious or that did not shape the finding.
 
-A retelling has already done the reading for them. When a decision or a disputed point rests on what a paper says, put the original in front of the reader: the passage in the authors' words with its page, with the sentence before and after it, or the page itself with the lines marked. Show their figure and not a redrawing of it. Then say which part is theirs and which is your inference, because "the authors say" in front of your own conclusion is the commonest way a source gets misquoted, and a passage quoted correctly may still support another step than the one you cite it for. When you describe a way of doing something, name with it who did exactly that, for what purpose and on what kind of system, so that nobody has to ask.
+A retelling has already done the reading for them. When a decision or a disputed point rests on what a paper says, put the original in front of the reader: the passage in the authors' words with its page, with the sentence before and after it, or the page itself with the lines marked. Show their figure and not a redrawing of it.
+
+`python3 scripts/pdf_show.py paper.pdf "the sentence" -o shots/` makes the picture: it finds the passage also when it runs over lines, columns or a page break, draws the page with the words marked, and prints the passage with its neighbours, its page in the file and the printed one, and the Markdown to paste. Several passages go into one call, and `--crop` keeps only the part around the marks. Look at the picture before you pass it on. If no picture can be made, give the quotation with its page and say so.
+
+Then say which part is theirs and which is your inference, because "the authors say" in front of your own conclusion is a common way for a source to be misquoted, and a passage quoted correctly may still support another step than the one you cite it for. When you describe a way of doing something, name with it who did exactly that, for what purpose and on what kind of system, so that nobody has to ask.
 
 With several papers, let the length follow their use. The closest one may need a paragraph and the next one a line saying when it would help.
 
-What you read will be needed again, by you or by someone else, months later. `references/notes-and-review-record.md` is about the note kept on one paper and the record kept around a review: how far each paper was read and for what, a study table filled only from papers that were opened, what was searched, and what could not be obtained.
+What you read will be needed again, by you or by someone else, months later. `references/notes-and-review-record.md` is about the note kept on one paper and the record kept around a review: how far each paper was read and for what, a study table filled only from papers that were opened, what was searched, and what could not be obtained. `templates/reading-note.md` is a form for the note.
 
 ## Before you finish
 
@@ -108,6 +118,6 @@ What you read will be needed again, by you or by someone else, months later. `re
 - Is any idea missing from your proposals only because no paper did the same?
 - Where you wrote "worth doing", did you say what would be learned?
 - What did you read in full, what only in part, and does the text say so?
-- Before you write that a paper does not say something: `python3 scripts/pdf_find.py paper.pdf "phrase"` searches with line-end hyphens undone and gives the page (it also takes text and Markdown files, several at once, and gives the line), and `--pages 3-5` prints pages to read in order. A search only locates. No hit is not absence, and a page without a text layer needs OCR.
+- Before you write that a paper does not say something, did you read the part where it would stand? `python3 scripts/pdf_find.py paper.pdf "phrase"` finds a phrase with its page although it is broken over a line end, a column or a page, where an ordinary text search finds nothing (it also takes text files, several at once), and `--pages 3-5` prints pages to read in order. A search only locates. No hit is not absence, and a page without a text layer needs OCR.
 
 These questions are for you. In the reply, begin with what the reading means for the question, then what it rests on.

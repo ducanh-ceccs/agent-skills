@@ -72,13 +72,18 @@ def placeholders(d: Path) -> None:
     assert lines[0].startswith("  1  Late trains cluster on two lines") and "<-" not in lines[0], lines[0]
     assert "(no title)" in lines[1] and "no title" in lines[1].split("<-")[1], lines[1]
     assert "same title as slide 1" in lines[2], lines[2]
-    assert "[85 words]" in lines[3] and "over 60 words" in lines[3], lines[3]
+    assert "[85 words]" in lines[3] and "<-" not in lines[3], lines[3]   # no limit was given, so length is no flag
     assert lines[4].endswith("<- hidden"), lines[4]
-    assert "5 slides (1 hidden)" in lines[6] and "3 flagged" in lines[6], lines[6]
-    assert "4 from a title placeholder, 0 guessed, 1 not found" in lines[7], lines[7]
+    assert "5 slides (1 hidden)" in lines[6] and "2 flagged" in lines[6], lines[6]
+    assert "the fullest are 4 (85)" in lines[7], lines[7]
+    assert "4 from a title placeholder, 0 guessed, 1 not found" in lines[8], lines[8]
     assert "Not checked" in lines[-1] and "whether the titles make an argument" in lines[-1], lines[-1]
-    code, lines, _ = run(str(deck), "--strict", "--max-words", "100")
-    assert code == 1 and "2 flagged" in lines[6], lines
+    code, lines, _ = run(str(deck), "--strict", "--max-words", "60")
+    assert code == 1 and "over 60 words" in lines[3] and "3 flagged" in lines[6], lines
+    # What the audience sees: the hidden slide is left out, the positions stay.
+    code, lines, _ = run(str(deck), "--shown", "--terms", "gate counts,trains more than")
+    assert len([x for x in lines if x.startswith("  5  ")]) == 0 and "left out here" in lines[5], lines
+    assert '"gate counts": on none' in "\n".join(lines) and '"trains more than": first on slide 1, in all on 1.' in "\n".join(lines), lines
     code, _, err = run(__file__)
     assert code != 0 and "not a readable .pptx" in err
 
@@ -115,11 +120,11 @@ def text_boxes(d: Path) -> None:
     assert "(no title)  [0 words]" in lines[4] and "no title; picture and no text" in lines[4], lines[4]
     assert lines[5].startswith("  6  What we changed  [7 words]") and lines[5].endswith("<- section header"), lines[5]
     assert "6 slides, 47 words, 1 flagged." in lines[7], lines[7]
-    assert "2 from a title placeholder, 3 guessed, 1 not found" in lines[8], lines[8]
-    assert "A guess" in lines[9] and "can be wrong" in lines[9], lines[9]
+    assert "2 from a title placeholder, 3 guessed, 1 not found" in lines[9], lines[9]
+    assert "A guess" in lines[10] and "can be wrong" in lines[10], lines[10]
     # Without guessing, a slide with no title placeholder is flagged, as before.
     code, lines, _ = run(str(deck), "--no-guess", "--strict")
-    assert code == 1 and "(no title)  [14 words]" in lines[0] and "4 flagged" in lines[7] and "0 guessed, 4 not found" in lines[8], lines
+    assert code == 1 and "(no title)  [14 words]" in lines[0] and "4 flagged" in lines[7] and "0 guessed, 4 not found" in lines[9], lines
     # When no place is stored, the first short text is the guess.
     bare = d / "bare.pptx"
     build(bare, [slide(shape("Food bank stock in March"), shape("Tins, rice and oil by week"))])
@@ -128,7 +133,42 @@ def text_boxes(d: Path) -> None:
     # A subtitle placeholder alone is not reported as a placeholder title.
     build(bare, [slide(shape("School meals survey", "subTitle"))])
     code, lines, _ = run(str(bare))
-    assert "(guess) School meals survey" in lines[0] and "0 from a title placeholder, 1 guessed" in lines[3], lines
+    assert "(guess) School meals survey" in lines[0] and "0 from a title placeholder, 1 guessed" in lines[4], lines
+
+
+def beamer(d: Path) -> None:
+    """A Beamer source: titles in both forms, a nested brace, a comment, a file pulled in, notes, a section, an appendix."""
+    (d / "extra.tex").write_text(r"\begin{frame}{Backup: gate counts}\nCounts by hour\n\end{frame}")
+    deck = d / "talk.tex"
+    deck.write_text(r"""\documentclass{beamer}
+\title[Buses]{Why late buses stay late}
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+\section{What happens}
+% \begin{frame}{An old frame that is commented out}\end{frame}
+\begin{frame}<1->[t]{Buses \emph{never} make up time at R\&D Park}
+  \includegraphics[width=.8\textwidth]{fig/dwell.pdf}\cite{lee2020}
+  \begin{itemize}\item Dwell time \textcolor{red}{doubles} at 8\end{itemize}
+  \note{Ask the room for a guess first.}
+\end{frame}
+\begin{frame}
+  \frametitle{Two doors halve the stop}
+  Front and back & both open
+\end{frame}
+\appendix
+\input{extra}
+\end{document}""")
+    code, lines, err = run(str(deck), "--terms", "dwell time")
+    assert code == 0, err
+    assert lines[0].startswith("  1  Why late buses stay late"), lines[0]
+    assert "What happens" in lines[1], lines[1]
+    assert lines[2].startswith("  2  Buses never make up time at R&D Park  [13 words]"), lines[2]
+    assert lines[3].startswith("  3  Two doors halve the stop  [10 words]"), lines[3]
+    assert "appendix" in lines[4] and lines[5].startswith("  4  Backup: gate counts"), lines
+    assert '"dwell time": first on slide 2, in all on 2.' in "\n".join(lines), lines
+    (d / "note.tex").write_text("no frames here")
+    code, _, err = run(str(d / "note.tex"))
+    assert code == 1 and "no frame environment" in err, err
 
 
 def unreadable(d: Path) -> None:
@@ -143,6 +183,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         placeholders(Path(tmp))
         text_boxes(Path(tmp))
+        beamer(Path(tmp))
         unreadable(Path(tmp))
     print("deck_outline.py: all checks passed")
 

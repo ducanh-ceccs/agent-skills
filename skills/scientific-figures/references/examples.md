@@ -1,6 +1,6 @@
 # Worked cases
 
-All cases are invented.
+All cases are invented. Pairs of pictures are in `gallery.md`; here it is about what to do when somebody reacts to a figure, or when a picture looks odd.
 
 ## A good explanation for a wrong picture (outbreak)
 
@@ -18,25 +18,21 @@ Summary: average time from call to hospital by district. Nobody can say why the 
 
 Three questions come up that the averages never raised. Does the clock stop at the door or at the bed? How often is the bridge open? Why did no other crew go? Then thirty nights in the same frame, sorted by length. The bridge appears in two of them, the door in twenty-six. *Say how it was picked:* "an ordinary night, near the middle for length".
 
-## Together or not? (birds and insects)
+## The odd place that is right (lake water)
 
-*Question:* do the birds arrive when there are most insects?
+One bay on a map of oxygen in a lake is nearly black. The user asks: "Is something wrong with the colours? It is all dark there."
 
-*First try:* two colour tables, month by region, one for birds and one for insects. All the data are there, and the viewer has to put them together in the head. *Second try:* twelve maps. The same trouble, twelve times.
+*What happened:* the assistant went back to an older palette. The bay became pale, and so did the difference that the palette had been chosen to show, together with everyone, a week before.
 
-*What the question asks for* is being at the same time, so time is what the two should share. One panel per region, birds and insects as two lines over the months, each scaled to its own peak. In four regions the peaks sit on top of each other. In the fifth the birds are three weeks late. Two scales in one frame often mislead when someone wants to know which is larger. Nobody asks that here, and the axis says "share of the yearly peak".
+*Better:* read the values in the bay first. They are low, at every depth and on every visit. "The bay is dark because there is hardly any oxygen in it, 1 to 2 mg per litre against 8 in the open lake. The palette is the one agreed on, so I left the figure as it is. A line in the caption could say why the bay is so low." A question about a figure is often answered in words.
 
-## Clean pictures that say nothing (sleep research)
+## Why is this band so wide? (small hospitals)
 
-*Finding:* night workers and day workers sleep equally long on average, but night workers' sleep comes in pieces.
+Complication rates of four hospitals over ten years, with a band from the lowest to the highest year. Two bands are very wide. Asked why, the assistant builds a new figure in which each band is split by source, with four shades and a second legend. The user finds it unreadable.
 
-*First set:* bars of mean hours for each group, redrawn in better colours, aligned, checked for overlaps. The bars are equal. The viewer asks: "So there is no difference?"
+*In words first:* the two hospitals treat sixty patients a year. With so few, two complications more or less move the rate by three points, and most of the width is that. The third hospital treats two thousand and its band is narrow, but its years really do differ: the rate rises whenever the wards are full.
 
-*What should they see?* One long block against scattered fragments. That is not in the summary table. It is in the raw recordings.
-
-*Better:* one row per person, 24 hours across from six in the evening to six in the evening, so that few sleeps are cut at the edge, dark where asleep. Day workers form a solid column. Night workers look like torn paper. The means go into the caption.
-
-*What it cost:* the new picture has no intervals. The text says so and gives them.
+*Then, if it matters for the message:* keep the bands as they were and put one narrow panel beside them, with a single number per hospital, the share of the spread that chance alone would give.
 
 ## Two flawed versions (household energy)
 

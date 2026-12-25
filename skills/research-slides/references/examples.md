@@ -1,6 +1,6 @@
 # Worked cases
 
-All cases are invented.
+All cases are invented. Each shows the answer that comes first to mind, what it would do, and what was better. A whole study as two decks is in `references/sample-deck.md`.
 
 ## Clean it up, we present tomorrow (city traffic)
 
@@ -82,19 +82,45 @@ Second version: one sentence and a picture, "sleep in short pieces". The colleag
 
 ## The new slides are all at the front (food bank)
 
-A deck of 38 slides on a food bank's delivery rounds. The study has two parts: the ordinary weekly rounds, and what a week of flooding adds. Last week the lead asked for slides on why the study is needed. Seventeen were added at the front: what other cities found, records from a town that was flooded twice, the kinds of van, the depots. The old slides follow. Results exist for the ordinary rounds only. The user asks how to rearrange, and what to keep, drop or merge.
+A deck of 38 slides on a food bank's delivery rounds. The study has two parts: the ordinary weekly rounds, and what a week of flooding adds. Seventeen slides were added at the front last week: what other cities found, records from a town that was flooded twice, the kinds of van, the depots. The old slides follow. Results exist for the ordinary rounds only. The user asks how to rearrange, and what to keep, drop or merge.
 
-*Tempting:* move every added slide next to the part that uses it, send the flooded town to the appendix because nothing is compared with it yet, put the flood evidence just before the flood part, and come out with 20 slides.
+*Tempting:* one confident order, 20 slides, everything added moved or merged, sent off without a question.
 
-*What it misses:* the added slides are what the lead asked to see. The flood part has no results, so its evidence has no result to stand beside. It is the reason that part exists. And the room hears the results of the ordinary rounds without knowing that a second part will be measured against them.
+*What decides it is not in the file:* where the seventeen come from.
 
-*Better:* the opening keeps the case for the study as one block: the chain from earlier studies to the gap, the flooded town, what floods do to deliveries. Then what each of the two parts is, then the results there are. The vans and depots (the thing in the world) come before the data sets and the list of what the model holds fixed. Two older slides that repeat what the new van and depot slides say are folded into the new ones. The reply names the fork in two lines: "If the room already accepts why floods matter, the flood evidence could sit before the flood part. I kept it in front because it was asked for and has no result to explain yet." Drops are listed apart from the order, so the user can take one without the other.
+If the lead asked for them, because the next room doubts that floods matter, the case for the study stays together at the front: from the earlier studies to the gap, the flooded town, what floods do to deliveries. The flood part has no results yet, so this is the reason that part exists. If an assistant added them in one evening for a meeting that is over, most can go, and the flooded town becomes one line. Two older slides on vans and depots say the same as two new ones. Which of the pair stays depends on which one somebody has worked on.
+
+*What holds either way:* what each of the two parts is comes before the results of the first, or the room will not know that a second is measured against it. The vans and depots, the thing people can picture, come before the data sets and the list of what the model holds fixed.
+
+*Better:* look for the answer in the comments and the messages around the deck, ask if it is not there, and otherwise say in one line which case was assumed and what would change in the other. Drops are listed apart from the order, so that the user can take one without the other.
 
 ## Three lists or one chain (library)
 
-Asked for "a slide on the premise, with what others found", the first draft has three slides: eight studies in a list, five gaps, four contributions. At the foot of each: "Evidence: internal literature note, section 3".
+Asked for "a slide on why we do this, with what others found", the first draft has three slides: eight studies in a list, five gaps, four contributions. At the foot of each: "Evidence: internal literature note, section 3".
 
-*Better:* one slide that can be said in three sentences. "Okafor 2021: a third of loans in rural branches are renewals by the same forty readers. Lindqvist 2019: opening hours explain more than stock. Neither followed readers after a branch closed. We follow 900 readers for two years after closure, which tells the council whether a van replaces a branch." Each number stands beside the name of who found it. The table the team made itself has no source line.
+*Better, for a board that judges whether the study is worth its money:* one slide that can be said in three sentences. "Okafor 2021: a third of loans in rural branches are renewals by the same forty readers. Lindqvist 2019: opening hours explain more than stock. Neither followed readers after a branch closed. We follow 900 readers for two years after closure, which tells the council whether a van replaces a branch." Each number stands beside the name of who found it.
+
+*Better, for an evening with the readers themselves:* one closed branch and one reader, and what she did in the next months. The two studies come up in half a sentence when their numbers are used.
+
+## "Do we need slide 5 at all?" (rail bridges)
+
+The opening of a seminar talk. Slide 4: heavier trains will run on this line from next year. Slide 5: photographs and four citations on cracks in bearings, hangers and welds. Slide 6: cost plans for the line count no extra repairs. The user asks whether slide 5 is really necessary. It is no result, and no later slide mentions it.
+
+*Tempting:* "Strictly speaking no, I moved it to the backup", or a rewrite nobody asked for.
+
+*Taking it out:* heavier trains are coming, and the cost plans count no extra repairs. A listener would ask: why should they? Bridges are designed for load. That is what slide 5 answers, badly.
+
+*Better:* answer the question. Yes, because without it the talk jumps from trains to repair costs. It is a step and not a finding, so it needs half a minute and one line of thought: more load, small cracks in certain parts, each a repair that closes the track. The four citations can shrink to two names at the parts they are about. In a ten-minute version one sentence on slide 6 would do. Change the slide when the user says so.
+
+## "I only moved two slides. Is the story still fine?" (migraine clinic)
+
+Forty slides. The user has moved two slides on what happens in the days before an attack from slide 31 to slide 18, straight after the slide on when attacks come.
+
+*Tempting:* read the titles in the new order and answer that it flows better now. It does.
+
+*What the titles do not show:* slide 17 still ends "the days before are taken up later". The method slide lists these two among the tests of the second question, whose results now come after them. The outline does not mention the block they moved into. Slide 32 begins "as in the last two slides", which are other slides now. The numbers typed in the corners run 17, 30, 31, 18.
+
+*Better:* compare with the copy from before the move, follow each pointer, and give the user the list: where, what it says, what it should say. The order itself gets one sentence.
 
 ## Two words the room does not know (library)
 

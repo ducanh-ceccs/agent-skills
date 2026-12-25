@@ -1,44 +1,55 @@
 # Long recordings
 
-For a recording or transcript of more than about an hour and a half, or a shorter one where much hangs on the minutes. In a long meeting the instruction that matters is often given in passing in the middle, and the writer of the draft is the person least able to see that it is missing. The passes below are a way to find such gaps. A half-hour check-in needs none of them.
+For a recording or transcript of more than about an hour and a half, or a shorter one where much hangs on the minutes. In a trial on 70 minutes of talk, a strong model that simply read the transcript kept at least 15 of 16 requests, so a short meeting does not need all of this. What gets lost in a long meeting is seldom the headline. It is the instruction given in passing in the middle, the chart somebody asked for while another chart was on the screen, and whatever was said in the last stretch, after everyone thought the meeting was over.
 
-Passes 2 and 3 and the search for a reversal are adapted from the retrieval self-test of the `meeting-minutes-taker` skill in daymade/claude-code-skills (MIT), and stay close to it.
+This way of working comes from about forty meetings of a research team, most of them one to three hours long, transcribed by machine and held in two languages at once. Whoever wrote the first summary could not see what was missing from it. Each step below found something that the step before had not.
 
 ## Before reading
 
-Look at what the transcript says about itself: whether it was made by speech recognition, whether anyone corrected it, which parts are missing, whether speakers are labelled. Keep the transcript as it is, and keep notes and later corrections from participants beside it with who wrote them.
+Look at what the transcript says about itself: made by speech recognition or corrected, which parts are missing, whether speakers are labelled and whether the labels hold. Machine labels often swap sides after a pause, or give a whole hour to one person. Forms of address, who shares the screen and who answers for which piece of work tell you more. When much depends on who said what, ask first whether the recording can be labelled where it was made.
 
-## Pass 1: notes, piece by piece
+Write down the words the machine gets wrong every time, such as names, acronyms and technical terms, with what they stand for. One such list at the top of the notes explains dozens of odd sentences, and the next meeting will need it too.
 
-Take the transcript in pieces of a size you can read with care, and let the pieces overlap a little, since a topic often runs across a cut. For each piece, note the issues discussed and every commitment with its place (time stamp or page).
+Keep the transcript as it is. Corrections go beside it, with who made them. The working notes are a file of their own next to the transcript: the minutes are written from them, and they stay when somebody asks in a month where a line came from.
 
-## Pass 2: what will be asked later
+## Read a piece, note it, read the next
 
-From the transcript alone, list what someone may want to look up in a month. This works best when the list comes from a reader who has not seen the draft, a colleague or a fresh assistant session. If there is none, write the list before you write the draft. Each line has:
+Cut the transcript into pieces you can read with care. After each piece, write into the notes at once, under the issue the piece belongs to, and only then read on. In a first pass that reads everything and writes at the end, the notes thin out from the middle. In the case we could count, a second pass done piece by piece added a fifth to the notes, all of it from passages the first pass had read.
 
-- who,
-- what kind of thing it was: an instruction, a promise, a decision, a refusal, a number someone committed to, or an agreement under a condition,
-- the content, with its condition or end date if it has one,
-- the place in the transcript.
+Put the place beside each point while you write, as a line number or a time: `[118]`, `[118]-[131]`, `[0:42:10]`. It costs nothing at that moment. Later it lets anyone check a point in seconds, and it makes the last step below possible. Give the few lines a point rests on, since a range that spans half the meeting proves nothing.
 
-Opinions and background stay out. A task that nobody took goes on the list as open.
+Requests and next steps are noted wherever they fall, each under its issue. The recap at the end of a meeting names the ones people still remember.
 
-## Pass 3: test the draft as someone who was not there
+## Hold it against what people wrote by hand
 
-For each line of the list, look only at the decisions, the to-dos and the open points of the draft, without the prose. Can a reader find what was decided, who does what by when, and what stays open? A to-do that names the task and drops its condition is half an answer. The line should also use the words a hurried reader would search for, and not a rewording that only matches in meaning.
+Ask for the notes of those who were there, a photo of a page included, and go through them line by line. In one meeting of ours a page of handwriting held eight points that the summary lacked. All eight turned out to be in the transcript, most of them in one long closing stretch that had been skimmed. If a handwritten point is really not in the recording, keep it and say whose note it is.
 
-## Before adding what was missing: look for a reversal
+An automatic summary from the meeting tool is worth the same comparison. It is quick, usually right about the topics, and reads the whole recording with even attention. In one of our meetings it listed a standing request that the careful summary had missed. In the same meeting it reported as settled a choice that the lead reopened near the end, and it gave most tasks to "the team". So take from it what to look up, and not what was decided.
 
-Search the rest of the meeting for the same topic. "Order the larger room" at minute twenty may have become "wait until the numbers are in" at minute seventy. Record the final state, because a withdrawn decision added as if it stood leaves the minutes worse than before the check. Then:
+## Look for a reversal before recording a decision
 
-- a real instruction, promise or decision goes into the decisions or to-dos, with its place in the transcript,
-- something you are unsure of goes to the open points, because a decision list is useful only while every line in it can be trusted,
-- a detail that nobody will look up can stay in the prose.
+Search the rest of the meeting for the same topic. "Order the larger room" at minute twenty may have become "wait until the numbers are in" at minute seventy. A withdrawn decision recorded as if it stood does more harm than one left out, because people act on it. Where the talk went back and forth and never closed, that is the state to record: open, with what each side said last.
+
+## Find what nothing points to
+
+```
+python3 scripts/transcript_gaps.py notes.md transcript.txt --show 3
+```
+
+It lists the stretches of the transcript that no place in your notes falls in, longest first, and prints the longest ones for you to read. Reading your own notes again cannot show this, since a gap looks like nothing.
+
+Expect most stretches to be harmless. On ten real meetings it listed between none and 24, about eight on average. In the two whose stretches we read by hand, 5 of 34 held something the summary lacked, among them a standing request that surfaced only two days later, when the next meeting was being prepared. The others were small talk, someone looking for a file, or points already noted under another place. So the list is a reading list and not a score. `--ignore 250-336` takes out what was left out on purpose, such as private talk after the meeting, which has no business in the notes and need not be quoted anywhere.
+
+`--need "Decided|To do"` lists the decisions and tasks that carry no place, which are the lines somebody will want to trace.
+
+## Ask what will be looked up in a month
+
+From the transcript, list what someone may want to know later: who was told to do what, what was promised, refused or agreed under a condition, and by when. This works best when the list comes from a reader who has not seen the draft, a colleague or a fresh assistant session. Then look only at the headings, decisions, to-dos and open points of the draft. A task whose condition is missing there is half an answer. (The idea of this test is from the `meeting-minutes-taker` skill in daymade/claude-code-skills, MIT.)
 
 ## What could not be heard
 
-Where a key phrase is garbled, or makes no sense where it stands (an answer that does not fit its question, a cause and an effect the wrong way round, a name that could be two people), keep the words as they are and mark them as uncertain. Do not smooth them into a sentence that reads well. An owner, a date or a number that rests on such a passage goes to the open points until someone has checked the audio or asked the speaker.
+Where a key phrase is garbled or makes no sense where it stands, keep the words as they are and mark them as uncertain. An owner, a date or a number that rests on such a passage goes to the open points until someone has listened to the audio or asked the speaker.
 
 ## What to tell the person responsible
 
-Give the count and not a verdict: how many lines the list had, how many the draft already answered, which were added, which are uncertain. The added ones are the lines to read first. If the check could not be run, say so and hand over the minutes all the same. The check does not catch an objection worded as consent ("fine, go ahead, but I did warn you"), or agreement by silence.
+Which parts were not recorded, which names or numbers are uncertain, which lines were added in the later passes, and what you could not settle. The added lines are the ones to read first. An objection worded as consent ("fine, go ahead, but I did warn you") and agreement by silence are not found by any of these steps.

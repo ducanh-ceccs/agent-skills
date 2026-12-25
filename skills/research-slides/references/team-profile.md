@@ -9,10 +9,12 @@ Conventions of one research team that shows its work to a lead every few days. T
 - The lead reads a table and a chart faster than a paragraph. A result comes with both where it can.
 - Where a choice is open, the data behind it come first, then the options, with the one the team uses and its basis.
 - A number of finding slides named by the lead is a ceiling. Slides that introduce the system do not count towards it.
+- A result title may open with the name of the analysis, "Seasonal credit: ...", because the lead finds a slide by it. The name is then the same as in the method table.
+- After the title slide of each results section comes a table of the runs in it: what each changes against the reference run, and which question that answers. In one deck these tables were hidden slides, shown on request.
 
 ## Order
 
-- Premise slides the lead asked for open the deck, with evidence from a comparable country and from past damage right after them. Then what each experiment is, then results. This was asked for explicitly in one deck and has not been tested as a rule for others.
+- In decks for the whole team, why the study is needed and what others found come before method and results. The lead asked for this in two decks of different projects. In one of them the evidence from a comparable country and from past damage came right after, then what each experiment is, then results. At one short check-in the same block was left out on purpose, to have the new results first.
 - For an academic room the gap and the formulation come before the results. For an industry room, cost differences and which options drop out.
 
 ## Sources and wording
