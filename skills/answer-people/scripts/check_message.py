@@ -13,7 +13,8 @@ It lists, with line numbers:
 - sentences that bind the sender: we will, by Friday, already done, checked, never again (English and
   Vietnamese; add your own expressions with --binding). Each has to be true, and yours to promise;
 - with --theirs: codes such as AB-12, v3.1 or run_07 that do not occur in what the reader wrote. A code the
-  reader uses daily is no fault, so give their messages, all you have of them;
+  reader uses daily is no fault, so give their messages, all you have of them. And when they asked for a line or
+  a few sentences (English and Vietnamese), how many the message has;
 - with --sent: sentences of earlier messages that speak of the same thing with other numbers, side by side.
 
 Nothing here is an error by itself. The list says where to look. It cannot tell whether the message answers
@@ -43,6 +44,10 @@ BINDING = [r"\b(?:we|i)(?:'ll| will| shall| promise| guarantee| commit)\b", r"\b
            r"\b(?:em|mình|tôi|anh|chị|bọn em|bên em|nhóm|chúng tôi|chúng em) sẽ\b", r"\bsẽ (?:gửi|chạy|sửa|bổ sung|cập nhật|xong|không lặp lại)\b", r"\b(?:đã|vừa) (?:kiểm|sửa|xong|gửi|chạy lại|xác nhận)",
            r"\btrước (?:thứ|ngày mai|cuối tuần|chủ nhật)", r"\b(?:cam kết|bảo đảm|đảm bảo|từ nay)\b", r"\bkhông để\b.{0,30}\blặp lại\b"]
 CODE = re.compile(r"\b(?:[A-Z]{1,5}-?\d{1,4}(?:[.-]\d+)*[A-Z]?|v\d+(?:\.\d+)+|[A-Za-z]+(?:_\w+)*_\d+\w*|(?=[a-f]*\d)[0-9a-f]{7,40})\b")
+ONE, FEW = r"(?:one|1|a single|một)", r"(?:a few|a couple of|two or three|two|three|2|3|vài ba|vài|mấy|hai ba|hai|ba)"
+SHORT = [(3, re.compile(rf"\b(?:in|just|only|send me|give me|with) {ONE} (?:short )?(?:line|sentence)\b|\b{ONE} (?:câu|dòng) (?:thôi|là đủ)\b", re.I)),
+         (6, re.compile(rf"\b{FEW} (?:short )?(?:lines|sentences|words)\b|\b(?:briefly|keep it short|short answer|in short)\b"
+                        rf"|\b{FEW} (?:câu|dòng|chữ)\b(?! hỏi)|\b(?:trả lời|viết|nhắn|nói) (?:thật )?ngắn\b|\bngắn (?:gọn|thôi)\b", re.I))]
 NUMBER = re.compile(r"(?<![\w.,-])\d+(?:[.,]\d+)*(?![\w-])")
 COMMON = set("""the a an and or of to in on at for with from by is are was were be been this that these those it its as we you i our your they he she not no but if
 có là và của cho các những được với một này đó thì mà ở trong ngày khi đã sẽ không theo từ về như để""".split())
@@ -112,6 +117,11 @@ def main() -> int:
             for c in dict.fromkeys(CODE.findall(bare)):
                 if c.lower() not in theirs and not any(c in h for h in hits) and not (re.fullmatch(r"\d+", c)):
                     add("The reader has not used this name or code", n, c)
+    parts = [s for _, s in sentences(text) if len(s.split()) > 3 and not re.fullmatch(r"[|:\s-]+", s)]
+    asked = next(((most, m.group(0)) for most, words in SHORT for m in [words.search(theirs)] if m), None)
+    if asked and len(parts) > asked[0]:
+        found[f"They asked for a short answer ({asked[1]!r}). What can go into your note to the sender?"] = {
+            f"  {len(parts)} sentences, list items or table rows, {len(text.split())} words": None}
     for n, s in sentences(text):
         m = binding.search(s)
         if m:

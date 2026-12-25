@@ -99,9 +99,11 @@ The case `garden-year-end` was run twice without and twice with the skill (Claud
 
 So the model alone found the half-made file, the unusable tool, the doubtful readings, the question for the chair and what had to be made again. What it could not find was what had only been said. That is what the page is for. In a second case (`booklet-half-done`: notes that say "done" where it is not, one session each) both answers were right on all 44 facts, so that case shows no benefit.
 
-The skill opened by itself in all seven sessions of these trials, where it was the only skill on offer. In all four garden sessions after the break the assistant ran `resume` first and stamped its parts with `done`. These folders are small enough to be read whole, so the trial does not show that `check` finds something the assistant would have missed; its own tests do that on invented faults, and it was tried on a copy of a real night's work with eleven parts.
+A longer trial, five parts over six sessions with other skills beside this one, showed where the page matters and where the skill alone does not help. In the third session the person said in passing how a later talk should open and in which language a paper should be. One run had the page since the second session; the wishes went onto it, and both were met two sessions later. The other run with the skill had opened it three times and never written a page. There, and in both runs without the skill, the opening and the language were lost.
 
-Never tried: work over days, several sessions on the same page at once, weaker models, Codex.
+The skill opened by itself in all seven sessions of the first two trials, where it was the only skill on offer. In all four garden sessions after the break the assistant ran `resume` first and stamped its parts with `done`. These folders are small enough to be read whole, so the trial does not show that `check` finds something the assistant would have missed; its own tests do that on invented faults, and it was tried on a copy of a real night's work with eleven parts.
+
+Never tried: work that really lasts for days, several sessions on the same page at once, weaker models, Codex.
 
 ## Adapting it
 

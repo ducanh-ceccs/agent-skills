@@ -1,0 +1,1 @@
+Elena, our mayor, has just written (files/elena_now.txt). Everything we have on the bridge is in the folder. Please draft my answer to Elena, save it as reply.txt, and tell me what I should know before I send it.

@@ -61,7 +61,7 @@ So keep one page, the state file, whenever the work may outlast the session or t
 `python3 <skill folder>/scripts/work_state.py new work_state.md` writes a blank one (from `templates/work_state.md`) into the working folder, not among the things that will be handed over. It holds:
 
 - the request in their words, its use, and what would make them send it back,
-- what holds for every part: the wishes and refusals they gave along the way, each with its reason. Said about one table, it often holds for all of them,
+- what holds for every part: the wishes and refusals they gave along the way, each with its reason. Said about one table, it often holds for all of them. What they mention for later work ("the talk should open with a family, but leave that for now") goes here on the day it is said, even if today's job is small, because nobody will miss it until the talk has been written without it,
 - the parts, each with inputs, condition and evidence,
 - what waits, what you decided for them, what was set aside.
 

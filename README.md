@@ -122,10 +122,10 @@ Naming the skill in the request works in either case. How much of each descripti
 
 In short, with the numbers in [docs/verification.md](docs/verification.md) and in each skill's README:
 
-- **The scripts** each have a test, and nearly all were also run on real documents, tables, decks and session files against an independent computation or a hand reading. They check characters and numbers, not sense, and say so.
+- **The scripts** each have a test, were read line by line by reviewers who had not written them (182 faults repaired), and nearly all were also run on real documents, tables, decks and session files against an independent computation or a hand reading. They check characters and numbers, not sense, and say so.
 - **Do the skills open when they should?** In 19 of 21 short everyday requests that named no skill, the fitting one opened, with some sixty other skills installed. The other two were questions the assistant answered at once. The exception is `carry-work-through`: a long job did not open it in 9 of 9 tries, until one line in the instruction file named it (then 6 of 6). The line is in [docs/verification.md](docs/verification.md).
-- **Do they improve the work?** On small, clear requests, mostly not measurably: a strong model does nearly as well without them. Where a difference showed, it was in long work over several sessions (wishes said once were kept), in two real slide tasks, and in the checks that a person or a model would otherwise skip.
-- **Do they capture the person they came from?** A blind test says: not enough to predict their reactions. See [learn-from-feedback](skills/learn-from-feedback/README.md).
+- **Do they improve the work?** On small, clear requests, mostly not measurably: a strong model does nearly as well without them. Where a difference showed, it was in long work over several sessions (wishes said once were kept), in two real slide tasks, and in the checks that a person or a model would otherwise skip. On an invented research project from question to talk, two runs with all skills got 66 and 68 of 73 points, two without 64 and 64, at about a third more cost. In one of its five parts the skills made the answer worse, and that text has been changed.
+- **Do they capture the experience they came from?** The words were checked against the records, cases against the lessons were searched for, and the person ruled on the main ones. A blind test says that they do not make an assistant foresee that person's reactions. See [learn-from-feedback](skills/learn-from-feedback/README.md).
 
 ## Where the ideas came from
 

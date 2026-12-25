@@ -63,6 +63,17 @@ class CheckMessage(unittest.TestCase):
         self.assertIn("31 tables", out)
         self.assertEqual(self.check("For the summer fair we need 31 tables in the yard.", "--sent", "@old", old=old)[0], 0)
 
+    def test_a_length_they_asked_for(self):
+        long = "The bridge is closed from Monday on. " * 8
+        for ask in ("Two or three sentences please, I am on the train.", "Just one line, is it open?", "Trả lời chị vài câu thôi nhé.", "Nhắn ngắn thôi em."):
+            self.assertIn("asked for a short answer", self.check(long, "--theirs", "@theirs", theirs=ask)[1], ask)
+            self.assertEqual(self.check("No, it is closed from Monday on. The buses go round.", "--theirs", "@theirs", theirs=ask)[0], 0, ask)
+        for ask in ("Chị có vài câu hỏi về cây cầu.", "Is the bridge open? In one week we start.", "It is a short way round."):
+            self.assertEqual(self.check(long, "--theirs", "@theirs", theirs=ask)[0], 0, ask)
+        # A table counts by its rows, not as one sentence, and its rule is no row.
+        table = "Here it is.\n\n| day | open |\n|---|---|\n" + "| a day in May | yes |\n" * 7
+        self.assertIn("8 sentences, list items or table rows", self.check(table, "--theirs", "@theirs", theirs="Two sentences please.")[1])
+
     def test_sentences_over_a_line_break(self):
         """Mail programs break lines, and a sentence cut in two was once compared with nothing."""
         old = "Hello,\n\nfor the summer fair we need\n31 tables in the yard."

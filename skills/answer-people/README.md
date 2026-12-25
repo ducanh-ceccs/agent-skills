@@ -68,9 +68,9 @@ This binds the sender. True, and yours to say?
 | `examples/school-lunches/` | one case complete: mail, material, first draft, message, note for the sender |
 | `references/examples.md` | six short cases, with a weak and a better reply |
 | `templates/two-layers.md` | the note for the sender, and a table for several comments at once |
-| `scripts/check_message.py` | places only you can open, files named without a link, sentences that bind you (English and Vietnamese), codes the reader has not used (`--theirs`), numbers that differ from what they were told before (`--sent`) |
+| `scripts/check_message.py` | places only you can open, files named without a link, sentences that bind you (English and Vietnamese), codes the reader has not used (`--theirs`), numbers that differ from what they were told before (`--sent`), and how long the message is when they asked for a few sentences |
 | `scripts/test_check_message.py` | its tests |
-| `evals/` | two exercises (in Vietnamese), with a list in English of what a good answer does |
+| `evals/` | three exercises (two in Vietnamese, one in English), with a list of what a good answer does |
 
 ## What it needs
 
@@ -83,7 +83,8 @@ Python 3.9 or later, standard library only.
 From one researcher's exchanges with an AI assistant about messages to a lead, colleagues, an editor and an administrator, over several months. The split into a part to send and a part for the sender is also found in `draft-response` (Anthropic, Apache-2.0); here it came from use, and no text was taken.
 
 - **The checker on real drafts:** on four issue drafts about which somebody had asked whether they should link to internal files, it listed every file the drafts named without a usable link, among them the one that existed only on the writer's own machine.
-- **The hospital-beds case:** one session with the present text met the points of the key, except that the number to plan with came after the apology and not first. Without the skill it was not run again, so this says nothing about the gain.
+- **A reply that got longer with the skill.** In a long trial with an invented project, a lead asked for "a few sentences" before a meeting. Both replies written with the skill were longer (227 and 189 words) than both without (140 and 155), with a table or a list, because several sentences here each invited one more thing. The text was changed and tried on another case, `bridge-monday`, three sessions each, two blind judgings: without the skill 6.0 to 6.5 of 7 points, with the old text 5.5 to 6.0, with the present one 6.0 to 7.0. The words went from about 150 to about 118; without the skill they were 94, and there the reader was not told that the limit is calculated and not measured.
+- **The two older cases,** two sessions each with the old and the present text: no difference (4.0 to 4.5 of 5, 4.5 to 5.0 of 6). In three of the four hospital-beds replies the error still came before the number to plan with. One clause was added about that afterwards and has not been tried.
 - **Not tried:** whether the recipients were better served. Nobody asked them.
 
 ## Adapting it
