@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Checks of prose_check.py on an invented report. Run: python3 test_prose_check.py"""
 import json
+import os
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from pathlib import Path
 
 TOOL = Path(__file__).with_name("prose_check.py")
@@ -124,6 +126,29 @@ def main() -> None:
         assert code == 0 and out.strip() == "# Method\n\na", out
         code, out = run("sec.md", "--section", "results", cwd=d)
         assert code == 1 and "2 headings fit 'results', so none was printed" in out and "line 9: # Results one" in out, out
+        # Three marks around words on one line are code in the line, and no fence that swallows the rest of the file.
+        code, out = check("inline.md", "# Lines\n\n```x = 1```\n\nText with TBD.\n")
+        assert code == 1 and "inline.md:5: placeholder left: TBD" in out, out
+        # A fence that is never closed hides what follows, so it is named.
+        code, out = check("open.md", "# Lines\n\n```\nx = 1\n\nText with TBD.\n")
+        assert code == 1 and "open.md:3: this code block is never closed" in out, out
+        # A bracket in a file name belongs to the address, and a link shown as code is no link.
+        (d / "map_(north).png").write_text("x")
+        code, out = check("paren.md", "# L\n\n![m](map_(north).png) [a](map_(south).png) `[b](none.md)` [c](note.md \"a (b) c\")\n")
+        assert out.count("link to a file that is not there") == 1 and "map_(south).png" in out, out
+        # Letters stored as letter plus accent are the same words: counted once, and found when banned.
+        words = "Ch\u01b0a r\u00f5 th\u1ee7y tri\u1ec1u.\n"
+        (d / "vi.json").write_text(json.dumps({"placeholders": ["Ch\u01b0a r\u00f5"]}), encoding="utf-8")
+        for form in ("NFC", "NFD"):
+            code, out = check("vi.md", "# T\n\n" + unicodedata.normalize(form, words), "--rules", "vi.json")
+            assert "       4  T" in out and "placeholder left" in out, (form, out)
+        # Windows line ends and a byte order mark change nothing.
+        (d / "win.md").write_bytes(b"\xef\xbb\xbf" + GOOD.replace("\n", "\r\n").encode())
+        assert run("win.md", cwd=d)[0] == 0
+        # Where the output is not UTF-8 by itself, as in a pipe on Windows, letters outside its table are printed all the same.
+        (d / "vi.md").write_text("# Th\u1ee7y tri\u1ec1u\n\nx\n", encoding="utf-8")
+        r = subprocess.run([sys.executable, str(TOOL), "vi.md"], cwd=d, capture_output=True, env={**os.environ, "PYTHONIOENCODING": "cp1252"})
+        assert r.returncode == 0 and b"Traceback" not in r.stderr, r.stderr
         # An empty file is a finding, not a clean result.
         code, out = check("void.md", "\n")
         assert code == 1 and "the file has no text" in out, out

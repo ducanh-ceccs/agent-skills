@@ -6,6 +6,11 @@ import sys
 import tempfile
 from pathlib import Path
 
+try:
+    import resource
+except ImportError:     # Windows
+    resource = None
+
 TOOL = Path(__file__).with_name("apply_edits.py")
 TEXT = """# Clinic waiting times
 
@@ -108,6 +113,28 @@ def main() -> None:
         f.write_bytes(b"caf\xe9\n")
         code, out = run(f, "--old", "caf", "--new", "x", cwd=d)
         assert code == 2 and "not UTF-8" in out and f.read_bytes() == b"caf\xe9\n", out
+
+        # When writing fails half way (here a limit on the size of files, as with a full disk) the file is as it was, and nothing is left beside it.
+        if resource:
+            big = d / "big.md"
+            big.write_text("start\n" + "x" * 99 * 1024)
+            for flags in ((), ("--no-backup",)):
+                r = subprocess.run([sys.executable, str(TOOL), str(big), "--old", "start", "--new", "begin", *flags], capture_output=True, text=True,
+                                   preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_FSIZE, (50 * 1024, 50 * 1024)))
+                assert r.returncode == 2 and "was not changed" in r.stderr and big.stat().st_size == 99 * 1024 + 6, (r.stdout, r.stderr, big.stat().st_size)
+                assert [x.name for x in d.glob("*big.md*")] == ["big.md"], list(d.glob("*big.md*"))
+            # A link stays a link, and the file it points to is changed and keeps its permissions. Folders with spaces and accents work.
+            place = d / "b\u1ea3n nh\u00e1p 2"
+            place.mkdir()
+            (place / "real.md").write_text("v1\n")
+            (place / "real.md").chmod(0o640)
+            (place / "link.md").symlink_to("real.md")
+            code, out = run(place / "link.md", "--old", "v1", "--new", "v2", cwd=d)
+            assert code == 0 and (place / "link.md").is_symlink() and (place / "real.md").read_text() == "v2\n" and (place / "real.md").stat().st_mode & 0o777 == 0o640, out
+        # A byte order mark, a missing line end at the close, and an edit at the very first letter leave the rest untouched.
+        f.write_bytes(b"\xef\xbb\xbfone\r\ntwo")
+        code, out = run(f, "--old", "one", "--new", "1", "--no-backup", cwd=d)
+        assert code == 0 and f.read_bytes() == b"\xef\xbb\xbf1\r\ntwo", out
     print("apply_edits.py: all checks passed")
 
 

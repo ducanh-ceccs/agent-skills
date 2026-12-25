@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from pathlib import Path
 
 SCRIPT = Path(__file__).with_name("pdf_find.py")
@@ -98,6 +99,11 @@ def main() -> None:
         assert code == 2 and "only one can be the text to find" in out, out
         code, out = run("log.md", "--pages", "3-4", cwd=d)
         assert code == 0 and out.splitlines()[0] == "3: The night nurse counted the" and len(out.splitlines()) == 2, out
+        # A regular expression is written in the same letters as the text it is held against: a dash, a tone mark, a raised digit.
+        (d / "rx.txt").write_text("Pages 3\u20135 of th\u1ee7y tri\u1ec1u, 12 km\u00b2, a \ufb01rst \u2018look\u2019.\n", encoding="utf-8")
+        for rx in ("\\d+\u2013\\d+", "\\d[\u2013\u2212]\\d", "th\u1ee7y tri\u1ec1u|x", "thu\u1ef7 tri\u1ec1u|x", unicodedata.normalize("NFD", "th\u1ee7y tri"), "km\u00b2", "\ufb01rst", "\u2018l\\w+\u2019"):
+            code, out = run("rx.txt", rx, "--regex", cwd=d)
+            assert code == 0 and "1 hit" in out, (rx, out)
         if not shutil.which("pdftotext"):
             print("pdf_find.py: the checks on a PDF were skipped, because pdftotext is not on the path")
             print("pdf_find.py: the other checks passed (text clean-up, message for the missing program)")
@@ -163,6 +169,13 @@ def main() -> None:
         code, out = run("note.pdf", cwd=d)
         assert code == 2 and "give a PATTERN" in out, out
 
+        # A damaged file loses pages in silence: the page then looks like a scan. This is said.
+        data = (d / "note.pdf").read_bytes()
+        (d / "hurt.pdf").write_bytes(data.replace(b"/MediaBox [0 0 612 792] /Resources", b"/MediaBox [0 0 612 792 /Resources", 1))
+        code, out = run("hurt.pdf", "ration", cwd=d)
+        assert "has faults" in out and "may be missing" in out, out
+        assert "has faults" not in run("note.pdf", "ration", cwd=d)[1]
+
         # A PDF without any text layer was not searched at all: status 2, not "no hit".
         make_pdf(d / "scan.pdf", [[], []])
         code, out = run("scan.pdf", "rule", cwd=d)
@@ -174,6 +187,15 @@ def main() -> None:
         code, out = run("ward.pdf", "the night nurse wrote down each visit in the blue book", cwd=d)
         assert code == 0 and "p.1-2: " in out and "<< [Ward report, page 12 Clinic of the north, 2031] >>visit in the blue book<<" in out, out
         assert "does not stand there in one piece" in out, out
+        # Between the foot of one column and the head of the next stand a page number and the running line of the journal.
+        make_pdf(d / "columns.pdf", [[f"The {a} column ends when the night bus", f"Annals of buses, 2031, {n}", "", "", f"{n}", "", "", f"stops at the {b} on its way home."]
+                                        for n, (a, b) in enumerate((("first", "mill"), ("long", "school"), ("other", "river"), ("last", "bridge")), 11)])
+        code, out = run("columns.pdf", "when the night bus stops at the school", cwd=d)
+        assert code == 0 and "p.2 (printed 12): " in out and ">>when the night bus stops at the school<<" in out and "running line" in out, out
+        # Words that the layout does not repeat are not passed over, and what it repeats can still be looked for.
+        make_pdf(d / "once.pdf", [["The night bus", "", "", "which is red", "", "", "stops at the school."]] + [["Other text.", "", "", str(n)] for n in range(3)])
+        assert run("once.pdf", "The night bus stops at the school", cwd=d)[0] == 1
+        assert run("columns.pdf", "Annals of buses", cwd=d)[0] == 0
         # No hit: what was tried besides, capital letters and the longest part that is there.
         code, out = run("ward.pdf", "ward REPORT", cwd=d)
         assert code == 1 and "With capital letters set aside there is 1 hit, the first on p.1" in out, out

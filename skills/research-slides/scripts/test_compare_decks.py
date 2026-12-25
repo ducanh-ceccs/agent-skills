@@ -122,7 +122,7 @@ def main() -> None:
         assert code == 0 and part(out, "MOVED").count("->") == 1, out + err
 
         code, _, err = run(before, __file__)
-        assert code == 1 and "not a readable" in err, err
+        assert code == 2 and "not a readable" in err, err
     print("compare_decks.py: all checks passed")
 
 

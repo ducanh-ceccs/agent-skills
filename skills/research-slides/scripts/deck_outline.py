@@ -25,7 +25,7 @@ Flags, which count for --strict: no title, a title that an earlier slide already
 instead. Notes, which do not count: hidden, section header layout, a picture and no text, a chart
 or a diagram (the words inside those are stored elsewhere and are not counted), words in boxes that lie
 wholly off the slide (not counted either). With --strict the status is 1 when anything is flagged,
-otherwise it is 0. A file that cannot be read ends with a message and status 1.
+otherwise it is 0. A file that cannot be read ends with a message and status 2.
 
 Counted as words: text boxes, placeholders, shapes inside groups and table cells, split at spaces and
 line breaks. Not counted: slide number, date and footer placeholders, speaker notes, charts, diagrams.
@@ -48,7 +48,9 @@ import posixpath
 import re
 import statistics
 import sys
+import unicodedata
 import zipfile
+import zlib
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -61,6 +63,28 @@ FURNITURE = ("sldNum", "dt", "ftr")
 GUESS_WORDS = 60    # a text longer than this is not taken for a title
 GUESS_BAND = 0.08   # share of the slide height below the top-most short text in which larger type wins
 DEFAULT_SIZE = 1800
+
+
+UNREADABLE = (OSError, KeyError, IndexError, ValueError, TypeError, RuntimeError, EOFError, zipfile.BadZipFile, zlib.error, ET.ParseError)
+
+
+def unzip(path) -> zipfile.ZipFile:
+    """An Office file as the zip it is. One that would fill the memory when unpacked is refused."""
+    z = zipfile.ZipFile(path)
+    if sum(i.file_size for i in z.infolist() if i.filename.endswith(".xml")) > 1 << 29:
+        raise ValueError("it unpacks to more than 500 MB of text")
+    return z
+
+
+def why_not(path, e: Exception) -> str:
+    """Why an Office file cannot be read, in words of the person who has it."""
+    try:
+        with open(path, "rb") as f:
+            if f.read(8) == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
+                return "it is an old .ppt file or is protected by a password; save it as .pptx without a password"
+    except OSError:
+        pass
+    return str(e)
 
 
 def relations(z: zipfile.ZipFile, part: str) -> list[tuple[str, str, str]]:
@@ -98,7 +122,7 @@ def text_of(node: ET.Element) -> str:
     for p in node.iter(A + "p"):
         parts = [" " if e.tag == A + "br" else (e.text or "") for e in p.iter() if e.tag in (A + "t", A + "br")]
         paragraphs.append(" ".join("".join(parts).split()))
-    return " ".join(x for x in paragraphs if x)
+    return unicodedata.normalize("NFC", " ".join(x for x in paragraphs if x))
 
 
 def numbers(node: ET.Element | None, *names: str) -> list[int] | None:
@@ -209,8 +233,8 @@ def notes_text(z: zipfile.ZipFile, part: str) -> str:
 
 
 def outline(path: str, guess: bool = True) -> list[dict]:
-    """One record per slide in show order. Raises OSError, KeyError, BadZipFile or ParseError on a bad file."""
-    with zipfile.ZipFile(path) as z:
+    """One record per slide in show order. Raises one of UNREADABLE on a bad file."""
+    with unzip(path) as z:
         size = slide_size(z)
         layouts: dict[str, str] = {}
         found = []
@@ -249,16 +273,20 @@ def braced(src: str, i: int) -> tuple[str, int]:
     return src[i + 1:], len(src)
 
 
-def tex_source(path: Path, depth: int = 0) -> str:
-    """A LaTeX file without its comments, with the files it pulls in."""
-    src = re.sub(r"(?<!\\)%.*", "", path.read_text(encoding="utf-8", errors="replace"))
+def tex_source(path: Path, top: Path | None = None, open_now: tuple = ()) -> str:
+    """A LaTeX file without its comments, with the files it pulls in, which LaTeX looks for from the folder of the main file."""
+    top, open_now = top or path.parent, (*open_now, path.resolve())
+    src = re.sub(r"((?<!\\)(?:\\\\)*)%.*", r"\1", path.read_text(encoding="utf-8-sig", errors="replace"))
     src = re.sub(r"\\begin\{comment\}.*?\\end\{comment\}", "", src, flags=re.S)
 
     def pull(m: re.Match) -> str:
-        name = path.parent / m.group(1).strip()
-        name = name if name.suffix else name.with_suffix(".tex")
-        return tex_source(name, depth + 1) if depth < 5 and name.is_file() else ""
-    return re.sub(r"\\(?:input|include)\{([^}]*)\}", pull, src)
+        name = (m[1] or m[2]).strip()
+        for there in [folder / (name + end) for folder in (top, path.parent) for end in (".tex", "")]:
+            if there.is_file() and there.resolve() not in open_now:
+                return tex_source(there, top, open_now)
+        print(f"note: {path} pulls in {name}, which was not found or is being read already; slides in it are missing here", file=sys.stderr)
+        return ""
+    return re.sub(r"\\(?:input|include|subfile)(?:\s*\{([^}]*)\}|\s+([^\s{}\\]+))", pull, src)
 
 
 def tex_plain(src: str) -> str:
@@ -282,7 +310,7 @@ def beamer(path: str) -> list[dict]:
     m = re.search(r"\\title\s*(?:\[[^\]]*\])?\{", src)
     talk = tex_plain(braced(src, m.end() - 1)[0]) if m else ""
     found, part, appendix, i = [], "", False, 0
-    token = re.compile(r"\\begin\{frame\}|\\section\*?\s*(?:\[[^\]]*\])?\{|\\appendix\b")
+    token = re.compile(r"\\begin\{frame\}|\\frame\s*(?:<[^>]*>)?\s*(?:\[[^\]]*\]\s*)*\{|\\section\*?\s*(?:\[[^\]]*\])?\{|\\appendix\b")
     while (m := token.search(src, i)):
         i = m.end()
         if m.group().startswith("\\app"):
@@ -292,9 +320,12 @@ def beamer(path: str) -> list[dict]:
             name, i = braced(src, i - 1)
             part = tex_plain(name)
             continue
-        end = src.find("\\end{frame}", i)
-        end = len(src) if end < 0 else end
-        body, i = src[i:end], end
+        if m.group().startswith("\\frame"):          # the short form, \frame{...}
+            body, i = braced(src, i - 1)
+        else:
+            end = src.find("\\end{frame}", i)
+            end = len(src) if end < 0 else end
+            body, i = src[i:end], end
         head = re.match(r"\s*(?:<[^>]*>)?\s*(?:\[[^\]]*\]\s*)*", body).end()
         title = ""
         if body[head:head + 1] == "{":
@@ -324,23 +355,20 @@ def beamer(path: str) -> list[dict]:
                       "charts": 0, "diagrams": 0, "text": (title + "\n" + text).strip(), "typed": "", "section": False,
                       "part": part + (" (appendix)" if appendix else ""), "notes": "\n".join(notes), "comments": 0, "files": files})
     if not found:
-        raise KeyError("no frame environment in it")
+        raise ValueError("no frame in it")
     return found
 
 
 def load(path: str, guess: bool = True) -> list[dict]:
     """The slides of a .pptx, or the frames of a .tex. Ends the program with a message when it cannot be read."""
     try:
-        return beamer(path) if path.lower().endswith(".tex") else outline(path, guess)
-    except (OSError, KeyError, zipfile.BadZipFile, ET.ParseError) as e:
-        why = str(e)
-        try:
-            with open(path, "rb") as f:
-                if f.read(8) == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
-                    why = "it is an old .ppt file or is protected by a password; save it as .pptx without a password"
-        except OSError:
-            pass
-        sys.exit(f"{path}: not a readable .pptx or Beamer .tex ({why})")
+        slides = beamer(path) if path.lower().endswith(".tex") else outline(path, guess)
+        if not slides:
+            raise ValueError("it holds no slides")
+        return slides
+    except UNREADABLE as e:
+        print(f"{path}: not a readable .pptx or Beamer .tex ({why_not(path, e)})", file=sys.stderr)
+        sys.exit(2)
 
 
 def ranges(numbers: list[int]) -> str:
@@ -410,7 +438,7 @@ def main() -> int:
     if guesses:
         print("A guess is the largest short text at the top of a slide whose title placeholder is missing or empty. It can be wrong: "
               "check the guessed lines against the slides. Such slides also have no title in the outline view or for a screen reader.")
-    for term in (t.strip() for t in a.terms.split(",")):
+    for term in (t.strip() for t in unicodedata.normalize("NFC", a.terms).split(",")):
         if term:
             rx = re.compile(r"(?<!\w)" + r"\s+".join(map(re.escape, term.split())) + r"(?:e?s)?(?!\w)", re.I)
             on = [n for n, s in printed if rx.search(s["title"] + "\n" + s["text"])]
@@ -421,4 +449,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")     # a pipe on Windows is not, and would stop at the first letter it lacks
     raise SystemExit(main())

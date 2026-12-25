@@ -46,9 +46,11 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import sys
+import tempfile
 import unicodedata
 from pathlib import Path
 
@@ -133,6 +135,19 @@ def backup_path(path: str, raw: bytes) -> Path:
         n += 1
 
 
+def put(data: bytes, path: Path, like: Path) -> None:
+    """Write a file whole or not at all: beside its place first, and then moved there in one step."""
+    handle, name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.")
+    try:
+        with os.fdopen(handle, "wb") as f:
+            f.write(data)
+        shutil.copymode(like, name)
+        os.replace(name, path)
+    except BaseException:
+        os.unlink(name)
+        raise
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("file")
@@ -204,14 +219,15 @@ def main() -> int:
     if a.dry_run:
         print(f"\ndry run: all {len(edits)} edits fit, {len(spans)} place{'s' if len(spans) != 1 else ''} would change")
         return 0
-    kept = ""
+    kept, place = "", Path(a.file).resolve()         # behind a link, the file itself
     try:
         if not a.no_backup:
             copy = backup_path(a.file, raw)
             if not copy.exists():
-                shutil.copy2(a.file, copy)
+                put(raw, copy, place)
+                shutil.copystat(place, copy)            # the copy keeps the date of the version it holds
             kept = f"; the earlier version is in {copy}"
-        Path(a.file).write_bytes(result.encode("utf-8"))
+        put(result.encode("utf-8"), place, place)
     except OSError as e:
         print(f"cannot write: {e}. The file was not changed.", file=sys.stderr)
         return 2
@@ -221,4 +237,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")     # a pipe on Windows is not, and would stop at the first letter it lacks
     raise SystemExit(main())

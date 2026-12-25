@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Checks for work_state.py on an invented job (school fair). Run: python3 test_work_state.py"""
+import contextlib
+import os
 import re
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parent / "work_state.py"
@@ -142,6 +145,72 @@ with tempfile.TemporaryDirectory() as tmp:
     before = sorted(p for p in d.rglob("*"))
     run("check", f), run("resume", f)
     ok("check and resume write nothing", before == sorted(p for p in d.rglob("*")) and f.read_text() == FILE)
+
+with tempfile.TemporaryDirectory() as tmp:
+    d = Path(tmp).resolve()
+    f = d / "work_state.md"
+    part = lambda i, evidence, more="": f"### {i} Part\n- status: open\n{more}- done when: ok\n- evidence: {evidence}\n\n"
+    whole = lambda *parts: "# Work state: x\n\n## Request\n- y\n\n## Holds for every part\n\n## Parts\n\n" + "".join(parts) + "## Set aside\n- z\n"
+
+    def run(*a):
+        r = subprocess.run([sys.executable, str(SCRIPT), *map(str, a)], capture_output=True, text=True, cwd=d, timeout=30)
+        return r.returncode, r.stdout + r.stderr
+
+    for k in range(16):
+        (d / f"e{k}").write_text(str(k))
+    f.write_text(whole(*(part(k, f"e{k}") for k in range(16))))
+    together = [subprocess.Popen([sys.executable, str(SCRIPT), "done", str(f), str(k), "--checked", f"look {k}"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT) for k in range(16)]
+    for p in together:
+        p.communicate()
+    ok("sixteen sessions at once lose no mark", f.read_text().count("- status: done") == 16 and "- checked: look 7\n" in f.read_text(), f.read_text())
+    ok("nothing is left beside the file", not [p for p in d.iterdir() if p.name.startswith(".")])
+
+    sys.path.insert(0, str(SCRIPT.parent))
+    sys.dont_write_bytecode = True
+    import work_state as w
+    for what, old, new, good in (("a line added while the evidence was read stays", "- z\n", "- z\n- a thought\n", True), ("a part rewritten meanwhile is not marked", "evidence: e1", "evidence: e2", False)):
+        f.write_text(whole(part(1, "e1")))
+        s = w.State(f)
+        f.write_text(f.read_text().replace(old, new))
+        try:
+            with contextlib.redirect_stdout(None):
+                w.done(s, "1", "x")
+        except w.Fault:
+            pass
+        ok(what, new in f.read_text() and ("status: done" in f.read_text()) == good, f.read_text())
+
+    f.write_text(whole(part(1, "e1 <!-- the first -->", "- inputs: e2,\n  e3\n  - e4\n"), "### 2\n- status: open\n"))
+    c, o = run("done", f, 1, "--checked", "x")
+    ok("a comment behind a value, a value over several lines, a part without a title", c == 0 and "2 parts" in run("check", f)[1], o)
+    (d / "e4").write_text("other")
+    ok("every line of a long value counts", "input changed since: e4" in run("check", f)[1], run("check", f)[1])
+    f.write_text(f.read_text().replace("evidence: e1", "evidence: e1, e5"))
+    ok("evidence named afterwards has not been looked at", "evidence added since the part was marked: e5" in run("check", f)[1])
+    f.write_text(whole("### (a) no number\n- status: done\n"))
+    ok("a heading that is no part is named", run("check", f)[0] == 2 and "line 10" in run("check", f)[1], run("check", f)[1])
+
+    odd = d / "job [old]"
+    (odd / "out").mkdir(parents=True)
+    (odd / "out/a [2].csv").write_text("1")
+    (odd / "out" / unicodedata.normalize("NFD", "caf\u00e9.csv")).write_text("1")
+    (odd / "out/.hidden.csv").write_text("1")
+    os.symlink("..", odd / "out/up")
+    os.symlink("..", odd / "out/up2")
+    g = odd / "work_state.md"
+    names = ("out/a [2].csv", "out/caf\u00e9.csv", "out/**/*.csv", "**/a*.csv", str(d / "e*"), "../e1*", "out/**")
+    g.write_bytes(("\ufeff" + whole(*(part(k, x) for k, x in enumerate(names)))).replace("\n", "\r\n").encode())
+    for k, x in enumerate(names):
+        c, o = run("done", g, k, "--checked", "x")
+        ok(f"brackets, accents, links in a circle: {x}", c == 0, o)
+    ok("each pattern finds what it should", re.findall(r"=(\d+):", g.read_text()) == ["1", "1", "2", "1", "16", "7", "2"], g.read_text())
+    raw = g.read_bytes()
+    ok("Windows line ends and the mark at the start stay", raw.startswith(b"\xef\xbb\xbf") and raw.count(b"\n") == raw.count(b"\r\n") and "x: 7 parts, 7 hold" in run("check", g)[1], run("check", g)[1])
+    os.symlink("job [old]/work_state.md", d / "link.md")
+    run("done", d / "link.md", 0, "--checked", "again")
+    ok("a link to the state file stays a link", (d / "link.md").is_symlink() and "again" in g.read_text())
+    f.write_bytes(b"## Parts\n### 1 caf\xe9\n")
+    ok("a file in another encoding is named as such", run("check", f)[0] == 2 and "not UTF-8" in run("check", f)[1])
+    ok("a folder that is not there", run("new", d / "no" / "x.md")[0] == 2 and "Traceback" not in run("new", d / "no" / "x.md")[1])
 
 print("all checks passed" if not failed else f"{failed} failed")
 raise SystemExit(bool(failed))

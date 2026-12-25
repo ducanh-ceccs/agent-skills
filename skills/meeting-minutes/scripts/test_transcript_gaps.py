@@ -3,6 +3,7 @@
 import subprocess
 import sys
 import tempfile
+import unicodedata
 import unittest
 from pathlib import Path
 
@@ -14,7 +15,7 @@ def run(notes: str, transcript: str, *extra: str):
     with tempfile.TemporaryDirectory() as d:
         n, t = Path(d, "notes.md"), Path(d, "transcript.txt")
         n.write_text(notes, encoding="utf-8")
-        t.write_text(transcript, encoding="utf-8")
+        t.write_bytes(transcript if isinstance(transcript, bytes) else transcript.encode("utf-8"))
         r = subprocess.run([sys.executable, str(HERE / "transcript_gaps.py"), str(n), str(t), *extra], capture_output=True, text=True)
         assert sorted(p.name for p in Path(d).iterdir()) == ["notes.md", "transcript.txt"], "the script wrote something"
         return r.returncode, r.stdout, r.stderr
@@ -95,6 +96,22 @@ class Gaps(unittest.TestCase):
     def test_other_languages(self):
         talk = "\n".join("Ch\u1ecb Lan: n\u0103m nay m\u00ecnh \u0111\u1ebfm l\u1ea1i s\u1ed1 ng\u01b0\u1eddi \u0111i qua c\u1eeda ph\u00eda b\u1eafc" for _ in range(20))
         self.assertIn("lines 6-20", run("- a [1]-[5]", talk)[1])
+
+    def test_lines_are_counted_as_editors_count_them(self):
+        talk = "\n".join(f"A: {i} {TALK}" + ("\u2028\x0c" + TALK if i <= 5 else "") for i in range(1, 31))      # marks that some exports put inside a line
+        self.assertIn("lines 21-30", run("- a [1]-[20]", talk)[1])
+        self.assertIn("lines 21-30", run("- a [1]-[20]", talk.replace("\n", "\r\n"))[1])
+
+    def test_other_encodings_give_the_same(self):
+        talk = "\n".join("Ch\u1ecb Lan: n\u0103m nay m\u00ecnh \u0111\u1ebfm l\u1ea1i s\u1ed1 ng\u01b0\u1eddi" for _ in range(20))
+        first = run("- a [1]-[5]", talk)
+        for other in (talk.encode("utf-16"), unicodedata.normalize("NFD", talk), "\ufeff" + talk):
+            self.assertEqual(run("- a [1]-[5]", other), first)
+
+    def test_nothing_in_the_transcript(self):
+        code, _, err = run("- a [1]", "\n\n")
+        self.assertEqual(code, 2)
+        self.assertIn("holds no text", err)
 
     def test_cannot_run(self):
         self.assertEqual(run("- no place at all", lines(5))[0], 2)

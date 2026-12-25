@@ -27,8 +27,10 @@ could not run. Only the standard library is used.
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 DASH = r"\s*(?:-|\u2013|\u2014|to)\s*"
@@ -49,6 +51,13 @@ def seconds(text: str) -> float:
 
 def clock(t: float) -> str:
     return f"{int(t) // 3600}:{int(t) // 60 % 60:02d}:{int(t) % 60:02d}"
+
+
+def read(path: str) -> str:
+    """The text with accents written in one way, so that a word counts as one, and line ends as \\n."""
+    raw = Path(path).read_bytes()
+    text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig", errors="replace")
+    return unicodedata.normalize("NFC", text.replace("\r\n", "\n").replace("\r", "\n"))
 
 
 def line_places(notes: str) -> list[tuple[int, int]]:
@@ -108,15 +117,17 @@ def main() -> int:
     ap.add_argument("--need", metavar="PATTERN", help="list items without a place under headings that match this pattern")
     a = ap.parse_args()
     try:
-        notes = Path(a.notes).read_text(encoding="utf-8", errors="replace").replace("`", "")
-        lines = Path(a.transcript).read_text(encoding="utf-8", errors="replace").splitlines()
+        notes = read(a.notes).replace("`", "")
+        lines = read(a.transcript).rstrip("\n").split("\n")      # not splitlines(), which also counts marks inside a line that no editor counts
+        if not any(WORD.search(x) for x in lines):
+            raise ValueError(f"{a.transcript} holds no text")
         ignored = []
         for text in a.ignore:
             m = re.fullmatch(r"(\d+)(?:-(\d+))?", text.strip())
             if not m:
                 raise ValueError(f"--ignore takes 250-336 or 250, not {text!r}")
             ignored.append((int(m.group(1)), int(m.group(2) or m.group(1))))
-        missing = unplaced(notes, a.need) if a.need else []
+        missing = unplaced(notes, unicodedata.normalize("NFC", a.need)) if a.need else []
     except (OSError, ValueError, re.error) as e:
         print(f"transcript_gaps.py: {e}", file=sys.stderr)
         return 2
@@ -201,6 +212,9 @@ def main() -> int:
 
 if __name__ == "__main__":
     try:
-        raise SystemExit(main())
-    except BrokenPipeError:
-        raise SystemExit(0)
+        status = main()
+        sys.stdout.flush()
+    except BrokenPipeError:      # the reader, such as `head`, has seen enough
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        status = 0
+    raise SystemExit(status)

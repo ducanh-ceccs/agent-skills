@@ -43,16 +43,17 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from urllib.parse import unquote
 
 RULES = {"banned": ["\u2014"], "banned_regex": [],
          "placeholders": ["TBD", "TODO", "XXX", "N/A", "???", "lorem ipsum", "citation needed"]}
-FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
+FENCE = re.compile(r"^\s*(`{3,}(?!.*`)|~{3,})")          # ```x = 1``` on one line is code in the line and opens nothing
 HEAD = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$")
 UNDERLINE = re.compile(r"^ {0,3}(={2,}|-{2,})[ \t]*$")
 COMMENT = re.compile(r"(?s)<!--.*?-->")
-LINK = re.compile(r"!?\[[^\]]*\]\(\s*(?:<([^>\n]+)>|([^)\s]+))(?:\s+[\"'(][^\n]*?[\"')])?\s*\)")
+LINK = re.compile(r"!?\[[^\]]*\]\(\s*(?:<([^>\n]+)>|((?:[^()\s]|\([^()\s]*\))+))(?:\s+[\"'(][^\n]*?[\"')])?\s*\)")
 REF_DEF = re.compile(r"^ {0,3}\[(?!\^)[^\]]+\]:\s*(?:<([^>\n]+)>|(\S+))")
 HTML_TARGET = re.compile(r"<(?:img|a|source|video|audio|iframe|embed|link|script)\b[^>]*?\b(?:src|href)\s*=\s*[\"']([^\"']+)[\"']", re.I)
 
@@ -73,8 +74,9 @@ def cells(line: str) -> int:
     return len(body.strip().strip("|").split("|"))
 
 
-def layout(lines: list[str]) -> tuple[list[str], list[str], list[str], list[tuple[int, int, str]]]:
-    """Text lines (code, comments and front matter blanked), comment lines, front-matter lines, and the headings."""
+def layout(lines: list[str]) -> tuple[list[str], list[str], list[str], list[tuple[int, int, str]], int]:
+    """Text lines (code, comments and front matter blanked), comment lines, front-matter lines, the headings, and the
+    line of a code block that is never closed (0 when there is none)."""
     n = len(lines)
     text, front = list(lines), [""] * n
     if lines and lines[0].strip() == "---":
@@ -82,11 +84,11 @@ def layout(lines: list[str]) -> tuple[list[str], list[str], list[str], list[tupl
         if end is not None:
             for i in range(end + 1):
                 front[i], text[i] = lines[i], ""
-    fence = None
+    fence, opened = None, 0
     for i in range(n):
         m = FENCE.match(text[i])
         if fence is None and m:
-            fence = m.group(1)
+            fence, opened = m.group(1), i + 1
             text[i] = ""
         elif fence is not None:
             closing = m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not text[i].strip().strip(fence[0])
@@ -109,7 +111,7 @@ def layout(lines: list[str]) -> tuple[list[str], list[str], list[str], list[tupl
         elif (UNDERLINE.match(line) and i > 0 and text[i - 1].strip() and (i == 1 or not text[i - 2].strip())
               and not re.match(r"\s*([|>#]|[-*+]\s|\d+[.)]\s)", text[i - 1]) and not UNDERLINE.match(text[i - 1])):
             heads.append((i, 1 if "=" in line else 2, text[i - 1].strip()))
-    return text, comments, front, sorted(heads)
+    return text, comments, front, sorted(heads), opened if fence else 0
 
 
 def section(lines: list[str], heads: list[tuple[int, int, str]], wanted: str) -> tuple[list[str] | None, list[tuple[int, int, str]]]:
@@ -131,8 +133,8 @@ def main() -> int:
     a = ap.parse_args()
     try:
         path = Path(a.file)
-        lines = path.read_text(encoding="utf-8-sig").split("\n")
-        rules = {**RULES, **(json.loads(Path(a.rules).read_text(encoding="utf-8")) if a.rules else {})}
+        lines = unicodedata.normalize("NFC", path.read_text(encoding="utf-8-sig")).split("\n")
+        rules = {**RULES, **(json.loads(unicodedata.normalize("NFC", Path(a.rules).read_text(encoding="utf-8-sig"))) if a.rules else {})}
         patterns = [(re.compile(re.escape(b)), repr(b) if len(b) == 1 else b) for b in rules["banned"]]
         patterns += [(re.compile(r, re.I), r) for r in rules["banned_regex"]]
         holders = [(re.compile(r"(?<![\w/])" + re.escape(p) + r"(?![\w/])", re.I if p.islower() else 0), p) for p in rules["placeholders"]]
@@ -142,9 +144,9 @@ def main() -> int:
     except (OSError, ValueError, re.error, TypeError, AttributeError) as e:
         print(f"cannot read: {e}", file=sys.stderr)
         return 2
-    text, comments, front, heads = layout(lines)
+    text, comments, front, heads, open_fence = layout(lines)
     if a.section:
-        cut, fits = section(lines, heads, a.section)
+        cut, fits = section(lines, heads, unicodedata.normalize("NFC", a.section))
         if cut is None:
             if not fits:
                 print(f"no heading contains {a.section!r}", file=sys.stderr)
@@ -162,6 +164,8 @@ def main() -> int:
     found: list[tuple[int, str]] = []
     if not any(line.strip() for line in lines):
         found.append((1, "the file has no text"))
+    if open_fence:
+        found.append((open_fence, "this code block is never closed, so nothing after it was checked"))
     counts: list[list] = [["(before the first heading)", 0, 0]]
     seen: dict[str, list[tuple[int, str]]] = {}
     parents: dict[int, str] = {}
@@ -214,7 +218,7 @@ def main() -> int:
         for rx, name in holders:
             if rx.search(plain):
                 found.append((n, f"placeholder left: {name}"))
-        targets = [x or y for x, y in LINK.findall(line)] + [x or y for x, y in REF_DEF.findall(line)] + HTML_TARGET.findall(line)
+        targets = [x or y for x, y in LINK.findall(re.sub(r"`[^`]*`", " ", line))] + [x or y for x, y in REF_DEF.findall(line)] + HTML_TARGET.findall(line)
         for target in targets:
             if re.match(r"[a-z][a-z0-9+.-]*:|#|//", target, re.I):
                 continue
@@ -240,4 +244,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")     # a pipe on Windows is not, and would stop at the first letter it lacks
     raise SystemExit(main())

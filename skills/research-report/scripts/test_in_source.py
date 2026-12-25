@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Checks of in_source.py on invented texts. Run: python3 test_in_source.py"""
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -66,6 +67,41 @@ def make_pdf(path, pages):
     out += f"xref\n0 {len(objs) + 1}\n0000000000 65535 f \n".encode() + b"".join(f"{o:010d} 00000 n \n".encode() for o in offsets)
     out += f"trailer\n<< /Size {len(objs) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
     Path(path).write_bytes(out)
+
+
+W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"'
+
+
+def word(path: Path, *paragraphs: str) -> None:
+    """A .docx from paragraphs. {tab}, {br} and {hyphen} are Word's own marks, {box:...} a text box as Word stores it, twice, and {from:...} text moved away."""
+    run = lambda t: f'<w:r><w:t xml:space="preserve">{t}</w:t></w:r>'
+    body = ""
+    for p in paragraphs:
+        inner = ""
+        for t in re.split(r"(\{.*?\})", p):
+            kind, _, words = t.strip("{}").partition(":")
+            box = f"<w:txbxContent><w:p>{run(words)}</w:p></w:txbxContent>"
+            inner += run(t) if t[:1] != "{" else {"tab": "<w:r><w:tab/></w:r>", "br": "<w:r><w:br/></w:r>", "hyphen": "<w:r><w:noBreakHyphen/></w:r>", "from": f"<w:moveFrom>{run(words)}</w:moveFrom>",
+                     "box": f"<w:r><mc:AlternateContent><mc:Choice>{box}</mc:Choice><mc:Fallback>{box}</mc:Fallback></mc:AlternateContent></w:r>"}[kind]
+        body += f"<w:p>{inner}</w:p>"
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("word/document.xml", f"<w:document {W}><w:body>{body}</w:body></w:document>")
+
+
+def hurt(good: Path, part: str, bad: Path) -> list[Path]:
+    """Copies of an Office file that cannot be read: a damaged part, one that says it unpacks to 2 GB, one behind a password."""
+    with zipfile.ZipFile(good) as z:
+        at, parts = z.getinfo(part).header_offset + 30 + len(part) + 20, {n: z.read(n) for n in z.namelist()}
+    data = bytearray(good.read_bytes())
+    data[at:at + 40] = b"\xff" * 40
+    out = [bad.with_name(f"{k}{bad.suffix}") for k in ("damaged", "bomb", "locked")]
+    out[0].write_bytes(bytes(data))
+    with zipfile.ZipFile(out[1], "w", zipfile.ZIP_DEFLATED) as z:
+        for n, content in parts.items():
+            z.writestr(n, content)
+        z.getinfo(part).file_size = 2 << 30
+    out[2].write_bytes(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + bytes(600))
+    return out
 
 
 def main() -> None:
@@ -156,6 +192,9 @@ def main() -> None:
         (d / "odd.md").write_text('On 2031-03-09 and 09/03/2031 about 10^6 doses, run a1b2c3 at 5h30, <span data-n="77">ok</span>, 4096 left.\n', encoding="utf-8")
         code, out = run("odd.md", "--source", "weak.txt", cwd=d)
         assert code == 1 and out.count(" number  ") == 2 and "number  4096  NOT FOUND" in out, out
+        (d / "area.md").write_text("Rooms of 412m2, 7km2 and 5h30.\n", encoding="utf-8")
+        code, out = run("area.md", "--source", "weak.txt", cwd=d)
+        assert "number  412  NOT FOUND" in out and "number  7  NOT FOUND" in out and out.count(" number  ") == 4, out
         # Letters stored in another Unicode form, the place of a Vietnamese tone mark, raised digits, and a quotation in a quotation.
         (d / "vi.txt").write_text("Nha\u0300 ma\u0301y th\u1ee7y \u0111i\u1ec7n nh\u1ecf c\u1ea5p n\u01b0\u1edbc cho 40 ha/km2. She said \"come back 'soon' please\" twice.\n", encoding="utf-8")
         (d / "vi.md").write_text("Ghi: \"nh\u00e0 m\u00e1y thu\u1ef7 \u0111i\u1ec7n nh\u1ecf c\u1ea5p n\u01b0\u1edbc cho 40 ha/km\u00b2\" and \u201ccome back \u201csoon\u201d please\u201d.\n", encoding="utf-8")
@@ -179,6 +218,15 @@ def main() -> None:
         assert row(out, "line 6 quote").endswith("found as written in src.txt"), out
         assert "numbers  1: 0 found as written, 1 found after normalisation" in out and "number  3.1416" in out, out
 
+        # Chapters that a LaTeX file pulls in are not read, and that is said.
+        (d / "main.tex").write_text("\\begin{document}\nA mean of 3.14159. \\\\% 31 runs\n\\input{ch/two} \\include{ch/three}\n\\end{document}\n", encoding="utf-8")
+        code, out = run("main.tex", "--source", "src.txt", cwd=d)
+        assert code == 0 and "numbers  1: 1 found" in out and "not read, so give each by itself: ch/two, ch/three" in out, out
+
+        # A cell of 200,000 letters is read like any other.
+        (d / "long.csv").write_text("a,b\n" + "x" * 200000 + ",4096\n", encoding="utf-8")
+        assert "number  4096  found as written in long.csv" in run("odd.md", "--source", "long.csv", cwd=d)[1]
+
         # Files that cannot be read stop the check with status 2.
         code, out = run("doc.md", "--source", "absent.txt", cwd=d)
         assert code == 2 and "cannot be read" in out, out
@@ -194,7 +242,7 @@ def main() -> None:
         with zipfile.ZipFile(d / "draft.docx", "w") as z:
             z.writestr("word/document.xml", f'<w:document xmlns:w="{w}"><w:body><w:p><w:r><w:t>Visits rose by 12.5 to </w:t></w:r><w:r><w:t>1,340.</w:t></w:r></w:p>'
                        '<w:p><w:r><w:t>The nurse said \u201cwe had no chairs left in March\u201d.</w:t></w:r><w:del><w:r><w:delText>777</w:delText></w:r></w:del></w:p></w:body></w:document>')
-        with zipfile.ZipFile(d / "book.xlsx", "w") as z:
+        with zipfile.ZipFile(d / "book.xlsx", "w", zipfile.ZIP_DEFLATED) as z:
             z.writestr("xl/workbook.xml", f'<workbook xmlns="{x}" xmlns:r="{rel}"><sheets><sheet name="Visits" r:id="a"/><sheet name="Notes" r:id="b"/></sheets></workbook>')
             z.writestr("xl/_rels/workbook.xml.rels", '<R><Relationship Id="a" Target="worksheets/s1.xml"/><Relationship Id="b" Target="/xl/worksheets/s2.xml"/></R>')
             z.writestr("xl/sharedStrings.xml", f'<sst xmlns="{x}"><si><t>total</t></si><si><r><t>we had no chairs </t></r><r><t>left in March</t></r></si></sst>')
@@ -210,6 +258,17 @@ def main() -> None:
         (d / "bad.docx").write_text("no zip", encoding="utf-8")
         code, out = run("bad.docx", "--source", "src.txt", cwd=d)
         assert code == 2 and "cannot be read" in out, out
+
+        # Word's own tab, line break and hyphen, a text box (stored twice), and text moved away with tracked changes.
+        word(d / "marks.docx", "Total{tab}12.5 kg, change {hyphen}2.5, in 31{hyphen}35 rooms.{box:The box has 941 beds.}", "{from:And 777 cooks.}End.")
+        (d / "marks.txt").write_text("12.5 and -2.5 and 31 to 35 and 941\n", encoding="utf-8")
+        code, out = run("marks.docx", "--source", "marks.txt", "--what", "numbers", cwd=d)
+        assert code == 0 and "numbers  5: 5 found as written" in out, out
+        for good, part, source in (("marks.docx", "word/document.xml", False), ("book.xlsx", "xl/worksheets/s1.xml", True)):
+            for f in hurt(d / good, part, d / f"x{Path(good).suffix}"):
+                code, out = run(*(("draft.docx", "--source", f.name) if source else (f.name, "--source", "src.txt")), cwd=d)
+                assert code == 2 and "cannot be read" in out and "Traceback" not in out, (f, out)
+            assert "password" in out, out
 
         # A PDF source without pdftotext on the path: a clear message and status 2.
         make_pdf(d / "paper.pdf", [
@@ -255,6 +314,15 @@ def main() -> None:
             assert "(text between its two halves at a page break) in ward.pdf p.1-2" in row(out, "line 1 quote"), out
             assert 'the source text has "ward report, page 12 clinic of the north, 2031"' in row(out, "line 1 quote"), out
             assert "a reference or footnote number joined to a word in the source) in ward.pdf p.2" in row(out, "line 2 quote"), out
+            # A page number and a running line of the journal between two columns do not make a true quotation a false one, other words do.
+            make_pdf(d / "columns.pdf", [[f"The {a} column ends when the night bus", f"Annals of buses, 2031, {n}", "", "", f"{n}", "", "", f"stops at the {b} on its way home."]
+                                        for n, (a, b) in enumerate((("first", "mill"), ("long", "school"), ("other", "river"), ("last", "bridge")), 11)])
+            make_pdf(d / "once.pdf", [["The night bus", "", "", "which is red", "", "", "stops at the school."]] + [["Other text.", "", "", str(n)] for n in range(3)])
+            (d / "col.md").write_text('It says "when the night bus stops at the school".\n', encoding="utf-8")
+            code, out = run("col.md", "--source", "columns.pdf", "--what", "quotes", cwd=d)
+            assert code == 0 and "running line of the layout in the middle of it) in columns.pdf p.2" in row(out, "line 1 quote"), out
+            (d / "col.md").write_text('It says "The night bus stops at the school".\n', encoding="utf-8")
+            assert run("col.md", "--source", "once.pdf", "--what", "quotes", cwd=d)[0] == 1
         else:
             skipped = "the checks on a PDF source were skipped, because pdftotext is not on the path"
     if skipped:

@@ -17,6 +17,7 @@ except ImportError:
     sys.exit("matplotlib is missing. The explanations read without the pictures; to draw them: pip install matplotlib")
 
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent
+OUT.mkdir(parents=True, exist_ok=True)
 INK, SOFT, HOT = "#26323b", "#9db4c0", "#c4512d"
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": INK, "text.color": INK,
                      "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK})

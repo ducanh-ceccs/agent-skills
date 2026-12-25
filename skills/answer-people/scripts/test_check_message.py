@@ -63,6 +63,18 @@ class CheckMessage(unittest.TestCase):
         self.assertIn("31 tables", out)
         self.assertEqual(self.check("For the summer fair we need 31 tables in the yard.", "--sent", "@old", old=old)[0], 0)
 
+    def test_sentences_over_a_line_break(self):
+        """Mail programs break lines, and a sentence cut in two was once compared with nothing."""
+        old = "Hello,\n\nfor the summer fair we need\n31 tables in the yard."
+        code, out = self.check("Hello Ana,\n\nwe\nwill come. For the summer fair\nwe need 38 tables\nin the yard.\n", "--sent", "@old", old=old)
+        self.assertEqual(code, 1, out)
+        self.assertIn("line 4: For the summer fair we need 38 tables", out)
+        self.assertIn("old.txt line 3:", out)
+        self.assertIn("line 3: [we will]", out)
+        # Items of a list and rows of a table stay apart.
+        code, out = self.check("- the fair needs 38 tables\n- the yard has 12 lamps\n", "--sent", "@old", old="- the fair needs 38 tables\n- the yard has 12 lamps\n")
+        self.assertEqual(code, 0, out)
+
     def test_the_example(self):
         def on(name):
             return subprocess.run([sys.executable, str(TOOL), str(EXAMPLE / name), "--theirs", str(EXAMPLE / "their_mail.txt")], capture_output=True, text=True).stdout

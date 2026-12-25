@@ -145,6 +145,59 @@ def faults_met_on_real_folders(d: Path) -> None:
     assert code == 0 and ("note: script is not in a git repository" in out or "note: script was not committed" in out or "note: git could not be run" in out), out
 
 
+def several_writers(d: Path) -> None:
+    """Many sessions at once, a session in another locale, a file nobody may read, secrets with spaces, somebody else's git."""
+    (d / "in.csv").write_text("x\n")
+    names = [f"run.e{k:02d}" for k in range(16)]
+    for n in names:
+        (d / n).write_text(n)
+    for _ in range(3):
+        together = [subprocess.Popen([sys.executable, str(STAMP), "write", n, "--input", "in.csv"], cwd=d, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for n in names]
+        said = [p.communicate()[0] for p in together]
+        record = json.loads((d / "run.provenance.json").read_text())
+        kept = [o["path"] for b in [record["stamp"], *record["earlier"]] for o in b["outputs"]]
+        assert sorted(kept) == names, (len(kept), said)
+    assert not [p.name for p in d.iterdir() if p.name.startswith(".")]                     # nothing left beside it
+    # A locale without UTF-8 does not empty the record, and a link to it stays a link.
+    (d / "far").mkdir()
+    (d / "run.provenance.json").rename(d / "far" / "r.json")
+    os.symlink("far/r.json", d / "run.provenance.json")
+    plain = dict(os.environ, PYTHONUTF8="0", PYTHONCOERCECLOCALE="0", LC_ALL="POSIX")
+    run("write", names[0], "--input", "in.csv", "--note", "caf\u00e9", cwd=d, env=plain)
+    assert (d / "run.provenance.json").is_symlink() and len(json.loads((d / "far" / "r.json").read_text(encoding="utf-8"))["earlier"]) == 15
+    # A stamp that is no table is refused, an input that may not be read is named and the rest is still compared.
+    (d / "t.csv").write_text("1\n")
+    (d / "t.provenance.json").write_text('{"stamp": "yes"}')
+    code, out = run("write", "t.csv", cwd=d)
+    assert code != 0 and "left as it is" in out, out
+    (d / "t.provenance.json").unlink()
+    assert run("write", "t.csv", "--input", "in.csv", cwd=d)[0] == 0
+    (d / "in.csv").chmod(0)
+    if not os.access(d / "in.csv", os.R_OK):                                              # not so for the administrator
+        code, out = run("check", "t.csv", cwd=d)
+        assert code == 1 and "input cannot be read: in.csv (Permission denied)" in out and "no script recorded" in out, out
+    (d / "in.csv").chmod(0o644)
+    # A secret with a space in it, typed in quotes or passed as one argument.
+    run("write", "t.csv", "--command", """fetch --password "correct horse" --token='kilo lima' --n 3""", cwd=d)
+    (d / "make.py").write_text(f"import sys\nsys.path.insert(0, {str(STAMP.parent)!r})\nsys.dont_write_bytecode = True\nfrom stamp import stamp\nstamp('u.csv')\n")
+    (d / "u.csv").write_text("1\n")
+    subprocess.run([sys.executable, "make.py", "--password", "tango whiskey", "--api-key=golf hotel", "two words"], cwd=d, check=True)
+    text = (d / "t.provenance.json").read_text() + (d / "u.provenance.json").read_text()
+    assert not any(w in text for w in ("correct", "horse", "kilo", "lima", "tango", "whiskey", "golf", "hotel")), text
+    assert "--password *** --token=*** --n 3" in text and "--password *** --api-key=*** 'two words'" in text, text
+    # Looking at the state of the code leaves the index of the repository alone.
+    if shutil.which("git"):
+        g = d / "repo"
+        g.mkdir()
+        (g / "a.py").write_text("1\n")
+        for args in (["init", "-q"], ["add", "a.py"], ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "-m", "x"]):
+            subprocess.run(["git", *args], cwd=g, check=True, capture_output=True)
+        os.utime(g / "a.py", (1, 1))
+        before = (g / ".git" / "index").read_bytes()
+        assert run("write", "../t.csv", "--script", "a.py", cwd=g)[0] == 0
+        assert (g / ".git" / "index").read_bytes() == before
+
+
 def places_that_only_name_the_file(tmp: Path) -> None:
     """Without any stamp, `uses` still lists the texts that name the file, and says that this shows no use."""
     d = tmp / "unstamped"
@@ -211,6 +264,8 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         faults_met_on_real_folders(Path(tmp))
         places_that_only_name_the_file(Path(tmp))
+    with tempfile.TemporaryDirectory() as tmp:
+        several_writers(Path(tmp).resolve())
     print("stamp.py: all checks passed")
 
 

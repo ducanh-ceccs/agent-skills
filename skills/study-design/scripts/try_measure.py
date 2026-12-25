@@ -38,6 +38,7 @@ evidence from outside it, such as people who judged the same cases, or something
 from __future__ import annotations
 
 import argparse
+import copy
 import inspect
 import math
 import random
@@ -47,7 +48,7 @@ import sys
 from pathlib import Path
 
 WANT = {
-    "same": ("stay the same", lambda a, b, t: abs(b - a) <= t),
+    "same": ("stay the same", lambda a, b, t: a == b or abs(b - a) <= t),
     "up": ("go up", lambda a, b, t: b > a + t),
     "down": ("go down", lambda a, b, t: b < a - t),
     "not up": ("not go up", lambda a, b, t: b <= a + t),
@@ -79,12 +80,36 @@ def value(f, case, name: str) -> float:
     return v
 
 
-def tolerance(*values: float) -> float:
-    return 1e-9 * max(1.0, *(abs(v) for v in values if math.isfinite(v)))
+def largest(values) -> float:
+    return max((abs(v) for v in values if math.isfinite(v)), default=0.0)
 
 
-def order(a: float, b: float) -> int:
-    return 0 if a == b or abs(a - b) <= tolerance(a, b) else (1 if a > b else -1)
+def tolerance(a: float, b: float, scale: float) -> float:
+    """What rounding alone can do to two numbers of a measure whose largest value is `scale`."""
+    return max(1e-9 * largest((a, b)), 1e-12 * scale)
+
+
+def first_look(f, cases: list, name: str) -> list[float]:
+    """The measure on every case. One that changes the case it is given would spoil it for all that come after."""
+    out = []
+    for c in cases:
+        before = repr(c)
+        out.append(value(f, c, name))
+        if repr(c) != before:
+            stop(f'"{name}" changes the case it is given ({show(c)}). Let it work on a copy, such as sorted(x) in place of x.sort()')
+    return out
+
+
+def entries(got: dict, name: str, size: int) -> list:
+    """The entries of KNOWN or CHANGES."""
+    found = got.get(name) or []
+    if any(not isinstance(e, (tuple, list)) or len(e) != size for e in found):
+        stop(f"{name}: each entry holds {size} things, see --help")
+    return found
+
+
+def order(a: float, b: float, scale: float) -> int:
+    return 0 if a == b or abs(a - b) <= tolerance(a, b, scale) else (1 if a > b else -1)
 
 
 def pairs_of(n: int, rng: random.Random, most: int) -> list[tuple[int, int]]:
@@ -102,9 +127,9 @@ def agreement(u: list[float], v: list[float], pairs: list[tuple[int, int]]) -> t
     """Share of pairs put in the same order among those that both tell apart, share that v calls equal and u does not,
     and the pairs on which they disagree (opposite order, or equal for v only)."""
     same = opposite = tied = 0
-    differ = []
+    differ, x, y = [], largest(u), largest(v)
     for i, j in pairs:
-        a, b = order(u[i], u[j]), order(v[i], v[j])
+        a, b = order(u[i], u[j], x), order(v[i], v[j], y)
         if a and b:
             same += a == b
             opposite += a != b
@@ -128,9 +153,13 @@ def main() -> int:
     sys.path.insert(0, str(a.file.resolve().parent))
     try:
         got = runpy.run_path(str(a.file))
+    except SystemExit:
+        stop(f"{a.file}: ends the program itself (sys.exit), so nothing was tried")
     except Exception as e:
         stop(f"{a.file}: could not be run ({type(e).__name__}: {e})")
-    measures = got.get("MEASURES") or stop(f"{a.file}: names no MEASURES")
+    measures = got.get("MEASURES")
+    if not measures or not isinstance(measures, dict):
+        stop(f"{a.file}: names no MEASURES {{name: function}}")
     if a.only:
         missing = [n for n in a.only if n not in measures]
         if missing:
@@ -146,7 +175,10 @@ def main() -> int:
         label[len(cases)] = k
         cases.append(c)
     if make:
-        cases += [make(rng) for _ in range(max(2, a.cases))]
+        try:
+            cases += [make(rng) for _ in range(max(2, a.cases))]
+        except Exception as e:
+            stop(f"case(rng) fails: {type(e).__name__}: {e}")
     title = lambda i: f"{label[i]} {show(cases[i], 70)}" if i in label else show(cases[i])
     given_up = got.get("GIVEN_UP") or {}
     unknown = [k for k in given_up if k[0] not in got["MEASURES"]]
@@ -154,35 +186,41 @@ def main() -> int:
         stop(f"GIVEN_UP names a measure that is not there: {unknown[0][0]}")
     faults = 0
     width = max(map(len, measures))
-    values = {n: [value(f, c, n) for c in cases] for n, f in measures.items()}
+    values = {n: first_look(f, cases, n) for n, f in measures.items()}
     print(f"{len(cases)} cases" + (f", {len(named)} of them your own" if named else "") + f", for instance {show(cases[-1])}")
-    flat = [n for n, v in values.items() if order(min(v), max(v)) == 0]
+    scale = {n: largest(v) for n, v in values.items()}
+    flat = [n for n, v in values.items() if order(min(v), max(v), scale[n]) == 0]
     if flat:
         print(f"These give the same number for every case and tell nothing apart: {', '.join(flat)}")
 
-    if got.get("KNOWN"):
+    known, changes = entries(got, "KNOWN", 3), entries(got, "CHANGES", 3)
+    if known:
         print("\n1. Cases with a known answer")
-        for what, c, answer in got["KNOWN"]:
+        for what, c, answer in known:
             print(f"   {what}: {show(c)}")
             for n, f in measures.items():
                 if isinstance(answer, dict) and n not in answer:
                     continue
                 want, v = answer[n] if isinstance(answer, dict) else answer, value(f, c, n)
-                fits = abs(v - want) <= 1e-6 * max(1.0, abs(want))
+                try:
+                    want = float(want)
+                except (TypeError, ValueError):
+                    stop(f'KNOWN, "{what}": the answer is a number or {{measure name: number}}, not {want!r}')
+                fits = v == want or abs(v - want) <= (1e-6 * abs(want) or 1e-9)
                 if not fits and (n, what) not in given_up:
                     faults += 1
                 print(f"     {n:<{width}}  {num(v)}" + ("" if fits else f", expected {num(want)}" + (f" (given up: {given_up[n, what]})" if (n, what) in given_up else "  <-- not as expected")))
 
-    if got.get("CHANGES"):
+    if changes:
         print("\n2. What must move it, and what must not")
-        for what, change, wanted in got["CHANGES"]:
+        for what, change, wanted in changes:
             if wanted not in WANT:
                 stop(f'CHANGES, "{what}": the last entry is one of {", ".join(WANT)}, not {wanted!r}')
             says, holds = WANT[wanted]
             tried = []
             for c in cases:
                 try:
-                    new = change(c, rng)
+                    new = change(copy.deepcopy(c), rng)     # so that a change may write into what it is given
                 except Exception as e:
                     stop(f'the change "{what}" fails on the case {show(c)}: {type(e).__name__}: {e}')
                 if new is not None:
@@ -192,7 +230,7 @@ def main() -> int:
                 broken = []
                 for c, new in tried:
                     v, w = value(f, c, n), value(f, new, n)
-                    if not holds(v, w, tolerance(v, w)):
+                    if not holds(v, w, tolerance(v, w, scale[n])):
                         broken.append((len(repr(c)), c, new, v, w))
                 if not tried:
                     continue
@@ -220,7 +258,9 @@ def main() -> int:
                 parts = []
                 for s in settings:
                     other = [value(lambda c, f=f, s=s: f(c, **{word: s}), c, n) for c in cases]
-                    turned = sum(order(values[n][i], values[n][j]) * order(other[i], other[j]) < 0 for i, j in few)
+                    turned, top = 0, largest(other)
+                    for i, j in few:
+                        turned += order(values[n][i], values[n][j], scale[n]) * order(other[i], other[j], top) < 0
                     parts.append(f"{word}={s}: {100 * turned / len(few):.0f} %")
                 print(f"     {n:<{width}}  " + ", ".join(parts))
 
@@ -230,7 +270,7 @@ def main() -> int:
             continue
         print(f"\n{number}. {heading}: share of pairs of cases put in the same order")
         for o, g in others.items():
-            theirs = [value(g, c, o) for c in cases]
+            theirs = first_look(g, cases, o)
             print(f"   {o}")
             for n in measures:
                 if n == o:
@@ -252,4 +292,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")     # a pipe on Windows is not, and would stop at the first letter it lacks
     sys.exit(main())

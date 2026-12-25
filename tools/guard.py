@@ -23,14 +23,19 @@ def refuse(what: str) -> None:
     sys.exit(2)
 
 
-if re.search(r"(^|[\s\"'=(])(~|\$HOME|\$\{HOME\})(/|\b)", text) or re.search(r"(^|[\s\"'/])\.\./\.\.", text):
-    refuse("a path in the home folder or above this folder")
+def allowed(real: str) -> bool:
+    up = os.path.dirname(root) + os.sep            # beside this run lie the answers of the others
+    return (real + os.sep).startswith(root + os.sep) or real.startswith(tmp + os.sep) and not (real + os.sep).startswith(up) \
+        or "/tool-results/" in real \
+        or bool(re.match(r"/(usr|bin|lib|lib64|opt|etc/(ssl|fonts)|dev/null|proc/cpuinfo)(/|$)", real))      # long output saved by the harness; the system
+
+
+if re.search(r"(^|[\s\"'=(])(~|\$HOME|\$\{HOME\})(/|\b)", text):
+    refuse("a path in the home folder")
 for path in re.findall(r"(?<![\w.$-])/(?:[\w.@+-]+/)*[\w.@+-]+", text):
-    real = os.path.realpath(path)
-    inside = real == root or real.startswith(root + os.sep)
-    scratch = real.startswith(tmp + os.sep) and not real.startswith(os.path.dirname(root) + os.sep)
-    if "/tool-results/" in real:
-        continue  # long tool output that the harness saved for the session
-    system = re.match(r"/(usr|bin|lib|lib64|opt|etc/(ssl|fonts)|dev/null|proc/cpuinfo)(/|$)", real)
-    if not (inside or scratch or system):
+    if os.path.lexists("/" + path.split("/")[1]) and not allowed(os.path.realpath(path)):      # /total/ in an awk command is no place
+        refuse(path)
+for path in re.findall(r"(?<![\w.])(?:[\w.@+-]+/)*\.\.(?:/[\w.@+-]+)*", text):
+    real = os.path.realpath(os.path.join(d.get("cwd") or root, path))
+    if os.path.lexists(real) and not allowed(real):
         refuse(path)

@@ -96,8 +96,39 @@ class BlindTest(unittest.TestCase):
         self.assertEqual([m["reaction"] for m in found], ["the hours are missing", "who is going to read all of this before nine"])
         self.assertEqual(found[0]["before"], ["write the notice"])
         (self.d / "notes.md").write_text('They once said "who is going to read all of this before nine".')
-        run("find", logs, "--out", self.d / "found.json", "--skip-quoted-in", self.d / "notes.md")
-        self.assertEqual(len(json.loads((self.d / "found.json").read_text())), 1)
+        run("find", logs, "--out", self.d / "fewer.json", "--skip-quoted-in", self.d / "notes.md")
+        self.assertEqual(len(json.loads((self.d / "fewer.json").read_text())), 1)
+        # The file may hold points written by hand by now, so a second search does not write over it.
+        (self.d / "found.json").write_text("my points")
+        code, out = run("find", logs, "--out", self.d / "found.json")
+        self.assertEqual((code, (self.d / "found.json").read_text()), (1, "my points"), out)
+        code, out = run("find", logs, "--out", self.d / "y.json", "--grep", "(")
+        self.assertEqual((code, "Traceback" in out), (2, False), out)
+
+    def test_many_sessions_and_odd_answers(self):
+        # With seven sessions an arm two of the fourteen once got no letter and dropped out unseen.
+        code, out = self.pack([moment(1), moment(2)], "--reps", "7")
+        self.assertEqual(code, 0, out)
+        t = self.d / "trial"
+        arms = [p for p in t.iterdir() if p.is_dir()]
+        for arm in arms:
+            (arm / "predictions.json").write_text(json.dumps({"01": {"main": "a"}, "02": {"main": "b"}}))
+        (arms[0] / "predictions.json").write_text(json.dumps({"01": "only a sentence", "02": {"main": "b"}}))
+        code, out = run("sheet", t)
+        self.assertEqual(code, 1, out)
+        self.assertIn(f"{arms[0].name}: no prediction for 01", out)
+        (arms[0] / "predictions.json").write_text(json.dumps(["a", "b"]))
+        self.assertIn("no prediction for 01", run("sheet", t)[1])
+        (arms[0] / "predictions.json").write_text(json.dumps({"01": {"main": "a"}, "02": {"main": "b"}}))
+        self.assertEqual(run("sheet", t)[0], 0)
+        self.assertEqual(len(json.loads((t / "scores.json").read_text())["01"]), 14)
+
+    def test_what_cannot_be_packed(self):
+        for reps in ("0", "14"):
+            code, out = self.pack([moment(1)], "--reps", reps)
+            self.assertEqual(code, 2, out)
+        code, out = self.pack({"m1": moment(1)})
+        self.assertEqual((code, "Traceback" in out), (2, False), out)
 
     def test_missing_file(self):
         self.assertEqual(run("find", self.d / "nowhere", "--out", self.d / "x.json")[0], 2)

@@ -33,7 +33,6 @@ import argparse
 import json
 import random
 import re
-import shutil
 import sys
 import unicodedata
 from math import comb
@@ -49,6 +48,9 @@ Write `predictions.json` in this folder: {{"NN": {{"main": "...", "reason": "...
 """
 WITH = "\nThe file `lessons.md` holds lessons about this person. Read it first. For each moment ask which lesson applies, and which one looks as if it applied and does not.\n"
 NOISE = re.compile(r"^\s*(<|# AGENTS\.md|# Files mentioned|This session is being continued|\[Request interrupted|Caveat:)")
+
+
+LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 
 def words(s: str) -> list[str]:
@@ -95,6 +97,9 @@ def turns(path: Path) -> list[tuple[str, str, str]]:
 
 
 def find(a) -> int:
+    if Path(a.out).exists():
+        print(f"{a.out} exists and may hold points you wrote. Give another name, or move it away first.", file=sys.stderr)
+        return 1
     files = []
     for p in map(Path, a.logs):
         if not p.exists():
@@ -136,7 +141,11 @@ def find(a) -> int:
 
 
 def pack(a) -> int:
-    moments, out = json.loads(Path(a.moments).read_text(encoding="utf-8")), Path(a.out)
+    moments, out = json.loads(Path(a.moments).read_text(encoding="utf-8-sig")), Path(a.out)
+    if not isinstance(moments, list) or not all(isinstance(m, dict) for m in moments):
+        raise ValueError(f"{a.moments} is not a list of moments, see --help")
+    if not 1 <= a.reps <= len(LETTERS) // 2:
+        raise ValueError(f"--reps takes 1 to {len(LETTERS) // 2}")
     lessons = Path(a.lessons).read_text(encoding="utf-8")
     bad = []
     for n, m in enumerate(moments, 1):
@@ -188,8 +197,10 @@ def sheet(a) -> int:
         if not f.exists():
             bad.append(f"{r.name}: no predictions.json")
             continue
-        runs[r.name] = json.loads(f.read_text(encoding="utf-8"))
-        bad += [f"{r.name}: no prediction for {k}" for k in key if not (runs[r.name].get(k) or {}).get("main")]
+        got = json.loads(f.read_text(encoding="utf-8-sig"))
+        runs[r.name] = got if isinstance(got, dict) else {}
+        bad += [f"{r.name}: no prediction for {k}, which is an entry with a text called main" for k in key
+                if not isinstance(runs[r.name].get(k), dict) or not runs[r.name][k].get("main")]
     if bad:
         print("\n".join(bad))
         return 1
@@ -200,7 +211,7 @@ def sheet(a) -> int:
     for k in sorted(key):
         order = list(runs)
         rng.shuffle(order)
-        letters[k] = dict(zip("ABCDEFGHIJKL", order))
+        letters[k] = dict(zip(LETTERS, order))
         scores[k] = {L: None for L in letters[k]}
         text.append(f"## {k}\n\nReally said: {key[k]['reaction']}\n\nA full hit contains: {key[k]['point']}\n")
         text += [f"- **{L}** {runs[r][k]['main']} ({runs[r][k].get('reason', '')})" for L, r in letters[k].items()] + [""]
@@ -273,10 +284,11 @@ def main() -> int:
     a = ap.parse_args()
     try:
         return {"find": find, "pack": pack, "sheet": sheet, "result": result}[a.cmd](a)
-    except (OSError, ValueError, KeyError) as e:
+    except (OSError, ValueError, KeyError, re.error) as e:
         print(f"cannot go on: {type(e).__name__}: {e}", file=sys.stderr)
         return 2
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")     # a pipe on Windows is not, and would stop at the first letter it lacks
     sys.exit(main())

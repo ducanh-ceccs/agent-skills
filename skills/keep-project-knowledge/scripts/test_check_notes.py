@@ -4,6 +4,8 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
+import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -101,7 +103,33 @@ ok("a rounded number is no clash", not found(d, "clash"))
 d = folder({"README.md": "[a](a.md), and the choice of floor in ADR 7\n", "a.md": "x\n", "0007-floor.md": "x\n", "lost.md": "# Paint\n"})
 ok("a note nothing leads to", [f["file"] for f in found(d, "orphan")] == ["lost.md"])
 
+# what the text and the disk can hold
+nfd = lambda s: unicodedata.normalize("NFD", s)
+d = folder({
+    "a.md": "````\n```\n[in](code.md)\n```\n````\n[x](gone1.md)\n```one line```\n[y](<gone 2.md>) [z](foo_(bar).md) [r][r]\n\n[r]: gone/three.md\n[^1]: a footnote\n[Ann]: we meet\n",
+    "foo_(bar).md": "x\n"})
+ok("fences in fences, links with spaces, brackets and by reference", sorted(f["text"] for f in found(d, "gone")) == ["gone 2.md", "gone/three.md", "gone1.md"])
+d = folder({nfd("caf\u00e9.md"): nfd("# C\n\n\u0110\u00e3 \u0111\u00f3ng ng\u00e0y 3\n"), "b.md": "[c](caf\u00e9.md)\n"})
+ok("accents written in two ways", not found(d, "gone") and len(found(d, "retired")) == 1 and [f["file"] for f in found(d, "orphan")] == ["b.md"])
+(d / "far.md").symlink_to("nowhere.md")
+ok("a note that cannot be read is named, and the others are checked", c.run(str(d))[1]["unread"] == ["far.md (No such file or directory)"] and c.run(str(d))[1]["notes"] == 2)
+area = "| Item | Value |\n|---|---|\n| Total floor area | {} |\n| Number of visitors | {} |\n"
+d = folder({"a.md": area.format("5 km2", "1,234"), "b.md": area.format("5.0 km\u00b2", "1234")})
+ok("a digit in the unit and a comma between thousands", not found(d, "clash"))
+d = folder({"a.md": area.format("5 km2", "1,234.5"), "b.md": area.format("7 km2", "2,234.5")})
+ok("and they do not hide a difference", len(found(d, "clash")) == 2)
+if subprocess.run(["git", "--version"], capture_output=True).returncode == 0:
+    d = folder({"my note.md": "# N\nLast updated: 2021-07-01\n", "b.md": "x\n"})
+    for cmd in (["init", "-q"], ["add", "."], ["commit", "-qm", "x"]):
+        subprocess.run(["git", "-C", str(d), "-c", "user.name=t", "-c", "user.email=t@example.org"] + cmd, env=env, check=True, capture_output=True)
+    (d / "my note.md").write_text("# N\nLast updated: 2021-07-01\nmore\n")
+    ok("a change not yet committed counts, also with a space in the name", [f["file"] for f in found(d, "date")] == ["my note.md"])
+d = folder({f"{k:04d}_n.md": "".join(f"word{j} of doc {(k * 7 + j) % 900}\n" for j in range(300)) for k in range(900)})
+began = time.time()
+ok("nine hundred notes in seconds", not found(d, "orphan") and time.time() - began < 8)
+
 # the bundled example, and the command line
+d = folder({"README.md": "x\n", "lost.md": "# Paint\n"})
 ex = HERE.parent / "assets" / "textile-store"
 if ex.is_dir():
     kinds = {f["check"] for f in c.run(str(ex / "before"))[0]}
@@ -110,6 +138,7 @@ if ex.is_dir():
 me = [sys.executable, str(HERE / "check_notes.py")]
 ok("status 1 when something is found", subprocess.run(me + [str(d)], capture_output=True).returncode == 1)
 ok("status 2 for a folder that is not there", subprocess.run(me + ["/no/such/folder"], capture_output=True).returncode == 2)
+ok("status 2 for --retired-words that is no pattern", subprocess.run(me + [str(d), "--retired-words", "("], capture_output=True).returncode == 2)
 ok("status 2 for a folder without notes", subprocess.run(me + [str(b)], capture_output=True).returncode == 2)
 before = sorted((x, x.stat().st_mtime_ns) for x in d.rglob("*"))
 subprocess.run(me + [str(d), "--json"], capture_output=True)

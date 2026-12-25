@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Checks of run_job.py, of batch_status.py --records and --watch, and of templates/launch.sh, by breaking small batches:
 a failing job, a hanging one, an empty result, a killed job, a killed wrapper, a killed launcher, a cut result, a paused job,
-two starts at once. Starts at most four processes of a few seconds each, and ends only processes it started.
-Run: python3 test_run_job.py (about 40 seconds)"""
+many starts at once, a closed terminal, a clock that jumps, a list written on Windows, a stop that is taken back. Starts at most
+four jobs of a few seconds at once, and ends only processes it started. Run: python3 test_run_job.py (about a minute)"""
+import argparse
+import fcntl
 import json
 import os
 import shutil
@@ -143,17 +145,163 @@ def places(d: Path) -> None:
     os.kill(record(d, "a")["pid"], signal.SIGKILL)
 
 
-def whole_batch(d: Path) -> None:
+def surroundings(d: Path) -> None:
+    """What the machine and other people do to a batch."""
     (d / "sim.py").write_text(SIM)
-    names = [f"n{k:02d}" for k in range(1, 19)] + ["bad"]
-    (d / "jobs.txt").write_text("# eighteen and a bad one\n" + "\n".join(names) + "\n")
+    # The terminal is closed on a job that was started with nohup: it goes on.
+    base = ["--records", "records", "--", sys.executable, "sim.py", "{id}", "1.2", "{out}"]
+    p = subprocess.Popen([sys.executable, str(JOB), "--id", "h", "--result", "out/{id}.csv", *base], cwd=d, stdout=subprocess.PIPE, text=True,
+                         preexec_fn=lambda: signal.signal(signal.SIGHUP, signal.SIG_IGN))
+    until(lambda: (d / "records/h.json").exists() and record(d, "h")["pid"])
+    p.send_signal(signal.SIGHUP)
+    assert "h: done" in p.communicate()[0]
+    # The clock is set forward by an hour, and a drive has no locks: the limit does not strike, and nothing is started.
+    def with_change(change, name, *options):
+        code = f"import sys, time, fcntl, errno, runpy\n{change}\nsys.argv = sys.argv[1:]\nrunpy.run_path(sys.argv[0], run_name='__main__')"
+        return subprocess.run([sys.executable, "-c", code, str(JOB), "--id", name, "--result", "out/{id}.csv", *options, *base], cwd=d, capture_output=True, text=True)
+    r = with_change("real, t0 = time.time, time.time()\ntime.time = lambda: real() + (3600 if real() - t0 > 0.5 else 0)", "jump", "--limit", "60s")
+    assert "jump: done" in r.stdout and record(d, "jump")["seconds"] < 60, r
+    r = with_change("def no(*_): raise OSError(errno.ENOLCK, 'No locks available')\nfcntl.flock = no", "nolock")
+    assert r.returncode == 2 and "put --records on a local disk" in r.stderr and not (d / "records/nolock.json").exists(), r
+    # The record cannot be written: the job is not started, and does not run on without a wrapper.
+    (d / "records/w.json.part").mkdir()
+    assert job(d, "w", 0.5)[0] == 1
+    time.sleep(0.8)
+    assert not (d / "out/.part/w.csv").exists()
+    # One place for the results of all jobs is refused; a folder among --uses is not called missing; a folder replaces an old file.
+    r = subprocess.run([sys.executable, str(JOB), "--id", "one", "--result", "out/result.csv", *base], cwd=d, capture_output=True, text=True)
+    assert r.returncode == 2 and "two jobs would write one file" in r.stderr, r
+    (d / "in").mkdir()
+    (d / "out/f.csv.old").write_text("older")
+    (d / "out/f.csv").mkdir()
+    assert "f: done" in job(d, "f", 0, "--again", "--uses", "in")[1] and record(d, "f")["uses"]["in"].startswith("a folder")
+    # Twenty starts of one job at once: one run.
+    starts = [job(d, "many", 0.3, background=True) for _ in range(20)]
+    assert sum("many: done, " in s.communicate()[0] for s in starts) == 1 and (d / "logs/many.log").read_text().count("working on") == 1
+
+
+def looking(d: Path) -> None:
+    """The status and the watch while things change under them."""
+    (d / "sim.py").write_text(SIM)
+    dead = {"state": "running", "host": os.uname().nodename, "pid": 999999999, "started": "2026-01-01 10:00:00"}
+    (d / "records").mkdir()
+    # Somebody looks at the lock of a dead job in the moment it is started again: it runs all the same.
+    (d / "records/g.json").write_text(json.dumps(dead))
+    with open(d / "records/g.lock", "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        p = job(d, "g", 0, background=True)
+        time.sleep(0.4)
+    assert "g: done" in p.communicate()[0]
+    # A job that ends between reading its record and looking at its lock is done, and not dead.
+    sys.path.insert(0, str(HERE))
+    import batch_status as b
+    p = job(d, "e", 1, background=True)
+    until(lambda: (d / "records/e.json").exists() and record(d, "e")["pid"])
+    held, b.held = b.held, lambda lock: bool(p.wait()) or held(lock)
+    a = argparse.Namespace(joblog=None, error_pattern=b.ERRORS, done_pattern=None, results=str(d / "out/{id}.csv"), logs=None, records=str(d / "records"),
+                           min_lines=None, min_bytes=None, short_ratio=0.5, stall_minutes=30, log_times=False)
+    seen = b.look(a, ["e"], b.datetime.now().astimezone())
+    b.held = held
+    assert seen["state"] == {"e": "done"}, seen["why"]
+    # Whoever may only read the records sees a living job as alive; a dead one that waits for a place is not running.
+    (d / "records/q.json").write_text(json.dumps(dead))
+    p, q = job(d, "l", 3, "--places", "1", background=True), None
+    until(lambda: (d / "records/l.json").exists() and record(d, "l")["pid"])
+    (d / "records/l.lock").chmod(0o444)
+    q = job(d, "q", 0, "--places", "1", background=True)
+    until(lambda: "running        1   l" in status(d, "l", "q")[1])
+    # `places` was set to 1 by hand, so one running job of four is no idle place; a second watch takes over from the first.
+    (d / "records/PLACES").write_text("1")
+    (d / "names.txt").write_text("l\nz\n")
+    watch = [sys.executable, str(STATUS), "--jobs", "names.txt", "--results", "out/{id}.csv", "--records", "records", "--alive", "w.alive", "--watch", "0.003", "--places", "4"]
+    watches = [subprocess.Popen(watch, cwd=d, stdout=subprocess.PIPE, text=True) for _ in range(4)]
+    until(lambda: sum(w.poll() is None for w in watches) == 1)
+    time.sleep(1)
+    alive = [w for w in watches if w.poll() is None]
+    for w in alive:
+        w.kill()
+    said = [w.communicate()[0] for w in watches]
+    assert len(alive) == 1 and sum("this one ends" in s for s in said) == 3 and not any("ERROR" in s or "IDLE" in s for s in said), said
+    p.communicate(), q.communicate()
+    # --until-event does not end at once for a failure that was there before.
+    job(d, "bad", 0)
+    p = job(d, "m", 1.5, background=True)
+    until(lambda: (d / "records/m.json").exists() and record(d, "m")["pid"])
+    (d / "names.txt").write_text("bad\nm\n")
+    r = subprocess.run([*watch[:-2], "--until-event"], cwd=d, capture_output=True, text=True)
+    p.communicate()
+    assert "FAILED bad" in r.stdout and "ENDED. 1 of 2 done" in r.stdout, r.stdout
+
+
+def prepare(d: Path, names: bytes, *changes) -> None:
+    d.mkdir(exist_ok=True)
+    (d / "sim.py").write_text(SIM)
+    (d / "jobs.txt").write_bytes(names)
     text = LAUNCH.read_text()
-    for old, new in (("SKILL=/path/to/run-a-batch/scripts", f"SKILL={HERE}"), ("AT_ONCE=4", "AT_ONCE=3"), ("LOOK=5", "LOOK=0.01"),
-                     ("    python3 sim.py {id} --out {out}\n", f"    {sys.executable} sim.py {{id}} 1.5 {{out}}\n")):
+    for old, new in (("SKILL=/path/to/run-a-batch/scripts", f"SKILL={HERE}"), ("LOOK=5", "LOOK=0.01"), *changes):
         assert old in text, old
         text = text.replace(old, new)
     (d / "launch.sh").write_text(text)
     (d / "launch.sh").chmod(0o755)
+
+
+def odd_batches(top: Path) -> None:
+    """The template with an odd list, odd paths, without flock and setsid, and stopped and started again."""
+    done = lambda d: sum(json.loads(p.read_text() or "{}").get("state") == "done" for p in (d / "records").glob("*.json"))
+    call = lambda d, *args, **more: subprocess.run(args, cwd=d, capture_output=True, text=True, timeout=60, **more)
+    # A list from Windows with an apostrophe in a name, a folder and results with spaces, called from the folder above, on a machine
+    # that has neither flock nor setsid.
+    d, tools = top / "one batch", top / "tools"
+    tools.mkdir()
+    for c in ("bash", "cat", "date", "dirname", "basename", "grep", "mkdir", "mv", "nice", "nohup", "ps", "rm", "sed", "sleep", "tr", "wc", "xargs"):
+        (tools / c).symlink_to(shutil.which(c))
+    (tools / "python3").symlink_to(sys.executable)
+    prepare(d, "\ufeffa\r\n# two\r\n\r\no'b\r\nb  second word\r\nc\r\n".encode(), ("RESULT='out/", "RESULT='out put/"), ("USES=(sim.py)", "USES=(sim.py in@put.csv)"),
+            ('    python3 sim.py {id} --out "{out}"\n', f'    "{sys.executable}" sim.py {{id}} 0.1 "{{out}}"\n'))
+    (d / "in@put.csv").write_text("x")
+    try:
+        r = call(top, "bash", "one batch/launch.sh", "start", env={"PATH": str(tools), "HOME": str(top)})
+        until(lambda: done(d) == 3)
+        assert record(d, "a")["uses"]["in@put.csv"] != "missing" and (d / "out put/c.csv").exists(), r
+        until(lambda: "3 of 4 done" in (d / "watch.log").read_text())
+        # A number of places that is none is refused, and an old process number is not sent a signal.
+        assert call(d, "./launch.sh", "places").returncode == 2 and call(d, "./launch.sh", "places", "a[$(touch x)]").returncode == 2 and not (d / "x").exists()
+        with subprocess.Popen(["sleep", "20"]) as other:
+            (d / "records/launcher.pid").write_text(str(other.pid))
+            call(d, "./launch.sh", "places", "9")
+            time.sleep(0.2)
+            assert other.poll() is None
+            other.kill()
+    finally:
+        (d / "records/STOP").touch()
+    # Stopped while a long job runs, and started again before it has ended: the others are handed out, never more than two at once.
+    d = top / "two"
+    prepare(d, b"long\na\nb\nc\ne\nf\n", ("AT_ONCE=4", "AT_ONCE=2"), ('    python3 sim.py {id} --out "{out}"\n', f'    w=0.3; [ {{id}} != long ] || w=6; {sys.executable} sim.py {{id}} $w {{out}}\n'))
+    try:
+        call(d, "./launch.sh", "start")
+        call(d, "./launch.sh", "stop")
+        until(lambda: done(d) >= 1)
+        time.sleep(1)
+        r = call(d, "./launch.sh", "start")
+        until(lambda: done(d) == 6, 12)
+        # A watch ends with its batch, and also when the folder of the batch is deleted.
+        until(lambda: "ENDED. 6 of 6 done" in (d / "watch.log").read_text())
+        gone = top / "gone"
+        gone.mkdir()
+        (gone / "jobs.txt").write_text("a\n")
+        (gone / "a.log").write_text("x")
+        p = subprocess.Popen([sys.executable, str(STATUS), "--jobs", "jobs.txt", "--results", "{id}.csv", "--logs", "{id}.log", "--alive", "w.alive", "--watch", "0.005"], cwd=gone, stdout=subprocess.PIPE, text=True)
+        p.stdout.readline()
+        until(lambda: shutil.rmtree(gone, ignore_errors=True) or not gone.exists())      # the watch writes in it meanwhile
+        assert "was deleted, this watch ends" in p.communicate(timeout=20)[0]
+    finally:
+        (d / "records/STOP").touch()
+
+
+def whole_batch(d: Path) -> None:
+    names = [f"n{k:02d}" for k in range(1, 19)] + ["bad"]
+    prepare(d, ("# eighteen and a bad one\n" + "\n".join(names) + "\n").encode(), ("AT_ONCE=4", "AT_ONCE=3"),
+            ('    python3 sim.py {id} --out "{out}"\n', f"    {sys.executable} sim.py {{id}} 1.5 {{out}}\n"))
 
     def launch(*args):
         r = subprocess.run(["./launch.sh", *args], cwd=d, capture_output=True, text=True, timeout=60)
@@ -164,7 +312,7 @@ def whole_batch(d: Path) -> None:
         out = launch("start")
         assert "a launcher of this batch is alive already" in launch("start"), out
         # The launcher is killed. What runs finishes, nothing new starts, and the watch says so without being asked.
-        xargs = [int(p) for p in subprocess.run(["pgrep", "-f", "xargs -P 3 -I@ bash"], capture_output=True, text=True).stdout.split()
+        xargs = [int(p) for p in subprocess.run(["pgrep", "-f", "xargs -0 -n 1 -P 3 bash"], capture_output=True, text=True).stdout.split()
                  if os.path.realpath(f"/proc/{p}/cwd") == str(d)]
         assert xargs, out
         for x in xargs:
@@ -197,7 +345,7 @@ def whole_batch(d: Path) -> None:
 
 
 if __name__ == "__main__":
-    for part in (single_jobs, killed, places, whole_batch):
+    for part in (single_jobs, killed, places, surroundings, looking, odd_batches, whole_batch):
         with tempfile.TemporaryDirectory() as tmp:
             part(Path(tmp).resolve())
     print("run_job.py, batch_status.py --records, launch.sh: all checks passed")

@@ -44,16 +44,19 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
 import re
 import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
+import zlib
 from collections import defaultdict
 from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import NamedTuple
 
+csv.field_size_limit(1 << 30)
 CHECKS = ["counts", "headline", "digits", "abbreviations", "names", "figures", "leftovers", "repeats"]
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
@@ -88,7 +91,7 @@ def part_of(title: str, level: int, state: list) -> str:
 
 
 def read_markdown(path: Path, text: str) -> list[Piece]:
-    out, state, fence = [], ["body", 99], False
+    out, state, fence = [], ["body", 99], ""
     lines = re.sub(r"(?s)<!--.*?-->", lambda m: re.sub(r"[^\n]", " ", m.group()), text).split("\n")
     n = 0
     if lines and lines[0].strip() == "---" and "---" in [x.strip() for x in lines[1:60]]:
@@ -103,11 +106,14 @@ def read_markdown(path: Path, text: str) -> list[Piece]:
 
     for i in range(n, len(lines)):
         line = lines[i]
-        if re.match(r"\s*(```|~~~)", line):
-            fence = not fence
-            close()
+        mark = re.match(r"\s*(`{3,}(?!.*`)|~{3,})", line)
+        if fence:                                   # closed by the same sign, at least as often, and nothing else on the line
+            if mark and mark[1].startswith(fence) and not line.strip().strip(fence[0]):
+                fence = ""
             continue
-        if fence:
+        if mark:
+            fence = mark[1]
+            close()
             continue
         head = re.match(r"\s{0,3}(#{1,6})\s+(.*?)\s*#*$", line)
         clean = re.sub(r"!?\[([^\]]*)\]\((?!#)[^)]*\)", r"\1", re.sub(r"`[^`]*`", " ", line))
@@ -161,14 +167,16 @@ def braces(s: str, i: int) -> int:
 
 
 def read_tex(path: Path, text: str, tex: dict, top: bool = True) -> list[Piece]:
-    text = re.sub(r"(?m)(?<!\\)%.*$", "", text)
+    text = re.sub(r"(?m)((?<!\\)(?:\\\\)*)%.*$", r"\1", text)
+    text = re.sub(r"\\(input|include|subfile)[ \t]+([^\s{}\\]+)", r"\\\1{\2}", text)
+    tex["open"].append(path.resolve())
     if top and "\\begin{document}" in text:
         head, text = text.split("\\begin{document}", 1)
         tex["managed"] |= bool(re.search(r"\\usepackage(\[[^\]]*\])?\{[^}]*(acro|glossaries|acronym)", head))
         text = "\n" * head.count("\n") + text
     out, state = [], tex["state"]
     spans = []  # (start, end, kind, content)
-    for m in re.finditer(r"\\(section|subsection|subsubsection|chapter|paragraph|title|caption|abstract|input|include)\*?\s*(?:\[[^\]]*\])?(?=\{)", text):
+    for m in re.finditer(r"\\(section|subsection|subsubsection|chapter|paragraph|title|caption|abstract|input|include|subfile)\*?\s*(?:\[[^\]]*\])?(?=\{)", text):
         e = braces(text, m.end())
         spans.append((m.start(), e, m.group(1), text[m.end() + 1:e - 1]))
     for m in re.finditer(r"(?s)\\begin\{(tabular[xy*]?|longtable|equation\*?|align\*?|displaymath|verbatim|lstlisting|thebibliography|IEEEbiography(?:nophoto)?)\}(.*?)\\end\{\1\}", text):
@@ -200,12 +208,13 @@ def read_tex(path: Path, text: str, tex: dict, top: bool = True) -> list[Piece]:
             continue
         prose(at, a)
         at = b
-        if kind in ("input", "include"):
-            sub = path.parent / (content if content.endswith(".tex") else content + ".tex")
-            if sub.is_file():
+        if kind in ("input", "include", "subfile"):       # LaTeX looks from the folder of the main file
+            there = [folder / (content.strip() + end) for folder in (tex["open"][0].parent, path.parent) for end in (".tex", "")]
+            sub = next((f for f in there if f.is_file() and f.resolve() not in tex["open"]), None)
+            if sub:
                 out += read_tex(sub, sub.read_text(encoding="utf-8", errors="replace"), tex, False)
             else:
-                print(f"note: {path.name}:{line(a)} asks for {content}, which was not found and is not read")
+                print(f"note: {path.name}:{line(a)} asks for {content}, which was not found or is being read already, and is left out")
         elif kind in levels:
             t = plain_tex(content).strip()
             out.append(Piece(path.name, line(a), "heading", part_of(t, levels[kind], state), t))
@@ -226,11 +235,53 @@ def read_tex(path: Path, text: str, tex: dict, top: bool = True) -> list[Piece]:
                     out.append(Piece(path.name, line(min(pos + 20, len(text))), "cells", "body", t))
                 pos += len(row)
     prose(at, len(text))
+    tex["open"].pop()
     return out
 
 
+UNREADABLE = (OSError, KeyError, IndexError, ValueError, TypeError, RuntimeError, EOFError, zipfile.BadZipFile, zlib.error, ET.ParseError)
+
+
+def unzip(path) -> zipfile.ZipFile:
+    """An Office file as the zip it is. One that would fill the memory when unpacked is refused."""
+    z = zipfile.ZipFile(path)
+    if sum(i.file_size for i in z.infolist() if i.filename.endswith(".xml")) > 1 << 29:
+        raise ValueError("it unpacks to more than 500 MB of text")
+    return z
+
+
+def why_not(path, e: Exception) -> str:
+    """Why an Office file cannot be read, in words of the person who has it."""
+    try:
+        with open(path, "rb") as f:
+            if f.read(8) == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
+                return "it is an old .doc file or is protected by a password; save it as .docx without a password"
+    except OSError:
+        pass
+    return str(e)
+
+
+SKIP = {W + "pPr", W + "rPr", W + "moveFrom", "{http://schemas.openxmlformats.org/markup-compatibility/2006}Fallback"}
+MARKS = {W + "tab": " ", W + "br": " ", W + "cr": " ", W + "noBreakHyphen": "-"}
+
+
+def paragraphs(e):
+    """The paragraphs of a .docx in order. A text box is stored twice, for old and new programs, and counts once; text
+    that tracked changes moved away is left out."""
+    for c in e:
+        if c.tag not in SKIP:
+            if c.tag == W + "p":
+                yield c
+            yield from paragraphs(c)
+
+
+def text_of(p) -> str:
+    """The text of one paragraph, without that of a text box hung on it, which comes as a paragraph of its own."""
+    return "".join((c.text or "") if c.tag == W + "t" else MARKS.get(c.tag) or text_of(c) for c in p if c.tag not in SKIP and c.tag != W + "p")
+
+
 def read_docx(path: Path) -> list[Piece]:
-    with zipfile.ZipFile(path) as z:
+    with unzip(path) as z:
         root = ET.fromstring(z.read("word/document.xml"))
         names = {}
         if "word/styles.xml" in z.namelist():
@@ -239,9 +290,8 @@ def read_docx(path: Path) -> list[Piece]:
                 names[s.get(W + "styleId")] = (name.get(W + "val") if name is not None else "").lower()
     in_table = {p for t in root.iter(W + "tbl") for p in t.iter(W + "p")}
     out, state = [], ["body", 99]
-    for n, p in enumerate(root.iter(W + "p"), 1):
-        t = "".join((x.text or "") if x.tag == W + "t" else " " for x in p.iter() if x.tag in (W + "t", W + "tab", W + "br"))
-        t = " ".join(t.split())
+    for n, p in enumerate(paragraphs(root), 1):
+        t = " ".join(text_of(p).split())
         if not t:
             continue
         st = p.find(f"{W}pPr/{W}pStyle")
@@ -266,8 +316,11 @@ def read(path: Path, tex: dict) -> list[Piece]:
     else:
         text = path.read_text(encoding="utf-8-sig")
         if end in (".csv", ".tsv"):
-            rows = csv.reader(text.splitlines(), delimiter="\t" if end == ".tsv" else ",")
-            out = [Piece(path.name, n, "cells", "body", " | ".join(r)) for n, r in enumerate(rows, 1) if any(r)]
+            rows, out, n = csv.reader(io.StringIO(text, newline=""), delimiter="\t" if end == ".tsv" else max(",;", key=text.split("\n", 1)[0].count)), [], 1
+            for r in rows:
+                if any(r):
+                    out.append(Piece(path.name, n, "cells", "body", " | ".join(r)))
+                n = rows.line_num + 1
         elif end == ".tex":
             out = read_tex(path, text, tex)
         else:
@@ -756,7 +809,7 @@ def main() -> int:
     wrong = [x for x in only if x not in CHECKS]
     if wrong:
         ap.error(f"no such check: {', '.join(wrong)}. There are {', '.join(CHECKS)}")
-    a.tex = {"labels": {}, "refs": {}, "floats": [], "managed": False, "state": ["body", 99], "read": []}
+    a.tex = {"labels": {}, "refs": {}, "floats": [], "managed": False, "state": ["body", 99], "open": []}
     pieces: list[Piece] = []
     a.owner, a.first = {}, Path(a.files[0]).name
     for f in a.files:
@@ -766,12 +819,11 @@ def main() -> int:
         except UnicodeDecodeError:
             print(f"cannot read {f}: it is not UTF-8 text", file=sys.stderr)
             return 2
-        except (OSError, KeyError, zipfile.BadZipFile, ET.ParseError) as e:
-            print(f"cannot read {f}: {e}", file=sys.stderr)
+        except UNREADABLE as e:
+            print(f"cannot read {f}: {why_not(f, e)}", file=sys.stderr)
             return 2
         for p in got:
             a.owner.setdefault(p.file, Path(f).name)
-        a.tex["read"].append(Path(f).name)
         if not got:
             print(f"{f} has no text that could be read", file=sys.stderr)
             return 2
@@ -806,4 +858,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")     # a pipe on Windows is not, and would stop at the first letter it lacks
     raise SystemExit(main())

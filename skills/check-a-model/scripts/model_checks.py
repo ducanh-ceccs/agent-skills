@@ -62,7 +62,7 @@ def read(path: str, wide_time: str | None = None, wide: bool = False) -> tuple[l
     with open(path, newline="", encoding="utf-8-sig") as f:
         start = f.readline()
         f.seek(0)
-        sep = max(",;\t|", key=start.count)
+        sep = max(",;\t|", key=lambda d: len(next(csv.reader([start], delimiter=d), [])))
         reader = csv.reader(f, delimiter=sep)
         head = [h.strip() for h in next(reader, [])]
         if len(set(head)) < len(head) or not head:
@@ -97,7 +97,7 @@ def one_time(path: str, head: list[str], rows: list[dict], time: list[str] | Non
     return STEP
 
 
-STEP = "step"
+STEP = "step "      # with a space at the end, which no column of a table can have here, so it never hides one that is called step
 
 
 def need(path: str, head: list[str], cols) -> None:
@@ -113,8 +113,9 @@ def one(time: list[str] | None, wide: bool) -> str | None:
 
 
 def order(text: str):
+    """Numbers by value. Text by its parts, so that Day 2 stands before Day 10 and 2026-1-5 before 2026-1-12."""
     v = number(text)
-    return (0, v, "") if v is not None else (1, 0.0, text)
+    return (0, v, ()) if v is not None else (1, 0.0, tuple((0, int(p), "") if p.isdecimal() else (1, 0, p) for p in re.split(r"(\d+)", text)))
 
 
 def series(rows: list[dict], unit: list[str], time: str | None) -> dict[tuple, list[dict]]:
@@ -122,8 +123,14 @@ def series(rows: list[dict], unit: list[str], time: str | None) -> dict[tuple, l
     for r in rows:
         out[tuple(r[u] for u in unit)].append(r)
     if time:
+        noted = False
         for k, v in out.items():
+            before = [r[time] for r in v]
             v.sort(key=lambda r: r.get((time, "order")) or order(r[time]))
+            if not noted and time != STEP and number(before[0]) is None and not re.match(r"\d{4}-", before[0]) and before != [r[time] for r in v]:
+                noted = True
+                print(f"note: the steps in {time} are text and were put in the order {few([r[time] for r in v], 6)}, which is not that of the file. "
+                      "If it is not their order in time, write them as numbers or as 2026-01-31.")
             if len({r[time] for r in v}) < len(v):
                 x, y = next((x, y) for x, y in zip(v, v[1:]) if x[time] == y[time])
                 differ = [c for c in x if isinstance(c, str) and c not in (*unit, time) and x[c] != y[c]]
@@ -178,7 +185,8 @@ def number_columns(head: list[str], rows: list[dict], skip) -> list[str]:
     for c in head:
         if c in skip:
             continue
-        filled = [r[c] for r in rows[:: max(1, len(rows) // 5000)] if r[c]]
+        filled = [r[c] for r in rows if r[c]]
+        filled = filled[:: max(1, len(filled) // 5000)]
         if filled and sum(number(x) is not None for x in filled) >= 0.5 * len(filled):
             out.append(c)
     return out
@@ -193,9 +201,14 @@ def sweep(a) -> int:
     cols = [c for c in number_columns(head, rows, {*unit, *(a.time or []), time}) if not a.column or c in a.column]
     if a.column:
         need(a.table, head, a.column)
+    if not cols:
+        raise Unusable(f"{a.table}: no column to look at holds numbers in plain form (3.5, not 3,5 or 1,200)")
     print(f"sweep: {a.table}, {len(rows)} rows, {len(S)} series, {min(map(len, S.values()))} to {max(map(len, S.values()))} steps, {len(cols)} columns with numbers")
     if len(S) == 1:
         print("only one series: there are no others to compare it with, so only blanks and bounds are checked (name the units with --unit, or --wide)")
+    left_out = [c for c in head if c not in {*cols, *unit, *(a.time or []), time}]
+    if left_out and not a.column:
+        print(f"not looked at, since most cells are no plain numbers: {few(left_out, 12)}")
     label = lambda r, i: r[i][time] if time else f"row {i + 1}"
     quiet, look, blanks = [], 0, defaultdict(list)
     for c in cols:
@@ -208,7 +221,8 @@ def sweep(a) -> int:
         there = {k: [x for x in v if x is not None] for k, v in full.items()}
         R = {k: [(i, n) for i, n in runs(v) if v[i] is not None] for k, v in full.items()}
         flat = [k for k, v in there.items() if len(v) > 1 and len(set(v)) == 1]
-        vary = [k for k in full if k not in set(flat)]
+        still = set(flat)
+        vary = [k for k in full if k not in still]
         if len(flat) > len(full) / 2:
             if vary:
                 said.append(f"(for information) changes only in {len(vary)} of {len(full)} series: {few(vary)}")
@@ -313,6 +327,8 @@ def bounds(spec: str, S: dict, path: str, head: list[str], label) -> int:
                 if over > max(eps, 1e-6 * abs(y)):
                     out[word][k] += 1
                     worst = max(worst, (over, f"{name(k)} at {label(v, i)}: {c} {x:g}, limit {y:g}"))
+    if not seen:
+        raise Unusable(f"--bounds {spec!r}: no cell of {c!r} is a number")
     n = sum(sum(x.values()) for x in out.values())
     print(f"\n{c} between {low or '(open)'} and {high or '(open)'}")
     if n:
@@ -372,10 +388,13 @@ def balance(a) -> int:
             flow += sum(abs(f * number(r[c])) for f, c, d in left if not d)
             if abs(total) > max(a.tol, a.rtol * size):
                 off.append((k, i, total, r))
+    if not checked:
+        raise Unusable("no step could be checked: " + (f"all {skipped} have a blank or a cell that is no number" if skipped else
+                       "every series has one row only, and change() needs the row before (is a --unit column too many?)"))
     print(f"balance: {a.balance.strip()}\n{checked} steps checked in {len(S)} series" + (f", {skipped} left out for blanks" if skipped else "")
           + (", the first step of each series cannot be checked" if has_change else ""))
     if not off:
-        print(f"holds at every step (within {a.tol:g} or {a.rtol:g} of the largest term). Nothing appears or disappears between these columns.")
+        print(f"holds at every step that was checked (within {a.tol:g} or {a.rtol:g} of the largest term). Nothing appears or disappears between these columns.")
         return 0
     net, gross = math.fsum(t for _, _, t, _ in off), math.fsum(abs(t) for _, _, t, _ in off)
     by = defaultdict(list)
@@ -420,7 +439,16 @@ def arrived(a) -> int:
     A, B = series(rows, unit, time), series(rows2, unit, time)
     both = [k for k in A if k in B]
     cols = [c for c in head if c in head2 and c not in {*unit, *(a.time or []), time}]
-    print(f"arrived: {a.table} against {a.changed}; {len(both)} series in both" + (f", {len(A) + len(B) - 2 * len(both)} in one only: {few([k for k in [*A, *B] if (k in A) != (k in B)])}" if len(A) + len(B) > 2 * len(both) else ""))
+    if not both:
+        raise Unusable(f"no series is in both tables: {few(A, 3)} in the first, {few(B, 3)} in the second")
+    if a.start is not None and (not time or time == STEP or order(a.start)[0] != order(A[both[0]][0][time])[0]):
+        raise Unusable(f"--from {a.start!r} needs one --time column, and a value like those in it")
+    look = 0
+    print(f"arrived: {a.table} against {a.changed}; {len(both)} series in both")
+    for what, names in (("series", [k for k in [*A, *B] if (k in A) != (k in B)]), ("columns", [c for c in [*head, *head2] if (c in head) != (c in head2)])):
+        if names:
+            look += 1
+            print(f"look: {len(names)} {what} in one of the two only: {few(names)}")
     moved: dict[tuple, dict[str, list[int]]] = {}
     short = []
     for k in both:
@@ -436,7 +464,6 @@ def arrived(a) -> int:
                     if p is None or q is None or abs(p - q) > a.rtol * max(abs(p), abs(q), 1e-300):
                         hits[c].append(i)
         moved[k] = hits
-    look = 0
     if short:
         look += 1
         print(f"look: {len(short)} series have other steps in the two runs and were not compared: {few(short)}")
@@ -457,23 +484,21 @@ def arrived(a) -> int:
         if number_columns([c], rows, set()):
             was, now = math.fsum(p[:len(ks)]), math.fsum(p[len(ks):])
             line += f", their sum {was:,.6g} -> {now:,.6g}"
-        rest = [k for k in moved if k not in ks]
+        rest = [k for k, h in moved.items() if c not in h]
         if rest:
             line += f"; not in {few(rest, 4)}"
         print(line)
     if never:
         print(f"  never moved: {', '.join(never)}")
-    if a.start is not None and time:
-        if a.time and len(a.time) > 1:
-            raise Unusable("--from needs one --time column")
+    if a.start is not None:
         lo, hi = order(a.start), order(a.end) if a.end else None
-        early, inside = [], []
+        early, inside = [], set()
         for k, h in moved.items():
             at = {order(A[k][i][time]) for v in h.values() for i in v}
             if at and min(at) < lo:
                 early.append(k)
             if any(x >= lo and (hi is None or x <= hi) for x in at):
-                inside.append(k)
+                inside.add(k)
         if early:
             look += 1
             print(f"look: {len(early)} series already move before {time} {a.start}, where the change begins: {few(early)}. "
@@ -501,6 +526,14 @@ def winner(a) -> int:
             dropped += 1
             continue
         cases[tuple(r[p] for p in a.per)].append((-v if a.max else v, sign * j, r[a.option], r))
+    if not cases:
+        raise Unusable(f"{a.table}: no row has a number in {' and '.join(c for c in (a.by, job) if c)}")
+    for k, options in cases.items():
+        again = [o for o, n in Counter(o[2] for o in options).items() if n > 1]
+        if again:
+            raise Unusable(f"{a.table}: in case {name(k)}, {again[0]} stands twice. Name another --per column, so that each option has one row per case")
+    names = {r[a.option] for r in rows}
+    by_name = bool(a.chosen) and all(r[a.chosen] in names for r in rows if r[a.chosen])      # the column names the option, or else marks it
     print(f"winner: the {'highest' if a.max else 'lowest'} {a.by} among {len({r[a.option] for r in rows})} options in each of {len(cases)} cases")
     look = 0
     if dropped:
@@ -517,7 +550,7 @@ def winner(a) -> int:
         if len(top) > 1:
             ties.append((k, [o[2] for o in top]))
         if a.chosen:
-            took = [o[2] for o in options if o[3][a.chosen].lower() in ("1", "true", "yes", "x")] or [o[3][a.chosen] for o in options[:1]]
+            took = [next((o[3][a.chosen] for o in options if o[3][a.chosen]), "(none)")] if by_name else [o[2] for o in options if o[3][a.chosen].lower() in ("1", "true", "yes", "x")] or ["(none)"]
             if took[0] not in [o[2] for o in top]:
                 wrong.append(f"{name(k)}: file says {took[0]}, recomputed {top[0][2]}")
     print("  wins: " + ", ".join(f"{o} {n}" for o, n in wins.most_common()))
@@ -548,9 +581,9 @@ def winner(a) -> int:
                 ok = [x for x in o if x[1] <= lim]
                 c[best(ok)[0][2] if ok else "(none)"] += 1
             seen.add(tuple(sorted(c.items())))
-            print(f"    {sign * lim:>10g}   " + ", ".join(f"{o} {n}" for o, n in c.most_common()))
+            print(f"    {sign * lim + 0.0:>10g}   " + ", ".join(f"{o} {n}" for o, n in c.most_common()))
         if len(seen) > 1:
-            print(f"  the choice turns with the level, so the level needs somebody who answers for it")
+            print("  the choice turns with the level, so the level needs somebody who answers for it")
     return int(look > 0)
 
 
@@ -596,7 +629,7 @@ def main() -> int:
     a = ap.parse_args()
     try:
         return {"sweep": sweep, "balance": balance, "arrived": arrived, "winner": winner}[a.do](a)
-    except (Unusable, OSError, UnicodeError) as e:
+    except (Unusable, OSError, UnicodeError, csv.Error, OverflowError) as e:
         print(f"model_checks: {e}", file=sys.stderr)
         return 2
 

@@ -4,6 +4,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -61,6 +62,22 @@ def main() -> None:
         (d / "t.csv").write_text('Work,Depth of reading,Setting,Locator\n"Marlow 2019",full,"14 libraries","p. 1"\n', encoding="utf-8")
         code, out = run(d / "t.csv", "--study", "Work")
         assert code == 0 and "1 rest on a place for the whole row" in out, out
+        # Authors in other scripts are different studies, headings may be stored as letter plus accent, outer bars may be missing.
+        def table(rows, name="v.md"):
+            (d / name).write_text(rows, encoding="utf-8")
+            return run(d / name)
+        for pair in (("\u738b", "\u674e"), ("\u0418\u0432\u0430\u043d\u043e\u0432", "\u041f\u0435\u0442\u0440\u043e\u0432")):
+            code, out = table("| Study | Read | Size |\n|---|---|---|\n" + "".join(f"| {who} 2019 | full | 20 rooms (p. 3) |\n" for who in pair))
+            assert code == 0, out
+        assert table(unicodedata.normalize("NFD", "| B\u00e0i | M\u1ee9c \u0111\u1ecdc | C\u1ee1 |\n|---|---|---|\n| Marlow 2019 | full | 20 (tr. 1) |\n"))[0] == 0
+        assert '"Size"' in table("Study | Read | Size\n---|---|---\nMarlow 2019 | full | 20 rooms\n")[1]
+        # A cell beyond the last heading was once left out without a word.
+        code, out = table("| Study | Read | Size |\n|---|---|---|\n| Marlow 2019 | full | 20 (p. 1) | 999 beds |\n")
+        assert code == 1 and "line 3, Marlow 2019: 4 cells under 3 headings" in out, out
+        # CSV with semicolons, and with a line break in a cell: the line is that of the file.
+        code, out = table('Study;Read;Size\n"Marlow\n2019";full;20 rooms (p. 1)\nBell 2001;full;30 rooms\n', "v.csv")
+        assert code == 1 and "line 4, Bell 2001: filled" in out, out
+        assert table('Study,Read,Size\n"Marlow 2019,full,20\nBell 2001,full,30\n', "q.csv")[0] == 2
         # The filled example of the template keeps its own rules.
         if TEMPLATE.exists():
             code, out = run(TEMPLATE)
@@ -87,6 +104,12 @@ def main() -> None:
         moved = GOOD.replace("14 libraries (p. 1)", "14 libraries (p. 2)").replace("6.5 % (p. 2)", "6.5 % (p. 1)").replace('Sundays" (p. 2)', 'Sundays" (p. 1)')
         t.write_text(moved, encoding="utf-8")
         assert "Perhaps not the version" in run(t, "--papers", pdfs)[1] and "Marlow 2019 (its 2 decimal" in run(t, "--papers", pdfs)[1]
+        # A letter with a stroke is found under its plain name, and thousands beside a decimal comma are one number.
+        make_pdf(pdfs / "Dang_2020.pdf", [["In all 1.234,5 kg in 14 rooms."]])
+        t.write_text("| Study | Read | Size |\n|---|---|---|\n| \u0110\u1eb7ng 2020 | full | 1234.5 kg (p. 1), 1,234.5 kg (p. 1), 1.234,5 kg (p. 1), 14 rooms (p. 1) |\n", encoding="utf-8")
+        code, out = run(t, "--papers", pdfs)
+        assert code == 0 and "4 stand on the page named" in out and "Not opened" not in out, out
+    assert not same("1234.5", "12345") and not same("1.234,5", "1.234")
     print("study_table.py: all checks passed")
 
 

@@ -14,7 +14,7 @@ It lists, with line numbers:
   Vietnamese; add your own expressions with --binding). Each has to be true, and yours to promise;
 - with --theirs: codes such as AB-12, v3.1 or run_07 that do not occur in what the reader wrote. A code the
   reader uses daily is no fault, so give their messages, all you have of them;
-- with --sent: lines of earlier messages that speak of the same thing with other numbers, side by side.
+- with --sent: sentences of earlier messages that speak of the same thing with other numbers, side by side.
 
 Nothing here is an error by itself. The list says where to look. It cannot tell whether the message answers
 the question, whether a promise is wise, whether a link works for the reader when its address looks public,
@@ -56,10 +56,17 @@ def content(line: str) -> set[str]:
     return {w for w in re.findall(r"[^\W\d_]+", norm(line).lower()) if w not in COMMON and len(w) > 1}
 
 
+END = r"(?<=[.!?;])\s+|\n(?=[ \t]*(?:\n|[-*+|#>]|\d+[.)]\s))"
+
+
 def sentences(text: str) -> list[tuple[int, str]]:
-    out = []
-    for n, line in enumerate(text.splitlines(), 1):
-        out += [(n, s.strip()) for s in re.split(r"(?<=[.!?;])\s+", line) if s.strip()]
+    """Line and words of each sentence, list item or table row. A sentence may run over a line break, as in most mails."""
+    out, line = [], 1
+    for part in re.split(f"({END})", text):
+        words = " ".join(part.split())
+        if words:
+            out.append((line + part[:len(part) - len(part.lstrip())].count("\n"), words))
+        line += part.count("\n")
     return out
 
 
@@ -72,19 +79,22 @@ def main() -> int:
     ap.add_argument("--binding", action="append", default=[], metavar="REGEX", help="a further expression that binds you")
     a = ap.parse_args()
     try:
-        text = norm(Path(a.message).read_text(encoding="utf-8"))
+        text = norm(Path(a.message).read_text(encoding="utf-8-sig"))
         theirs = norm("\n".join(Path(p).read_text(encoding="utf-8") for p in a.theirs)).lower()
         sent = [(p, norm(Path(p).read_text(encoding="utf-8"))) for p in a.sent]
         binding = re.compile("|".join(BINDING + a.binding), re.I)
-    except (OSError, UnicodeDecodeError, re.error) as e:
+    except UnicodeDecodeError as e:
+        print(f"cannot read: a file is not UTF-8 text ({e}). Save a Word file or a mail as plain text first.", file=sys.stderr)
+        return 2
+    except (OSError, re.error) as e:
         print(f"cannot read: {e}", file=sys.stderr)
         return 2
-    found: dict[str, list[str]] = {}
+    earlier = [(Path(p).name, k, o, set(NUMBER.findall(o)), content(o)) for p, old in sent for k, o in sentences(old)]
+    earlier = [e for e in earlier if e[3]]
+    found: dict[str, dict[str, None]] = {}          # the lines of each heading once, in order
 
     def add(title: str, n: int, what: str) -> None:
-        line = f"  line {n}: {what[:200]}"
-        if line not in found.setdefault(title, []):
-            found[title].append(line)
+        found.setdefault(title, {})[f"  line {n}: {what[:200]}"] = None
 
     for n, line in enumerate(text.splitlines(), 1):
         links = [g for m in LINK.finditer(line) for g in m.groups() if g]
@@ -109,12 +119,10 @@ def main() -> int:
         nums = set(NUMBER.findall(s))
         if nums:
             c = content(s)
-            for p, old in sent:
-                for k, o in sentences(old):
-                    before = set(NUMBER.findall(o))
-                    both = c & content(o)
-                    if before and before != nums and not nums <= before and len(both) >= 3 and len(both) >= 0.4 * min(len(c), len(content(o))):
-                        add("Told differently before?", n, f"{s[:110]}\n      {Path(p).name} line {k}: {o[:110]}")
+            for name, k, o, before, theirs_too in earlier:
+                both = c & theirs_too
+                if not nums <= before and len(both) >= 3 and len(both) >= 0.4 * min(len(c), len(theirs_too)):
+                    add("Told differently before?", n, f"{s[:110]}\n      {name} line {k}: {o[:110]}")
     if not found:
         print("Nothing found. This does not say that the message answers the question.")
         return 0
@@ -125,4 +133,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")     # a pipe on Windows is not, and would stop at the first letter it lacks
     sys.exit(main())

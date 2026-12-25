@@ -9,7 +9,7 @@
 
 The state file is Markdown that people read and edit. A part is a heading `### <number> <title>` under `## Parts` with lines
 `- status:` (open, doing, done, waiting, dropped), `- inputs:`, `- needs:`, `- done when:`, `- evidence:`. Inputs and evidence are paths or patterns such as
-`out/invoices/*.txt`, separated by commas, relative to the
+`out/invoices/*.txt`, separated by commas or one per line below, relative to the
 folder of the state file, or to the folder above it in which they are found. A part rests on every part whose evidence
 it names as an input, and on those in `needs`.
 
@@ -21,18 +21,29 @@ against. If a part is made again and comes out the same, what rests on it holds 
 Exit status: 0 nothing marked done is in doubt, 1 something is, 2 the file cannot be read as a state file.
 
 What it cannot tell: whether the content is right, whether "done when" was the right condition, and whether the wishes are kept. It compares files
-and not meaning. Files over 50 MB are compared by size and time of change only. It writes nothing except the state file it is given.
+and not meaning. Files over 50 MB are compared by size and time of change only. It writes nothing except the state file it is given,
+and there only the lines of the part that is marked, so several sessions can mark parts at once. An editor in which the file was open
+all the while still overwrites what was marked since.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
+import fnmatch
 import glob
 import hashlib
 import os
 import re
+import shutil
 import sys
 import time
+import unicodedata
 from pathlib import Path
+
+try:
+    import fcntl
+except ImportError:      # Windows
+    fcntl = None
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "templates" / "work_state.md"
 STATUS = ("open", "doing", "done", "waiting", "dropped")
@@ -55,31 +66,81 @@ def code(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:8]
 
 
+@contextlib.contextmanager
+def alone(folder: Path):
+    """One writer at a time in this folder, or two sessions that mark a part together lose one mark."""
+    f = None
+    try:
+        if fcntl:
+            f = os.open(folder, os.O_RDONLY)
+            fcntl.flock(f, fcntl.LOCK_EX)
+    except OSError:      # a drive without locks
+        pass
+    try:
+        yield
+    finally:
+        if f is not None:
+            os.close(f)
+
+
+def put(path: Path, text: str) -> None:
+    """Write so that the file is the old one or the new one, also when this is killed half-way. A link stays a link."""
+    path = path.resolve()
+    part = path.with_name(f".{path.name}.{os.getpid()}")
+    try:
+        part.write_bytes(text.encode("utf-8"))
+        shutil.copymode(path, part)
+        os.replace(part, path)
+    finally:
+        part.unlink(missing_ok=True)
+
+
 class State:
     def __init__(self, path: Path, root: Path | None = None):
         self.path = path
         try:
-            self.lines = path.read_text(encoding="utf-8").split("\n")
+            self.lines = path.read_bytes().decode("utf-8").split("\n")      # line ends stay as they are, also those of Windows
         except OSError as e:
             raise Fault(f"cannot read {path}: {e.strerror}")
-        self.title = next((re.sub(r"^work state:\s*", "", plain(x[2:]), flags=re.I) for x in self.lines if x.startswith("# ")), "") or path.name
+        except UnicodeDecodeError:
+            raise Fault(f"{path} is not UTF-8 text; save it as UTF-8")
+        self.title = path.name
+        self.prints: dict[str, str] = {}
         self.sections: dict[str, list[str]] = {}
         self.parts: dict[str, dict] = {}
-        section, part, comment = "", None, False
+        section, part, key, comment = "", None, "", False
         for n, line in enumerate(self.lines):
-            was, comment = comment, (comment or "<!--" in line) and "-->" not in line
-            if was or "<!--" in line:
-                continue
-            if m := re.match(r"##\s+(.+)", line):
+            line = line.lstrip("\ufeff").rstrip()
+            if comment:
+                if "-->" not in line:
+                    continue
+                line, comment = line.split("-->", 1)[1], False
+            line = re.sub(r"<!--.*?-->", "", line).rstrip()
+            if "<!--" in line:
+                line, comment = line.split("<!--", 1)[0], True
+            if not line.strip():
+                key = ""
+            elif line.startswith("# ") and not self.sections:
+                self.title = re.sub(r"^work state:\s*", "", plain(line[2:]), flags=re.I) or path.name
+            elif m := re.match(r"##\s+(.+)", line):
                 section, part = plain(m.group(1)).lower(), None
                 self.sections.setdefault(section, [])
-            elif section == "parts" and (m := re.match(r"###\s+(\w[\w.-]*?)[.:)]?\s+(.*)", line)):
+            elif section == "parts" and re.match(r"###\s", line):
+                m = re.match(r"###\s+(?:part\s+(?=\d))?(\w[\w.-]*?)[.:)]?(?:\s+(.*))?$", line, re.I)
+                if not m:
+                    raise Fault(f"line {n + 1}: a part is a heading '### <number> <title>', not {line!r}")
                 if m.group(1) in self.parts:
                     raise Fault(f"line {n + 1}: part {m.group(1)} appears twice")
-                part = self.parts[m.group(1)] = dict(id=m.group(1), title=plain(m.group(2)), line=n, last=n, at={})
+                part, key = dict(id=m.group(1), title=plain(m.group(2) or ""), line=n, last=n, at={}), ""
+                self.parts[m.group(1)] = part
             elif part is not None and (m := re.match(r"\s*[-*]\s*\**([a-z ]+?)\**\s*:\**\s*(.*)", line, re.I)):
                 key = m.group(1).strip().lower()
-                part[key], part["at"][key], part["last"] = m.group(2).strip(), n, n
+                part[key], part["at"][key], part["last"] = m.group(2).strip(), [n], n
+            elif part is not None and key and re.match(r"\s+\S", line):      # the value goes on, as text or as a list below it
+                more = re.match(r"\s+([-*]\s+)?(.*)", line)
+                part[key] = (part[key] + (", " if more.group(1) and part[key] else " ") + more.group(2)).strip()
+                part["at"][key].append(n)
+                part["last"] = n
             elif section and section != "parts" and line.strip():
                 self.sections[section].append(line.rstrip())
         if not self.parts:
@@ -105,19 +166,22 @@ class State:
     def find_root(self) -> Path:
         """The folder of the state file, or the one above it (or the present one) in which more of the named files are found."""
         named = {x for p in self.parts.values() for x in p["in"] + p["out"]}
+        named = [x for x in named if not glob.has_magic(re.split(r"[/\\]", x)[0])]      # `**/*.csv` is found anywhere, and says nothing
         home = self.path.resolve().parent
         best, most = home, -1
         for d in dict.fromkeys([home, *list(home.parents)[:3], Path.cwd()]):
             self.root = d
-            n = sum(bool(self.files(x)) for x in named)
+            n = sum(next(self.matches(x), None) is not None for x in named)
             if n > most:
                 best, most = d, n
+            if n == len(named):
+                break
         return best
 
     @staticmethod
     def same(a: str, b: str) -> bool:
         a, b = os.path.normpath(a), os.path.normpath(b)
-        return a == b or glob.fnmatch.fnmatch(a, b) or glob.fnmatch.fnmatch(b, a) or a.startswith(b + os.sep) or b.startswith(a + os.sep)
+        return a == b or fnmatch.fnmatch(a, b) or fnmatch.fnmatch(b, a) or a.startswith(b + os.sep) or b.startswith(a + os.sep)
 
     def order(self) -> None:
         mark: dict[str, int] = {}
@@ -140,15 +204,37 @@ class State:
         found = next((v for k, v in self.sections.items() if k.startswith("holds for every part")), [])
         return [plain(re.sub(r"^\s*[-*]\s*", "", x)) for x in found if re.sub(r"[-*\s]", "", x)]
 
+    def matches(self, pattern: str):
+        """Files under a name or a pattern. Links are not followed by `**`, since they can lead in a circle; hidden files need a dot."""
+        for form in (None, "NFC", "NFD"):              # an accent can be written in two ways, and a disk may hold the other one
+            p = Path(os.path.expanduser(unicodedata.normalize(form, pattern) if form else pattern))
+            top, rest = (Path(p.anchor), p.relative_to(p.anchor)) if p.is_absolute() else (self.root, p)
+            if (top / rest).is_file():
+                found = iter([top / rest])
+            elif (top / rest).is_dir():
+                found = (f for f in (top / rest).rglob("*") if f.is_file())
+            elif glob.has_magic(str(rest)):
+                hidden = any(x.startswith(".") and x != ".." for x in rest.parts)
+                found = (f for f in top.glob(str(rest / "*" if rest.name == "**" else rest)) if f.is_file()
+                         and (hidden or not any(x.startswith(".") and x != ".." for x in f.relative_to(top).parts)))
+            else:
+                continue
+            first = next(found, None)
+            if first is not None:
+                yield first
+                yield from found
+                return
+
     def files(self, pattern: str) -> list[Path]:
-        p = Path(os.path.expanduser(pattern))
-        base = p if p.is_absolute() else self.root / p
-        if base.is_dir():
-            return sorted(f for f in base.rglob("*") if f.is_file())
-        return sorted(Path(f) for f in glob.glob(str(base), recursive=True) if os.path.isfile(f))
+        return sorted(self.matches(pattern))
 
     def print_of(self, pattern: str) -> str:
-        """Number of files and a fingerprint of names and content; '' when there is nothing."""
+        """Number of files and a fingerprint of names and content; '' when there is nothing. Read once in a run."""
+        if pattern not in self.prints:
+            self.prints[pattern] = self.fingerprint(pattern)
+        return self.prints[pattern]
+
+    def fingerprint(self, pattern: str) -> str:
         found = self.files(pattern)
         if not found or not any(f.stat().st_size for f in found):
             return ""
@@ -183,6 +269,8 @@ class State:
                 why.append(f"evidence missing or empty: {pattern or 'none named'}")
             elif pattern in marks and marks[pattern] != now:
                 why.append(f"evidence changed since it was checked: {pattern}{count(marks[pattern], now)}; last written: {newest(self.files(pattern))}")
+            elif marks and pattern not in marks:
+                why.append(f"evidence added since the part was marked: {pattern}")
         for pattern in p["in"]:
             now = self.print_of(pattern)
             if marks and marks.get(pattern, "") != now:
@@ -305,18 +393,30 @@ def done(s: State, i: str, checked: str) -> int:
     marks = [f"{x}={s.print_of(x)}" for x in dict.fromkeys(p["out"] + p["in"])]
     if s.wishes:
         marks.append("wishes=" + ",".join(code(w) for w in s.wishes))
-    for key, value in (("status", "done"), ("checked", checked), ("seen", time.strftime("%Y-%m-%d %H:%M") + "; " + "; ".join(marks))):
-        line = f"- {key}: {value}"
-        if key in p["at"]:
-            s.lines[p["at"][key]] = line
-        else:
-            s.lines.insert(p["last"] + 1, line)
-            p["last"] += 1
-    s.path.write_text("\n".join(s.lines), encoding="utf-8")
+    with alone(s.path.resolve().parent):
+        # Reading the files took a while, and somebody may have written to the state file since. So it is read again, and only this part changes.
+        now = State(s.path, s.root)
+        q = now.parts.get(i)
+        if q is None or any(p.get(k) != q.get(k) for k in ("inputs", "needs", "evidence")):
+            raise Fault(f"part {i} was rewritten while its files were being read; run the same command again")
+        end = "\r" if now.lines[q["line"]].endswith("\r") else ""
+        new = []
+        for key, value in (("status", "done"), ("checked", checked), ("seen", time.strftime("%Y-%m-%d %H:%M") + "; " + "; ".join(marks))):
+            line = f"- {key}: {value}{end}"
+            at = q["at"].get(key)
+            if at:
+                now.lines[at[0]] = line
+                for n in at[1:]:
+                    now.lines[n] = None
+            else:
+                new.append(line)
+        now.lines[q["last"] + 1:q["last"] + 1] = new
+        put(s.path, "\n".join(x for x in now.lines if x is not None))
     print(f"Part {i} {p['title']}: done, looked at: {checked}")
     if s.wishes:
         print("Recorded as held against: " + "; ".join(s.wishes))
     fresh = State(s.path, s.root)
+    fresh.prints = s.prints
     free = [q["id"] + " " + q["title"] for q in fresh.parts.values() if i in q["rests"] and q["state"] == "open"
             and all(fresh.parts[j]["state"] == "done" and not fresh.doubts(j, {}) for j in q["rests"])]
     if free:
@@ -333,9 +433,12 @@ def main() -> int:
     a.add_argument("--root", type=Path, help="folder the paths start from, if it is not found by itself")
     x = a.parse_args()
     if x.command == "new":
-        if x.file.exists():
+        text = TEMPLATE.read_text(encoding="utf-8")
+        try:
+            with x.file.open("x", encoding="utf-8") as f:
+                f.write(text)
+        except FileExistsError:
             raise Fault(f"{x.file} exists already; read it with `resume`")
-        x.file.write_text(TEMPLATE.read_text(encoding="utf-8"), encoding="utf-8")
         print(f"{x.file} written. Fill in the request, what holds for every part, and the parts.")
         return 0
     s = State(x.file, x.root)
@@ -349,6 +452,6 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except Fault as e:
+    except (Fault, OSError) as e:
         print(f"work_state: {e}", file=sys.stderr)
         raise SystemExit(2)

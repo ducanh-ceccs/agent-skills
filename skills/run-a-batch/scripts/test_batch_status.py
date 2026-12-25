@@ -11,8 +11,8 @@ TOOL = Path(__file__).with_name("batch_status.py")
 NOW = datetime(2026, 4, 2, 15, 0)
 
 
-def run(*args, cwd):
-    r = subprocess.run([sys.executable, str(TOOL), *args], cwd=cwd, capture_output=True, text=True)
+def run(*args, cwd, **env):
+    r = subprocess.run([sys.executable, str(TOOL), *args], cwd=cwd, capture_output=True, text=True, env={**os.environ, **env})
     return r.returncode, r.stdout + r.stderr
 
 
@@ -103,6 +103,28 @@ def main() -> None:
             job(i, f"{stamp(30)} done\n", 30, full, 30)
         code, out = run(*base, cwd=d)
         assert code == 0 and "every job has a result of sound size" in out, out
+
+        # A list written on Windows, a result of five gigabytes (looked at in an instant), a folder as a result.
+        (d / "win.txt").write_bytes("\ufeffscan01\r\nhuge\r\nfolder\r\n".encode())
+        with (d / "out" / "huge.csv").open("wb") as f:
+            f.truncate(5 * 10 ** 9)
+        (d / "out" / "folder.csv").mkdir()
+        (d / "out" / "folder.csv" / "part").write_text("x")
+        began = datetime.now()
+        code, out = run("--jobs", "win.txt", "--results", "out/{id}.csv", cwd=d)
+        assert code == 0 and "done           3" in out and (datetime.now() - began).total_seconds() < 2, out
+        (d / "out" / "huge.csv").write_text("one line")
+        code, out = run("--jobs", "win.txt", "--results", "out/{id}.csv", "--min-lines", "2", "--list", "short", cwd=d)
+        assert out.split() == ["huge", "folder"], out
+
+        # A quarter of an hour across the change of the clocks is a quarter of an hour (01:55 to 03:10 on that night).
+        (d / "night.txt").write_text("late\n")
+        (d / "logs" / "late.log").write_text("working\n2026-99-99 looks like a date\n")
+        os.utime(d / "logs" / "late.log", (1772952900, 1772952900))
+        code, out = run("--jobs", "night.txt", "--results", "out/{id}.csv", "--logs", "logs/{id}.log", "--now", "2026-03-08 03:10", cwd=d, TZ="America/New_York")
+        assert "running        1" in out, out
+        code, out = run("--jobs", "night.txt", "--results", "out/{id}.csv", "--logs", "logs/{id}.log", "--log-times", cwd=d)
+        assert "no time in the log" in out, out
 
         # Bad input is status 2.
         code, out = run("--jobs", "nothing.txt", "--results", "out/{id}.csv", cwd=d)

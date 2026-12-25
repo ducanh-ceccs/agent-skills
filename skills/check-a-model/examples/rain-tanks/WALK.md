@@ -92,7 +92,7 @@ one. The large tank stands first in `tanks.csv`.
 `gardens.csv` says what each roof is made of. Change it and run again:
 
 ```bash
-mkdir -p runs/in2 && cp inputs/*.csv runs/in2/ && sed -i 's/tiles/planted/' runs/in2/gardens.csv
+mkdir -p runs/in2 && cp inputs/*.csv runs/in2/ && sed 's/tiles/planted/' inputs/gardens.csv > runs/in2/gardens.csv
 python3 model.py --inputs runs/in2 --out runs/roofs
 python3 $C arrived runs/base/daily.csv runs/roofs/daily.csv --unit tank --unit garden --time day
 ```

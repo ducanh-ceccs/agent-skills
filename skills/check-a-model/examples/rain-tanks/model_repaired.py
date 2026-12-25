@@ -12,6 +12,7 @@ takes water for the beds. The pump breaks down now and then. Inputs are in input
 """
 import argparse
 import csv
+import math      # repair 1
 import random
 from pathlib import Path
 
@@ -31,9 +32,9 @@ def filled(rain):
     out = {g: [] for g in gauges}
     for g in gauges:
         others = [o for o in gauges if o != g and all(r[o] for r in rain)]
-        mean = [sum(float(r[o]) for o in others) / len(others) for r in rain]
+        mean = [math.fsum(float(r[o]) for o in others) / len(others) for r in rain]
         have = [i for i, r in enumerate(rain) if r[g]]
-        ratio = sum(float(rain[i][g]) for i in have) / sum(mean[i] for i in have)
+        ratio = math.fsum(float(rain[i][g]) for i in have) / math.fsum(mean[i] for i in have)      # the same in every Python version
         out[g] = [(float(r[g]), "measured") if r[g] else (mean[i] * ratio, "filled") for i, r in enumerate(rain)]
         if len(have) < len(rain):
             print(f"rain at {g}: {len(rain) - len(have)} blank days filled from {' and '.join(others)}, times {ratio:.2f}")
@@ -67,7 +68,7 @@ def simulate(garden, rain, tank, pump, factor, hot_days, rng, rng_hot):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    ap.add_argument("--scenario", default="normal")
+    ap.add_argument("--scenario", default="normal", choices=("normal", "dry_summer"))
     ap.add_argument("--inputs", default=HERE / "inputs", help="another folder with the same five tables")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--max-dry-days", type=int, help="repair 6: the service the schools ask for; without it no tank is chosen")

@@ -30,7 +30,7 @@ files, so a chart that was redrawn counts as another picture. Titles in exported
 as in deck_outline.py, whose reader is used here. For pixel differences use a visual comparison tool.
 
 The status is 0, or 1 with --strict when a shown slide moved, went or was hidden, or when anything is
-found under 3 to 5. A file that cannot be read ends with a message and status 1. Nothing is written.
+found under 3 to 5. A file that cannot be read ends with a message and status 2. Nothing is written.
 """
 from __future__ import annotations
 
@@ -288,4 +288,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")     # a pipe on Windows is not, and would stop at the first letter it lacks
     raise SystemExit(main())

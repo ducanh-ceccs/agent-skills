@@ -113,14 +113,16 @@ COMMAND_ARGS = re.compile(r"<command-args>\s*(.*?)\s*</command-args>", re.S)
 # "token" as a name of a secret, not as a unit of text: max_tokens=4096 and token_count: 12 stay readable.
 NAMES = (r"api[_-]?key|apikey|secret|token(?!s|[_-]?(?:count|limit|budget|usage))|password|passwd|passphrase|pwd|credential"
          r"|private[_-]?key|access[_-]?key")
+# A value may stand in quotes and hold spaces, and in the text of a tool call the quotes carry a backslash: \"password\": \"...\"
+WORD = r"(?:\\\"[^\"\n]*\"|\"(?:\\.|[^\"\\\n])*\"|'[^'\n]*'|[^\s'\"])+"
 SECRETS = [
     (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?(?:-----END [A-Z ]*PRIVATE KEY-----|\Z)", re.S), "-----BEGIN PRIVATE KEY----- ***"),
-    (re.compile(r"(?i)\b(authorization[\"']?\s*[:=]\s*[\"']?)(?:(?:bearer|basic|token)\s+)?[^\s\"',;]+"), r"\1***"),
+    (re.compile(r"(?i)\b(authorization(?:\\*[\"'])?\s*[:=]\s*(?:\\*[\"'])?)(?:(?:bearer|basic|token)\s+)?[^\s\"']+"), r"\1***"),
     (re.compile(r"(?i)\b(bearer\s+)[A-Za-z0-9._~+/=-]{8,}"), r"\1***"),
     (re.compile(r"(?i)\b((?:set-)?cookie[\"']?\s*[:=]\s*)[^\n]+"), r"\1***"),
     (re.compile(r"(?i)\b((?:password|passwd|passphrase)\s+(?:is|was)\s+)\S+"), r"\1***"),
-    (re.compile(r"(?i)(?<![\w.-])([\w.-]*(?:%s)[\w.-]*[\"']?\s*[:=]\s*)(\"[^\"\n]*\"|'[^'\n]*'|[^\s\"',;]+)" % NAMES), r"\1***"),
-    (re.compile(r"(?i)(--[\w-]*(?:api[_-]?key|token|secret|password|passwd)[\w-]*\s+)(\S+)"), r"\1***"),
+    (re.compile(r"(?i)(?<![\w.-])([\w.-]{0,200}(?:%s)[\w.-]{0,200}(?:\\*[\"'])?\s*[:=]\s*)(\\*\"[^\"\n]*\"|'[^'\n]*'|[^\s\"']+)" % NAMES), r"\1***"),
+    (re.compile(r"(?i)(?<![\w-])(--[\w-]{0,200}(?:api[_-]?key|token|secret|password|passwd)[\w-]{0,200}\s+)%s" % WORD), r"\1***"),
     (re.compile(r"\b(?:sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|xox[abprs]-[A-Za-z0-9-]{10,}"
                 r"|AKIA[0-9A-Z]{16}|AIza[\w-]{30,}|eyJ[\w-]{8,}\.[\w-]{8,}\.[\w-]{8,}"
                 r"|hf_[A-Za-z0-9]{20,}|glpat-[\w-]{16,}|npm_[A-Za-z0-9]{30,}|pypi-[\w-]{30,}|ya29\.[\w-]{20,}|[sr]k_live_[A-Za-z0-9]{16,})"), "***"),
@@ -153,7 +155,9 @@ def own_words(text: str) -> str:
         pasted.append(m.group(2))
         return f"\x00{len(pasted) - 1}\x00"
 
-    text = PROJECT_RULES.sub("", WRAPPER.sub(cut, KEPT_INSIDE.sub(aside, text)).strip())
+    if "</" in text:         # without a closing tag there is nothing to cut, and to look for one takes long in a large text
+        text = WRAPPER.sub(cut, KEPT_INSIDE.sub(aside, text))
+    text = PROJECT_RULES.sub("", text.strip())
     came_with = PREAMBLE.match(text)
     if came_with:
         text = text[came_with.end():].strip()
@@ -166,8 +170,9 @@ def own_words(text: str) -> str:
 
 
 def when(text) -> datetime | None:
+    text = re.sub(r"\.(\d+)", lambda m: "." + m.group(1)[:6].ljust(6, "0"), str(text))      # older Pythons read three or six digits only
     try:
-        t = datetime.fromisoformat(str(text).replace("Z", "+00:00"))
+        t = datetime.fromisoformat(text.replace("Z", "+00:00"))
     except ValueError:
         return None
     return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
@@ -657,7 +662,11 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(errors="replace")      # half an emoji in one message must not end the listing
     try:
-        raise SystemExit(main())
-    except BrokenPipeError:
-        raise SystemExit(0)
+        status = main()
+        sys.stdout.flush()
+    except BrokenPipeError:                       # the reader, such as `head`, has seen enough
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        status = 0
+    raise SystemExit(status)

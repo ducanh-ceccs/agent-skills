@@ -29,14 +29,21 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
+import math
 import re
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 from statistics import median
 
+csv.field_size_limit(1 << 30)
 BLANK = {"", "na", "n/a", "nan", "none", "null", "-"}
+TWO_WAYS = re.compile(r"[-+]?[1-9]\d{0,2}([.,])\d{3}")          # 1,234 is one thousand or 1.234
+COMMA_DECIMAL = re.compile(r"[-+]?(?:\d+|\d{1,3}(?:\.\d{3})+),\d+|[-+]?\d{1,3}(?:\.\d{3}){2,}")
+POINT_DECIMAL = re.compile(r"[-+]?(?:\d+|\d{1,3}(?:,\d{3})+)\.\d+|[-+]?\d{1,3}(?:,\d{3}){2,}")
 ASK = {
     "SAME": "Would these ever come out alike to the last digit?",
     "ZERO": "Is it really nothing, or was it never measured?",
@@ -53,17 +60,71 @@ class Stop(Exception):
     pass
 
 
-def number(t):
-    s = str(t).strip()
-    if s.lower() in BLANK:
-        return None
+nfc = lambda t: unicodedata.normalize("NFC", t)
+
+
+def number(text):
+    """A float, or None for a blank and for what is no number."""
     try:
-        x = float(s)
-    except ValueError:
-        if not re.fullmatch(r"[-+]?\d+,\d+", s):
-            return None
-        x = float(s.replace(",", "."))
-    return None if x != x or x in (float("inf"), float("-inf")) else x
+        x = float(text)
+    except (TypeError, ValueError):
+        return None
+    return x if math.isfinite(x) else None
+
+
+def plain_numbers(rows, cols, delim, path):
+    """Write numbers such as 1.200,5 or 1 200 or \u22125 the way Python reads them, and say how a form with two
+    readings was taken. Which sign is the decimal one is seen from the column, else from the rest of the table."""
+    seen, cells = {}, {}
+    for c in cols:
+        cells[c] = [re.sub(r"(?<=\d)[ \u00a0\u2009\u202f](?=\d{3}(?!\d))", "", r[c]).replace("\u2212", "-") for r in rows]
+        sure = [x for x in cells[c] if not TWO_WAYS.fullmatch(x)]
+        seen[c] = {m for m, rx in ((",", COMMA_DECIMAL), (".", POINT_DECIMAL)) if any(rx.fullmatch(x) for x in sure)}
+    everywhere = set().union(*seen.values())
+    said = []
+    for c in cols:
+        mark = next((m.pop() for m in (set(seen[c]), set(everywhere)) if len(m) == 1), None)
+        for r, x in zip(rows, cells[c]):
+            two = TWO_WAYS.fullmatch(x)
+            if two and not mark and two.group(1) == ",":
+                if delim != ",":
+                    raise Stop(f'{path}, column {c}: {x} can be a number of thousands or one with three decimals, and nothing in the table tells which. '
+                               "Write the numbers with a decimal point and nothing between the thousands")
+                mark = "."                      # a comma inside a cell of a comma-separated table sets thousands apart
+            decimal = (mark or ".") if two else "," if COMMA_DECIMAL.fullmatch(x) else "."
+            y = x.replace("." if decimal == "," else ",", "").replace(",", ".")
+            if number(y) is not None and (y != r[c]):
+                if two and c not in said:
+                    said.append(c)
+                    print(f"note: column {c}: {r[c]} is read as {number(y):.12g}")
+                r[c] = y
+
+
+def read(path):
+    try:
+        raw = nfc(Path(path).read_bytes().decode("utf-8-sig"))
+    except UnicodeDecodeError:
+        raise Stop(f"{path}: not UTF-8 text. Save it as CSV UTF-8 first, so that no letter is guessed")
+    head = raw.split("\n", 1)[0]
+    delim = max(",;\t|", key=head.count)
+    reader = csv.reader(io.StringIO(raw, newline=""), delimiter=delim, strict=True)
+    try:
+        cols, *found = [(reader.line_num, [x.strip() for x in r]) for r in reader] or [(0, [])]
+    except csv.Error as e:
+        raise Stop(f"{path}: a quotation mark is not closed or stands in the middle of a cell, so the rows cannot be told apart (line {reader.line_num}: {e})")
+    cols, rows = cols[1], []
+    twice = [c for c in cols if c and cols.count(c) > 1]
+    if twice:
+        raise Stop(f"{path}: two columns are called {twice[0]}")
+    for line, r in found:
+        if any(r[len(cols):]):
+            raise Stop(f"{path}: line {line} has more cells than there are headings. A number written as 1,200 needs quotation marks in a table with commas")
+        if any(r):
+            rows.append(dict(zip(cols, r + [""] * (len(cols) - len(r)))))
+    if not rows:
+        raise Stop(f"{path}: no rows")
+    plain_numbers(rows, dict.fromkeys(cols), delim, path)
+    return rows
 
 
 def key(v):
@@ -75,19 +136,41 @@ def fmt(x):
     return "0" if x == 0 else f"{x:.4g}" if abs(x) < 1e5 else f"{x:,.0f}"
 
 
+DATE = re.compile(r"(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})\b(.*)")
+
+
+def sorts(rows, c):
+    """True when a column puts the rows in order: numbers, times such as 05:30, dates such as 2025-01-31. Dates such as
+    31/01/2025 are rewritten that way when the column shows which part is the day."""
+    cells = [r[c] for r in rows if r[c]]
+    if all(number(x) is not None or re.match(r"\d{4}-|\d\d:\d\d", x) for x in cells):
+        return True
+    parts = [DATE.fullmatch(x) for x in cells]
+    top = [max(int(m[k]) for m in parts) for k in (1, 2)] if None not in parts else [0, 0]
+    if (top[0] > 12) == (top[1] > 12) or max(top) > 31:
+        return False
+    day, month = (1, 2) if top[0] > 12 else (2, 1)
+    print(f"note: the dates in {c} are read as {'day/month' if day == 1 else 'month/day'}/year and written as year-month-day")
+    for r in rows:
+        m = DATE.fullmatch(r[c])
+        if m:
+            r[c] = f"{m[3]}-{int(m[month]):02d}-{int(m[day]):02d}{m[4]}"
+    return True
+
+
 def load(o):
-    raw = Path(o.table).read_text(encoding="utf-8-sig", errors="replace")
-    delim = max(",;\t|", key=raw.split("\n", 1)[0].count)
-    rows = list(csv.DictReader(raw.splitlines(), delimiter=delim))
-    if not rows:
-        raise Stop(f"{o.table}: no rows")
+    rows = read(o.table)
     cols = list(rows[0])
     for c in o.by + o.order + o.value + o.skip:
         if c not in cols:
             raise Stop(f'no column "{c}". The columns are: {", ".join(cols)}')
     place = lambda r, i: " ".join(r[c] for c in o.order) if o.order else f"row {i + 1}"
     if o.order:
-        rows = sorted(rows, key=lambda r: [key(r[c]) for c in o.order])
+        able = [c for c in o.order if sorts(rows, c)]
+        for c in o.order:
+            if c not in able:
+                print(f"note: {c} holds neither numbers nor dates such as 2025-01-31, so by {c} the rows are taken in the order of the file")
+        rows = sorted(rows, key=lambda r: [key(r[c]) for c in able])
     series, twice = defaultdict(dict), Counter()
     if o.wide:
         names = [c for c in cols if c not in o.by + o.order + o.skip and sum(number(r[c]) is not None for r in rows) > len(rows) / 2]
@@ -98,10 +181,18 @@ def load(o):
         names = [c for c in names if not counts_rows(c)]
         if not names:
             raise Stop("--wide found no column that is mostly numbers")
+        out = [c for c in cols if c and c not in o.by + o.order + o.skip and sum(number(r[c]) is not None for r in rows) <= len(rows) / 2]
+        if out:
+            print(f"note: left out, because less than half of their cells are numbers: {name_list(out, 12)}")
     else:
         names = o.value
         if not names:
             raise Stop("name the measure with --value, or use --wide when every column is a series")
+    for c in names:
+        odd = [r[c] for r in rows if number(r[c]) is None and r[c].lower() not in BLANK]
+        if odd:
+            print(f"note: {len(odd)} cell{'s' * (len(odd) > 1)} of {c} {'are no numbers and count' if len(odd) > 1 else 'is no number and counts'} as missing, such as "
+                  f"{', '.join(dict.fromkeys(odd[:9]))}")
     counts = Counter()
     for i, r in enumerate(rows):
         who = " ".join(r[c] for c in o.by)
@@ -123,14 +214,13 @@ def load(o):
 
 
 def holes(places):
-    """Indices where the order jumps by far more than usual. Reads single numbers and ISO dates."""
-    pos = []
-    for p in places:
-        m = re.match(r"(\d{4})-(\d\d)-(\d\d)(?:[T ](\d\d))?", p)
-        try:
-            pos.append(date(*map(int, m.groups()[:3])).toordinal() + int(m.group(4) or 0) / 24 if m else number(p))
-        except ValueError:
-            pos.append(None)
+    """Indices where the order jumps by far more than usual. Reads single numbers, days and months."""
+    days = [re.match(r"((?:19|20)\d\d)-?(0[1-9]|1[0-2])(?:-?([0-3]\d))?(?:[T ](\d\d)|$)", p) for p in places]
+    try:
+        pos = [number(p) for p in places] if None in days else \
+            [date(*map(int, m.groups()[:3])).toordinal() + int(m[4] or 0) / 24 if m[3] else 12 * int(m[1]) + int(m[2]) for m in days]
+    except ValueError:                          # such as 2025-02-30
+        return []
     if None in pos or len(pos) < 6:
         return []
     d = [b - a for a, b in zip(pos, pos[1:])]
@@ -364,19 +454,22 @@ def main(argv=None):
     p.add_argument("--max", type=int, default=6, help="lines per sign (6)")
     o = p.parse_args(argv)
     for f in ("value", "by", "order", "skip"):
-        setattr(o, f, [x.strip() for x in getattr(o, f).split(",") if x.strip()])
+        setattr(o, f, [nfc(x.strip()) for x in getattr(o, f).split(",") if x.strip()])
+    if o.block < 1:
+        print("odd_places.py: --block takes 1 or more", file=sys.stderr)
+        return 2
     worst = 0
     todo = [o.value] if o.wide or len(o.value) < 2 else [[v] for v in o.value]     # one measure at a time
     for v in todo:
         o.value = v
+        if len(todo) > 1:
+            print(f"==== {v[0]}")
         try:
             series, places, twice = load(o)
             found = look(series, places, o)
         except (Stop, OSError) as e:
             print(f"odd_places.py: {e}", file=sys.stderr)
             return 2
-        if len(todo) > 1:
-            print(f"==== {v[0]}")
         worst = max(worst, tell(series, places, twice, found, o))
     return worst
 
@@ -404,4 +497,5 @@ def tell(series, places, twice, found, o):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")     # a pipe on Windows is not, and would stop at the first letter it lacks
     raise SystemExit(main())

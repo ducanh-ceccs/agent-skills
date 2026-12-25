@@ -116,4 +116,55 @@ for k in range(40):
     held = sum(x is True for x in want)
     assert f"Where and when: holds in {held} of {sum(x is not None for x in want)}" in t, (want, t)
 
+# 13 numbers as people write them: thousands, decimal comma, a typographic minus. Once 1,200 was read as 1.2 and a cell with the sign was dropped.
+def raw(name, text, *args):
+    (TMP / name).write_bytes(text.encode("utf-8") if isinstance(text, str) else text)
+    return go(str(TMP / name), "--case", "c", "--value", "v", "--how", "total", *(args or ("--claim", "a > b")))
+c, t = raw("n1.csv", 'c,v\na,"1,200"\nb,900\n')
+assert c == 0 and "a 1200, b 900" in t and "1,200 is read as 1200" in t, t
+for text in ('c,v\na,"1,200.5"\nb,900\n', "c;v\na;1.200,5\nb;900\n", "c;v\na;1 200\nb;900\n", "c;v\na;1\u00a0200\nb;900\n", "c;v\na;1.200\nb;900,5\n", "c;v;w\na;1.200;0,5\nb;900;1\n"):
+    c, t = raw("n2.csv", text)
+    assert c == 0 and "base    holds: a 120" in t, (text, t)
+assert "a 1.234, b 0.5" in raw("n3.csv", "c;v\na;1,234\nb;0,5\n")[1]
+assert "a 1.234, b 1.1" in raw("n3.csv", "c,v\na,1.234\nb,1.100\n")[1]
+c, t = raw("n4.csv", "c;v\na;1,234\nb;1,100\n")
+assert c == 2 and "nothing in the table tells" in t, t
+c, t = raw("n5.csv", "c,v\na,\u22125\na,1\nb,-3\n")
+assert c == 1 and "a -4, b -3" in t, t
+# what is no number is said, and a table whose cells do not fit its headings is refused
+c, t = raw("n6.csv", "c,v\na,<5\na,7\na,\nb,6\nb,Infinity\n")
+assert c == 0 and "2 cells of v are no numbers and are left out, such as <5, Infinity" in t, t
+c, t = raw("n7.csv", "c,v,w\na,1,200,3\nb,900,3\n")
+assert c == 2 and "line 2 has more cells" in t, t
+c, t = raw("n8.csv", "c,v,v\na,1,9\nb,5,2\n")
+assert c == 2 and "two columns are called v" in t, t
+assert raw("n9.csv", "c,v,,\na,3,,\nb,1,,\n")[0] == 0
+c, t = raw("n10.csv", "c,v\nh\u00e8,3\nh\u00e9,1\n".encode("cp1252"), "--claim", "h\u00e8 highest")
+assert c == 2 and "not UTF-8" in t, t
+
+# a quotation mark that is never closed takes all rows after it into one cell
+c, t = raw("n11.csv", 'c,v\na,3\nb,1\n"b,9\nb,9\nb,9\n')
+assert c == 2 and "quotation mark" in t, t
+
+# 14 a short row, letters stored in two forms, spaces after the commas, a line break inside a cell
+c, t = go(table("s.csv", [dict(v=3, m=1, c="a"), dict(v=1, m=2, c="a"), dict(v=2, m=1, c="b"), dict(v=1, m=2, c="b")]) , "--case", "c", "--value", "v", "--claim", "peak m same")
+assert c == 0, t
+(TMP / "s.csv").write_text("v,m,c\n3,1,a\n1,2,a\n2,1,b\n1,2,b\n7,1\n", encoding="utf-8")
+c, t = go(str(TMP / "s.csv"), "--case", "c", "--value", "v", "--claim", "peak m same")
+assert c in (0, 1) and "Traceback" not in t, t
+c, t = raw("u1.csv", "c, v\nh\u00e8, 3\nhe\u0300, 9\nb, 5\n", "--claim", "he\u0300 > b")
+assert c == 0 and "12, b 5" in t, t
+c, t = raw("u2.csv", 'c,v,note\na,3,"x\ny"\nb,1,z\n')
+assert c == 0 and "2 rows" in t, t
+
+# 15 headings with a slash or a space, and options that cannot be read
+(TMP / "h.csv").write_text("c,GWh/yr,people served\na,3,100\nb,1,200\n", encoding="utf-8")
+h = [str(TMP / "h.csv"), "--case", "c", "--claim", "a > b", "--value"]
+assert go(*h, "GWh/yr")[0] == 0
+c, t = go(*h, "GWh/yr/people served", "--cut", "people served >= 50, 150", "--event", "people served>150")
+assert "a 0.03, b 0.005" in t and "contains 1 of 1 rows with people served>150" in t and "people served>=150" in t, t
+for wrong in (("--top", "people served"), ("--margin", "x"), ("--top", "people served:x")):
+    c, t = go(*h, "GWh/yr", *wrong)
+    assert c == 2 and "Write it like" in t, (wrong, t)
+
 print("all checks passed")

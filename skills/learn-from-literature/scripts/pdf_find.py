@@ -29,7 +29,7 @@ across lines or across two pages is therefore still found, and a hit that runs o
 both pages (p.3-4).
 PATTERN gets the same treatment, so write it as plain text. A hyphen between two letters of PATTERN
 also matches where the PDF text has lost it, because some versions of pdftotext join "well-" and "known" at a line end
-into "wellknown". With --regex this is not done for you: write well-?known.
+into "wellknown". With --regex this last one is not done for you: write well-?known.
 
 The text comes from the program `pdftotext` (poppler) in its reading-order mode. Without that
 program the Python library PyMuPDF is used when it is installed, and otherwise the script stops and
@@ -40,9 +40,9 @@ believed only when it runs on over the neighbouring pages.
 A page without a text layer is named as such, since a scan needs OCR before anything can be found
 on it. At most --max hits are printed (default 50).
 
-A plain phrase of five words or more that has no hit in one piece is looked for in two halves, one at
-the foot of a page and one at the head of the next, because a running header, a page number or a
-footnote often stands between them in the text of a PDF. Such a hit shows what stands between in
+What has no hit is looked for again in the text without page numbers and running lines, which stand between two
+columns or two pages, and then, for five words or more, in two halves, one at the foot of a page and one at the
+head of the next, because a footnote can stand between them as well. Such a hit shows what stands between in
 square brackets and says that it must be checked.
 
 When a plain phrase has no hit at all, two more things are tried and reported: the same search with capital
@@ -70,6 +70,7 @@ import shutil
 import subprocess
 import sys
 import unicodedata
+from collections import Counter
 
 M = "\ue000"  # stands for a hyphen at a line end that may or may not belong to the word
 
@@ -101,6 +102,12 @@ def plain(text: str) -> str:
     return " ".join(text.split())
 
 
+def plain_regex(pattern: str) -> str:
+    """The same spelling for a regular expression, in which a hyphen has to be escaped."""
+    text = unicodedata.normalize("NFC", pattern).translate({**CHARS, **{ord(c): r"\-" for c in DASH_MAP}})
+    return TONE_RX.sub(lambda m: TONE[m.group()], text)
+
+
 def pymupdf():
     """The PyMuPDF library when it is installed, else None. It is never needed, only used when it helps."""
     try:
@@ -108,6 +115,14 @@ def pymupdf():
         return fitz
     except Exception:
         return None
+
+
+def faults(path: str, stderr: bytes) -> None:
+    """Say it when pdftotext went on in spite of a damaged file: its pages can come out empty or cut short."""
+    lines = [l for l in stderr.decode("utf-8", "replace").splitlines() if l.startswith("Syntax Error")]
+    if lines:
+        print(f"note: {path} has faults ({lines[0][:100]}{f', and {len(lines) - 1} more' if len(lines) > 1 else ''}), so text of it may be missing. "
+              "A page that seems to have no text may be a damaged one", file=sys.stderr)
 
 
 def pdf_pages(path: str) -> list[str]:
@@ -134,8 +149,17 @@ def pdf_pages(path: str) -> list[str]:
     r = subprocess.run(["pdftotext", "-enc", "UTF-8", path, "-"], capture_output=True)
     if r.returncode != 0:
         stop(f"{path}: pdftotext could not read it ({r.stderr.decode('utf-8', 'replace').strip()[:200] or 'no message'})")
+    faults(path, r.stderr)
     pages = r.stdout.decode("utf-8", "replace").split("\f")
     return pages[:-1] if len(pages) > 1 and not pages[-1].strip() else pages
+
+
+def without_running_lines(pages: list[str]) -> list[str]:
+    """The pages without what the layout repeats: numbers alone on a line, and lines that three pages or more have in
+    common but for their numbers. They stand between two columns or two pages, in the middle of a sentence."""
+    shape = lambda line: re.sub(r"\d+", "0", " ".join(line.split()))
+    often = Counter(s for page in pages for s in {shape(line) for line in page.split("\n")})
+    return ["\n".join(line for line in page.split("\n") if often[shape(line)] < 3 and re.search(r"[^\W0]", shape(line))) for page in pages]
 
 
 def printed_numbers(path: str, pages: list[str]) -> list[str] | None:
@@ -256,7 +280,7 @@ def hits(text: str, pattern: str, regex: bool, ignore_case: bool, first_only: bo
             return [m.span()] if m else []
         return [m.span() for m in rx.finditer(text) if m.end() > m.start()]
     try:
-        rx = re.compile(pattern, flags)
+        rx = re.compile(plain_regex(pattern), flags)
     except re.error as e:
         stop(f"PATTERN is not a regular expression ({e}). Leave out --regex to search for it as plain text.")
     # Each broken word is tried both ways: with the hyphen dropped (exam-ple) and with it kept (well-known).
@@ -338,13 +362,22 @@ def one_file(path: str, a, many: bool) -> int:
     blocks.append(block)
     joined = [(block, *join([pages[n - 1] for n in block])) for block in blocks]
     show = lambda t: t.replace(M, "")
-    for block, text, starts in joined:
-        for s, e in hits(text, a.pattern, a.regex, a.ignore_case):
-            p1 = block[bisect.bisect_right(starts, s) - 1]
-            p2 = block[bisect.bisect_right(starts, e - 1) - 1]
-            before, after = show(text[max(0, s - a.context):s]), show(text[e:e + a.context])
-            line = ("..." if s > a.context else "") + before + ">>" + show(text[s:e]) + "<<" + after + ("..." if e + a.context < len(text) else "")
-            found.append((p1, p2, line))
+
+    def search(joined: list) -> None:
+        for block, text, starts in joined:
+            for s, e in hits(text, a.pattern, a.regex, a.ignore_case):
+                p1 = block[bisect.bisect_right(starts, s) - 1]
+                p2 = block[bisect.bisect_right(starts, e - 1) - 1]
+                before, after = show(text[max(0, s - a.context):s]), show(text[e:e + a.context])
+                line = ("..." if s > a.context else "") + before + ">>" + show(text[s:e]) + "<<" + after + ("..." if e + a.context < len(text) else "")
+                found.append((p1, p2, line))
+
+    search(joined)
+    past = False
+    if not found and is_pdf:
+        bare = without_running_lines(pages)
+        search([(block, *join([bare[n - 1] for n in block])) for block in blocks])
+        past = bool(found)
     if not found and not a.regex and is_pdf:
         # A phrase cut in two by what stands at the foot and head of a page is looked for in its two halves.
         for block, text, starts in joined:
@@ -366,6 +399,8 @@ def one_file(path: str, a, many: bool) -> int:
         on = sorted({p for p1, p2, _ in found for p in range(p1, p2 + 1)})
         more = f", the first {a.max} shown (see --max)" if len(found) > a.max else ""
         print(f"\n{len(found)} hit{'s' if len(found) != 1 else ''} for {a.pattern!r} in {where}, on {unit} {ranges(on)}{more}.")
+        if past:
+            print("A page number or a running line of the layout stands in the middle of it there, and was passed over.")
         if split:
             print("The phrase does not stand there in one piece: it is in two halves around a page break, with the text in "
                   "square brackets between them. Check on the page that the brackets hold only a header, footer or footnote.")
@@ -456,4 +491,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")     # a pipe on Windows is not, and would stop at the first letter it lacks
     sys.exit(main())

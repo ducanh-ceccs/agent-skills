@@ -97,9 +97,48 @@ def odd_tables(d: Path) -> None:
     says(run("winner", t, "--per", "case", "--option", "option", "--by", "cost", "--chosen", "chosen"), 1, "k: file says c, recomputed b")
 
 
+def not_looked_at(d: Path) -> None:
+    """Status 0 may only be given for what was really looked at: each case here once came out as sound, or as a wrong finding."""
+    abc = [(u, i, i * 7 % 5 + k) for k, u in enumerate("abc") for i in range(20)]
+    says(run("sweep", write(d / "comma.csv", "u;t;x", [(f"{u};{t};{x},5",) for u, t, x in abc]), "--unit", "u", "--time", "t"), 2, "no column to look at holds numbers")
+    t = write(d / "part.csv", "u,t,x,y", [(*r, f'"1,{r[1]:03d}.5"') for r in abc])
+    says(run("sweep", t, "--unit", "u", "--time", "t"), 0, "not looked at, since most cells are no plain numbers: y")
+    says(run("sweep", t, "--unit", "u", "--time", "t", "--bounds", "y:0:1"), 2, "no cell of 'y' is a number")
+    t = write(d / "sparse.csv", "u,t,x,z", [(u, i, (i * 7 + k) % 13, 1 if i % 4 == 2 else "") for k, u in enumerate("ab") for i in range(10000)])
+    says(run("sweep", t, "--unit", "u", "--time", "t"), 1, "in z: a, b")
+    # A balance without one step that could be checked.
+    t = write(d / "one.csv", "t,i,o,s", [(k, 5, 1, k) for k in range(9)])
+    says(run("balance", t, "--unit", "t", "--balance", "i = o + change(s)"), 2, "every series has one row only")
+    says(run("balance", write(d / "blank.csv", "t,i,o", [(1, "", 2), (2, "", 3)]), "--balance", "i = o"), 2, "all 2 have a blank")
+    # Steps: two columns of which one is called step; Day 2 before Day 10; months in the order of the alphabet are named.
+    t = write(d / "step.csv", "year,step,i,s", [(y, k, 1, (y - 1) * 12 + k) for y in (1, 2) for k in range(1, 13)])
+    says(run("balance", t, "--time", "year", "--time", "step", "--balance", "i = change(s)"), 0, "holds at every step that was checked")
+    says(run("balance", write(d / "day.csv", "d,i,s", [(f"Day {k}", 1, k) for k in range(1, 25)]), "--time", "d", "--balance", "i = change(s)"), 0, no=("note:",))
+    t = write(d / "month.csv", "m,i,s", [(m, 1, k) for k, m in enumerate(("Jan", "Feb", "Mar", "Apr"))])
+    says(run("balance", t, "--time", "m", "--balance", "i = change(s)"), 1, "were put in the order Apr, Feb, Jan, Mar")
+    # Two runs with nothing in common, with a series or a column more, and a --from of another kind.
+    a = write(d / "a.csv", "u,t,x", [(1, 1, 5), (1, 2, 6)])
+    says(run("arrived", a, write(d / "b.csv", "u,t,x", [("1.0", 1, 5), ("1.0", 2, 9)]), "--unit", "u", "--time", "t"), 2, "no series is in both tables")
+    b = write(d / "c.csv", "u,t,x,y", [(1, 1, 5, 0), (1, 2, 9, 0), (7, 1, 1, 0)])
+    says(run("arrived", a, b, "--unit", "u", "--time", "t"), 1, "1 series in one of the two only: 7", "1 columns in one of the two only: y")
+    says(run("arrived", a, b, "--unit", "u", "--time", "t", "--from", "June"), 2, "--from 'June' needs")
+    # An option that stands twice in a case, no usable row, options that are called 1, 2, 3, a case without a choice.
+    win = ("--per", "c", "--option", "o", "--by", "cost")
+    t = write(d / "twice.csv", "s,c,o,cost", [("low", "k", "a", 3), ("low", "k", "b", 4), ("high", "k", "a", 9), ("high", "k", "b", 2)])
+    says(run("winner", t, *win), 2, "a stands twice")
+    says(run("winner", t, "--per", "s", *win), 0, "a 1, b 1")
+    says(run("winner", write(d / "none.csv", "c,o,cost,j", [("k", "a", "", 1), ("k", "b", "", 2)]), *win, "--job", "j"), 2, "no row has a number in cost and j")
+    t = write(d / "named.csv", "c,o,cost,ch", [("k", 2, 5, 1), ("k", 1, 3, 1), ("m", 2, 1, 2), ("m", 1, 3, 2)])
+    says(run("winner", t, *win, "--chosen", "ch"), 0, no=("not the one recomputed",))
+    t = write(d / "open.csv", "c,o,cost,ch", [("k", "a", 5, ""), ("k", "b", 3, "yes"), ("m", "a", 5, ""), ("m", "b", 3, "")])
+    says(run("winner", t, *win, "--chosen", "ch"), 1, "m: file says (none), recomputed b")
+
+
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
         planted_faults(Path(tmp))
     with tempfile.TemporaryDirectory() as tmp:
         odd_tables(Path(tmp))
+    with tempfile.TemporaryDirectory() as tmp:
+        not_looked_at(Path(tmp))
     print("model_checks.py: all checks passed")

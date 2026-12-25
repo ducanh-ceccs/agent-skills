@@ -53,7 +53,7 @@ def simulate(garden, rain, tank, pump, factor, hot_days, rng):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    ap.add_argument("--scenario", default="normal")
+    ap.add_argument("--scenario", default="normal", choices=("normal", "dry_summer"))
     ap.add_argument("--inputs", default=HERE / "inputs", help="another folder with the same five tables")
     ap.add_argument("--seed", type=int, default=7)
     a = ap.parse_args()

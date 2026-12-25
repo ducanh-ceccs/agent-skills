@@ -10,10 +10,10 @@ repository says that a skill can be installed by itself:
   every file there is named in one of the Markdown files of the skill, so nothing points nowhere and nothing is orphaned;
 - no file names another skill's folder as a path it needs;
 - every test_*.py passes in the copy.
-For the repository: scripts that exist in two skills are byte-identical, README.md names every skill, no long dashes, and
-a note is printed when a SKILL.md is longer than about 200 lines (a default, not a fault).
+For the repository: scripts that exist in two skills are byte-identical, README.md names every skill, no long dashes, the
+tests of tools/ pass, and a note is printed when a SKILL.md is longer than about 200 lines (a default, not a fault).
 
-Status 0 when everything holds, 1 otherwise. It checks form only. Whether a skill helps is a question for tools/run_eval.py
+Status 0 when everything holds, 1 otherwise, 2 for a skill that is not there. It checks form only. Whether a skill helps is a question for tools/run_eval.py
 and for use.
 """
 from __future__ import annotations
@@ -58,6 +58,8 @@ def look(name: str, d: Path, names: list[str]) -> tuple[list[str], list[str]]:
         bad.append(f"{name}: the name in the frontmatter is not the folder name")
     elif len(fields["description"]) > LIMIT:
         bad.append(f"{name}: the description has {len(fields['description'])} characters, more than {LIMIT}")
+    if ": " in fields.get("description", "") and fields["description"][:1] not in "\"'":
+        bad.append(f"{name}: the description holds a colon and a space, which strict YAML readers refuse")
     if text.count("\n") > 220:
         notes.append(f"{name}: SKILL.md has {text.count(chr(10))} lines; could a part move to references/?")
     readme = d / "README.md"
@@ -76,9 +78,8 @@ def look(name: str, d: Path, names: list[str]) -> tuple[list[str], list[str]]:
             bad.append(f"{name}: {rel} is named nowhere")
         if rel.parts[0] == "scripts" and f.name not in text:
             bad.append(f"{name}: {rel} is not named in SKILL.md")
-    for f in sorted(d.rglob("*.md")):
-        body = f.read_text(encoding="utf-8")
-        if "evals" not in f.parts and "\u2014" in body:
+    for f in sorted(d.rglob("*")):
+        if f.suffix in (".md", ".py", ".sh") and "evals" not in f.parts and "\u2014" in f.read_text(encoding="utf-8"):
             bad.append(f"{name}: {f.relative_to(d)}: long dash")
     for other in names:
         if other != name and re.search(rf"(?:\.\./|skills/){other}/(?:scripts|references|templates|assets)/", text):
@@ -88,7 +89,11 @@ def look(name: str, d: Path, names: list[str]) -> tuple[list[str], list[str]]:
 
 def main() -> int:
     names = sorted(p.name for p in SKILLS.iterdir() if (p / "SKILL.md").exists())
-    chosen = [n for n in names if n in sys.argv[1:]] or names
+    unknown = [n for n in sys.argv[1:] if n not in names]
+    if unknown:
+        print(f"no such skill: {', '.join(unknown)}", file=sys.stderr)
+        return 2
+    chosen = sys.argv[1:] or names
     bad: list[str] = []
     notes: list[str] = []
     with tempfile.TemporaryDirectory() as tmp:
@@ -102,6 +107,8 @@ def main() -> int:
             bad += b
             notes += n
             jobs += [(name, t, elsewhere) for t in sorted(alone.rglob("test_*.py"))]
+        if chosen == names:
+            jobs.append(("tools", REPO / "tools" / "test_tools.py", Path(tmp)))
         with ThreadPoolExecutor(6) as pool:
             bad += [r for r in pool.map(run_test, jobs) if r]
     copies: dict[str, list[Path]] = defaultdict(list)
@@ -111,6 +118,7 @@ def main() -> int:
         if len({f.read_bytes() for f in files}) > 1:
             bad.append(f"{fname}: the copies differ: " + ", ".join(str(f.relative_to(REPO)) for f in files))
     front = (REPO / "README.md").read_text(encoding="utf-8")
+    bad += [f"{f.relative_to(REPO)}: long dash" for f in [REPO / "README.md", *sorted((REPO / "docs").glob("*.md"))] if "\u2014" in f.read_text(encoding="utf-8")]
     missing = [n for n in names if f"skills/{n}" not in front]
     if missing:
         bad.append(f"README.md: does not link to {missing}")

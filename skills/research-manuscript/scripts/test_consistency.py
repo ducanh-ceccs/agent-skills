@@ -2,6 +2,7 @@
 Every fault below is an invented miniature of one met in a real draft."""
 import contextlib
 import io
+import re
 import sys
 import tempfile
 import unittest
@@ -33,6 +34,41 @@ Table 1. Sleep by ward and week.
 ## 3. Conclusion
 Blinds added 41 minutes of sleep.
 """
+
+
+W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"'
+
+
+def word(path: Path, *paragraphs: str) -> None:
+    """A .docx from paragraphs. {tab}, {br} and {hyphen} are Word's own marks, {box:...} a text box as Word stores it, twice, and {from:...} text moved away."""
+    run = lambda t: f'<w:r><w:t xml:space="preserve">{t}</w:t></w:r>'
+    body = ""
+    for p in paragraphs:
+        inner = ""
+        for t in re.split(r"(\{.*?\})", p):
+            kind, _, words = t.strip("{}").partition(":")
+            box = f"<w:txbxContent><w:p>{run(words)}</w:p></w:txbxContent>"
+            inner += run(t) if t[:1] != "{" else {"tab": "<w:r><w:tab/></w:r>", "br": "<w:r><w:br/></w:r>", "hyphen": "<w:r><w:noBreakHyphen/></w:r>", "from": f"<w:moveFrom>{run(words)}</w:moveFrom>",
+                     "box": f"<w:r><mc:AlternateContent><mc:Choice>{box}</mc:Choice><mc:Fallback>{box}</mc:Fallback></mc:AlternateContent></w:r>"}[kind]
+        body += f"<w:p>{inner}</w:p>"
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("word/document.xml", f"<w:document {W}><w:body>{body}</w:body></w:document>")
+
+
+def hurt(good: Path, part: str, bad: Path) -> list[Path]:
+    """Copies of an Office file that cannot be read: a damaged part, one that says it unpacks to 2 GB, one behind a password."""
+    with zipfile.ZipFile(good) as z:
+        at, parts = z.getinfo(part).header_offset + 30 + len(part) + 20, {n: z.read(n) for n in z.namelist()}
+    data = bytearray(good.read_bytes())
+    data[at:at + 40] = b"\xff" * 40
+    out = [bad.with_name(f"{k}{bad.suffix}") for k in ("damaged", "bomb", "locked")]
+    out[0].write_bytes(bytes(data))
+    with zipfile.ZipFile(out[1], "w", zipfile.ZIP_DEFLATED) as z:
+        for n, content in parts.items():
+            z.writestr(n, content)
+        z.getinfo(part).file_size = 2 << 30
+    out[2].write_bytes(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + bytes(600))
+    return out
 
 
 class Case(unittest.TestCase):
@@ -167,6 +203,26 @@ class Case(unittest.TestCase):
         self.assertIn("asks for more, which was not found", out)
         self.assertIn("main.tex:8", out)
 
+    def test_code_does_not_swallow_the_text_after_it(self):
+        for code in ("```x = 1```", "```\n~~~\nx\n```", "````\n```\nx\n```\n````"):
+            _, out = self.run_on("We ran 15 models.\n\n" + code + "\n\nAll 17 models ran.\n", "--only", "counts")
+            self.assertIn("model: ", out, code)
+
+    def test_table_with_semicolons(self):
+        text = GOOD.replace("41 minutes", "41,3 minutes").replace("41.3", "41,3")
+        status, out = self.run_on(text.replace("We compared", "Of all, 4,75 % slept. We compared"), "--decimal-comma", "--only", "headline", more={"t.csv": "ward;share;rest\nA;4,75;1\n"})
+        self.assertEqual(status, 0, out)
+        _, out = self.run_on("We ran 15 models.\n", "--only", "leftovers", more={"q.csv": 'a,b\n"x\ny",1\nz,TBD\n'})
+        self.assertIn("q.csv:4: ", out)
+
+    def test_latex_files_pulled_in(self):
+        (self.dir / "sec").mkdir()
+        (self.dir / "sec" / "a.tex").write_text("\\input{sec/b}\n\\input{sec/a}\n")    # as LaTeX does, from the folder of the main file
+        (self.dir / "sec" / "b.tex").write_text("All 17 models ran.\n")
+        for how in ("\\input{sec/a}", "\\input sec/a\n", "\\include{sec/a}"):
+            _, out = self.run_on("\\begin{document}\nWe ran 15 models. \\\\% 19 models\n\n" + how + "\n\\end{document}\n", "--only", "counts", name="main.tex")
+            self.assertIn("model: 15 (1 time), 17 (1 time)", out)
+
     def docx(self, name, paragraphs):
         w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
         body = "".join(f'<w:p>{"<w:pPr><w:pStyle w:val=%r/></w:pPr>" % s if s else ""}{x}</w:p>' for s, x in paragraphs).replace("'", '"')
@@ -182,6 +238,23 @@ class Case(unittest.TestCase):
         _, out = self.call([f, "--only", "counts,headline"])
         self.assertIn("cook: ", out)
         self.assertIn("24 stands in the abstract", out)
+
+    def test_docx_marks_boxes_and_moves(self):
+        s = "The box says that the beds on the north side were counted twice each day by the night nurse."
+        word(self.dir / "b.docx", "Anchor paragraph.{box:%s}" % s, "{from:%s}In between." % s.replace("box", "text"), s.replace("box", "text"))
+        status, out = self.call([str(self.dir / "b.docx"), "--only", "repeats"])
+        self.assertEqual(status, 1, out)                       # "that the beds on ..." stands in the box and in the last paragraph
+        self.assertIn("[repeats]: 1", out)
+        word(self.dir / "c.docx", "We asked 24 cooks.", "All{tab}22 cooks agreed.")
+        self.assertIn("cook: ", self.call([str(self.dir / "c.docx"), "--only", "counts"])[1])
+
+    def test_office_files_that_cannot_be_read(self):
+        word(self.dir / "g.docx", "Some text.")
+        for f in hurt(self.dir / "g.docx", "word/document.xml", self.dir / "x.docx"):
+            status, out = self.call([str(f)])
+            self.assertEqual(status, 2, (f, out))
+            self.assertIn("cannot read", out)
+        self.assertIn("password", out)
 
     def test_vietnamese_with_decimal_comma(self):
         text = ("# Tóm tắt\nChúng tôi khảo sát 24 bệnh viện, thời gian chờ giảm 12,5 %.\n\n# Kết quả\n"

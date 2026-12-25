@@ -13,6 +13,8 @@ From Python, at the end of the script that makes the result:
 The record goes to <name>.provenance.json beside the result, under the key "stamp". Results that share
 that name (run.csv and run.png) share the file: the newest stamp is under "stamp", and the stamps of the
 other results stay under "earlier", each with its own inputs. Other keys in an existing file are kept.
+Several sessions may stamp at once; only on a network drive without locks can one of two stamps written in
+the same moment be lost.
 
 What is compared. `check` reads every declared file again and compares its checksum with the recorded
 one. Above --limit bytes (2 GB unless set) no checksum is taken, only size and modification time, and the
@@ -48,10 +50,13 @@ right, and a changed input does not show that the result would differ.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import json
 import os
 import re
+import shlex
+import shutil
 import subprocess
 import sys
 import unicodedata
@@ -59,12 +64,18 @@ from datetime import datetime
 from importlib import metadata
 from pathlib import Path
 
+try:
+    import fcntl
+except ImportError:      # Windows
+    fcntl = None
+
 SUFFIX = ".provenance.json"
 HAND = ("note", "why", "replaces", "not_for")
 WORDS = r"(?:key|token|secret|password|passwd|pwd)"
+VALUE = r"(?:'[^']*'|\"(?:\\.|[^\"\\])*\"|\\.|[^\s'\"])+"                         # one word of a command, also a quoted one with spaces
 SECRETS = [
-    (re.compile(r"(?i)(--?[\w-]*%s[\w-]*[= ])(\S+)" % WORDS), r"\1***"),          # --api-key v, --token=v
-    (re.compile(r"(?i)(?<![\w-])(\w*%s\w*=)(\S+)" % WORDS), r"\1***"),            # API_KEY=v before a command
+    (re.compile(r"(?i)(--?[\w-]*%s[\w-]*[= ])%s" % (WORDS, VALUE)), r"\1***"),    # --api-key v, --token=v
+    (re.compile(r"(?i)(?<![\w-])(\w*%s\w*=)%s" % (WORDS, VALUE)), r"\1***"),      # API_KEY=v before a command
     (re.compile(r"(\b[a-z][a-z0-9+.-]*://[^\s/:@]+:)[^\s/@]+@"), r"\1***@"),       # scheme://user:v@host
 ]
 COUNT = {"checksum": 0, "date": 0}
@@ -75,6 +86,46 @@ def masked(command: str) -> str:
     for pattern, put in SECRETS:
         command = pattern.sub(put, command)
     return command
+
+
+def called(argv: list[str]) -> str:
+    """The call as one line. Secrets go before the words are joined, while it is still clear where each one ends."""
+    out, hide = [], False
+    for word in argv:
+        name = re.match(r"(?i)(--?[\w-]*%s[\w-]*)(=|$)" % WORDS, word)
+        out.append("***" if hide else name.group(1) + "=***" if name and name.group(2) else word)
+        hide = bool(name and not name.group(2)) and not hide
+    return " ".join(word if word.endswith("***") else shlex.quote(word) for word in out)
+
+
+@contextlib.contextmanager
+def alone(folder: Path):
+    """One writer at a time in this folder, or two sessions that stamp together lose one stamp."""
+    f = None
+    try:
+        if fcntl:
+            f = os.open(folder, os.O_RDONLY)
+            fcntl.flock(f, fcntl.LOCK_EX)
+    except OSError:      # a drive without locks
+        pass
+    try:
+        yield
+    finally:
+        if f is not None:
+            os.close(f)
+
+
+def put(path: Path, text: str) -> None:
+    """Write so that the file is the old one or the new one, also when this is killed half-way. A link stays a link."""
+    path = path.resolve()
+    part = path.with_name(f".{path.name}.{os.getpid()}")
+    try:
+        part.write_text(text, encoding="utf-8")
+        if path.exists():
+            shutil.copymode(path, part)
+        os.replace(part, path)
+    finally:
+        part.unlink(missing_ok=True)
 
 
 def named(path) -> Path:
@@ -105,7 +156,8 @@ def fingerprint(path: Path, limit: float) -> dict:
 
 def git(where: Path, *args: str) -> str | None:
     try:
-        r = subprocess.run(["git", "-C", str(where), *args], capture_output=True, text=True, timeout=30)
+        r = subprocess.run(["git", "-C", str(where), *args], capture_output=True, encoding="utf-8", errors="replace", timeout=30,
+                           env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"})      # only looks, and does not get in the way of a commit
     except (OSError, subprocess.TimeoutExpired):
         return None
     return r.stdout.rstrip("\n") if r.returncode == 0 else None
@@ -143,9 +195,11 @@ def code_state(script: Path) -> dict:
     return {"commit": commit, "script_state": state, "other_changed_code": others}
 
 
-def packages() -> dict:
-    """Versions of the installed packages that this process has actually imported."""
-    owners = metadata.packages_distributions() if hasattr(metadata, "packages_distributions") else {}
+def packages() -> dict | None:
+    """Versions of the installed packages that this process has actually imported. None before Python 3.10, which cannot tell."""
+    if not hasattr(metadata, "packages_distributions"):
+        return None
+    owners = metadata.packages_distributions()
     names = {d for m in list(sys.modules) if "." not in m and m[0] != "_" for d in owners.get(m, [])}
     return {n: metadata.version(n) for n in sorted(names)}
 
@@ -169,7 +223,7 @@ def stamp(outputs, inputs=(), script=None, command=None, limit=2e9, **hand) -> l
     from_cli = Path(sys.argv[0] or ".").resolve() == Path(__file__).resolve()
     if script is None and not from_cli and sys.argv[0]:
         script = sys.argv[0]
-        command = command or " ".join([Path(sys.executable).name, *sys.argv])
+        command = command or called([Path(sys.executable).name, *sys.argv])
     missing = [str(p) for p in [*outputs, *inputs, *([script] if script else [])] if not Path(p).is_file()]
     if missing:
         folders = " (a folder cannot be stamped or declared, name the files in it)" if any(Path(p).is_dir() for p in missing) else ""
@@ -194,24 +248,25 @@ def stamp(outputs, inputs=(), script=None, command=None, limit=2e9, **hand) -> l
         if not from_cli:  # the versions seen here belong to this process, so not to a script named by hand
             block["python"], block["packages"] = sys.version.split()[0], packages()
         block.update({k: v for k, v in hand.items() if v})
-        try:
-            record = json.loads(side.read_text()) if side.exists() else {}
-        except ValueError:
-            record = None
-        if not isinstance(record, dict):
-            raise ValueError(f"{side} exists and holds something else, left as it is. Move it away to stamp this result.")
-        # Results that share the sidecar and are not stamped again now keep their own stamp, inputs included.
-        names = {o["path"] for o in block["outputs"]}
-        earlier = []
-        for old in blocks(record):
-            left = [o for o in old.get("outputs", []) if o["path"] not in names]
-            if left:
-                earlier.append({**old, "outputs": left})
-        record["stamp"] = block
-        record.pop("earlier", None)
-        if earlier:
-            record["earlier"] = earlier
-        side.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")
+        with alone(side.parent):
+            try:
+                record = json.loads(side.read_text(encoding="utf-8")) if side.exists() else {}
+            except ValueError:
+                record = None
+            if not isinstance(record, dict) or not isinstance(record.get("stamp", {}), dict):
+                raise ValueError(f"{side} exists and holds something else, left as it is. Move it away to stamp this result.")
+            # Results that share the sidecar and are not stamped again now keep their own stamp, inputs included.
+            names = {o["path"] for o in block["outputs"]}
+            earlier = []
+            for old in blocks(record):
+                left = [o for o in old.get("outputs", []) if o["path"] not in names]
+                if left:
+                    earlier.append({**old, "outputs": left})
+            record["stamp"] = block
+            record.pop("earlier", None)
+            if earlier:
+                record["earlier"] = earlier
+            put(side, json.dumps(record, indent=1, ensure_ascii=False) + "\n")
         written.append(side)
     return written
 
@@ -232,6 +287,13 @@ NOTE = "note: "
 
 
 def compare(rec: dict, base: Path, what: str) -> list[str]:
+    try:
+        return compare_file(rec, base, what)
+    except OSError as e:
+        return [f"{what} cannot be read: {rec['path']} ({e.strerror})"]
+
+
+def compare_file(rec: dict, base: Path, what: str) -> list[str]:
     p = base / rec["path"]
     if not p.exists():  # the same name may be written with composed or decomposed accents on another disk
         p = next((q for q in (base / unicodedata.normalize(f, rec["path"]) for f in ("NFC", "NFD")) if q.exists()), p)
@@ -256,8 +318,8 @@ def compare(rec: dict, base: Path, what: str) -> list[str]:
 def check(side: Path) -> list[str]:
     """What no longer holds, and notes (marked as such) on what the stamp could not vouch for."""
     try:
-        found = blocks(json.loads(side.read_text()))
-    except (OSError, ValueError):
+        found = blocks(json.loads(side.read_text(encoding="utf-8")))
+    except (OSError, ValueError, TypeError):
         return ["cannot be read as a stamp (not valid JSON), so nothing was compared"]
     if not found:
         return ["no stamp in this file"]
@@ -366,7 +428,7 @@ def main() -> int:
     target, hits, unread, read_as_stamps = same(Path(a.file).resolve()), 0, [], set()
     for side in sidecars(Path(a.folder)):
         try:
-            found = blocks(json.loads(side.read_text()))
+            found = blocks(json.loads(side.read_text(encoding="utf-8")))
             if found:
                 read_as_stamps.add(side)
             for block in found:
@@ -394,5 +456,5 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except (FileNotFoundError, ValueError) as e:
+    except (OSError, ValueError) as e:
         raise SystemExit(str(e))

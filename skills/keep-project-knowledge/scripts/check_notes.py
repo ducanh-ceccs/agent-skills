@@ -31,6 +31,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 import urllib.parse
 
 CHECKS = ['gone', 'heading', 'date', 'retired', 'twins', 'clash', 'orphan']
@@ -58,6 +59,11 @@ DATE = re.compile(r'(?<!\d)(?:(\d{4})-(\d{1,2})-(\d{1,2})|(\d{1,2})[/.](\d{1,2})
 MONTHS = {m: i + 1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oct nov dec'.split())}
 
 
+def nfc(text):
+    """An accent can be written in two ways, and a disk or an editor may hold the other one."""
+    return unicodedata.normalize('NFC', text)
+
+
 def all_dates(text):
     return [d for d in (as_date(m.groups()) for m in DATE.finditer(text)) if d]
 
@@ -82,22 +88,25 @@ class Note:
     def __init__(self, path, root):
         self.path = path
         self.rel = os.path.relpath(path, root)
-        self.name = os.path.basename(path)
-        with open(path, encoding='utf-8', errors='replace') as f:
-            self.text = f.read()
+        self.name = nfc(os.path.basename(path))
+        with open(path, encoding='utf-8-sig', errors='replace') as f:
+            self.text = nfc(f.read())
         self.lines = self.text.split('\n')
         start = 0                             # front matter describes the note, it is not part of what it says
         if self.lines[0].strip() == '---':
             start = next((i for i, x in enumerate(self.lines[1:60], 2) if x.strip() == '---'), 0)
         self.start = start
         self.code = set(range(1, start + 1))
-        fence = False
+        fence = ''                            # the marks that opened a block; only as many of the same kind close it
         for i, line in enumerate(self.lines, 1):
-            if line.lstrip().startswith(('```', '~~~')):
-                fence = not fence
+            m = re.match(r'\s*(`{3,}|~{3,})([^`]*)$', line)
+            if m and not fence:
+                fence = m.group(1)
                 self.code.add(i)
             elif fence:
                 self.code.add(i)
+                if m and m.group(1).startswith(fence) and not m.group(2).strip():
+                    fence = ''
         parts = {p.lower() for p in self.rel.split(os.sep)[:-1]}
         self.history = bool(parts & HISTORY_DIRS)
         self.retired = None
@@ -112,19 +121,24 @@ class Note:
 
 
 def collect(root, skip):
-    notes, tree = [], collections.defaultdict(list)
+    notes, tree, unread = [], collections.defaultdict(list), []
     for d, dirs, files in os.walk(root):
         dirs[:] = sorted(x for x in dirs if x not in SKIP_DIRS and x not in skip)
         for n in files + dirs:
-            tree[n].append(os.path.join(d, n))
+            tree[nfc(n)].append(os.path.join(d, n))
         for n in sorted(files):
             if n.lower().endswith(NOTE_EXT):
-                notes.append(Note(os.path.join(d, n), root))
-    return notes, tree
+                try:
+                    notes.append(Note(os.path.join(d, n), root))
+                except OSError as e:
+                    unread.append(f'{os.path.relpath(os.path.join(d, n), root)} ({e.strerror})')
+    return notes, tree, unread
 
 
 # ---------------------------------------------------------------- pointers
 
+LINK = re.compile(r'\]\((?:<([^<>\n]+)>|((?:[^()<>\s]|\([^()\s]*\))+))(?:\s+"[^"]*")?\)')
+REFERENCE = re.compile(r'\s{0,3}\[(?!\^)[^\]]+\]:\s*<?([^>\s]*(?:/|\.' + FILE_EXT + r'\b)[^>\s]*)', re.I)      # [name]: path.md
 PLACEHOLDER = re.compile(r'[*{}<>$|…\s=(),;"\'\\]|\.\.(?!/)|YYYY|(?:^|/)x\.\w+$')
 
 
@@ -132,7 +146,7 @@ def pointers(note):
     """(line number, kind, target, line given after the target) for each link or path in the note."""
     for i, line in note.prose():
         bare = re.sub(r'`[^`\n]*`(?!\])', ' ', line)            # an example of a link inside code is not a link
-        found = [('link', m.group(1)) for m in re.finditer(r'\]\(<?([^)<>\s]+)>?(?: "[^"]*")?\)', bare)]
+        found = [('link', m.group(1) or m.group(2)) for m in LINK.finditer(bare)] + [('link', m.group(1)) for m in [REFERENCE.match(bare)] if m]
         found += [('wiki', m.group(1).split('|')[0]) for m in re.finditer(r'\[\[([^\]\n]+)\]\]', bare)]
         found += [('path', m.group(1)) for m in re.finditer(r'`([^`\n]+)`', line)]
         for kind, raw in found:
@@ -176,15 +190,16 @@ class Finder:
             return 'gone' if os.path.isdir(parent) and parent.count('/') >= 3 else None
         starts = [os.path.dirname(note.path), self.root] + self.bases
         for b in starts:
-            p = os.path.normpath(os.path.join(b, target))
-            if os.path.exists(p):
-                self.start = b
-                return p
+            for t in dict.fromkeys((target, nfc(target), unicodedata.normalize('NFD', target))):
+                p = os.path.normpath(os.path.join(b, t))
+                if os.path.exists(p):
+                    self.start = b
+                    return p
         if kind == 'link':
             return 'gone'
         tail = re.sub(r'^\./', '', target).rstrip('/')
         for p in self.tree.get(tail.split('/')[-1], ()):
-            if p.endswith('/' + tail):
+            if nfc(p).endswith('/' + tail):
                 return p
         parent = os.path.dirname(tail)
         if parent.count('/') >= 1 and any(os.path.isdir(os.path.join(b, parent)) for b in starts):
@@ -277,14 +292,15 @@ def check_heading(notes, *_):
 
 def git_dates(root):
     """Date of the last commit that touched each file, or None when the folder is not under git."""
+    env = {**os.environ, 'GIT_OPTIONAL_LOCKS': '0'}      # only looks, and does not get in the way of a commit
     try:
         top = subprocess.run(['git', '-C', root, 'rev-parse', '--show-toplevel'], capture_output=True, text=True, timeout=20)
         if top.returncode:
             return None
         out = subprocess.run(['git', '-C', root, '-c', 'core.quotepath=off', 'log', '--format=%x01%cs', '--name-only', '--', '.'],
                              capture_output=True, timeout=120).stdout.decode('utf-8', 'replace')
-        dirty = subprocess.run(['git', '-C', root, '-c', 'core.quotepath=off', 'status', '--porcelain', '--', '.'],
-                               capture_output=True, timeout=60).stdout.decode('utf-8', 'replace')
+        dirty = subprocess.run(['git', '-C', root, '-c', 'core.quotepath=off', 'status', '--porcelain', '-z', '--', '.'],
+                               capture_output=True, timeout=60, env=env).stdout.decode('utf-8', 'replace')
     except (OSError, subprocess.SubprocessError):
         return None
     base, dates, day = top.stdout.strip(), {}, None
@@ -293,8 +309,8 @@ def git_dates(root):
             day = line[1:]
         elif line.strip():
             dates.setdefault(os.path.realpath(os.path.join(base, line.strip())), day)
-    for line in dirty.split('\n'):
-        dates.pop(os.path.realpath(os.path.join(base, line[3:].strip())), None)    # changed since: ask the file system
+    for entry in dirty.split('\0'):
+        dates.pop(os.path.realpath(os.path.join(base, entry[3:])), None)    # changed since: ask the file system
     return dates
 
 
@@ -448,23 +464,22 @@ def table_values(note):
                 yield i, ' '.join(words_of(row[0])), ' '.join(words_of(c)), v
 
 
-def unit(v):
-    return re.sub(r'[\d\s.,~≈<>≤≥±+−-]', '', v).lower()
+def readings(v):
+    """The unit of a cell, and every way to read its number, with the decimals it has: 1,234 can be a thousand or a decimal."""
+    m = re.search(r'-?\s?\d(?:[\d.,\s]*\d)?', v.replace('−', '-'))
+    text, out = re.sub(r'\s', '', m.group()), []
+    whole = re.fullmatch(r'(-?\d{1,3}(?:[.,]\d{3})+)(?:[.,](\d+))?', text)
+    if whole:
+        out.append((float(re.sub(r'[.,]', '', whole.group(1)) + '.' + (whole.group(2) or '0')), len(whole.group(2) or '')))
+    if len(re.findall('[.,]', text)) < 2:
+        out.append((float(text.replace(',', '.')), len(re.split('[.,]', text + '.')[1])))
+    return v[m.end():].strip(' .,').lower().translate({0xb2: '2', 0xb3: '3'}), out
 
 
 def same(a, b):
-    """Equal, or one is the other rounded."""
-    da, db = (len(re.sub(r'^.*[.,]|^[^.,]*$', '', re.sub(r'[^\d.,]', '', x))) for x in (a, b))
-    x, y, d = value(a), value(b), min(da, db)
-    return x is None or y is None or abs(x - y) <= 0.5 * 10 ** -d + 1e-9 or unit(a) != unit(b)
-
-
-def value(v):
-    d = re.sub(r'[^\d.,-]', '', v.replace('−', '-')).replace(',', '.').rstrip('.')
-    try:
-        return float(d)
-    except ValueError:
-        return None
+    """Equal, or one is the other rounded, or not to be compared because the units differ."""
+    (unit_a, x), (unit_b, y) = readings(a), readings(b)
+    return unit_a != unit_b or not x or not y or any(abs(p - q) <= 0.5 * 10 ** -min(m, n) + 1e-9 for p, m in x for q, n in y)
 
 
 def check_clash(notes, finder, stats):
@@ -489,17 +504,27 @@ def check_clash(notes, finder, stats):
 
 
 def check_orphan(notes, finder, stats):
-    texts = [(n, n.text) for n in notes]
+    words, numbers = collections.defaultdict(set), collections.defaultdict(set)      # who holds a word; two names are enough
+    for n in notes:
+        for x in set(re.findall(r'[\w-]+', n.text)):
+            if len(words[x]) < 2:
+                words[x].add(n)
+        # "0007-use-postgres" is often called "ADR 7", "19_costs" is "doc 19"
+        for x in re.findall(r'\b(?:doc|document|note|adr|decision|no\.?|part)[ -]?0*(\d+[a-z]?)\b', n.text, re.I):
+            numbers[x.lower()].add(n)
     for note in notes:
         if note.history or note.retired or note.name.lower() in INDEX_NAMES:
             continue
         stem = os.path.splitext(note.name)[0]
-        pat = r'(?<![\w-])' + re.escape(stem) + r'(?![\w-])'
-        m = re.match(r'(\d+[a-z]?)[_\-. ]', stem)       # "0007-use-postgres" is often called "ADR 7", "19_costs" is "doc 19"
+        m = re.match(r'(\d+[a-z]?)[_\-. ]', stem)
+        if re.fullmatch(r'[\w-]+', stem):
+            by = words.get(stem, set())
+        else:
+            pat = re.compile(r'(?<![\w-])' + re.escape(stem) + r'(?![\w-])')
+            by = {o for o in notes if stem in o.text and pat.search(o.text)}
         if m:
-            pat += r'|(?i:\b(?:doc|document|note|adr|decision|no\.?|part)[ -]?0*' + re.escape(m.group(1).lstrip('0') or '0') + r'\b)'
-        pat = re.compile(pat)
-        if not any(o is not note and pat.search(t) for o, t in texts):
+            by = by | numbers.get((m.group(1).lstrip('0') or '0').lower(), set())
+        if not by - {note}:
             yield dict(check='orphan', file=note.rel, line=1, text=next((x.strip('# ') for x in note.lines if x.startswith('#')), stem)[:80],
                        note='nothing in this folder leads a reader here')
 
@@ -510,11 +535,11 @@ RUN = dict(gone=check_gone, heading=check_heading, date=check_date, retired=chec
 
 def run(root, bases=(), only=CHECKS, skip=(), least=25, words=RETIRED):
     root = os.path.realpath(root)
-    notes, tree = collect(root, set(skip))
+    notes, tree, unread = collect(root, set(skip))
     for n in notes:
         n.retired = is_retired(n, words)
     finder = Finder(root, [os.path.realpath(os.path.expanduser(b)) for b in bases], tree)
-    stats = dict(notes=len(notes), pointers=0, no_start=collections.Counter(), date='')
+    stats = dict(notes=len(notes), pointers=0, no_start=collections.Counter(), date='', unread=unread)
     found = []
     for c in only:
         extra = {'twins': dict(least=least), 'retired': dict(words=words)}.get(c, {})
@@ -541,15 +566,22 @@ def main(argv=None):
             print(f'check_notes: --base is not a folder: {b}', file=sys.stderr)
             return 2
     words = RETIRED + ('|' + a.retired_words if a.retired_words else '')
+    try:
+        re.compile(words)
+    except re.error as e:
+        print(f'check_notes: --retired-words is no pattern: {e}', file=sys.stderr)
+        return 2
     found, stats = run(a.folder, a.base, a.only, a.skip, a.min_words, words)
     if not stats['notes']:
         print(f'check_notes: no Markdown notes under {a.folder}', file=sys.stderr)
         return 2
     if a.json:
-        print(json.dumps(dict(notes=stats['notes'], findings=found, no_start=dict(stats['no_start']), dates=stats['date']),
+        print(json.dumps(dict(notes=stats['notes'], findings=found, no_start=dict(stats['no_start']), dates=stats['date'], unread=stats['unread']),
                          ensure_ascii=False, indent=1))
         return 1 if found else 0
     print(f'{stats["notes"]} notes in {a.folder}' + (f', {stats["date"]}' if stats['date'] else ''))
+    if stats['unread']:
+        print(f'could not be read, and left out: {", ".join(stats["unread"][:8])}' + (f' and {len(stats["unread"]) - 8} more' if len(stats['unread']) > 8 else ''))
     for c in a.only:
         hits = [f for f in found if f['check'] == c]
         print(f'\n{TITLES[c]}: {len(hits)}')

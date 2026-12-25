@@ -103,4 +103,49 @@ for k in range(30):
     alarms += go(wide("r.csv", {f"s{i}": noise(200) for i in range(5)}), "--wide", "--order", "day")[0]
 assert alarms <= 1, alarms
 
+# 10 dates that do not sort by themselves. 01/02 once came before 02/01, and the step in the series was gone.
+steady = [round((40 if d < 60 else 60) + rnd.gauss(0, 1), 2) for d in range(120)]
+dates = [date(2025, 1, 1) + timedelta(d) for d in range(120)]
+f = TMP / "dmy.csv"
+f.write_text("day,x\n" + "\n".join(f"{d:%d/%m/%Y},{x}" for d, x in zip(dates, steady)), encoding="utf-8")
+c, t = go(str(f), "--value", "x", "--order", "day")
+assert "2025-03-01 | 2025-03-02: the level changes" in t and "are read as day/month/year" in t, t
+# month names, and dates that do not show which part is the day, are taken in the order of the file, and this is said
+for form in ("%d %b %Y", "%b %d"):
+    f.write_text("day,x\n" + "\n".join(f"{d.strftime(form)},{x}" for d, x in zip(dates, steady)), encoding="utf-8")
+    c, t = go(str(f), "--wide", "--order", "day")
+    assert "are taken in the order of the file" in t and "the level changes" in t, t
+f.write_text("day,x\n" + "\n".join(f"{i % 12 + 1}/{i // 12 + 1}/2025,{x}" for i, x in enumerate(steady)), encoding="utf-8")
+assert "are taken in the order of the file" in go(str(f), "--value", "x", "--order", "day")[1]
+
+# 11 numbers as people write them, text among the numbers, columns that are left out
+f.write_text("h,x,empty,note\n" + "\n".join(f'{i},"{v}",,ok' for i, v in enumerate(f"{950 + 100 * (i >= 30) + rnd.gauss(0, 3):,.0f}" for i in range(60))), encoding="utf-8")
+c, t = go(str(f), "--wide", "--order", "h")
+assert "the level changes by about +11 %" in t or "the level changes by about +10 %" in t, t
+assert "left out, because less than half of their cells are numbers: empty, note" in t, t
+f.write_text("h;x\n" + "\n".join(f"{i};{'<0,2' if 10 <= i < 20 else str(v).replace('.', ',')}" for i, v in enumerate(noise(60))), encoding="utf-8")
+c, t = go(str(f), "--value", "x", "--order", "h")
+assert "10 cells of x are no numbers and count as missing, such as <0,2" in t, t
+
+# 12 tables and options that cannot be used stop with status 2 and a reason
+for text, why in (('h,x\n1,2\n"2,3\n3,4\n', "quotation mark"), ("h,x,x\n1,2,3\n", "two columns are called x"), ("h,x\n1,2,300\n", "more cells"), ("h,x\n", "no rows")):
+    f.write_text(text, encoding="utf-8")
+    c, t = go(str(f), "--value", "x", "--order", "h")
+    assert c == 2 and why in t, t
+f.write_text("h,s,x\n" + "\n".join(f"{i},a,{v}" for i, v in enumerate(noise(40))) + "\n41\n", encoding="utf-8")
+assert go(str(f), "--value", "x", "--by", "s", "--order", "h")[0] in (0, 1)
+assert go(str(f), "--value", "x", "--by", "s", "--order", "h", "--block", "0")[0] == 2
+f.write_bytes("h,x\n1,caf\u00e9\n".encode("cp1252"))
+c, t = go(str(f), "--value", "x")
+assert c == 2 and "not UTF-8" in t, t
+
+# 13 dates written 20250131, and months: a new month is no hole in the order, a month left out is one
+for form, n in (("%Y%m%d", 120), ("%Y%m", 48), ("%Y-%m", 48)):
+    at = [(date(2025, 1, 1) + timedelta(d)) if n == 120 else date(2021 + d // 12, d % 12 + 1, 1) for d in range(n)]
+    lines = [f"{d.strftime(form)},{v}" for d, v in zip(at, noise(n))]
+    f.write_text("t,x\n" + "\n".join(lines), encoding="utf-8")
+    assert "the order jumps" not in go(str(f), "--value", "x", "--order", "t")[1], form
+    f.write_text("t,x\n" + "\n".join(lines[:20] + lines[30:]), encoding="utf-8")
+    assert "the order jumps" in go(str(f), "--value", "x", "--order", "t")[1], form
+
 print("all checks passed")

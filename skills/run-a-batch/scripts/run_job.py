@@ -34,7 +34,8 @@ It never returns 255, which would make xargs give up the rest of the list.
 What it does not do: hand out jobs, choose how many run at once, copy files to other machines, retry, or judge a
 result beyond its size. Peak memory is that of the largest single process the job started. The lock works between
 processes of one machine; a record "running" from another machine is left alone (--take-over runs the job anyway),
-and it was not tried on network drives. Linux and macOS; only the standard library.
+and it was not tried on network drives. Where a drive has no locks, nothing is started. Linux and macOS; only the
+standard library.
 """
 from __future__ import annotations
 
@@ -71,11 +72,34 @@ def size(path: Path) -> int:
     return path.stat().st_size
 
 
+def checksum(name: str) -> str:
+    path, h = Path(name), hashlib.sha256()
+    if not path.is_file():
+        return "a folder, not looked into" if path.is_dir() else "missing"
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()[:12]
+
+
 def read(path: Path) -> dict:
     try:
         return json.loads(path.read_text())
     except (OSError, ValueError):
         return {}
+
+
+def take_lock(path: Path) -> int | None:
+    """None when a living job holds it. Tried for a second, since batch_status.py touches a lock for an instant to look at it."""
+    f = os.open(path, os.O_CREAT | os.O_RDWR, 0o644)
+    for wait in (0.1, 0.3, 0.6, 0):
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return f
+        except BlockingIOError:
+            time.sleep(wait)
+    os.close(f)
+    return None
 
 
 def take_place(folder: Path, n: int, stop: Path, told: list) -> int | None:
@@ -106,8 +130,10 @@ def write(path: Path, rec: dict) -> None:
 def aside(path: Path) -> None:
     """Keep the last partial or replaced output under *.old."""
     old = path.with_name(path.name + ".old")
-    if old.is_dir():
+    if old.is_dir() and not old.is_symlink():
         shutil.rmtree(old)
+    elif path.is_dir():
+        old.unlink(missing_ok=True)
     os.replace(path, old)
 
 
@@ -117,8 +143,8 @@ def end_group(p: subprocess.Popen, grace: float) -> None:
             os.killpg(p.pid, sig)
         except ProcessLookupError:
             return
-        t = time.time()
-        while time.time() - t < wait:
+        t = time.monotonic()
+        while time.monotonic() - t < wait:
             try:
                 os.killpg(p.pid, 0)
             except (ProcessLookupError, PermissionError):
@@ -162,6 +188,9 @@ def main() -> int:
     if not re.fullmatch(r"[\w.+=@,-]+", a.id) or a.id.startswith("."):
         ap.error(f"--id {a.id!r}: letters, digits and . _ + = @ , - only, since it becomes a file name")
 
+    if a.id not in a.result.replace("{id}", a.id):
+        ap.error(f"--result {a.result!r} does not hold the name of the job, so two jobs would write one file; put {{id}} in it")
+
     fill = lambda s: s.replace("{id}", a.id)
     records, result = Path(a.records), Path(fill(a.result))
     part = result.parent / ".part" / result.name
@@ -172,10 +201,11 @@ def main() -> int:
         return 0
 
     # Alive already? The lock is held by the job itself, so it outlives a wrapper that was killed.
-    lock = os.open(records / f"{a.id}.lock", os.O_CREAT | os.O_RDWR, 0o644)
     try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
+        lock = take_lock(records / f"{a.id}.lock")
+    except OSError as e:
+        ap.error(f"cannot lock a file in {records} ({e.strerror}), so a second start could not be noticed; put --records on a local disk")
+    if lock is None:
         print(f"{a.id}: left alone, it is running (started {read(rec_path).get('started', 'just now')})")
         return 0
     old = read(rec_path)
@@ -195,12 +225,14 @@ def main() -> int:
         why = "asked to run again" if a.again else "the result is gone"
     elif old.get("state") == "running":
         why = "the earlier try died without an end"
+        write(rec_path, {**old, "state": "failed", "note": "died without an end", "ended": now()})      # it may have to wait for a place now
     elif old:
         why = f"the earlier try ended as {old.get('state')}"
 
     told = []
     for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
-        signal.signal(s, lambda n, _: told.append(n))
+        if signal.getsignal(s) != signal.SIG_IGN:                # nohup ignores the hang-up, and so must this
+            signal.signal(s, lambda n, _: told.append(n))
     keep = [lock]
     if a.places:
         place = take_place(Path(a.places_in or a.records), a.places, records / "STOP", told)
@@ -217,7 +249,8 @@ def main() -> int:
         earlier.append({k: old.get(k) for k in ("state", "started", "ended", "exit", "host") if k in old})
     rec = {"id": a.id, "state": "running", "host": host, "pid": None, "wrapper": os.getpid(), "started": now(), "ended": None, "why": why,
            "command": cmd, "folder": os.getcwd(), "result": str(result), "limit_s": a.limit,
-           "uses": {f: hashlib.sha256(Path(f).read_bytes()).hexdigest()[:12] if Path(f).is_file() else "missing" for f in a.uses}, "earlier": earlier[-20:]}
+           "uses": {f: checksum(f) for f in a.uses}, "earlier": earlier[-20:]}
+    write(rec_path, rec)                                         # before the start, so that a full disk stops it here and not half-way
 
     log = subprocess.DEVNULL
     if a.log:
@@ -225,7 +258,7 @@ def main() -> int:
         log_path.parent.mkdir(parents=True, exist_ok=True)
         log = open(log_path, "ab", buffering=0)
         log.write(f"{now()} start {a.id} on {host} ({why})\n".encode())
-    t0 = time.time()
+    t0 = time.monotonic()
     state, code, note = "failed", 127, ""
     try:
         p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, start_new_session=True, pass_fds=keep)
@@ -243,7 +276,7 @@ def main() -> int:
                 end_group(p, a.grace)
                 reap(p, block=True)
                 break
-            if a.limit and time.time() - t0 > a.limit:
+            if a.limit and time.monotonic() - t0 > a.limit:
                 state = "timeout"
                 end_group(p, a.grace)
                 reap(p, block=True)
@@ -263,7 +296,7 @@ def main() -> int:
                     aside(result)
                 os.replace(part, result)
                 state = "done"
-        rec.update(state=state, ended=now(), seconds=round(time.time() - t0, 1), exit=code if code >= 0 else None, signal=signal.Signals(-code).name if code < 0 else None)
+        rec.update(state=state, ended=now(), seconds=round(time.monotonic() - t0, 1), exit=code if code >= 0 else None, signal=signal.Signals(-code).name if code < 0 else None)
         if used:
             rec.update(cpu_s=round(used.ru_utime + used.ru_stime, 1), peak_mb=round(used.ru_maxrss / (1024 if sys.platform != "darwin" else 1024 ** 2), 1))
         if note:

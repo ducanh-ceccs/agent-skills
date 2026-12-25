@@ -8,12 +8,16 @@ Each function makes one dataset and draws it twice, so it can also be read as a 
 Needs numpy and matplotlib.
 """
 import argparse
+import sys
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import numpy as np
+try:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+except ImportError:
+    sys.exit("make_gallery.py needs matplotlib and numpy: python3 -m pip install matplotlib")
 
 BLUE, RED, GREEN, INK, GREY, PALE = "#0072B2", "#D55E00", "#009E73", "#222222", "#8a8a8a", "#d5d5d5"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.titlesize": 9.5, "axes.titlelocation": "left", "axes.labelsize": 9,
@@ -350,6 +354,9 @@ def main():
     p.add_argument("names", nargs="*", help=", ".join(f.__name__ for f in PAIRS))
     p.add_argument("--out", type=Path, default=Path("."))
     a = p.parse_args()
+    unknown = set(a.names) - {f.__name__ for f in PAIRS}
+    if unknown:
+        p.error(f"no pair called {', '.join(sorted(unknown))}; there are {', '.join(f.__name__ for f in PAIRS)}")
     a.out.mkdir(parents=True, exist_ok=True)
     for f in PAIRS:
         if not a.names or f.__name__ in a.names:

@@ -27,7 +27,7 @@ parts that are numbers are matched by value (1, 1.0 and 01). Without these optio
 many unmatched cases would find a partner with them, since a join that drops unmatched names does so
 silently. With them it says how many cases matched only that way.
 
-How the files are read, all of it stated in the first lines of the output. The separator is the one of
+How the files are read, which the output states. The separator is the one of
 , ; tab | that gives every row as many cells as the header, or --sep. Quotes follow the usual rule (a
 quote inside a quoted cell is doubled). A value is read as a number when it is one in plain form. A
 column written with decimal commas or with thousands separators is read when the file leaves no doubt
@@ -62,7 +62,8 @@ import shlex
 import statistics
 import sys
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
+from fractions import Fraction
 
 csv.field_size_limit(1 << 30)
 GROUP = "[ \u00a0\u202f']"
@@ -94,69 +95,22 @@ def plain(text: str) -> float | None:
 def fold(text: str) -> str:
     t = unicodedata.normalize("NFKD", text.replace("\u0111", "d").replace("\u0110", "D"))
     t = "".join(c for c in t if not unicodedata.combining(c)).casefold()
-    return re.sub(r"[^0-9a-z]+", " ", t).strip()
+    return " ".join("".join(c if unicodedata.category(c)[0] in "LNM" else " " for c in t).split())      # letters of every script stay
 
 
 def as_number(text: str) -> str:
-    v = plain(text)
-    if v is None:
-        return text
-    return str(int(v)) if v == int(v) and abs(v) < 1e15 else repr(v)
+    return text if plain(text) is None else str(Fraction(text))      # exact, so that long ids do not fall together
 
 
 def find_sep(lines: str) -> str:
     """The separator that gives the first rows as many cells as the header, and the most cells."""
     best = ((0.0, 0), ",")
     for d in ",;\t|":
-        rows = [r for r in csv.reader(io.StringIO(lines), delimiter=d) if r]
+        rows = [r for r in csv.reader(io.StringIO(lines, newline=""), delimiter=d) if r]
         if rows and len(rows[0]) > 1:
             score = (sum(len(r) == len(rows[0]) for r in rows) / len(rows), len(rows[0]))
             best = max(best, (score, d), key=lambda x: x[0])
     return best[1]
-
-
-def read(path: str, keys: list[str], value: str, by: str | None, sep: str | None, encoding: str) -> dict:
-    with open(path, newline="", encoding=encoding) as f:
-        start = "".join(f.readline() for _ in range(30))
-        f.seek(0)
-        sep = sep or find_sep(start)
-        rows = csv.reader(f, delimiter=sep)
-        header = [h.strip() for h in next(rows, [])]
-        if not header:
-            raise Unusable(f"{path}: the file is empty")
-        where = {}
-        for c in dict.fromkeys([*keys, value, *([by] if by else [])]):
-            at = [i for i, h in enumerate(header) if h == c]
-            if not at:
-                near = difflib.get_close_matches(c, header, 5, 0.5)
-                shown = ", ".join(header[:30]) + (f", and {len(header) - 30} more" if len(header) > 30 else "")
-                raise Unusable(f"{path}: no column {[c]}" + (f"; close names: {near}" if near else "")
-                               + f"; read with separator {sep!r} it has {len(header)} columns: {shown}")
-            if len(at) > 1:
-                raise Unusable(f"{path}: {len(at)} columns are named {c!r} (columns {', '.join(str(i + 1) for i in at)}); rename them so that it is clear which one is meant")
-            where[c] = at[0]
-        ki, vi, bi, n = [where[c] for c in keys], where[value], where[by] if by else None, len(header)
-        raw, groups, written, repeated, ragged = {}, {}, {}, [], []
-        for r in rows:
-            if not r:
-                continue
-            if len(r) != n and (len(r) < n or any(x.strip() for x in r[n:])):
-                ragged.append((rows.line_num, len(r)))
-                continue
-            k = tuple(r[i].strip() for i in ki)
-            if k in raw:
-                repeated.append(k)
-            raw[k] = r[vi]
-            if bi is not None:
-                groups[k] = r[bi].strip()
-    if ragged:
-        raise Unusable(f"{path}: {len(ragged)} rows do not have the {n} cells of the header, first at line {ragged[0][0]} ({ragged[0][1]} cells). "
-                       f"A cell may hold the separator {sep!r} without quotes, or the separator is another one (--sep).")
-    if repeated:
-        raise Unusable(f"{path}: {len(repeated)} keys occur more than once, for example {repeated[:3]}. Add a key column or sum the rows first.")
-    if not raw:
-        raise Unusable(f"{path}: no rows under the header")
-    return {"path": path, "raw": raw, "groups": groups, "sep": sep, "encoding": encoding, "column": value}
 
 
 def open_text(path: str) -> str:
@@ -173,37 +127,74 @@ def open_text(path: str) -> str:
         return "cp1252"
 
 
-def read_all(path: str, sep: str | None) -> dict:
-    """The whole table as text, with the same refusals as read(): used when no value column was named."""
-    encoding = open_text(path)
+def rows_of(path: str, sep: str | None):
+    """First (header, separator, encoding), then every row as text. Refuses a table whose rows do not fit its header."""
+    encoding, ragged, n = open_text(path), [], 0
     with open(path, newline="", encoding=encoding) as f:
         start = "".join(f.readline() for _ in range(30))
         f.seek(0)
         sep = sep or find_sep(start)
         reader = csv.reader(f, delimiter=sep)
         header = [h.strip() for h in next(reader, [])]
-        if not header:
-            raise Unusable(f"{path}: the file is empty")
         while header and not header[-1]:      # a separator at the end of every line
             header.pop()
-        n, rows, ragged = len(header), [], []
+        if not header:
+            raise Unusable(f"{path}: the file is empty, or its first line names no column")
+        yield header, sep, encoding
         for r in reader:
             if not r:
                 continue
-            if len(r) != n and (len(r) < n or any(x.strip() for x in r[n:])):
+            if len(r) != len(header) and (len(r) < len(header) or any(x.strip() for x in r[len(header):])):
                 ragged.append((reader.line_num, len(r)))
             else:
-                rows.append(r)
+                n += 1
+                yield r
     if ragged:
-        raise Unusable(f"{path}: {len(ragged)} rows do not have the {n} cells of the header, first at line {ragged[0][0]} ({ragged[0][1]} cells). "
+        raise Unusable(f"{path}: {len(ragged)} rows do not have the {len(header)} cells of the header, first at line {ragged[0][0]} ({ragged[0][1]} cells). "
                        f"A cell may hold the separator {sep!r} without quotes, or the separator is another one (--sep).")
-    if not rows:
+    if not n:
         raise Unusable(f"{path}: no rows under the header")
+
+
+def load(path: str, keys: list[str], value: str, by: str | None, sep: str | None) -> dict:
+    """The key columns, one value column and one column of groups."""
+    rows = rows_of(path, sep)
+    header, sep, encoding = next(rows)
+    where = {}
+    for c in dict.fromkeys([*keys, value, *([by] if by else [])]):
+        at = [i for i, h in enumerate(header) if h == c]
+        if not at:
+            near = difflib.get_close_matches(c, header, 5, 0.5)
+            shown = ", ".join(header[:30]) + (f", and {len(header) - 30} more" if len(header) > 30 else "")
+            raise Unusable(f"{path}: no column {[c]}" + (f"; close names: {near}" if near else "")
+                           + f"; read with separator {sep!r} it has {len(header)} columns: {shown}")
+        if len(at) > 1:
+            raise Unusable(f"{path}: {len(at)} columns are named {c!r} (columns {', '.join(str(i + 1) for i in at)}); rename them so that it is clear which one is meant")
+        where[c] = at[0]
+    ki, vi, bi = [where[c] for c in keys], where[value], where[by] if by else None
+    raw, groups, repeated = {}, {}, []
+    for r in rows:
+        k = tuple(r[i].strip() for i in ki)
+        if k in raw:
+            repeated.append(k)
+        raw[k] = r[vi]
+        if bi is not None:
+            groups[k] = r[bi].strip()
+    if repeated:
+        raise Unusable(f"{path}: {len(repeated)} keys occur more than once, for example {repeated[:3]}. Add a key column or sum the rows first.")
+    return {"path": path, "raw": raw, "groups": groups, "sep": sep, "encoding": encoding, "column": value}
+
+
+def read_all(path: str, sep: str | None) -> dict:
+    """The whole table as text: used when no value column was named."""
+    rows = rows_of(path, sep)
+    header, sep, encoding = next(rows)
+    lines = list(rows)
     names = [h or f"(column {i + 1})" for i, h in enumerate(header)]
-    twice = sorted({h for h in names if names.count(h) > 1}) if len(set(names)) < len(names) else []
+    twice = sorted(h for h, n in Counter(names).items() if n > 1)
     if twice:
         raise Unusable(f"{path}: columns with the same name: {', '.join(twice[:5])}; rename them so that it is clear which one is meant")
-    return {"path": path, "sep": sep, "encoding": encoding, "at": {h: i for i, h in enumerate(names)}, "lines": rows}
+    return {"path": path, "sep": sep, "encoding": encoding, "at": {h: i for i, h in enumerate(names)}, "lines": lines}
 
 
 def number_like(text: str) -> bool:
@@ -300,9 +291,11 @@ def overview(old: dict, new: dict, keys: list[str], nums: list[str], names: list
     for label, ks in (("only in old", only_a), ("only in new", only_b)):
         if ks:
             print(f"  {label}: {', '.join(map(name, ks[:6]))}{' ...' if len(ks) > 6 else ''}")
+    alone = False
     for label, x, y in (("old", old, new), ("new", new, old)):
         miss = [c for c in x["at"] if c not in y["at"]]
         if miss:
+            alone = True
             print(f"columns only in {label}: {', '.join(miss[:12])}{f' and {len(miss) - 12} more' if len(miss) > 12 else ''}")
     if not both:
         print("no case is in both tables: look at the key columns first (--key, and --fold-keys or --number-keys with --value)")
@@ -323,12 +316,14 @@ def overview(old: dict, new: dict, keys: list[str], nums: list[str], names: list
         moved = [(k, p, q) for k, p, q in pairs if p is not None and q is not None and abs(q - p) > max(a.tol, a.rtol * max(abs(p), abs(q)))]
         blank = sum((p is None) != (q is None) for _, p, q in pairs)
         zeros = [k for k, p, q in moved if (q == 0) != (p == 0)]
-        if not moved and not blank:
+        odd = [k for k, p, q in pairs if p is None and q is None and x["unread"][k] != y["unread"][k]]
+        if not moved and not blank and not odd:
             same.append(c)
             continue
         big = max(moved, key=lambda m: abs(m[2] - m[1]), default=None)
         rows.append({"c": c, "n": len(moved), "up": sum(q > p for _, p, q in moved), "net": math.fsum(q - p for _, p, q in moved),
-                     "base": math.fsum(p for _, p, q in pairs if p is not None and q is not None), "zeros": zeros, "blank": blank, "big": big, "said": said})
+                     "base": math.fsum(p for _, p, q in pairs if p is not None and q is not None), "zeros": zeros, "blank": blank, "big": big, "said": said,
+                     "odd": [f"{name(k)}: {x['unread'][k]!r} -> {y['unread'][k]!r}" for k in odd]})
     for c in names:
         if c not in nums and c not in keys:
             i, j = old["at"][c], new["at"][c]
@@ -351,6 +346,10 @@ def overview(old: dict, new: dict, keys: list[str], nums: list[str], names: list
                 print(f"  look: {r['c']}: {len(r['zeros'])} cases are exactly 0 on one side and not on the other, for example {name(k)}. A real zero, or a blank that was read as zero?")
             if r["blank"]:
                 print(f"  look: {r['c']}: {r['blank']} cases have a number on one side only")
+            if r["odd"]:
+                print(f"  look: {r['c']}: {len(r['odd'])} cases could not be read as a number on either side and differ, for example {r['odd'][0]}")
+            for line in r["said"]:
+                print(f"  read: {r['c']}: {line}")
     for c, d in text:
         k = d[0]
         print(f"  text differs in {c}: {len(d)} cases, for example {name(k)}: {where['old'][k][old['at'][c]].strip()!r} -> {where['new'][k][new['at'][c]].strip()!r}")
@@ -359,22 +358,12 @@ def overview(old: dict, new: dict, keys: list[str], nums: list[str], names: list
     if same:
         print(f"unchanged in all shared cases: {', '.join(same[:15])}{f' and {len(same) - 15} more' if len(same) > 15 else ''}")
     differ = bool(rows or text or unread or only_a or only_b)
-    print("\n" + ("the two tables differ" if differ else "the two tables agree in every shared column"))
+    print("\n" + ("the two tables differ" if differ else "the two tables agree in every shared column" + (", and do not have the same columns" if alone else "")))
     if rows:
-        flags = " ".join(f"--key {quote(k)}" for k in keys)
+        flags = " ".join(f"--key {quote(k)}" for k in keys) + (f" --sep {quote(a.sep)}" if a.sep else "") + (f" --decimal {a.decimal}" if a.decimal else "")
         print(f"next: gap.py {quote(old['path'])} {quote(new['path'])} {flags} --value {quote(rows[0]['c'])}     (add --by <column> to split the change by group)")
     print("not in the tables: whether a column means the same quantity in the same unit on both sides, and which side is right.")
-    return int(differ)
-
-
-def load(path: str, keys: list[str], value: str, by: str | None, sep: str | None) -> dict:
-    with open(path, "rb") as f:
-        first = f.read(2)
-    encoding = "utf-16" if first in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig"
-    try:
-        return read(path, keys, value, by, sep, encoding)
-    except UnicodeError:
-        return read(path, keys, value, by, sep, "cp1252")
+    return int(differ or alone)
 
 
 def split_unit(text: str) -> tuple[str, str] | None:
@@ -494,6 +483,7 @@ def main() -> int:
     a = ap.parse_args()
 
     sep = {"\\t": "\t", "tab": "\t"}.get(a.sep, a.sep)
+    passed_over = []
     try:
         if a.value and a.key:
             old = load(a.old, a.key, a.value, a.by, sep)
@@ -516,7 +506,7 @@ def main() -> int:
             for t in (old, new):
                 seen = [tuple(r[t["at"][c]].strip() for c in keys) for r in t["lines"]]
                 if len(set(seen)) < len(seen):
-                    again = next(k for k in seen if seen.count(k) > 1)
+                    again = Counter(seen).most_common(1)[0][0]
                     raise Unusable(f"{t['path']}: {len(seen) - len(set(seen))} keys occur more than once, for example {again}. Add a key column or sum the rows first.")
             if not a.key:
                 print(f"key, found by trying: {', '.join(keys)} (--key sets it)")
@@ -528,9 +518,12 @@ def main() -> int:
                          and (stem(c) in {stem(k) for k in cols if "#" in stem(k)} or (a.wide and all(number_like(r[x["at"][c]]) or not r[x["at"][c]].strip() for r in x["lines"])))]
                 cols = [*cols, *alone]
                 print(f"read as a wide table: {len(cols)} columns hold one quantity ({', '.join(cols[:3])} ... {cols[-1]}), so a case is a row and a column (--long if they are different quantities)")
-                rest = [c for c in nums if c not in cols and c not in keys]
+                rows = [{tuple(r[t["at"][c]].strip() for c in keys): r for r in t["lines"]} for t in (old, new)]
+                rest = [c for c in dict.fromkeys([*old["at"], *new["at"]]) if c not in cols and c not in keys]
+                passed_over = [c for c in rest if c not in old["at"] or c not in new["at"]
+                               or any(r[old["at"][c]].strip() != rows[1][k][new["at"][c]].strip() for k, r in rows[0].items() if k in rows[1])]
                 if rest:
-                    print(f"left out, look at them with --value: {', '.join(rest)}")
+                    print(f"left out here, compare them with --long: {', '.join(rest)}" + (f"; not the same in both tables: {', '.join(passed_over)}" if passed_over else ""))
                 old, new, a.by = melt(old, keys, cols), melt(new, keys, cols), "/".join(keys)
             else:
                 for label, t in (("old", old), ("new", new)):
@@ -558,7 +551,7 @@ def main() -> int:
     except Unusable as e:
         print(e, file=sys.stderr)
         return 2
-    except OSError as e:
+    except (OSError, UnicodeError, csv.Error) as e:
         print(f"cannot read a table: {e}", file=sys.stderr)
         return 2
 
@@ -678,7 +671,7 @@ def main() -> int:
         if moved:
             print(f"  {len(moved)} cases sit in another group in the old table, for example {', '.join(map(name, moved[:3]))}")
 
-    differ = bool(only_a or only_b or changed or blank)
+    differ = bool(only_a or only_b or changed or blank or passed_over)
     print("\n" + ("the two tables differ" if differ else "the two tables agree"))
     same_name = old["column"] == new["column"]
     print("\nchecked here: every row of both files was read, no key repeats, and the three parts add up to the gap.")
@@ -688,4 +681,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except OverflowError:
+        print("the numbers are too large to be added up", file=sys.stderr)
+        raise SystemExit(2)

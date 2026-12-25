@@ -22,7 +22,7 @@ includes that whole day. (`git log --since=2021-03-02` on its own starts at the 
 midnight, and so drops the commits of the morning. This script passes exact times.)
 
 With --out the sheet goes to that file and only the counts are printed. Without it, everything goes to standard output.
-Nothing else is written. The sheet holds the user's own messages, so it is working material and not something to send.
+The file can be read by you alone; an earlier sheet is replaced, any other file is not. Nothing else is written. The sheet holds the user's own messages, so it is working material and not something to send.
 What looks like a password or token is masked by pattern, which can miss one.
 
 What it cannot tell: whether something the assistant said is true, which result matters, what a request was for when
@@ -43,6 +43,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -112,6 +113,8 @@ def read_window(roots: list[Path], since, until, project: str, skipped: set[str]
         if s["sub"]:
             continue
         s["first"] = next((e for e in s["events"] if e["kind"] == "user" and e["copy"] != "app"), None)
+        after = next((e for e in s["events"] if until and e["t"] >= until and e["kind"] in ("user", "assistant")), None)
+        s["late"] = after["t"] if after and after["kind"] == "assistant" else None      # the last request was answered after the window
         s["events"] = [e for e in s["events"] if inside(e["t"], since, until) and not (e["kind"] == "user" and e["copy"] in ("retimed", "app"))]
         kept.append(s)
     return kept
@@ -154,6 +157,8 @@ def session_part(a, zone, since, until, out) -> tuple[int, list[str], list[str],
                 if said:
                     stopped = " (interrupted)" if turn[-1]["kind"] == "interrupt" else ""
                     out(f"  {clock(said[-1]['t'])} came back{stopped}: {S.one_line(said[-1]['text'], 700 if e is mine[-1] else 260)}")
+                elif following == len(events) and s["late"]:
+                    out(f"  came back after the window, at {s['late'].astimezone(zone):%m-%d %H:%M}")
                 elif following == len(events):
                     out("  no reply in the window" + (", though tools were called" if turn else ""))
                     unanswered.append(f"{clock(e['t'])} {Path(project).name}: {S.one_line(e['text'], 120)}")
@@ -169,7 +174,8 @@ def session_part(a, zone, since, until, out) -> tuple[int, list[str], list[str],
 
 def git(repo: str, *args: str) -> str | None:
     try:
-        r = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, errors="replace", timeout=60)
+        r = subprocess.run(["git", "-C", repo, *args], capture_output=True, encoding="utf-8", errors="replace", timeout=60,
+                           env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"})      # only looks, and does not get in the way of a commit
     except (OSError, subprocess.TimeoutExpired):
         return None
     return r.stdout if r.returncode == 0 else None
@@ -189,9 +195,12 @@ def repositories(folders: list[str]) -> dict[str, list[str]]:
     return found
 
 
-def commits(repo: str, since, until, author: str | None) -> list[tuple]:
+def commits(repo: str, since, until, author: str | None) -> list[tuple] | None:
+    """None when git could not read them."""
     early = f"--since={(since - timedelta(days=2)).isoformat()}" if since else "--max-count=200"
-    log = git(repo, "log", "--branches", "HEAD", "--no-merges", early, "--shortstat", "--format=%x1e%h%x1f%ct%x1f%at%x1f%an%x1f%s") or ""
+    log = git(repo, "log", "--branches", "HEAD", "--no-merges", early, "--shortstat", "--format=%x1e%h%x1f%ct%x1f%at%x1f%an%x1f%s")
+    if log is None:
+        return None if git(repo, "rev-parse", "--verify", "HEAD") else []      # [] for a repository without a commit
     kept, seen = [], set()
     for block in log.split("\x1e")[1:]:
         head, _, stat = block.partition("\n")
@@ -206,6 +215,30 @@ def commits(repo: str, since, until, author: str | None) -> list[tuple]:
         n = re.search(r"(\d+) files? changed", stat)
         kept.append((t, sha, name, subject, int(n.group(1)) if n else 0, datetime.fromtimestamp(made, timezone.utc)))
     return sorted(kept)
+
+
+def uncommitted(tree: str) -> list[str] | None:
+    raw = git(tree, "status", "--porcelain", "-z", "--untracked-files=all")
+    if raw is None:
+        return None
+    names, fields = [], iter(raw.split("\0"))
+    for x in fields:
+        if len(x) > 3:
+            names.append(x[3:])
+            if "R" in x[:2] or "C" in x[:2]:
+                next(fields, None)             # the old name of a renamed file
+    return names
+
+
+def save(path: Path, text: str) -> None:
+    f, part = tempfile.mkstemp(dir=path.parent, prefix=".sheet-")      # readable by the owner only
+    try:
+        with open(f, "w", encoding="utf-8", errors="replace") as o:
+            o.write(text)
+        os.replace(part, path)
+    except BaseException:
+        os.unlink(part)
+        raise
 
 
 def changed(root: str, names: list[str], since, until) -> list[tuple]:
@@ -251,6 +284,11 @@ def main() -> int:
         for f in a.repo + a.folder:
             if not Path(f).expanduser().is_dir():
                 raise ValueError(f"no such folder: {f}")
+        sheet = Path(a.out).expanduser() if a.out else None
+        if sheet and sheet.exists():
+            with sheet.open(encoding="utf-8", errors="replace") as f:
+                if not f.readline().startswith("# Raw material"):
+                    raise ValueError(f"{sheet} exists and is not a sheet of this script, so it is left as it is; choose another name")
         now = datetime.now(timezone.utc)
         a.days = (min(until, now) if until else now) - since > timedelta(hours=30)
         stamp = lambda t: t.astimezone(zone).strftime("%Y-%m-%d %H:%M")
@@ -263,10 +301,14 @@ def main() -> int:
         clock = lambda t: t.astimezone(zone).strftime("%m-%d %H:%M" if a.days else "%H:%M")
         out("## 2. Commits\n")
         total, silent = 0, []
+        unread = [r for r in a.repo if have_git and git(str(Path(r).expanduser()), "rev-parse", "--git-dir") is None]
         if not have_git:
             out("not read: git was not found\n")
         for trees in repos.values():
             found = commits(trees[0], since, until, a.author)
+            if found is None:
+                unread.append(trees[0])
+                continue
             total += len(found)
             if found:
                 out(f"### {S.folder(trees[0])}\n")
@@ -281,11 +323,11 @@ def main() -> int:
 
         out("## 3. Files changed and not committed\n")
         loose = 0
-        places = [(tree, [x[3:] for x in (git(tree, "-c", "core.quotepath=false", "status", "--porcelain", "-z") or "").split("\0") if len(x) > 3])
-                  for trees in repos.values() for tree in trees]
+        places = [(tree, uncommitted(tree)) for trees in repos.values() for tree in trees]
+        unread += [tree for tree, names in places if names is None]
         places += [(str(Path(f).expanduser().resolve()), files_in(str(Path(f).expanduser()))) for f in a.folder]
         for root, names in places:
-            found = changed(root, names, since, until)
+            found = changed(root, names or [], since, until)
             loose += len(found)
             if found:
                 out(f"### {S.folder(root)}\n")
@@ -300,6 +342,8 @@ def main() -> int:
         out("## 4. Before writing\n")
         for u in unanswered:
             out(f"- no reply yet: {u}")
+        for r in dict.fromkeys(unread):
+            out(f"- git could not read this, or not within a minute, so it is missing above: {S.folder(str(r))}")
         for r in silent:
             out(f"- commits but no session here, so the reason for the work is not in part 1: {r}")
         if until is None or until > now:
@@ -307,18 +351,24 @@ def main() -> int:
         out("- what each piece of work was for, which reading is the author's own, and what earlier updates told, are not marked in this sheet")
         counts = f"{len(projects)} project folders, {n} requests, {total} commits, {loose} files changed and not committed, {len(unanswered)} without a reply"
         if a.out:
-            Path(a.out).expanduser().write_text("\n".join(lines) + "\n", encoding="utf-8")
+            save(sheet, "\n".join(lines) + "\n")
             print(f"{counts}\nwritten to {a.out}")
         else:
             print("\n".join(lines))
         return 0 if n or total or loose else 1
+    except BrokenPipeError:
+        raise
     except (ValueError, OSError) as e:
         print(f"gather_day.py: {e}", file=sys.stderr)
         return 2
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(errors="replace")      # half an emoji in one message must not end the sheet
     try:
-        raise SystemExit(main())
-    except BrokenPipeError:
-        raise SystemExit(0)
+        status = main()
+        sys.stdout.flush()
+    except BrokenPipeError:                       # the reader, such as `head`, has seen enough
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        status = 0
+    raise SystemExit(status)

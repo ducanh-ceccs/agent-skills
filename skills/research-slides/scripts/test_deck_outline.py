@@ -35,10 +35,26 @@ def slide(*parts: str, hidden: bool = False) -> str:
     return f"<p:sld {NS}{show}><p:cSld><p:spTree>{''.join(parts)}</p:spTree></p:cSld></p:sld>"
 
 
+def hurt(good: Path, part: str, bad: Path) -> list[Path]:
+    """Copies of an Office file that cannot be read: a damaged part, one that says it unpacks to 2 GB, one behind a password."""
+    with zipfile.ZipFile(good) as z:
+        at, parts = z.getinfo(part).header_offset + 30 + len(part) + 20, {n: z.read(n) for n in z.namelist()}
+    data = bytearray(good.read_bytes())
+    data[at:at + 40] = b"\xff" * 40
+    out = [bad.with_name(f"{k}{bad.suffix}") for k in ("damaged", "bomb", "locked")]
+    out[0].write_bytes(bytes(data))
+    with zipfile.ZipFile(out[1], "w", zipfile.ZIP_DEFLATED) as z:
+        for n, content in parts.items():
+            z.writestr(n, content)
+        z.getinfo(part).file_size = 2 << 30
+    out[2].write_bytes(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + bytes(600))
+    return out
+
+
 def build(path: Path, slides: list[str], files: list[str] | None = None, sized: bool = False, absolute: bool = False, section: int | None = None) -> None:
     files = files or [f"slide{i + 1}.xml" for i in range(len(slides))]
     size = f'<p:sldSz cx="{WIDE}" cy="{HIGH}"/>' if sized else ""
-    with zipfile.ZipFile(path, "w") as z:
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("ppt/presentation.xml", f"<p:presentation {NS}><p:sldIdLst>" + "".join(f'<p:sldId id="{256 + i}" r:id="rId{i + 1}"/>' for i in range(len(slides))) + f"</p:sldIdLst>{size}</p:presentation>")
         z.writestr("ppt/_rels/presentation.xml.rels", RELS + '<Relationship Id="rId99" Type="x/theme" Target="theme/theme1.xml"/>'
                    + "".join(f'<Relationship Id="rId{i + 1}" Type="x/slide" Target="{"/ppt/" if absolute else ""}slides/{f}"/>' for i, f in enumerate(files)) + "</Relationships>")
@@ -168,7 +184,23 @@ def beamer(d: Path) -> None:
     assert '"dwell time": first on slide 2, in all on 2.' in "\n".join(lines), lines
     (d / "note.tex").write_text("no frames here")
     code, _, err = run(str(d / "note.tex"))
-    assert code == 1 and "no frame environment" in err, err
+    assert code == 2 and "no frame" in err, err
+
+
+def pulled_in(d: Path) -> None:
+    """No frame is lost in silence: \\frame{...}, \\input without braces, paths from the main file, a point in a file name, a loop."""
+    (d / "sec").mkdir()
+    frame = "\\begin{frame}{%s}\nwords here\n\\end{frame}\n"
+    (d / "sec" / "a.tex").write_text(frame % "In a" + "\\input{sec/b}\n\\input{sec/a}\n")
+    (d / "sec" / "b.tex").write_text(frame % "In b")
+    (d / "sec" / "v1.2.tex").write_text(frame % "In v1.2")
+    deck = d / "main.tex"
+    deck.write_text("\\title{Bus stops}\n\\frame{\\titlepage}\n\\frame<1>[t]{\\frametitle{Old form}\nup by 5\\% \\\\% a remark nobody sees\n}\n\\input sec/a\n\\input{sec/v1.2}\n\\input{gone}\n")
+    code, lines, err = run(str(deck))
+    titles = [x.split("  [")[0][5:] for x in lines if "words]" in x]
+    assert code == 0 and titles == ["Bus stops", "Old form", "In a", "In b", "In v1.2"], (titles, err)
+    assert "Old form  [5 words]" in lines[1], lines[1]
+    assert "main.tex pulls in gone" in err, err
 
 
 def unreadable(d: Path) -> None:
@@ -176,7 +208,15 @@ def unreadable(d: Path) -> None:
     old = d / "old.pptx"
     old.write_bytes(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"\0" * 64)
     code, _, err = run(str(old))
-    assert code == 1 and "old .ppt file or is protected by a password" in err, err
+    assert code == 2 and "old .ppt file or is protected by a password" in err, err
+    # Status 2, which --strict does not use, for a damaged file, one that unpacks to 2 GB, and a deck without slides.
+    build(d / "good.pptx", [slide(shape("Late trains cluster on two lines", "title"))])
+    for f in hurt(d / "good.pptx", "ppt/slides/slide1.xml", d / "x.pptx"):
+        code, _, err = run(str(f), "--strict")
+        assert code == 2 and "not a readable .pptx" in err and "Traceback" not in err, (f, err)
+    build(d / "none.pptx", [])
+    code, _, err = run(str(d / "none.pptx"))
+    assert code == 2 and "holds no slides" in err, err
 
 
 def main() -> None:
@@ -184,6 +224,7 @@ def main() -> None:
         placeholders(Path(tmp))
         text_boxes(Path(tmp))
         beamer(Path(tmp))
+        pulled_in(Path(tmp))
         unreadable(Path(tmp))
     print("deck_outline.py: all checks passed")
 

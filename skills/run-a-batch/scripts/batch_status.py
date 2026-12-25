@@ -33,10 +33,12 @@ another machine only the log can speak.
 
 --watch MINUTES looks again and again and prints one line each time something happened: a job failed or came out
 short, a job takes far longer than the others, nothing has moved for longer than --stall-minutes, nothing runs
-although jobs are left, fewer than --places jobs run although others wait, the batch has ended. It says nothing
-else, repeats nothing, and stops at the end. --until-event ends it at the first event, for a helper that is woken
-when a program ends. --alive FILE gets the time of every look; a later call with the same --alive says whether
-the watch still lives. An error while looking is printed and the watch goes on. It reports and repairs nothing.
+although jobs are left, fewer than --places jobs run although others wait (or than the number in the file PLACES
+among the records), the batch has ended. It says nothing else, repeats nothing, and stops at the end. --until-event
+ends it at the first event, for a helper that is woken when a program ends; what had happened before it started is
+printed and does not end it. --alive FILE gets the time of every look; a later call with the same --alive says whether
+the watch still lives, and a second watch with the same file takes over from the first. An error while looking is
+printed and the watch goes on. It reports and repairs nothing.
 
 Then it prints the measured rate of completion, over the whole batch and over the last third of the time
 since the first completion, and what that gives for the end if everything not done is run (again).
@@ -73,7 +75,7 @@ def parse_time(text: str) -> datetime:
     text = text.strip().replace("T", " ")
     for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
         try:
-            return datetime.strptime(text, fmt)
+            return datetime.strptime(text, fmt).astimezone()
         except ValueError:
             pass
     raise ValueError(f"cannot read the time {text!r}; write it as 2026-03-12 14:20")
@@ -82,9 +84,47 @@ def parse_time(text: str) -> datetime:
 def last_stamp(lines: list[str]) -> datetime | None:
     for line in reversed(lines):
         m = STAMP.match(line)
-        if m:
-            return parse_time(f"{m.group(1)} {m.group(2)}")
+        try:
+            if m:
+                return parse_time(f"{m.group(1)} {m.group(2)}")
+        except ValueError:                         # looks like a date and is none
+            pass
     return None
+
+
+def file_time(path: Path) -> datetime:
+    return datetime.fromtimestamp(path.stat().st_mtime).astimezone()       # with the zone, so that a change of the clocks is no hour
+
+
+def read_log(path: Path, whole: bool) -> list[str]:
+    """The lines of a log; of a long one only the end, unless all of it is needed."""
+    with path.open("rb") as f:
+        if not whole:
+            f.seek(max(0, path.stat().st_size - 200_000))
+        return f.read().decode("utf-8", "replace").splitlines()
+
+
+def measure(path: Path, lines: bool) -> tuple[int | None, int | None]:
+    """Size of a result, and its number of lines when asked for (files, for a folder). None when it is not there."""
+    if path.is_dir():
+        sizes = []
+        for p in path.rglob("*"):
+            try:
+                if p.is_file():
+                    sizes.append(p.stat().st_size)
+            except OSError:                        # gone since the folder was listed
+                pass
+        return sum(sizes), len(sizes)
+    if not path.is_file():
+        return None, None
+    n = None
+    if lines:
+        with path.open("rb") as f:
+            n, last = 0, b"\n"
+            for block in iter(lambda: f.read(1 << 20), b""):
+                n, last = n + block.count(b"\n"), block[-1:]
+            n += last != b"\n"
+    return path.stat().st_size, n
 
 
 def read_joblog(path: Path) -> dict[int, int]:
@@ -103,15 +143,17 @@ def hours(x: float) -> str:
 
 
 def held(lock: Path) -> bool:
-    """Does somebody hold the lock of this job? (Only asked for jobs of this machine.)"""
+    """Does somebody hold the lock of this job? (Only asked for jobs of this machine.) Yes also when it cannot be found out."""
     try:
-        f = os.open(lock, os.O_RDWR)
+        f = os.open(lock, os.O_RDONLY)
+    except FileNotFoundError:
+        return False
     except OSError:
-        return False
+        return True
     try:
-        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(f, fcntl.LOCK_SH | fcntl.LOCK_NB)
         return False
-    except BlockingIOError:
+    except OSError:
         return True
     finally:
         os.close(f)
@@ -139,9 +181,7 @@ def look(a: argparse.Namespace, ids: list[str], now: datetime) -> dict:
     done_re = re.compile(a.done_pattern) if a.done_pattern else None
     host = socket.gethostname()
 
-    # First pass: what is on disk for each job.
-    seen = {}
-    for n, i in enumerate(ids, 1):
+    def on_disk(n: int, i: str) -> dict:
         res, log = Path(a.results.replace("{id}", i)), Path(a.logs.replace("{id}", i)) if a.logs else None
         rec = {"size": None, "lines": None, "rtime": None, "log": None, "ltime": None, "exit": exits.get(n), "rec": {}}
         if a.records:
@@ -149,19 +189,19 @@ def look(a: argparse.Namespace, ids: list[str], now: datetime) -> dict:
                 rec["rec"] = json.loads((Path(a.records) / f"{i}.json").read_text())
             except (OSError, ValueError):
                 pass
-        if res.is_file():
-            data = res.read_bytes()
-            rec["size"], rec["lines"] = len(data), data.count(b"\n") + (1 if data and not data.endswith(b"\n") else 0)
-            rec["rtime"] = datetime.fromtimestamp(res.stat().st_mtime)
-        elif res.is_dir():
-            files = [p for p in res.rglob("*") if p.is_file()]
-            rec["size"], rec["lines"] = sum(p.stat().st_size for p in files), len(files)
-            rec["rtime"] = datetime.fromtimestamp(res.stat().st_mtime)
+        try:
+            rec["size"], rec["lines"] = measure(res, a.min_lines is not None)
+            rec["rtime"] = file_time(res) if rec["size"] is not None else None
+        except FileNotFoundError:                      # moved away between two looks
+            rec["size"] = None
         if log is not None and log.is_file():
-            lines = log.read_text(encoding="utf-8", errors="replace").splitlines()
-            rec["log"] = lines
-            rec["ltime"] = last_stamp(lines) if a.log_times else datetime.fromtimestamp(log.stat().st_mtime)
-        seen[i] = rec
+            rec["log"] = read_log(log, whole=bool(done_re or a.log_times))
+            rec["ltime"] = last_stamp(rec["log"]) if a.log_times else file_time(log)
+        return rec
+
+    # First pass: what is on disk for each job.
+    seen = {i: on_disk(n, i) for n, i in enumerate(ids, 1)}
+    number = {i: n for n, i in enumerate(ids, 1)}
 
     sizes = [r["size"] for r in seen.values() if r["size"] is not None]
     floor = None
@@ -172,11 +212,17 @@ def look(a: argparse.Namespace, ids: list[str], now: datetime) -> dict:
     state, why, finished = {}, {}, []
     for i in ids:
         r, w = seen[i], seen[i]["rec"]
+        # A record that says running while nobody holds the lock is a dead job, or one that ended since the first pass: look again.
+        while w.get("state") == "running" and w.get("host") == host and not (alive := held(Path(a.records) / f"{i}.lock")):
+            r = seen[i] = on_disk(number[i], i)
+            if r["rec"] == w:
+                break
+            w = r["rec"]
         text = "\n".join(r["log"][-50:]) if r["log"] else ""
         has = r["size"] is not None
         if w.get("state") == "running":
             begun = parse_time(w["started"])
-            if w.get("host") == host and not held(Path(a.records) / f"{i}.lock"):
+            if w.get("host") == host and not alive:
                 state[i], why[i] = "failed", f"died without an end, started {w['started'][5:16]}"
             elif w.get("host") == host and paused(w.get("pid")):
                 state[i], why[i] = "silent", f"paused, process {w.get('pid')} was stopped by a signal"
@@ -325,7 +371,7 @@ def report(a: argparse.Namespace, ids: list[str], now: datetime) -> int:
         print("estimate: none, because nothing looks active; the batch is stopped or its logs are elsewhere")
     else:
         more = left / use
-        print(f"estimate: about {hours(more)} more at {label}, near {now + timedelta(hours=more):%Y-%m-%d %H:%M}, "
+        print(f"estimate: about {hours(more)} more at {label}, near {(now + timedelta(hours=more)).astimezone():%Y-%m-%d %H:%M}, "
               f"if the jobs to come are like those done")
         gaps = [(b - c).total_seconds() / 3600 for c, b in zip(finished, finished[1:])]
         if since_last > 3 * max(statistics.median(gaps), 1 / 60):
@@ -336,7 +382,8 @@ def report(a: argparse.Namespace, ids: list[str], now: datetime) -> int:
 
 def watch(a: argparse.Namespace, ids: list[str]) -> int:
     told: set[str] = set()
-    started, last_move, moved, idle, empty = datetime.now(), datetime.now(), None, 0, 0
+    last_move, moved, idle, empty = datetime.now().astimezone(), None, 0, 0
+    mine = f"{socket.gethostname()}:{os.getpid()}"
 
     def say(key: str, text: str) -> int:
         if key in told:
@@ -347,8 +394,16 @@ def watch(a: argparse.Namespace, ids: list[str]) -> int:
 
     n = 0
     while True:
-        n, now, events, over = n + 1, datetime.now(), 0, False
+        n, now, events, over = n + 1, datetime.now().astimezone(), 0, False
         try:
+            os.getcwd()
+        except FileNotFoundError:
+            print(f"{now:%m-%d %H:%M} the folder of the batch was deleted, this watch ends", flush=True)
+            return 1
+        try:
+            if a.alive and n > 1 and Path(a.alive).exists() and mine not in Path(a.alive).read_text():
+                print(f"{now:%m-%d %H:%M} another watch writes {a.alive} now, this one ends", flush=True)
+                return 1
             b = look(a, ids, now)
             by, why = b["by"], b["why"]
             if n == 1:
@@ -374,9 +429,13 @@ def watch(a: argparse.Namespace, ids: list[str]) -> int:
             stop = bool(a.records) and (Path(a.records) / "STOP").exists()
             if busy and now - last_move > timedelta(minutes=a.stall_minutes):
                 events += say("stalled", f"STALLED: no log, result or state has changed for {minutes(now, last_move)}; {busy} jobs look alive: {', '.join((by['running'] + by['silent'])[:6])}")
-            idle = idle + 1 if a.places and waiting and not stop and len(by["running"]) < a.places else 0
+            try:
+                places = int((Path(a.records) / "PLACES").read_text())          # changed while the batch runs, see run_job.py
+            except (OSError, ValueError, TypeError):
+                places = a.places
+            idle = idle + 1 if a.places and waiting and not stop and len(by["running"]) < places else 0
             if idle == 3:
-                events += say(f"idle {len(by['running'])}", f"IDLE: {len(by['running'])} of {a.places} places in use while {waiting} jobs wait")
+                events += say(f"idle {len(by['running'])}", f"IDLE: {len(by['running'])} of {places} places in use while {waiting} jobs wait")
             empty = empty + 1 if not by["running"] and not (a.records and by["silent"]) else 0
             if empty and not waiting and not by["silent"]:
                 over = True
@@ -388,14 +447,14 @@ def watch(a: argparse.Namespace, ids: list[str]) -> int:
                 events += say("over", f"{word}. {len(by['done'])} of {len(ids)} done" + (f", {len(bad)} not sound: {', '.join(bad[:8])}{' ...' if len(bad) > 8 else ''}" if bad else "")
                               + (f", {waiting} never started" if waiting else ""))
             if a.alive:
-                tmp = Path(a.alive + ".part")
-                tmp.write_text(f"{now:%Y-%m-%d %H:%M:%S} look {n}, every {a.watch:g} min: " + ", ".join(f"{len(by[s])} {s}" for s in STATES) + (", ended" if over else "") + "\n")
+                tmp = Path(f"{a.alive}.{os.getpid()}")
+                tmp.write_text(f"{now:%Y-%m-%d %H:%M:%S} look {n}, every {a.watch:g} min, by {mine}: " + ", ".join(f"{len(by[s])} {s}" for s in STATES) + (", ended" if over else "") + "\n")
                 os.replace(tmp, a.alive)
             if over:
                 return 0 if len(by["done"]) == len(ids) else 1
         except Exception as e:                     # a watch that dies of a surprise leaves a silence that looks like health
             events += say(f"error {type(e).__name__} {e}", f"WATCH ERROR, still watching: {type(e).__name__}: {e}")
-        if events and a.until_event:
+        if over or events and a.until_event and n > 1:          # over: also when only the sign of life could not be written
             return 1
         time.sleep(a.watch * 60)
 
@@ -424,9 +483,9 @@ def main() -> int:
     a = ap.parse_args()
 
     try:
-        ids = [ln.split()[0] for ln in Path(a.jobs).read_text(encoding="utf-8").splitlines()
+        ids = [ln.split()[0] for ln in Path(a.jobs).read_text(encoding="utf-8-sig").splitlines()
                if ln.strip() and not ln.lstrip().startswith("#")]
-        now = parse_time(a.now) if a.now else datetime.now()
+        now = parse_time(a.now) if a.now else datetime.now().astimezone()
         for pattern in (a.error_pattern, a.done_pattern):
             re.compile(pattern or "")
         if a.joblog:

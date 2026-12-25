@@ -35,7 +35,6 @@ from __future__ import annotations
 
 import argparse
 import html
-import os
 import re
 import shutil
 import struct
@@ -77,6 +76,7 @@ def words_poppler(path: str) -> list[list[tuple]]:
     r = subprocess.run(["pdftotext", "-bbox", "-enc", "UTF-8", path, "-"], capture_output=True)
     if r.returncode:
         stop(f"{path}: pdftotext could not read it ({r.stderr.decode('utf-8', 'replace').strip()[:200] or 'no message'})")
+    pdf_find.faults(path, r.stderr)
     pages = []
     for part in r.stdout.decode("utf-8", "replace").split("<page ")[1:]:
         pages.append([(float(a), float(b), float(c), float(d), html.unescape(t)) for a, b, c, d, t in re.findall(
@@ -179,18 +179,22 @@ class Stream:
             at = self.text.find(whole, at + 1)
         if out or len(words) < 5:
             return out
-        head = "".join(words[:2])
+        head, dead = "".join(words[:2]), set()
         at = self.text.find(head)
         while at >= 0:
             if at in self.starts or at in self.cuts:
-                pieces = self.follow(words, 0, at, 5)
+                pieces = self.follow(words, 0, at, 5, dead)
                 if pieces:
                     out.append(pieces)
             at = self.text.find(head, at + 1)
         return out
 
-    def follow(self, words: list[str], i: int, at: int, left: int) -> list[tuple[int, int]] | None:
-        """Go on from word i at this place as far as the text agrees, step over a short gap, and go on again."""
+    def follow(self, words: list[str], i: int, at: int, left: int, dead: set) -> list[tuple[int, int]] | None:
+        """Go on from word i at this place as far as the text agrees, step over a short gap, and go on again. `dead` holds
+        the starts that led nowhere, since text that repeats itself leads back to them again and again."""
+        if (i, at, left) in dead:
+            return None
+        dead.add((i, at, left))
         j, end = i, at
         while j < len(words) and self.text.startswith(words[j], end):
             end += len(words[j])
@@ -207,7 +211,7 @@ class Stream:
         while 0 <= k and k - end <= (PAGE_BREAK_GAP if self.owner[k][0] == page + 1 else SAME_PAGE_GAP):
             if self.owner[k][0] > page + 1:
                 break
-            rest = self.follow(words, j, k, left - 1)
+            rest = self.follow(words, j, k, left - 1, dead)
             if rest:
                 return [(at, end)] + rest
             k = self.text.find(nxt, k + 1)
@@ -365,11 +369,12 @@ def main() -> int:
         print("\n".join(says.get(p, ["  the page as it is, nothing marked"])))
         for q in quotes.get(p, []):
             print(f'> "{q}" ({Path(a.pdf).stem}, p. {cite(p)})')
-        print(f"![{Path(a.pdf).stem}, page {cite(p)}]({name})\n")
+        print(f"![{Path(a.pdf).stem}, page {cite(p)}]({f'<{name}>' if re.search(r'[ ()]', str(name)) else name})\n")
     if marks and a.passage:
         print("Open the picture before you use it: the mark shows where the words stand, not that they say what they are cited for.")
     return 1 if lost else 0
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")     # a pipe on Windows is not, and would stop at the first letter it lacks
     sys.exit(main())

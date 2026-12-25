@@ -106,6 +106,8 @@ fig, ax = new(); ax.plot(x, y); ax.set_title("t", fontfamily="No Such Font"); ex
 fig, axs = plt.subplots(1, 2); axs[0].plot(x, y); axs[1].plot(x, y); axs[1].set_yticks([20], ["a very long name of a row that reaches back"])
 expect("label over the next panel", fig, "LOOK", "text", "covered by 1 label of panel 2")
 
+fig = plt.figure(); ax = fig.add_subplot(projection="3d"); ax.plot([1, 2, 3], [1, 2, 3], [1, 2, 3]); quiet("labels that a 3D panel leaves out", fig)
+
 # running a script: nothing is written, the report comes, the status tells
 script = """
 import sys, json, numpy as np, matplotlib.pyplot as plt
@@ -130,6 +132,49 @@ with tempfile.TemporaryDirectory() as tmp:
     r = call("plot.py", "--allow-writes", "--", "--year", "2024")
     if not Path(tmp, "numbers.json").read_text() or not Path(tmp, "out.pdf").stat().st_size:
         bad.append("--allow-writes did not let the script write")
+
+    # Files that the script would write over, empty, move or delete are as they were, by whatever way of Python it does it.
+    Path(tmp, "harm.py").write_text("""
+import bz2, json, os, pathlib, shutil, tempfile
+import numpy as np, matplotlib.pyplot as plt
+P = pathlib.Path
+P("a").write_text("new"); P("b").open("w").close(); P("c").unlink(); P("d").rename("d2"); P("e").replace("f"); os.remove("g")
+shutil.rmtree("dir"); shutil.copy("harm.py", "h"); os.close(os.open("i", os.O_WRONLY | os.O_TRUNC)); os.truncate("j", 0); P("k").touch(); P("new").mkdir(exist_ok=True)
+os.symlink("a", "link"); bz2.open("l.bz2", "wt").write("x"); open("m", "a").write("more"); P("n").chmod(0o777)
+t = tempfile.NamedTemporaryFile("w", dir=".", delete=False); t.write("x"); t.close(); os.replace(t.name, "a")
+np.savez("z.npz", a=np.arange(3)); assert np.load("z.npz")["a"].sum() == 3                     # what it wrote it can read again
+json.dump([1, 2, 3], open("d.json", "w")); assert json.load(open("d.json")) == [1, 2, 3]
+assert open("m").read() == "oldmore" and P("a").read_text() == "new"
+fig, ax = plt.subplots(); ax.plot([1, 2, 3]); fig.savefig(P("out") / "f.png")
+""")
+    for n in "abcdefghijkmn":
+        Path(tmp, n).write_text("old")
+        os.chmod(Path(tmp, n), 0o644)
+    Path(tmp, "dir").mkdir(); Path(tmp, "dir", "in").write_text("old")
+    state = lambda: {str(p.relative_to(tmp)): (p.read_bytes() if p.is_file() else None, p.stat().st_mode, p.stat().st_mtime_ns) for p in Path(tmp).rglob("*")}
+    before = state()
+    r = call("harm.py")
+    if r.returncode != 0 or "f.png: 0 to look at" not in r.stdout:
+        bad.append(f"harm.py: status {r.returncode}\n{r.stdout}{r.stderr}")
+    if state() != before:
+        bad.append(f"harm.py changed files: {sorted(k for k in {**before, **state()} if before.get(k) != state().get(k))}")
+
+    # Every figure is looked at: many alike that are closed again, and one that is used again with other data under another name.
+    Path(tmp, "many.py").write_text("""
+import matplotlib.pyplot as plt
+for i in range(60):
+    fig, ax = plt.subplots(); ax.bar(["a", "b"], [101, 104]); ax.set_ylim(0, 110); fig.savefig(f"f{i}.png"); plt.close(fig)
+fig, ax = plt.subplots(); line, = ax.plot([0, 1, 2, 3], [1, 2, 3, 4]); ax.set_ylim(0, 5); fig.savefig("good.png"); fig.savefig("good.pdf"); fig.savefig("again.png")
+line.set_ydata([1, 2, 30, 4]); fig.savefig("bad.png"); plt.show()
+""")
+    r = call("many.py")
+    if r.stdout.count(" to look at") != 62 or "bad.png: 1 to look at" not in r.stdout or "again.png: the same remarks as good" not in r.stdout or r.returncode != 1:
+        bad.append(f"many.py: {r.stdout.count(' to look at')} reports, status {r.returncode}\n{r.stdout[-600:]}{r.stderr}")
+    # A figure that cannot be drawn is no figure without faults.
+    Path(tmp, "maths.py").write_text("import matplotlib.pyplot as plt\nfig, ax = plt.subplots(); ax.set_title(r'$\\frac{$'); fig.savefig('m.png')\n")
+    r = call("maths.py")
+    if r.returncode != 2 or "m.png: could not be read" not in r.stdout:
+        bad.append(f"maths.py: status {r.returncode}\n{r.stdout}{r.stderr}")
     Path(tmp, "broken.py").write_text("raise ValueError('x')")
     if call("broken.py").returncode != 2 or "stopped before its end" not in call("broken.py").stdout:
         bad.append("a failing script should give status 2 and say so")

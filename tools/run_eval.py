@@ -20,7 +20,7 @@ Scoring. --judge copies the answers of each case into one folder under neutral l
 names from them, and starts one session per case that reads expected.md and scores every answer on each
 of its points (1, 0.5 or 0). The table at the end gives one number per answer: the share of points met.
 Points of one case hang together, so compare cases, not points, and repeat a case before reading a small
-difference as real.
+difference as real. A session that ended with an error, a timeout or without an answer is named and not scored.
 
 Limits. Only Claude Code is automated. A session can use the shell; guard.py keeps it inside its folder
 by refusing paths outside, which is a courtesy and not a sandbox. Sessions cost money or quota.
@@ -32,7 +32,9 @@ import json
 import os
 import random
 import re
+import shlex
 import shutil
+import string
 import subprocess
 import sys
 import time
@@ -57,6 +59,9 @@ Write `verdict.json` in this folder, valid JSON and nothing else in it:
 Use exactly these answers: {letters}. Then reply with one sentence."""
 
 
+LETTERS = string.ascii_uppercase
+
+
 def env() -> dict:
     e = {k: v for k, v in os.environ.items() if not DROP_ENV.match(k)}
     e["CLAUDE_CODE_DISABLE_AUTO_MEMORY"] = "1"
@@ -64,7 +69,7 @@ def env() -> dict:
 
 
 def claude(prompt: str, cwd: Path, log: Path, model: str | None, timeout: int, tools: list[str]) -> str | int:
-    settings = {"hooks": {"PreToolUse": [{"matcher": "", "hooks": [{"type": "command", "command": f"python3 {GUARD}"}]}]}}
+    settings = {"hooks": {"PreToolUse": [{"matcher": "", "hooks": [{"type": "command", "command": f"{shlex.quote(sys.executable)} {shlex.quote(str(GUARD))}"}]}]}}
     cmd = ["claude", "-p", prompt, "--strict-mcp-config", "--setting-sources", "project,local", "--output-format", "stream-json",
            "--verbose", "--settings", json.dumps(settings), "--allowedTools", *tools, "--disallowedTools", *NO_TOOLS]
     if model:
@@ -78,7 +83,7 @@ def claude(prompt: str, cwd: Path, log: Path, model: str | None, timeout: int, t
 
 def read_log(log: Path) -> dict:
     m: dict = {"skills_opened": [], "context_at_first_step": None}
-    for line in log.open():
+    for line in log.open(encoding="utf-8", errors="replace"):
         try:
             j = json.loads(line)
         except ValueError:
@@ -93,7 +98,7 @@ def read_log(log: Path) -> dict:
                 found = [c["input"].get("skill")] if c["name"] == "Skill" else re.findall(r"\.claude/skills/([\w-]+)/", json.dumps(c.get("input")))
                 m["skills_opened"] += [s for s in found if s and s not in m["skills_opened"]]
         if j.get("type") == "result":
-            m.update(answer=j.get("result") or "", cost_usd=j.get("total_cost_usd"), seconds=round((j.get("duration_ms") or 0) / 1000), turns=j.get("num_turns"))
+            m.update(answer=j.get("result") or "", error=bool(j.get("is_error")), cost_usd=j.get("total_cost_usd"), seconds=round((j.get("duration_ms") or 0) / 1000), turns=j.get("num_turns"))
     return m
 
 
@@ -104,13 +109,13 @@ def one_run(job: dict) -> dict:
         shutil.copy(job["rules"], d / "CLAUDE.md")
     if job["arm"] == "skill":
         shutil.copytree(SKILLS / job["skill"], d / ".claude" / "skills" / job["skill"], ignore=shutil.ignore_patterns("evals"))
-    prompt = (job["case_dir"] / "prompt.md").read_text().strip()
+    prompt = (job["case_dir"] / "prompt.md").read_text(encoding="utf-8").strip()
     if job["arm"] == "skill" and job["name_skill"]:
         prompt += f"\n\nUse the skill `{job['skill']}`."
     before = time.time()
     rc = claude(prompt, d, d / "session.jsonl", job["model"], job["timeout"], TOOLS)
     m = read_log(d / "session.jsonl")
-    (d / "answer.md").write_text(m.pop("answer", "") + "\n")
+    (d / "answer.md").write_text(m.pop("answer", "") + "\n", encoding="utf-8", errors="replace")
     m.update(skill=job["skill"], case=job["case"], arm=job["arm"], rep=job["rep"], exit=rc,
              files_written=sorted(str(p.relative_to(d)) for p in d.rglob("*") if p.is_file() and ".claude" not in p.parts
                                   and p.stat().st_mtime > before and p.name not in ("session.jsonl", "session.err", "answer.md")))
@@ -121,6 +126,11 @@ def one_run(job: dict) -> dict:
 
 def run(a: argparse.Namespace) -> Path:
     names = sorted(p.name for p in SKILLS.iterdir() if (p / "evals").is_dir()) if a.all else [a.skill]
+    for s in names:
+        if not s or not (SKILLS / s / "evals").is_dir():
+            sys.exit(f"no cases for {s!r}: there is no folder {SKILLS / str(s) / 'evals'}")
+    if len(a.arms.split(",")) * a.reps > len(LETTERS):
+        sys.exit(f"at most {len(LETTERS)} answers to one case can be scored together; use fewer --reps")
     out = Path(a.out or f"eval_runs/{time.strftime('%Y-%m-%d_%H%M')}").resolve()
     jobs = []
     for s in names:
@@ -143,7 +153,11 @@ def run(a: argparse.Namespace) -> Path:
 
 
 def judge(out: Path, a: argparse.Namespace) -> None:
-    cases = sorted(p for p in out.glob("*/*") if p.is_dir() and any(p.glob("*/answer.md")))
+    cases = sorted(p for p in out.glob("*/*") if p.is_dir() and p.parent.name != "_judge" and any(p.glob("*/answer.md")))
+    def answered(run: Path) -> bool:
+        m = json.loads((run / "metrics.json").read_text())
+        return m.get("exit") == 0 and not m.get("error") and bool((run / "answer.md").read_text(encoding="utf-8").strip())
+    failed = [r for c in cases for r in sorted(c.iterdir()) if (r / "metrics.json").exists() and not answered(r)]
     names = re.compile("|".join(re.escape(p.name) for p in SKILLS.iterdir()))
     work = []
     for c in cases:
@@ -158,17 +172,21 @@ def judge(out: Path, a: argparse.Namespace) -> None:
         shutil.copytree(src / "files", j / "files")
         shutil.copy(src / "prompt.md", j / "request.md")
         shutil.copy(src / "expected.md", j / "expected.md")
-        runs = sorted(p for p in c.iterdir() if (p / "answer.md").exists())
+        runs = sorted(p for p in c.iterdir() if (p / "metrics.json").exists() and p not in failed)
+        if not runs or len(runs) > len(LETTERS):
+            shutil.rmtree(j)
+            print(f"  {skill}/{case} not scored: {len(runs)} answers")
+            continue
         random.shuffle(runs)
         key = {}
-        for letter, r in zip("ABCDEFGHIJKL", runs):
+        for letter, r in zip(LETTERS, runs):
             (j / letter).mkdir()
             written = json.loads((r / "metrics.json").read_text()).get("files_written", [])
             for rel in ["answer.md", *written]:
                 dst = j / letter / rel
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 if rel.endswith((".md", ".txt")):
-                    dst.write_text(names.sub("[a guide]", (r / rel).read_text(errors="ignore")))
+                    dst.write_text(names.sub("[a guide]", (r / rel).read_text(encoding="utf-8", errors="ignore")), encoding="utf-8")
                 else:
                     shutil.copy(r / rel, dst)
             key[letter] = r.name
@@ -185,20 +203,24 @@ def judge(out: Path, a: argparse.Namespace) -> None:
     rows = []
     for c in cases:
         tag = f"{c.parent.name}__{c.name}"
+        mine = []
         try:
-            v = json.loads((out / "_judge" / tag / "verdict.json").read_text())
+            v = json.loads((out / "_judge" / tag / "verdict.json").read_text(encoding="utf-8"))
             key = json.loads((out / "_judge" / f"{tag}.key.json").read_text())
-        except (OSError, ValueError):
-            print(f"  no usable verdict for {tag}")
+            for letter, run_name in sorted(key.items(), key=lambda x: x[1]):
+                pts = [p[letter] for p in v["points"].values() if letter in p]
+                m = json.loads((c / run_name / "metrics.json").read_text())
+                mine.append((c.parent.name, c.name, run_name, sum(pts), len(pts), len(v.get("errors", {}).get(letter, [])), m.get("seconds"), m.get("cost_usd"), ",".join(m["skills_opened"]) or "-"))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+            print(f"  no usable verdict for {tag} ({type(e).__name__}); delete {out / '_judge' / tag} and use --judge to try again")
             continue
-        for letter, run_name in sorted(key.items(), key=lambda x: x[1]):
-            pts = [p[letter] for p in v["points"].values() if letter in p]
-            m = json.loads((c / run_name / "metrics.json").read_text())
-            rows.append((c.parent.name, c.name, run_name, sum(pts), len(pts), len(v.get("errors", {}).get(letter, [])), m.get("seconds"), m.get("cost_usd"), ",".join(m["skills_opened"]) or "-"))
+        rows += mine
     (out / "scores.json").write_text(json.dumps(rows, indent=1))
     print(f"\n{'skill':24}{'case':24}{'run':10}{'points':>10}{'errors':>8}{'sec':>6}{'usd':>7}  opened")
     for s, c, r, got, n, e, sec, usd, op in rows:
         print(f"{s:24}{c:24}{r:10}{got:>5.1f}/{n:<4}{e:>8}{sec or 0:>6}{usd or 0:>7.2f}  {op}")
+    for r in failed:
+        print(f"no answer, so not scored: {r.relative_to(out)} (exit {json.loads((r / 'metrics.json').read_text()).get('exit')})")
 
 
 def main() -> None:

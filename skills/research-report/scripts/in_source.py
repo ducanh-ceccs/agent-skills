@@ -31,7 +31,8 @@ Each item gets one line with its line number in the document and one of three re
                                   place of a Vietnamese tone mark (hòa and hoà), capital letters,
                                   markup in the document, punctuation at the ends, ellipsis standing
                                   for left-out words, words in square brackets added by the writer, a
-                                  reference or footnote number joined to a word in the source, text
+                                  reference or footnote number joined to a word in the source, a page
+                                  number or running line of the layout between two columns or pages, text
                                   between the two halves at a page break (a header, footer or
                                   footnote; the line shows that text), thousands separator, decimal
                                   comma, minus sign style, trailing or leading zeros, rounding to the
@@ -72,6 +73,7 @@ from __future__ import annotations
 
 import argparse
 import bisect
+import copy
 import csv
 import re
 import shutil
@@ -80,9 +82,13 @@ import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
+import zlib
+from collections import Counter
 from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal, InvalidOperation
 from functools import lru_cache
 from pathlib import Path
+
+csv.field_size_limit(1 << 30)
 
 # ------------------------------------------------------------------ text normalisation
 
@@ -103,6 +109,7 @@ UNI = "Unicode form or place of a Vietnamese tone mark"
 SUP = "raised or lowered digits"
 REFMARK = "a reference or footnote number joined to a word in the source"
 PAGEGAP = "text between its two halves at a page break"
+RUNNING = "a page number or running line of the layout in the middle of it"
 ORDER = [MARKUP, ENDP, CASE, INV, LIG, SUP, UNI, QUOTE, DASH, HYPH, WS]
 REPORT_ORDER = [WS, HYPH, QUOTE, DASH, LIG, INV, SUP, UNI, CASE, MARKUP, ENDP, ELLIPSIS, INSERTED, REFMARK, PAGEGAP]
 QUOTE_KINDS = frozenset(ORDER)
@@ -210,19 +217,60 @@ def read_text(path: Path) -> str:
     return ""
 
 
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+UNREADABLE = (OSError, KeyError, IndexError, ValueError, TypeError, RuntimeError, EOFError, zipfile.BadZipFile, zlib.error, ET.ParseError)
+
+
+def unzip(path) -> zipfile.ZipFile:
+    """An Office file as the zip it is. One that would fill the memory when unpacked is refused."""
+    z = zipfile.ZipFile(path)
+    if sum(i.file_size for i in z.infolist() if i.filename.endswith(".xml")) > 1 << 29:
+        raise ValueError("it unpacks to more than 500 MB of text")
+    return z
+
+
+def why_not(path, e: Exception) -> str:
+    """Why an Office file cannot be read, in words of the person who has it."""
+    try:
+        with open(path, "rb") as f:
+            if f.read(8) == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
+                return "it is an old .doc or .xls file or is protected by a password; save it as .docx or .xlsx without a password"
+    except OSError:
+        pass
+    return str(e)
+
+
+SKIP = {W + "pPr", W + "rPr", W + "moveFrom", "{http://schemas.openxmlformats.org/markup-compatibility/2006}Fallback"}
+MARKS = {W + "tab": " ", W + "br": " ", W + "cr": " ", W + "noBreakHyphen": "-"}
+
+
+def paragraphs(e):
+    """The paragraphs of a .docx in order. A text box is stored twice, for old and new programs, and counts once; text
+    that tracked changes moved away is left out."""
+    for c in e:
+        if c.tag not in SKIP:
+            if c.tag == W + "p":
+                yield c
+            yield from paragraphs(c)
+
+
+def text_of(p) -> str:
+    """The text of one paragraph, without that of a text box hung on it, which comes as a paragraph of its own."""
+    return "".join((c.text or "") if c.tag == W + "t" else MARKS.get(c.tag) or text_of(c) for c in p if c.tag not in SKIP and c.tag != W + "p")
+
+
 def office(path: Path) -> tuple[list[str], list[str]]:
     """The text of a .docx (body, footnotes, endnotes; one line for each paragraph) or of each sheet of an .xlsx,
-    with the names of the sheets. Text deleted by tracked changes is not in it."""
-    w, x = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}", "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    with the names of the sheets. Text that tracked changes delete or move away is not in it."""
+    x = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
     rid = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
     try:
-        with zipfile.ZipFile(path) as z:
+        with unzip(path) as z:
             have = set(z.namelist())
             tree = lambda n: ET.fromstring(z.read(n))
             if path.suffix.lower() == ".docx":
                 parts = [n for n in ("word/document.xml", "word/footnotes.xml", "word/endnotes.xml") if n in have]
-                line = lambda p: "".join((e.text or "") if e.tag == w + "t" else " " for e in p.iter() if e.tag in (w + "t", w + "tab", w + "br"))
-                return ["\n".join(line(p) for n in parts for p in tree(n).iter(w + "p"))], []
+                return ["\n".join(text_of(p) for n in parts for p in paragraphs(tree(n)))], []
             shared = ["".join(e.text or "" for e in s.iter(x + "t")) for s in tree("xl/sharedStrings.xml")] if "xl/sharedStrings.xml" in have else []
             target = {r.get("Id"): r.get("Target") for r in tree("xl/_rels/workbook.xml.rels")}
             pages, names = [], []
@@ -245,8 +293,8 @@ def office(path: Path) -> tuple[list[str], list[str]]:
                 pages.append("\n".join(rows))
                 names.append(s.get("name") or "")
             return pages, names
-    except (OSError, KeyError, zipfile.BadZipFile, ET.ParseError, IndexError) as e:
-        stop(f"{path}: cannot be read ({e})")
+    except UNREADABLE as e:
+        stop(f"{path}: cannot be read ({why_not(path, e)})")
     return [], []
 
 
@@ -268,8 +316,19 @@ def pdf_pages(path: Path) -> list[str]:
     r = subprocess.run(["pdftotext", "-enc", "UTF-8", str(path), "-"], capture_output=True)
     if r.returncode != 0:
         stop(f"{path}: pdftotext could not read it ({r.stderr.decode('utf-8', 'replace').strip()[:200] or 'no message'})")
+    lines = [l for l in r.stderr.decode("utf-8", "replace").splitlines() if l.startswith("Syntax Error")]
+    if lines:                                       # it went on in spite of a damaged file
+        print(f"note: {path.name} has faults ({lines[0][:100]}), so text of it may be missing, and what stands there may be reported as not found", file=sys.stderr)
     pages = r.stdout.decode("utf-8", "replace").split("\f")
     return pages[:-1] if len(pages) > 1 and not pages[-1].strip() else pages
+
+
+def without_running_lines(pages: list[str]) -> list[str]:
+    """The pages without what the layout repeats: numbers alone on a line, and lines that three pages or more have in
+    common but for their numbers. They stand between two columns or two pages, in the middle of a sentence."""
+    shape = lambda line: re.sub(r"\d+", "0", " ".join(line.split()))
+    often = Counter(s for page in pages for s in {shape(line) for line in page.split("\n")})
+    return ["\n".join(line for line in page.split("\n") if often[shape(line)] < 3 and re.search(r"[^\W0]", shape(line))) for page in pages]
 
 
 class Source:
@@ -378,7 +437,7 @@ def check_text(text: str, sources: list[Source], universe: frozenset) -> dict:
         src, (p1, p2, kinds) = best
         return {"status": "norm" if kinds else "exact", "why": kinds, "where": src.where(p1, p2), "note": ""}
     if universe is QUOTE_KINDS:
-        return (in_pieces(text, sources) or with_ref_numbers(text, sources) or over_page_break(text, sources)
+        return (in_pieces(text, sources) or with_ref_numbers(text, sources) or past_running_lines(text, sources) or over_page_break(text, sources)
                 or {"status": "missing", "why": [], "where": "", "note": nearest(text, sources)})
     return {"status": "missing", "why": [], "where": "", "note": ""}
 
@@ -389,6 +448,19 @@ def with_ref_numbers(text: str, sources: list[Source]) -> dict | None:
         got = src.locate(text, QUOTE_KINDS, loose=True)
         if got:
             return {"status": "norm", "why": got[2], "where": src.where(got[0], got[1]), "note": ""}
+    return None
+
+
+def past_running_lines(text: str, sources: list[Source]) -> dict | None:
+    """A quotation that runs from one column or page to the next, with a page number or the line of the journal between."""
+    for src in sources:
+        if src.paged:
+            if not hasattr(src, "bare"):
+                src.bare = copy.copy(src)
+                src.bare.pages, src.bare._joined = without_running_lines(src.pages), {}
+            got = src.bare.locate(text, QUOTE_KINDS)
+            if got:
+                return {"status": "norm", "why": got[2] + [RUNNING], "where": src.where(got[0], got[1]), "note": ""}
     return None
 
 
@@ -498,7 +570,7 @@ def blank(text: str, rx: re.Pattern, group: int = 0) -> str:
 
 CODE = [re.compile(r"(?ms)^[ \t]*(```|~~~).*?^[ \t]*\1[^\n]*$"), re.compile(r"`[^`\n]+`"), re.compile(r"(?s)<!--.*?-->"),
         re.compile(r"(?s)\A---\n.*?\n(?:---|\.\.\.)[ \t]*\n"), re.compile(r"</?[A-Za-z][^<>\n]*>")]
-TEX_CODE = [re.compile(r"(?s)\A.*?\\begin\{document\}"), re.compile(r"(?m)(?<!\\)%.*$"),
+TEX_CODE = [re.compile(r"(?s)\A.*?\\begin\{document\}"), re.compile(r"(?m)(?<!\\)(?:\\\\)*%.*$"),
             re.compile(r"(?s)\\begin\{(verbatim|lstlisting|minted)\}.*?\\end\{\1\}"), re.compile(r"\\verb(\S).*?\1")]
 BLOCK_QUOTE = re.compile(r"(?m)(?:^[ \t]*>.*(?:\n|\Z))+")
 TEX_QUOTE = re.compile(r"(?s)\\begin\{(quote|quotation)\}(.*?)\\end\{\1\}")
@@ -532,7 +604,7 @@ def quotations(text: str, tex: bool, min_words: int) -> tuple[list[tuple[int, in
 # ------------------------------------------------------------------ numbers
 
 THIN = "\u00a0\u202f\u2009"
-NUM = re.compile(r"(?<![\w.,])(?<![^\W\d_]-)(?:\d{1,3}(?P<g>[,.%s])\d{3}(?:(?P=g)\d{3})*(?:(?!(?P=g))[.,]\d+)?|\d+(?:[.,]\d+)?)(?![.,]?\d)(?![^\W\d_]+\d)" % THIN)
+NUM = re.compile(r"(?<![\w.,])(?<![^\W\d_]-)(?:\d{1,3}(?P<g>[,.%s])\d{3}(?:(?P=g)\d{3})*(?:(?!(?P=g))[.,]\d+)?|\d+(?:[.,]\d+)?)(?![.,]?\d)(?!(?![kcmd]?m[23](?!\w))[^\W\d_]+\d)" % THIN)
 SPACED = re.compile(r"(?<![\w.,])\d{1,3}(?: \d{3})+(?:[.,]\d+)?(?![.,]?\d)")
 MINUS = "-\u2212\u2013"
 NOT_NUMBERS = [
@@ -729,6 +801,9 @@ def main() -> int:
         text = blank(text, rx)
     line = lambda pos: raw.count("\n", 0, pos) + 1
     items, notes = [], []
+    others = re.findall(r"\\(?:input|include|subfile)(?![A-Za-z])\s*\{?([^\s{}\\]+)", text) if tex else []
+    if others:
+        notes.append(f"files that the document pulls in are not read, so give each by itself: {', '.join(others)}")
 
     quoted, too_short, lone = quotations(text, tex, a.min_quote_words)
     if "quotes" in what:
@@ -808,4 +883,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")     # a pipe on Windows is not, and would stop at the first letter it lacks
     sys.exit(main())

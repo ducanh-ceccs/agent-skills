@@ -18,6 +18,7 @@ Claims
 Put a case name that holds " > " or " = " in double quotes. A file with one "name :: claim" per line
 goes in with --claims. A measure can be a ratio of sums, such as short/eaters. For a table with one column
 per month or year, --wide "month=m1:m12" turns the columns m1 to m12 into rows; the measure is then "value".
+Numbers may stand as 1,200.5 or 1.200,5 or 1 200. Where 1,200 could mean two things, the output says how it was read.
 
 What it reports beyond the count
   - whether the rows picked by --cut or --top contain the thing you study (--event "short>0")
@@ -36,39 +37,93 @@ from __future__ import annotations
 
 import argparse
 import csv
+import io
+import math
 import re
 import sys
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
-BLANK = {"", "na", "n/a", "nan", "none", "null", "-", "inf", "-inf"}
+csv.field_size_limit(1 << 30)
+BLANK = {"", "na", "n/a", "nan", "none", "null", "-"}
+TWO_WAYS = re.compile(r"[-+]?[1-9]\d{0,2}([.,])\d{3}")          # 1,234 is one thousand or 1.234
+COMMA_DECIMAL = re.compile(r"[-+]?(?:\d+|\d{1,3}(?:\.\d{3})+),\d+|[-+]?\d{1,3}(?:\.\d{3}){2,}")
+POINT_DECIMAL = re.compile(r"[-+]?(?:\d+|\d{1,3}(?:,\d{3})+)\.\d+|[-+]?\d{1,3}(?:,\d{3}){2,}")
 
 
 class Stop(Exception):
     pass
 
 
+class Ratio(str):
+    """Two columns, the sum of one over the sum of the other. `of` holds their names."""
+
+
+nfc = lambda t: unicodedata.normalize("NFC", t)
+
+
 def number(text):
-    """A float, or None for a blank. Decimal commas are read when the text has no other reading."""
-    s = str(text).strip()
-    if s.lower() in BLANK:
-        return None
+    """A float, or None for a blank and for what is no number."""
     try:
-        return float(s)
-    except ValueError:
-        pass
-    if re.fullmatch(r"[-+]?\d+,\d+", s):
-        return float(s.replace(",", "."))
-    return None
+        x = float(text)
+    except (TypeError, ValueError):
+        return None
+    return x if math.isfinite(x) else None
+
+
+def plain_numbers(rows, cols, delim, path):
+    """Write numbers such as 1.200,5 or 1 200 or \u22125 the way Python reads them, and say how a form with two
+    readings was taken. Which sign is the decimal one is seen from the column, else from the rest of the table."""
+    seen, cells = {}, {}
+    for c in cols:
+        cells[c] = [re.sub(r"(?<=\d)[ \u00a0\u2009\u202f](?=\d{3}(?!\d))", "", r[c]).replace("\u2212", "-") for r in rows]
+        sure = [x for x in cells[c] if not TWO_WAYS.fullmatch(x)]
+        seen[c] = {m for m, rx in ((",", COMMA_DECIMAL), (".", POINT_DECIMAL)) if any(rx.fullmatch(x) for x in sure)}
+    everywhere = set().union(*seen.values())
+    said = []
+    for c in cols:
+        mark = next((m.pop() for m in (set(seen[c]), set(everywhere)) if len(m) == 1), None)
+        for r, x in zip(rows, cells[c]):
+            two = TWO_WAYS.fullmatch(x)
+            if two and not mark and two.group(1) == ",":
+                if delim != ",":
+                    raise Stop(f'{path}, column {c}: {x} can be a number of thousands or one with three decimals, and nothing in the table tells which. '
+                               "Write the numbers with a decimal point and nothing between the thousands")
+                mark = "."                      # a comma inside a cell of a comma-separated table sets thousands apart
+            decimal = (mark or ".") if two else "," if COMMA_DECIMAL.fullmatch(x) else "."
+            y = x.replace("." if decimal == "," else ",", "").replace(",", ".")
+            if number(y) is not None and (y != r[c]):
+                if two and c not in said:
+                    said.append(c)
+                    print(f"note: column {c}: {r[c]} is read as {number(y):.12g}")
+                r[c] = y
 
 
 def read(path):
-    raw = Path(path).read_text(encoding="utf-8-sig", errors="replace")
+    try:
+        raw = nfc(Path(path).read_bytes().decode("utf-8-sig"))
+    except UnicodeDecodeError:
+        raise Stop(f"{path}: not UTF-8 text. Save it as CSV UTF-8 first, so that no letter is guessed")
     head = raw.split("\n", 1)[0]
     delim = max(",;\t|", key=head.count)
-    rows = [r for r in csv.DictReader(raw.splitlines(), delimiter=delim)]
+    reader = csv.reader(io.StringIO(raw, newline=""), delimiter=delim, strict=True)
+    try:
+        cols, *found = [(reader.line_num, [x.strip() for x in r]) for r in reader] or [(0, [])]
+    except csv.Error as e:
+        raise Stop(f"{path}: a quotation mark is not closed or stands in the middle of a cell, so the rows cannot be told apart (line {reader.line_num}: {e})")
+    cols, rows = cols[1], []
+    twice = [c for c in cols if c and cols.count(c) > 1]
+    if twice:
+        raise Stop(f"{path}: two columns are called {twice[0]}")
+    for line, r in found:
+        if any(r[len(cols):]):
+            raise Stop(f"{path}: line {line} has more cells than there are headings. A number written as 1,200 needs quotation marks in a table with commas")
+        if any(r):
+            rows.append(dict(zip(cols, r + [""] * (len(cols) - len(r)))))
     if not rows:
         raise Stop(f"{path}: no rows")
+    plain_numbers(rows, dict.fromkeys(cols), delim, path)
     return rows
 
 
@@ -122,8 +177,8 @@ def check_case(name, cases):
 # ---------------------------------------------------------------- numbers for one choice
 
 def measure(rows, value, how):
-    if "/" in value:
-        a, b = value.split("/", 1)
+    if isinstance(value, Ratio):
+        a, b = value.of
         pairs = [(number(r.get(a)), number(r.get(b))) for r in rows]
         pairs = [(x, y) for x, y in pairs if x is not None and y is not None]
         den = sum(y for _, y in pairs)
@@ -244,7 +299,7 @@ def top_rows(rows, case, col, n):
 
 
 def parse_cut(text):
-    m = re.fullmatch(r"(.+?)(>=|<=|>|<|=)(-?[\d.]+(?:,-?[\d.]+)*)", text.replace(" ", ""))
+    m = re.fullmatch(r"\s*(.+?)\s*(>=|<=|>|<|=)\s*(-?[\d.]+(?:\s*,\s*-?[\d.]+)*)\s*", text)
     if not m:
         raise Stop(f'cannot read "{text}". Write it like "eaters>=100,150,200"')
     return [(m.group(1), m.group(2), float(v)) for v in m.group(3).split(",")]
@@ -252,7 +307,7 @@ def parse_cut(text):
 
 def hidden_moves(rows, case, value, pair, cols):
     """Equal totals whose parts moved against each other."""
-    if "/" in value:
+    if isinstance(value, Ratio):
         return []
     a, b = pair
     out = []
@@ -286,7 +341,7 @@ def run(name, text, tables, o):
                    "how large a difference would matter?")
     used = [claim[1]] if claim[0] == "peak" else []
     v0, h0 = o.value[0], o.how[0]
-    unit_word = "" if "/" in v0 else f", {h0} over rows"
+    unit_word = "" if isinstance(v0, Ratio) else f", {h0} over rows"
     print(f"CLAIM   {name + ': ' if name else ''}{text}")
     state0, words0 = judge(claim, base, o.case, v0, h0, o.margin)
     print(f"base    {state0}: {words0}   [{v0}{unit_word}, {len(base)} rows]")
@@ -299,9 +354,9 @@ def run(name, text, tables, o):
 
     H = "How it was measured"
     for v in o.value:
-        for h in (o.how if "/" not in v else [h0]):
+        for h in ([h0] if isinstance(v, Ratio) else o.how):
             if (v, h) != (v0, h0):
-                add(H, v if "/" in v else f"{h} of {v}", base, v, h)
+                add(H, v if isinstance(v, Ratio) else f"{h} of {v}", base, v, h)
     subsets = [(f"{c}{s}{v:g}", cut_rows(base, (c, s, v))) for c, s, v in o.cut]
     subsets += [(f"the {n} rows of each case with most {c}", top_rows(base, o.case, c, n)) for c, n in o.top]
     for label, rs in subsets:
@@ -314,7 +369,7 @@ def run(name, text, tables, o):
         groups[H].append((label, s, w + inside))
     if o.cross:
         for v in o.value:
-            for h in (o.how if "/" not in v else [h0]):
+            for h in ([h0] if isinstance(v, Ratio) else o.how):
                 for label, rs in subsets:
                     if (v, h) != (v0, h0):
                         add("Two choices at once", f"{h} of {v}, {label}", rs, v, h)
@@ -328,7 +383,7 @@ def run(name, text, tables, o):
             continue
         have = defaultdict(set)
         for r in base:
-            if number(r.get(v0.split("/")[0])) is not None:
+            if number(r.get(v0.of[0] if isinstance(v0, Ratio) else v0)) is not None:
                 have[r.get(col)].add(r[o.case])
         shared = {lv for lv, cs in have.items() if len(cs) == len(cases)}
         if len(shared) < len(have):
@@ -398,22 +453,29 @@ def main(argv=None):
     o = p.parse_args(argv)
     try:
         for k in ("value", "how", "unit", "within"):
-            setattr(o, k, [x.strip() for x in getattr(o, k).split(",") if x.strip()])
+            setattr(o, k, [nfc(x.strip()) for x in getattr(o, k).split(",") if x.strip()])
         for h in o.how:
             if not re.fullmatch(r"mean|total|median|max|min|p\d+(\.\d+)?|share[<>]=?-?[\d.]+", h):
                 raise Stop(f'unknown way of summing "{h}"')
-        m = o.margin.strip()
+        o.case = nfc(o.case)
+        m = o.margin.replace(" ", "")
+        if not re.fullmatch(r"\d*\.?\d+%?", m):
+            raise Stop(f'cannot read --margin "{o.margin}". Write it like 5% or 0.3')
         o.margin = (float(m.rstrip("%")) / 100, True) if m.endswith("%") else (float(m), False)
-        o.cut = [c for t in o.cut for c in parse_cut(t)]
-        o.top = [(t.rsplit(":", 1)[0], int(n)) for t in o.top for n in t.rsplit(":", 1)[1].split(",")]
-        o.event = parse_cut(o.event)[0] if o.event else None
+        o.cut = [c for t in o.cut for c in parse_cut(nfc(t))]
+        tops = [re.fullmatch(r"(.+):([\d, ]+)", nfc(t)) or t for t in o.top]
+        for t in tops:
+            if isinstance(t, str):
+                raise Stop(f'cannot read --top "{t}". Write it like "eaters:5,20"')
+        o.top = [(t.group(1).strip(), int(n)) for t in tops for n in t.group(2).split(",") if n.strip()]
+        o.event = parse_cut(nfc(o.event))[0] if o.event else None
         tables = []
         for f in o.table:
             rows = read(f)
             if o.wide:
                 rows = unfold(rows, o.wide)
             for t in o.only:
-                c, _, v = t.partition("=")
+                c, _, v = (x.strip() for x in nfc(t).partition("="))
                 if c not in rows[0]:
                     raise Stop(f'{f}: no column "{c}"')
                 rows = [r for r in rows if r[c] == v]
@@ -421,17 +483,28 @@ def main(argv=None):
                 raise Stop(f"{f}: no rows left after --only")
             tables.append((f, rows))
         cols = set(tables[0][1][0])
-        need = [o.case] + o.unit + o.within + [c for v in o.value for c in v.split("/")] + [c[0] for c in o.cut] + [c for c, _ in o.top]
+        for i, v in enumerate(o.value):
+            if "/" in v and v not in cols:                  # a heading such as km/h is one column
+                o.value[i] = v = Ratio(v)
+                halves = [(v[:k], v[k + 1:]) for k, x in enumerate(v) if x == "/"]
+                v.of = next((h for h in halves if set(h) <= cols), halves[0])
+        used = list(dict.fromkeys(c for v in o.value for c in (v.of if isinstance(v, Ratio) else [v])))
+        need = [o.case] + o.unit + o.within + used + [c[0] for c in o.cut] + [c for c, _ in o.top]
         for c in need + ([o.event[0]] if o.event else []):
             if c not in cols:
                 raise Stop(f'no column "{c}". The columns are: {", ".join(sorted(cols))}')
-        for v in o.value:
-            for c in v.split("/"):
-                if all(number(r.get(c)) is None for r in tables[0][1]):
-                    raise Stop(f'column "{c}" holds no numbers')
-        todo = [("", c) for c in o.claim]
+        for c in used:
+            if all(number(r[c]) is None for r in tables[0][1]):
+                raise Stop(f'column "{c}" holds no numbers')
+        for path, rows in tables:
+            for c in dict.fromkeys(used + [c[0] for c in o.cut]):
+                odd = [r[c] for r in rows if number(r.get(c, "")) is None and r.get(c, "").lower() not in BLANK]
+                if odd:
+                    print(f"note: {Path(path).name}: {len(odd)} cell{'s' * (len(odd) > 1)} of {c} {'are no numbers and are' if len(odd) > 1 else 'is no number and is'} "
+                          f"left out, such as {', '.join(dict.fromkeys(odd[:9]))}")
+        todo = [("", nfc(c)) for c in o.claim]
         if o.claims:
-            for line in Path(o.claims).read_text(encoding="utf-8").splitlines():
+            for line in nfc(Path(o.claims).read_text(encoding="utf-8-sig")).splitlines():
                 line = line.split("#", 1)[0].strip()
                 if line:
                     a, sep, b = line.partition("::")
@@ -461,4 +534,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")     # a pipe on Windows is not, and would stop at the first letter it lacks
     raise SystemExit(main())

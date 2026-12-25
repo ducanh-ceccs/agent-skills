@@ -153,6 +153,41 @@ class Day(unittest.TestCase):
         self.assertNotIn("asked", out)
         self.assertNotIn("hunter2", (self.top / "day.md").read_text())
 
+    def test_the_sheet_is_private_and_replaces_nothing_else(self):
+        self.session("s", row("user", f"{DAY}T09:00", "half \ud83d an emoji", self.work))
+        (self.top / "thesis.md").write_text("ten years")
+        self.assertEqual(self.run_it("--out", str(self.top / "thesis.md"))[0], 2)
+        self.assertEqual((self.top / "thesis.md").read_text(), "ten years")
+        for _ in range(2):      # its own sheet it does replace
+            self.assertEqual(self.run_it("--out", str(self.top / "day.md"))[0], 0)
+        self.assertEqual((self.top / "day.md").stat().st_mode & 0o777, 0o600)
+
+    def test_answered_after_midnight(self):
+        self.session("late", row("user", f"{DAY}T23:59", "Draw the map", self.work), said("2026-05-13T00:04", "Drawn.", self.work))
+        out = self.run_it()[1]
+        self.assertIn("came back after the window, at 05-13 00:04", out)
+        self.assertNotIn("no reply yet", out)
+
+    @unittest.skipUnless(shutil.which("git"), "git is not installed")
+    def test_git_reads_everything_or_says_so_and_writes_nothing(self):
+        self.git("init", "-q", "-b", "main")
+        self.commit("ab_notes.md", f"{DAY}T08:00:00+00:00", "first")
+        (self.work / "new").mkdir()
+        (self.work / "new" / "table.csv").write_text("1")
+        os.utime(self.work / "new", (1, 1))                       # the folder is old, the file in it is not
+        self.git("mv", "ab_notes.md", "m\u1edbi  2.md")
+        (self.work / "notes.md").write_text("in the list of ignored files")
+        (self.work / ".git" / "info" / "exclude").write_text("notes.md\n")
+        os.utime(self.work / "new" / "table.csv")
+        index = (self.work / ".git" / "index").read_bytes()
+        out = self.run_it("--repo", str(self.work), until="2100-01-01")[1]
+        self.assertIn("new/table.csv", out)
+        self.assertIn("m\u1edbi  2.md", out)
+        self.assertNotIn(" notes.md", out)
+        self.assertEqual((self.work / ".git" / "index").read_bytes(), index)
+        (self.work / ".git" / "HEAD").write_text("rubbish")
+        self.assertIn("git could not read this", self.run_it("--repo", str(self.work), until="2100-01-01")[1])
+
     def test_empty_and_wrong(self):
         self.assertEqual(self.run_it()[0], 1)
         self.assertEqual(self.run_it(since="soon")[0], 2)

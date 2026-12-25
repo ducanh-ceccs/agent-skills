@@ -31,8 +31,8 @@ or new is, with a changed sentence it stood in.
   the word may no longer be.
 
 Status 0 when nothing was lost or added, 1 otherwise, 2 when a file cannot be read. Only the standard
-library is used. A .docx is read from its XML, so text in text boxes, headers and footers is not seen,
-and text marked as deleted by tracked changes is left out.
+library is used. A .docx is read from its XML: text in headers and footers is not seen, and text that tracked
+changes delete or move away is left out.
 
 What was checked is that the same digits, citation marks and listed words are in both versions. What was
 not checked is everything about meaning: a number can keep its digits and change what it is said about, its
@@ -50,9 +50,10 @@ import re
 import sys
 import unicodedata
 import zipfile
+import zlib
 import xml.etree.ElementTree as ET
 from collections import Counter
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 GROUP_SPACES = "\u00a0\u202f\u2009"  # no-break, narrow no-break and thin space, used between groups of three digits
@@ -88,25 +89,66 @@ def stop(message: str) -> None:
     sys.exit(2)
 
 
+UNREADABLE = (OSError, KeyError, IndexError, ValueError, TypeError, RuntimeError, EOFError, zipfile.BadZipFile, zlib.error, ET.ParseError)
+
+
+def unzip(path) -> zipfile.ZipFile:
+    """An Office file as the zip it is. One that would fill the memory when unpacked is refused."""
+    z = zipfile.ZipFile(path)
+    if sum(i.file_size for i in z.infolist() if i.filename.endswith(".xml")) > 1 << 29:
+        raise ValueError("it unpacks to more than 500 MB of text")
+    return z
+
+
+def why_not(path, e: Exception) -> str:
+    """Why an Office file cannot be read, in words of the person who has it."""
+    try:
+        with open(path, "rb") as f:
+            if f.read(8) == b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1":
+                return "it is an old .doc file or is protected by a password; save it as .docx without a password"
+    except OSError:
+        pass
+    return str(e)
+
+
+SKIP = {W + "pPr", W + "rPr", W + "moveFrom", "{http://schemas.openxmlformats.org/markup-compatibility/2006}Fallback"}
+MARKS = {W + "tab": " ", W + "br": " ", W + "cr": " ", W + "noBreakHyphen": "-"}
+
+
+def paragraphs(e):
+    """The paragraphs of a .docx in order. A text box is stored twice, for old and new programs, and counts once; text
+    that tracked changes moved away is left out."""
+    for c in e:
+        if c.tag not in SKIP:
+            if c.tag == W + "p":
+                yield c
+            yield from paragraphs(c)
+
+
+def text_of(p) -> str:
+    """The text of one paragraph, without that of a text box hung on it, which comes as a paragraph of its own."""
+    return "".join((c.text or "") if c.tag == W + "t" else MARKS.get(c.tag) or text_of(c) for c in p if c.tag not in SKIP and c.tag != W + "p")
+
+
 def read(path: str) -> str:
     try:
         if path.lower().endswith(".docx"):
-            with zipfile.ZipFile(path) as z:
+            with unzip(path) as z:
                 parts = ["word/document.xml"] + [n for n in ("word/footnotes.xml", "word/endnotes.xml") if n in z.namelist()]
                 roots = [ET.fromstring(z.read(n)) for n in parts]
-            text = "\n".join("".join(t.text or "" for t in p.iter(W + "t")) for root in roots for p in root.iter(W + "p"))
+            text = "\n\n".join(text_of(p) for root in roots for p in paragraphs(root))
         else:
             with open(path, "rb") as f:
                 text = f.read().decode("utf-8-sig")
     except UnicodeDecodeError:
         stop(f"cannot read {path}: it is not UTF-8 text. Convert it first, for example with iconv, so that no letter is guessed.")
-    except (OSError, KeyError, zipfile.BadZipFile, ET.ParseError) as e:
-        stop(f"cannot read {path}: {e}")
+    except UNREADABLE as e:
+        stop(f"cannot read {path}: {why_not(path, e)}")
     return unicodedata.normalize("NFC", text.replace("\r\n", "\n").replace("\r", "\n"))
 
 
 def sentences(text: str) -> list[str]:
-    flat = re.sub(r"[ \t\u00a0]+", " ", text)
+    flat = re.sub(r"[ \t\u00a0]+", " ", re.sub(r"(?<=\d)\u00a0(?=\d{3}(?!\d))", "\u202f", text))      # 1 240 stays one number
     out: list[str] = []
     for block in re.split(r"\n\s*\n|\n(?=[#|*\-\d>])", flat):
         glued = ""
@@ -116,7 +158,7 @@ def sentences(text: str) -> list[str]:
                 out.append(glued)
                 glued = ""
         out.append(glued)
-    return [s.strip() for s in out if s.strip()]
+    return [re.sub(r"\s*\n\s*", " ", s).strip() for s in out if s.strip()]
 
 
 def one_number(digits: list[str], marks: list[str], comma: bool) -> Decimal | None:
@@ -154,7 +196,8 @@ def scan_numbers(s: str, comma: bool) -> list[tuple[int, int, str]]:
         while k < n and s[k].isalpha():
             k += 1
         inside_a_word = (i > 0 and (s[i - 1].isalpha() or s[i - 1] == "_")) or (i > 1 and s[i - 1] == "-" and s[i - 2].isalpha())
-        if inside_a_word or (j < k < n and s[k] in DIGITS):  # v2, RUN-12, 5h30, a1b2c3
+        area = re.match(r"[kcmd]?m[23](?!\w)", s[j:j + 4])  # 12m2 is a number with its unit
+        if inside_a_word or (j < k < n and s[k] in DIGITS and not area):  # v2, RUN-12, 5h30, a1b2c3
             i = k if k > j else j
             while i < n and (s[i].isalnum() or s[i] == "_"):
                 i += 1
@@ -175,7 +218,7 @@ def scan_numbers(s: str, comma: bool) -> list[tuple[int, int, str]]:
         percent = re.match(r"\s?\\?%", s[j:j + 3])
         shown = format(value.normalize(), "f") if value else "0"
         out.append((start, j + (percent.end() if percent else 0), shown + (" %" if percent else "")))
-        i = j
+        i = j + area.end() if area else j
     return out
 
 
@@ -410,7 +453,11 @@ def main() -> int:
     ap.add_argument("--ignore-years", action="store_true", help="leave out four-digit numbers that look like years")
     ap.add_argument("--limit", type=int, default=15, help="pairs shown in each of the two lists of wording (default 15, 0 for all)")
     a = ap.parse_args()
-    b, c = sentences(read(a.before)), sentences(read(a.after))
+    before, after = read(a.before), read(a.after)
+    b, c = sentences(before), sentences(after)
+    others = sorted(set(re.findall(r"\\(?:input|include|subfile)(?![A-Za-z])\s*\{?([^\s{}\\]+)", before + after)))
+    if others:
+        print(f"note: this LaTeX file pulls in {', '.join(others)}, and only what stands in the file itself is compared")
     nb, _ = numbers(b, a)
     nc, _ = numbers(c, a)
     cb, _ = citations(b)
@@ -439,4 +486,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")     # a pipe on Windows is not, and would stop at the first letter it lacks
     raise SystemExit(main())

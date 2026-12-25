@@ -41,13 +41,15 @@ the first author and the year.
 Ends with status 0 when nothing is reported, 1 when there is a fault, 2 when the table cannot be used.
 
 What it cannot tell you: whether the passage means what the cell says, whether the right number was taken from the
-page (12 may stand there for something else), and whether the study was understood. Numbers in a picture or a scan
-are not in the text and are reported as not found, so look at the page (pdf_show.py draws it) before you change a cell.
+page (12 may stand there for something else, and signs are not compared, since a fall of 12 may stand for -12), and
+whether the study was understood. Numbers in a picture or a scan are not in the text and are reported as not found,
+so look at the page (pdf_show.py draws it) before you change a cell.
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import io
 import re
 import sys
 import unicodedata
@@ -83,19 +85,26 @@ def stop(message: str) -> None:
 def read_tables(path: Path) -> list[tuple[int, list[str], list[tuple[int, list[str]]]]]:
     """Tables as (line of the heading, headings, rows with their line)."""
     try:
-        text = path.read_text(encoding="utf-8-sig")
+        text = unicodedata.normalize("NFC", path.read_text(encoding="utf-8-sig"))
     except (OSError, UnicodeDecodeError) as e:
         stop(f"{path}: cannot be read as UTF-8 text ({e})")
     if path.suffix.lower() in (".csv", ".tsv"):
-        rows = list(csv.reader(text.splitlines(True), delimiter="\t" if path.suffix.lower() == ".tsv" else ","))
-        rows = [(i + 1, [c.strip() for c in r]) for i, r in enumerate(rows) if any(c.strip() for c in r)]
+        reader = csv.reader(io.StringIO(text, newline=""), delimiter="\t" if path.suffix.lower() == ".tsv" else max(",;", key=text.split("\n", 1)[0].count), strict=True)
+        rows, start = [], 1
+        try:
+            for r in reader:
+                if any(c.strip() for c in r):
+                    rows.append((start, [c.strip() for c in r]))
+                start = reader.line_num + 1
+        except csv.Error as e:
+            stop(f"{path}: a quotation mark is not closed or stands in the middle of a cell (row from line {start}: {e})")
         return [(1, rows[0][1], rows[1:])] if rows else []
     split = lambda l: [c.replace("\\|", "|").strip() for c in re.split(r"(?<!\\)\|", l.strip().strip("|") if not l.strip().endswith("\\|") else l.strip().lstrip("|"))]
     out, lines, i = [], text.splitlines(), 0
     while i + 1 < len(lines):
-        if lines[i].lstrip().startswith("|") and re.fullmatch(r"\s*\|?(\s*:?-+:?\s*\|)+\s*:?-*:?\s*\|?\s*", lines[i + 1]):
+        if "|" in lines[i] and re.fullmatch(r"\s*\|?(\s*:?-+:?\s*\|)+\s*:?-*:?\s*\|?\s*", lines[i + 1]):
             head, rows, j = split(lines[i]), [], i + 2
-            while j < len(lines) and lines[j].lstrip().startswith("|"):
+            while j < len(lines) and "|" in lines[j]:
                 rows.append((j + 1, split(lines[j])))
                 j += 1
             out.append((i + 1, head, rows))
@@ -124,8 +133,8 @@ def roles(head: list[str], a) -> dict[str, list[int]]:
 
 
 def key(study: str) -> str:
-    t = unicodedata.normalize("NFD", study.lower())
-    return re.sub(r"[^a-z0-9]+", " ", "".join(c for c in t if not unicodedata.combining(c))).strip()
+    t = unicodedata.normalize("NFD", study.lower().replace("\u0111", "d"))
+    return re.sub(r"[\W_]+", " ", "".join(c for c in t if not unicodedata.combining(c))).strip()
 
 
 def pages_named(m: re.Match) -> list[int]:
@@ -145,9 +154,10 @@ def printed_ways(number: str) -> str:
     whole = re.sub(r"[.,]", "", n)
     if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+|\d{4,}", n):
         ways += [whole, f"{int(whole):,}".replace(",", "[.,]")]
-    m = re.fullmatch(r"(\d+)[.,](\d+?)0*", n)
+    m = re.fullmatch(r"(\d+|\d{1,3}(?:([.,])\d{3})+(?!\2))[.,](\d+?)0*", n)
     if m:
-        ways.append(rf"{m.group(1)}[.,]{m.group(2)}0*")
+        front = re.sub(r"\D", "", m.group(1))
+        ways += [rf"{w}[.,]{m.group(3)}0*" for w in (front, f"{int(front):,}".replace(",", "[.,]"))]
     return "|".join(ways)
 
 
@@ -181,7 +191,7 @@ def find_file(study: str, cell: str, folder: Path, files: list[Path]) -> tuple[P
     name = re.sub(r"[*`]", "", cell).strip()
     if name:
         name = re.sub(r"^\[.*?\]\((.*?)\)$", r"\1", name)
-        hit = [f for f in files if f == folder / name or f.name == Path(name).name]
+        hit = [f for f in files if f == folder / name or unicodedata.normalize("NFC", f.name) == Path(name).name]
         return (hit[0], "") if hit else (None, f"the file {name} is not in {folder}")
     m = re.search(r"(?:19|20)\d\d", study)
     first = key(study).split(" ")[0] if key(study) else ""
@@ -223,6 +233,8 @@ def main() -> int:
         for at, row in rows:
             row += [""] * (len(head) - len(row))
             study = bare(row[role["study"][0]])
+            if len(row) > len(head):
+                faults.append(f"line {at}, {study[:50]}: {len(row)} cells under {len(head)} headings, so what stands where is not sure (a bar inside a cell is written \\|)")
             if not study:
                 continue
             count["studies"] += 1
@@ -317,4 +329,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")     # a pipe on Windows is not, and would stop at the first letter it lacks
     sys.exit(main())

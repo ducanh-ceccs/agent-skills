@@ -6,6 +6,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
 import zlib
 from pathlib import Path
 
@@ -93,6 +94,14 @@ def main() -> None:
             assert run(pdf, "anything", "--page", 3, "-o", out / "f.png", *use)[0] == 2
             code, text, err = run(pdf, "--page", 3, "-o", out / "f.png", *use)
             assert code == 0 and not yellow_rows(out / "f.png"), (e, text, err)
+        # A page that repeats itself, such as a table, does not make the search for the parts of a passage endless.
+        make_pdf(d / "rep.pdf", [["yes no 12 kg " * 8] * 45] * 2)
+        begin = time.time()
+        assert run(d / "rep.pdf", " ".join(["yes no kg"] * 8), "-o", d / "r.png")[0] == 1 and time.time() - begin < 8
+        # The lines of Markdown also work for a file whose name holds spaces and brackets.
+        make_pdf(d / "my paper (1).pdf", PAGES[:1])
+        code, text, err = run(d / "my paper (1).pdf", "numbered tickets", "-o", d / "my shots")
+        assert code == 0 and f"](<{d / 'my shots' / 'my paper (1)_p1.png'}>)" in text, text
         (d / "x.pdf").write_text("not a PDF")
         assert run(d / "x.pdf", "word", "-o", d)[0] == 2
         assert run(d / "none.pdf", "word", "-o", d)[0] == 2

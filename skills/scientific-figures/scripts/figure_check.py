@@ -29,11 +29,13 @@ understands it. It sees only what is in the figure: rows dropped before plotting
 images that are already coloured (RGB), 3D axes and other plotting libraries are not read. So look at the picture
 as well.
 
-Running a script: it runs as usual, but figures are not saved and files it opens for writing with Python go
-nowhere, so its outputs stay as they are; the only files written are those of --png. Programs it starts and compiled writers (Parquet, NetCDF) are not held
-back. --allow-writes lets everything through. Needs matplotlib and numpy.
+Running a script: it runs as usual, but figures are not saved, and files it writes with Python go to a scratch
+folder that is deleted at the end (the script itself can read them again). Moving and deleting files does nothing.
+So its outputs stay as they are, and the only files written are those of --png. NOT held back: programs it starts,
+compiled writers (Parquet, NetCDF, HDF5, SQLite), and what it sends over the network. Run only a script you wrote or
+read, and one with such writers on a copy. --allow-writes lets everything through. Needs matplotlib and numpy.
 
-Status 0: no LOOK. 1: at least one. 2: the script failed or drew nothing.
+Status 0: no LOOK. 1: at least one. 2: the script failed or drew nothing, or a figure could not be read.
 """
 # The way of running a script with savefig replaced, and the comparison of text boxes, follow
 # figure_layout_probe.py in WUBING2023/PaperSpine (MIT, (c) 2026 PaperSpine contributors).
@@ -41,13 +43,18 @@ from __future__ import annotations
 
 import argparse
 import builtins
+import bz2
 import io
 import logging
 import os
+import pathlib
 import re
 import runpy
+import shutil
 import sys
+import tempfile
 import warnings
+import weakref
 from collections import defaultdict
 from typing import NamedTuple
 
@@ -316,7 +323,6 @@ def check_bars(ax, where):
 def check_scales(fig, name):
     """Panels a reader will hold against each other: same axis label, or same row or column with a label only at the edge."""
     axes = [a for a in name if not hasattr(a, "get_zlim") and not is_drawing(a)]
-    taken = set()
     for which in ("y", "x"):
         groups = defaultdict(list)
         for ax in axes:
@@ -457,7 +463,7 @@ def texts(fig):
     """Text that is really drawn, with its panel. Matplotlib keeps labels of ticks outside the axes, which never reach the page."""
     hidden, home = set(), {}
     for ax in fig.axes:
-        for axis in (getattr(ax, "xaxis", None), getattr(ax, "yaxis", None)):
+        for axis in (getattr(ax, f"{k}axis", None) for k in "xyz"):
             if axis is None:
                 continue
             shown = {id(t) for t in axis._update_ticks()} if ax.get_visible() and ax.axison and axis.get_visible() else set()
@@ -640,17 +646,50 @@ class HELD:
     off = False             # lifted for a moment while a picture for --png is written
 
 
-def hold_writes():
-    real = builtins.open
+def hold_writes(scratch):
+    """Send what Python writes to the scratch folder, and let moving and deleting do nothing. Gives the way back."""
+    real, real_low, made = builtins.open, os.open, {}
+
+    def away(file, keep):
+        """The file in the scratch folder that stands for one the script writes."""
+        name = os.path.abspath(os.fsdecode(file))
+        if name not in made:
+            made[name] = os.path.join(scratch, str(len(made)))
+            if keep and os.path.isfile(name):
+                with real(name, "rb") as f, real(made[name], "wb") as g:
+                    shutil.copyfileobj(f, g)
+        return made[name]
 
     def opened(file, mode="r", *a, **k):
-        if not HELD.off and isinstance(file, (str, bytes, os.PathLike)) and any(c in str(mode) for c in "wax+"):
-            return real(os.devnull, mode.replace("x", "w").replace("a", "w") if isinstance(mode, str) else mode, *a, **k)
+        if not HELD.off and isinstance(file, (str, bytes, os.PathLike)):
+            if any(c in str(mode) for c in "wax+"):
+                file, mode = away(file, "a" in mode or "+" in mode), mode.replace("x", "w")
+                k.pop("opener", None)                       # pathlib of Python 3.9 would open the real file with it
+            elif os.path.abspath(os.fsdecode(file)) in made:
+                file = away(file, False)
+                k.pop("opener", None)
         return real(file, mode, *a, **k)
-    builtins.open = io.open = opened
-    os.makedirs = os.mkdir = lambda *a, **k: None
-    for fn in ("remove", "unlink", "rename", "replace", "rmdir"):
-        setattr(os, fn, lambda *a, **k: None)
+
+    def opened_low(file, flags, mode=0o777, **k):
+        if not HELD.off and flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC):
+            return real_low(away(file, True), (flags | os.O_CREAT) & ~os.O_EXCL, 0o600)
+        return real_low(file, flags, mode, **k)
+
+    nothing = lambda *a, **k: None
+    swaps = [(builtins, "open", opened), (io, "open", opened), (bz2, "_builtin_open", opened), (os, "open", opened_low)]
+    swaps += [(os, fn, nothing) for fn in ("makedirs", "mkdir", "remove", "unlink", "rename", "replace", "rmdir", "truncate", "symlink", "link", "chmod", "utime")]
+    old = getattr(pathlib, "_NormalAccessor", None)         # Python 3.9 and 3.10 keep their own copies of these functions there
+    swaps += [(old, fn, staticmethod(nothing)) for fn in ("mkdir", "unlink", "rename", "replace", "rmdir", "chmod", "utime", "symlink", "link", "touch") if hasattr(old, fn)]
+    if old:
+        swaps.append((old, "open", staticmethod(opened if old.open is io.open else opened_low)))
+    before = [(where, fn, vars(where)[fn]) for where, fn, _ in swaps if fn in vars(where)]
+    for where, fn, new in swaps:
+        setattr(where, fn, new)
+
+    def back():
+        for where, fn, was in before:
+            setattr(where, fn, was)
+    return back
 
 
 def run(script, args, width_mm, min_pt, allow_writes, quiet, png=None) -> int:
@@ -660,26 +699,35 @@ def run(script, args, width_mm, min_pt, allow_writes, quiet, png=None) -> int:
     from matplotlib.figure import Figure
     with open(script, encoding="utf-8", errors="replace") as f:
         source = f.read()
-    rows, looks, seen, all_colours = {}, 0, {}, defaultdict(dict)
+    rows, looks, count, unread, all_colours = {}, 0, 0, 0, defaultdict(dict)
+    seen = weakref.WeakKeyDictionary()              # figure -> its number of parts, the name it was saved under, what was found
     watch_readers(source, rows)
     save = Figure.savefig
 
-    def look(fig, title, tight):
-        nonlocal looks
-        state = (len(fig.findobj()), title.rsplit(".", 1)[0])
-        if seen.get(id(fig), (None,))[0] == state[0] and state[0]:
-            return
-        seen[id(fig)] = state
+    def look(fig, title, tight, saved=True):
+        nonlocal looks, count, unread
+        parts, stem = len(fig.findobj()), title.rsplit(".", 1)[0]
+        last = seen.get(fig)
+        if last and last[0] == parts and (last[1] == stem or not saved):
+            return                                  # saved again in another format, or shown after it was saved
+        count += 1
         try:
             found = check(fig, data=dict(rows), width_mm=width_mm, min_pt=min_pt, tight=tight)
         except Exception as e:          # a figure this program cannot read must not stop the script
             print(f"{title}: could not be read ({type(e).__name__}: {e})")
+            found = None
+        seen[fig] = parts, stem, found
+        if found is None:
+            unread += 1
+            return
+        if last and last[2] == found:
+            print(f"{title}: the same remarks as {last[1]}")
             return
         looks += show(found, title, quiet)
         if png:
             HELD.off = True
             try:
-                save(fig, os.path.join(png, f"{len(seen)}_{title.rsplit('.', 1)[0]}.png"), dpi=min(fig.dpi, 150), **({"bbox_inches": "tight"} if tight else {}))
+                save(fig, os.path.join(png, f"{count}_{stem}.png"), dpi=min(fig.dpi, 150), **({"bbox_inches": "tight"} if tight else {}))
             finally:
                 HELD.off = False
         for label, cs in colours(names(fig)).items():
@@ -694,14 +742,14 @@ def run(script, args, width_mm, min_pt, allow_writes, quiet, png=None) -> int:
 
     def shown(*a, **k):
         for n in plt.get_fignums():
-            look(plt.figure(n), f"figure {n}", False)
+            look(plt.figure(n), f"figure {n}", False, saved=False)
 
     Figure.savefig, plt.show = savefig, shown
     if png:
         png = os.path.abspath(png)
         os.makedirs(png, exist_ok=True)
-    if not allow_writes:
-        hold_writes()
+    scratch = tempfile.mkdtemp(prefix="figure_check_")
+    release = (lambda: None) if allow_writes else hold_writes(scratch)
     old, sys.argv = sys.argv, [script, *args]
     sys.path.insert(0, os.path.dirname(os.path.abspath(script)))
     failed = None
@@ -713,18 +761,20 @@ def run(script, args, width_mm, min_pt, allow_writes, quiet, png=None) -> int:
         failed = f"{type(e).__name__}: {e}"
     finally:
         sys.argv = old
-    if not seen:
+    if not count:
         shown()
+    release()
+    shutil.rmtree(scratch, ignore_errors=True)
     for label, cs in all_colours.items():
         if len(set(cs.values())) > 1:
             print(f"  ASK   scale   between figures: '{label[:40]}' is " + " and ".join(f"{c} in {w}" for c, w in list(cs.items())[:3]))
     if failed:
         hint = "" if allow_writes or "FileNotFound" not in failed else "\nIf it needs a file it had just written, try --allow-writes on a copy."
         print(f"The script stopped before its end, so later figures were not seen. {failed}{hint}")
-    elif not seen:
+    elif not count:
         print("The script drew no matplotlib figure.")
     print("Not checked: whether the figure answers its question, and whether the numbers are right. Look at the picture.")
-    return 2 if failed or not seen else int(bool(looks))
+    return 2 if failed or unread or not count else int(bool(looks))
 
 
 def main() -> int:
@@ -745,4 +795,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")     # a pipe on Windows is not, and would stop at the first letter it lacks
     raise SystemExit(main())

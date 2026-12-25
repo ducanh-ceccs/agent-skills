@@ -29,6 +29,7 @@ WEEKS = 30
 def main():
     rng = random.Random(7)
     out = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parent) / "results.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
     rows = []
     for school, usual, late, oven in SCHOOLS:
         for year in (1, 2):

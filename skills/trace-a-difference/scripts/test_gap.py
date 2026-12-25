@@ -58,6 +58,45 @@ def without_options() -> None:
         assert code == 2 and "Say which with --key" in out and "kind, cost" in out, out
 
 
+def nothing_passed_over() -> None:
+    """Agreement is said only when it is so, two cases are not taken for one, and a table that cannot be read is no difference."""
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+
+        def pair(a, b, *options):
+            for name, text in (("a.csv", a), ("b.csv", b)):
+                (d / name).write_bytes(text if isinstance(text, bytes) else text.encode("utf-8"))
+            return run("a.csv", "b.csv", *options, cwd=d)
+        key = ("--key", "site", "--value", "n")
+        # A cell that is no number on either side has changed; a column is gone; a text column beside a wide table has changed.
+        code, out = pair("site,mass\nA,12 kg\nB,3\nC,4\n", "site,mass\nA,15 kg\nB,3\nC,4\n")
+        assert code == 1 and "A: '12 kg' -> '15 kg'" in out and "the two tables differ" in out, out
+        code, out = pair("site,x,y\nA,1.5,2.5\nB,3.5,4.5\n", "site,x\nA,1.5\nB,3.5\n")
+        assert code == 1 and "columns only in old: y" in out and "do not have the same columns" in out, out
+        head = "site," + ",".join(f"m_{i}" for i in range(6)) + ",state\n"
+        code, out = pair(head + "A,1,2,3,4,5,6,open\n", head + "A,1,2,3,4,5,6,shut\n")
+        assert code == 1 and "not the same in both tables: state" in out, out
+        # How numbers were read is said without --value too, and the proposed command repeats the options.
+        code, out = pair("site;n\nA;1.234\nB;3,5\n", "site;n\nA;1.234\nB;3,75\n", "--sep", ";")
+        assert "decimal comma" in out and "point read as a thousands separator" in out and "--sep ';' --value n" in out, out
+        # Names in another script and long numbers are not run together.
+        code, out = pair("site,n\n\u5317\u4eac,1\n", "site,n\n\u4e0a\u6d77,1\n", *key, "--fold-keys")
+        assert "in both 0" in out, out
+        code, out = pair("site,n\n12345678901234567,1\n", "site,n\n12345678901234568,1\n", *key, "--number-keys")
+        assert "in both 0" in out, out
+        code, out = pair("site,n\n12345678901234567,1\n", "site,n\n0012345678901234567.0,1\n", *key, "--number-keys")
+        assert code == 0 and "in both 1" in out, out
+        # Status 2 and a sentence: bytes of no known alphabet, numbers too large to add, a repeated key at the end of a long table.
+        for a, b, options in ((b"site,n\nA\x81\x8d,1\n", "site,n\nA,1\n", ()), ("site,n\nA,1e308\nB,1e308\n", "site,n\nA,1e308\nB,1.1e308\n", key),
+                              ("site,n\n" + "".join(f"k{i},1\n" for i in range(100_000)) + "k99999,2\n", "site,n\nA,1\n", ("--key", "site"))):
+            code, out = pair(a, b, *options)
+            assert code == 2 and "Traceback" not in out, out[-400:]
+        # A separator that only the header has at its end is no reason to refuse, with or without --value; old Mac line ends are read.
+        for options in ((), key):
+            code, out = pair("site,n,\nA,1\nB,2\n", b"site,n\rA,1\rB,3\r", *options)
+            assert code == 1 and "+1" in out, out
+
+
 def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         d = Path(tmp)
@@ -200,6 +239,7 @@ def main() -> None:
         assert "checked here: every row of both files was read, no key repeats, and the three parts add up to the gap." in out, out
         assert "not checked, and not in the tables: whether 'cost' and 'cost_total' hold the same quantity in the same unit" in out, out
     without_options()
+    nothing_passed_over()
     print("gap.py: all checks passed")
 
 

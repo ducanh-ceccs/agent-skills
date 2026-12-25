@@ -208,6 +208,33 @@ def check_later(roots, claude):
     assert "messages written by a program or another agent, marked: 3" in out, out
 
 
+def odd_rows(d: Path) -> None:
+    """What once ended the listing, took minutes, or let a secret through."""
+    def row(clock, text):
+        return {"type": "user", "timestamp": f"2021-04-01T{clock}Z", "cwd": "/work/kiln", "message": {"role": "user", "content": text}}
+    hidden = ("plover", "plugh", "xyzzy", "horse", "sesame", "zork,frotz")
+    write(d / "odd.jsonl", [
+        row("08:00:00.12", "half an emoji \ud83d here"),
+        row("08:00:01.1234567", 'the body was "{\\"api_key\\": \\"plugh plover\\", \\"n\\": 3}"'),
+        row("08:00:02", "fetch --password \"correct horse\" --token 'open sesame' secret=zork,frotz now"),
+        row("08:00:03", "a ruler: " + "-" * 60_000 + " a long word: " + "token_" * 20_000 + " and tags: " + "<my-item> word " * 4_000),
+        {"type": "assistant", "timestamp": "2021-04-01T08:01:00.000Z", "message": {"role": "assistant", "content": [
+            {"type": "tool_use", "id": "t1", "name": "Bash", "input": {"command": "curl -d '{\"password\": \"xyzzy plover\"}' x"}}]}},
+    ])
+    began = datetime.now()
+    code, out = run("messages", "--root", str(d), "--tz", "UTC", "--full")
+    assert code == 0 and "user messages: 4" in out and "half an emoji ? here" in out and (datetime.now() - began).total_seconds() < 10, out[:600]
+    assert not any(h in out for h in hidden) and "secret=*** now" in out, out[:900]
+    out = run("resume", "odd", "--root", str(d), "--tz", "UTC")[1]
+    assert "last tool call" in out and not any(h in out for h in hidden), out[-600:]
+    # A reader such as `head` that stops early causes no noise.
+    write(d / "long.jsonl", [row(f"09:{m:02d}:{s:02d}", "word " * 30) for m in range(60) for s in range(30)])
+    p = subprocess.Popen([sys.executable, str(SESSIONS), "messages", "--root", str(d)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    p.stdout.readline()
+    p.stdout.close()
+    assert p.stderr.read() == "" and p.wait() == 0
+
+
 def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         claude, cdx = build(Path(tmp))
@@ -314,6 +341,8 @@ def main() -> None:
         assert run("list", *roots, "--tz", "Nowhere/Land")[0] == 2
         assert run("list", *roots, "--tz", "UTC", "--since", "1999-01-01", "--until", "1999-01-02")[0] == 1
         check_later(roots, claude)
+    with tempfile.TemporaryDirectory() as tmp:
+        odd_rows(Path(tmp))
     print("sessions.py: all checks passed")
 
 
