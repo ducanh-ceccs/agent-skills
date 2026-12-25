@@ -8,7 +8,7 @@ A skill can fail in three ways: it does not open when it should, it opens and do
 
 `python3 tools/check_repo.py` copies every skill folder alone into an empty directory and checks it there, from another working folder: the frontmatter, the length of the description, that every path named in `SKILL.md` or `README.md` exists, that no file is left over, that no other skill is needed, and that every test passes. The tests run with an empty home folder, so that they cannot lean on what happens to be on one machine. 22 skills, 29 test files, no problem, about half a minute. The same check runs on GitHub at every push, on Python 3.9 and 3.13. Its first run failed, on a real fault: `sessions.py` could not read a file given by its path on a machine without any session folder.
 
-One of the three plugins was installed from GitHub into an empty configuration of Claude Code, and its skills were on offer there. The other two and the way through Codex plugins were not tried.
+The three plugins were installed, updated and removed from a copy on one machine, in Claude Code and in Codex, each into an empty configuration. From GitHub itself only one was installed, in Claude Code. In each case the skills of the installed part were on offer and the others were not.
 
 ## 2. The scripts
 
