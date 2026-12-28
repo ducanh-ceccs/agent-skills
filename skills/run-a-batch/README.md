@@ -10,9 +10,8 @@ result is a third of the size of the others. The terminal that started it all wa
 is missing" again, some of those jobs may still be alive, and two copies now write to the same file.
 
 GNU parallel and its kin keep a job log, but write a line only when a job ends. We tried it: seven jobs, three at a time, parallel killed in the
-middle and started again with `--resume`. Three jobs that were still alive were started a second time. A lock around each job prevents that. Five lines with `flock`, printed in
-`SKILL.md`, are enough for a small batch; the wrapper in this folder adds the reason of a failure, a check on cut results and the version
-of the code each job read.
+middle and started again with `--resume`. Three jobs that were still alive were started a second time. A lock around each job prevents that. `templates/batch.sh` has it, together with a time limit and a result that
+is there whole or not at all.
 
 ## When to use it, and when not
 
@@ -29,77 +28,56 @@ Copy or link this folder alone to `~/.claude/skills/run-a-batch` or `~/.codex/sk
 ## A batch in five lines
 
 ```bash
-cp ~/.claude/skills/run-a-batch/templates/launch.sh .      # beside jobs.txt, one name per line
-nano launch.sh                                             # the block at the top: SKILL= the scripts folder of this skill, a time limit,
-                                                           # and in job() what one job does: python3 read_scan.py {id} --out {out}
-./launch.sh try                                            # one job, alone
-./launch.sh start                                          # all the others, and a watch; again after a crash
-./launch.sh status
+cp ~/.claude/skills/run-a-batch/templates/batch.sh .       # beside jobs.txt, one name per line
+nano batch.sh                                              # the block at the top: how many at once, a time limit, and in job() what one job does
+./batch.sh try                                             # one job, alone
+./batch.sh start                                           # all the others; again after a crash
+./batch.sh status
 ```
 
-From a small batch in which one job fails, one hangs and one writes an empty file, shortened:
+From a small batch in which one job fails, one hangs and one was killed, shortened:
 
 ```text
-batch: 12 jobs, read at 2026-12-25 13:13
-  done           9
-  running        0
-  failed         3   j05 (exit 1)  j06 (over its limit of 6 s)  j07 (the result has 0 bytes, at least 1 are expected)
-  not started    0
-last words of the failed ones:
-  j05: cannot read input of j05
-  ...
-a finished job took 1.6 s (middle), 2.7 s at most; peak memory up to 18 MB
-watch: ended at 13:13, when the batch did
-
-$ cat watch.log
-12-25 13:13 watching 12 jobs every 0.02 min: 1 done, 11 not started
-12-25 13:13 FAILED j05 (exit 1): cannot read input of j05
-12-25 13:13 FAILED j06 (over its limit of 6 s): start j06
-12-25 13:13 ENDED. 9 of 12 done, 3 not sound: j05, j06, j07
+      5 done
+      1 failed   j3  == end 2026-12-28 15:16:01 status 1  cannot read the input
+      1 failed   j4  == end 2026-12-28 15:16:09 status 124
+      1 failed   j7  == end 2026-12-28 15:16:01 status 137
+finished in the last hour: 5. Smallest results, are they whole?
 ```
+
+124 is a job over its time limit, 137 one that was killed.
 
 ## What is in it
 
 | Part | What it does |
 |---|---|
-| `templates/launch.sh` | the whole batch on one machine: try, start, status, stop, start again. Uses xargs, which is installed everywhere |
-| `scripts/run_job.py` | runs one job: record from the first second, complete-or-absent result, time limit, memory, checksum of the code, a lock that lives as long as the job, and `--places` so that never more than N run at once, whoever started them |
-| `scripts/batch_status.py` | sorts all jobs into done, running, silent, short, failed, not started; rate and end. With `--watch 5` it stays and speaks only when something happened. Also reads batches started in another way |
+| `templates/batch.sh` | the whole batch on one machine, 60 lines of bash: try, start, status, places, stop, start again. Never two copies of a job at once, a whole result or none, a time limit, never more at once than you said, also after a crash. `test_batch.py` beside it breaks a small batch and looks what is left |
 | `references/launchers.md` | the same under GNU parallel, Slurm, several machines |
 | `references/examples.md` | five worked cases: the honest estimate, the empty results, the idle machine, the morning after a crash, the slow search |
 | `SKILL.md` | the judgement around it: memory, shared machines, dead or alive, why slow, what to tell the person |
 | `evals/` | three exercises (in Vietnamese), with a list in English of what a good answer does |
 
-The job has to write to the place it is given (`{out}`). For a program with a fixed output name: `prog && mv fixed.csv {out}`.
+The job has to write to the place it is given. For a program with a fixed output name: `prog && mv fixed.csv "$2"`.
 
-Needs: Python 3.9 or newer, and `bash` and `xargs` for the template. No package to install. Made for Linux. On macOS it should work: the
-template ran with bash 3.2 and without the tools a Mac lacks, but not yet on a Mac. A paused job is not recognised there, and `places` adds
-none to a running launcher, since only GNU `xargs` can do that.
+Needs bash, `flock`, `timeout` and GNU `xargs`, which every Linux has. On a Mac they come with `brew install flock coreutils findutils`; not tried there.
 
 ## How far it was tested
 
-`scripts/test_run_job.py` breaks real small batches and looks what is left: a failing job, a hanging one, an empty result, a program that
-cannot start, a job killed, a wrapper killed while its job goes on, the launcher killed in the middle, a finished result cut
-afterwards, a paused job, twenty starts at once, more places than allowed, other code half-way, a clock that jumps, a list written on
-Windows, a stop that is taken back. About a minute, a few short jobs at once. By hand: closing the terminal, GNU parallel 20231122, 1,200
-jobs of a twentieth of a second with 24 at once, and 571 random kills of jobs, wrappers and launchers. After those every job was done, none
-had run twice at the same time, and no cut result had got its real name.
+`templates/test_batch.py` runs eight short jobs, three at once: one fails, one hangs, one is killed, and the launcher is killed with signal 9 while three jobs run and started again beside them. No job ran twice at the same time or was done again, never more ran at once than allowed, no cut result got its real name, and each failure had its cause in the status. Five seconds.
 
-In model sessions: the status script was used in all four earlier sessions on two invented batches. In one session on a new case (24
-jobs, one failing, one that hangs, one that ends well with a cut file) the assistant took the template, tried one job, started the rest detached,
-named the three with their causes and left nothing running. Two things it had to add by hand are now in the scripts. Without the skill it gave
-the same answer, with a launcher of 81 lines written for the occasion. On a batch of a few minutes, then, the gain is a launcher that has been
-tested by breaking it, and not a better answer.
+Until 28 December 2026 this folder held a wrapper, a status program and a launcher, about 960 lines. In the same trial they and the 60 lines ended alike, and in four days of real use they were not called. What went with them: peak memory and processor time for each job, a result that is cut after it was finished, the checksum of the code each job read, an estimate of the end, records of batches on other machines.
 
-Not tried: Slurm, records on a network drive, batches over days, a real Mac. Peak memory is that of the largest single process.
+In model sessions on a new case (24 jobs, one failing, one that hangs, one that ends well with a cut file) the assistant took the older template, named the three with their causes and left nothing running. Without the skill it gave the same answer, with a launcher of 81 lines written for the occasion. On a batch of a few minutes, then, the gain is a launcher that has been tested by breaking it, and not a better answer.
 
-Beside programs of others, on the same input (28 December 2026, more in [docs/verification.md](../../docs/verification.md)): with the launcher killed in the middle, GNU parallel, pueue, rush and Snakemake started living jobs a second time. `run_job.py` did not, and neither did five lines with `flock`, which an earlier version of this page had denied. A job that ended well after its wrapper was killed used to be computed again; now its result is taken over.
+Not tried: Slurm, locks on a network drive, batches over days, a Mac.
+
+Beside programs of others, on the same input (28 December 2026): with the launcher killed in the middle, GNU parallel, pueue, rush and Snakemake started living jobs a second time. With the lock inside the job none did.
 
 ## Make it yours
 
 What a team agrees on, such as machine names, how much of a shared machine one may take, or where results are copied to, belongs in your
 own notes or in a file beside the batch, and not in this folder. If you already have a queue you trust, keep it and take only
-`run_job.py`, or only the watch.
+the function `one`.
 
 The cases behind it come from months of simulation batches on shared machines.
 
