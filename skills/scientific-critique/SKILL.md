@@ -135,6 +135,8 @@ A repair is a claim as well. Ask of it what you asked of the fault: what does it
 
 ## Comment on someone else's work
 
+If a journal or a funder sent it to you for review, settle first whether they allow an assistant to read it, and open none of it before that. For the report itself use the skill `peer-review`, if you have it: it knows the reporting guidelines of the fields. Its forms and intake files are for journals that want them. The judgement below stays yours.
+
 Begin with what they were trying to do and with the reading they asked for. If nobody told you what the work is for and who will use it, ask or say what you assume, since the order of the faults depends on it. When something looks odd, first look for the reason in the work itself; the question may disappear. If they asked only what you see, leave the repairs to them. For each comment say where it is, what you saw, why it matters for their purpose and what would settle it. Leave out what is trivial, and what everyone knows to be a limit of the tool. Say which parts you did not examine, and do not word a suspicion as a finding. What a text does not mention is "not reported", which is different from "not done".
 
 ## See it with other eyes

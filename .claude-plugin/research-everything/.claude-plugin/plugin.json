@@ -1,0 +1,13 @@
+{
+  "name": "research-everything",
+  "version": "1.0.0",
+  "author": {"name": "ducanh-ceccs"},
+  "description": "Holds nothing itself. Installs the three parts of research-work-skills and the two sets of companions in one step",
+  "dependencies": [
+    "research-thinking",
+    "long-work",
+    "research-documents",
+    "companions-k-dense",
+    "companions-nature"
+  ]
+}

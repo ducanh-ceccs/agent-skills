@@ -1,0 +1,21 @@
+item,grams,meals,eaten_by
+bread,90,12,all
+butter,15,12,all
+cheese slices,25,6,all
+salami,20,6,meat
+apples,130,6,all
+carrots,80,4,all
+cucumber,60,4,all
+pasta,110,2,all
+tomato sauce,140,2,all
+minced beef,100,1,meat
+lentils,70,1,vegetarian
+rice,80,2,all
+chicken,120,2,meat
+tofu,110,2,vegetarian
+potatoes,220,2,all
+quark,90,3,all
+oats,50,6,all
+milk,200,6,all
+sausages,110,1,meat
+corn on the cob,150,1,vegetarian

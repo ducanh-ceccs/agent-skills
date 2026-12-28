@@ -1,0 +1,9 @@
+Dear parents of {first name} {last name},
+
+{first name} is coming with us to the camp from 3 to 9 May 2027 and will sleep in the house {house}.
+
+Bus {bus} leaves on 3 May 2027 at {time} from {place}.
+
+Still to pay: {amount} euro
+
+The camp team

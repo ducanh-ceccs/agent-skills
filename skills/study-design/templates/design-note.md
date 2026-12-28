@@ -2,13 +2,18 @@
 
 Fill this before the first code of an analysis that is meant to answer a question of the study. A line or two per item is enough, and a small analysis needs only the items that apply. An item with nothing behind it stays in the note and says so ("not looked for", "no expectation"), because a guess written to fill a gap reads later like a decision.
 
-Commit the note before any result exists. The date of that commit is what later shows that the choices came first. Changes made after the first result go at the bottom with their date and reason, and the text above stays as it was. To show it later:
+Commit the note before any result exists. The date of that commit is what later shows that the choices came first. Changes made after the first result go at the bottom with their date and reason, and the text above stays as it was. To show it later (RESULTS is the folder of this analysis alone):
 
 ```bash
-first=$(git log --format=%H --diff-filter=A -- NOTE.md | tail -1)
-git merge-base --is-ancestor "$first" "$(git log --format=%H -- RESULTS | tail -1)" && echo "the note came first"
-git diff "$first" -- NOTE.md | grep -c '^-[^-]'      # 0: nothing that was fixed has been changed since
+note=NOTE.md; results=RESULTS
+first=$(git log --format=%H --diff-filter=A -- "$note" | tail -1)
+made=$(git log --format=%H -- "$results" | tail -1)
+[ -n "$made" ] && [ "$first" != "$made" ] && git merge-base --is-ancestor "$first" "$made" && echo "the note came first" || echo "order not shown"
+top() { sed '/^## Changes after the first result/,$d'; }
+[ "$(git show "$first:./$note" | top)" = "$(top < "$note")" ] && echo "the fixed part is unchanged" || echo "the fixed part was changed"
 ```
+
+It cannot see a result that was looked at and never committed, or data that changed. The idea is from `preregistering-analysis` in K-Dense-AI/science-superpowers (MIT).
 
 Date, author, version:
 

@@ -46,7 +46,7 @@ Each name leads to the skill's own page, with an example, its parts, how far it 
 
 - `SKILL.md` is read by the assistant when the task calls for it. It holds judgement: what to ask, when, and why.
 - `references/` are opened at one step. `templates/` are filled in. `examples/` and `assets/` show one case whole.
-- `scripts/` hold the few programs that nothing published replaced: six in the whole repository. Each says in its first lines what it cannot tell, and has a test beside it. Where some lines of pandas or shell do the job, they stand in `SKILL.md`.
+- `scripts/` hold the few programs that nothing published replaced: seven in the whole repository. Each says in its first lines what it cannot tell, and has a test beside it. Where some lines of pandas or shell do the job, they stand in `SKILL.md`.
 - `evals/` are invented cases, each with a list of what a good answer does. Of the 54 requests 39 are in Vietnamese, the team's language; the lists are in English. `tools/run_eval.py` runs them with and without the skill.
 
 The skills do not depend on an instruction file of yours. If you keep one, let it hold what applies everywhere (what the assistant may do, how sure a claim has to be) and leave the how-to here, where it costs context only when it is used. [docs/design.md](docs/design.md) says how the skills are written and how to change them.

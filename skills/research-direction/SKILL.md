@@ -29,6 +29,8 @@ Once results exist, two questions get mixed up: what is the best study these res
 
 People who ask for a direction have usually been carrying several. Look for them in what they have told you and in the notes of the project before you offer your own. When they want an independent view, write yours first and compare afterwards. Handing the topic back in better words is no help. Neither is a plan that only checks what they already found, although that is the safest thing to propose. Look also for what has already been done or turned down, so that you do not offer it again as new.
 
+When their files do not show what caught their eye or why they want this, one open question is worth more than a list of options, because a list steers: "What in the results surprised you?" Put it first and alone. Below it give the direction you would take, so that a yes is enough and nobody has to wait for an answer.
+
 For an idea worth developing, say what is not known about it, why that is still so, how it could be answered, and what the different answers would mean. An idea can be changed, joined with another or dropped, with the reason. Then add ideas of your own where you see something they have not, and mark them as yours.
 
 ## Keep what was learned and question the frame

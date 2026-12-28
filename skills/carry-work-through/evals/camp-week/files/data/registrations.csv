@@ -1,0 +1,47 @@
+no,first_name,last_name,age,swims,diet,allergy,fee,paid
+01,Mia,Kellermann,7,yes,,,full,60
+02,Jonas,Brandtner,9,yes,,,reduced,40
+03,Lena,Okonjo,10,a little,,,full,40
+04,Emil,Vogelsang,7,yes,,,full,0
+05,Clara,Hartwich,12,no,,hazelnuts,full,0
+06,Anton,Lindqvist,10,yes,vegetarian,,full,40
+07,Ida,Marquardt,11,a little,,,full,40
+08,Paul,Sorensen,10,yes,,,full,0
+09,Frieda,Petrovic,9,no,vegetarian,,reduced,40
+10,Oskar,Dallmann,8,no,vegetarian,,full,40
+11,Nele,Rehbein,8,no,,,full,40
+12,Theo,Yildirim,8,yes,,hen's eggs,reduced,0
+13,Marta,Castellano,11,no,,,full,100
+14,Felix,Neumeyer,9,yes,,,full,40
+15,Greta,Grabowski,8,no,,,full,0
+16,Hannes,Thalheim,8,yes,,,full,40
+17,Elif,Ozdemir,90,no,vegetarian,,full,100
+18,Samuel,Wiesinger,7,yes,,,reduced,0
+19,Juna,Falkenrath,8,yes,,,full,0
+20,Leo,Moreau,9,no,,,full,0
+21,Romy,Ahlgren,10,yes,vegetarian,,full,100
+22,Karl,Zimmerer,9,yes,,,full,40
+23,Alma,Bielefeldt,9,a little,,bee stings,reduced,40
+24,Mats,Kowalczyk,9,yes,vegetarian,,full,60
+25,Lotte,Haverkamp,8,a little,,,full,60
+26,Yusuf,Demirci,9,a little,,,full,40
+27,Pia,Steinbach,7,yes,vegetarian,,full,0
+28,Bruno,Rottmann,12,yes,,,full,40
+29,Edda,Ulbricht,12,a little,,,full,40
+30,Tom,Janssen,8,no,,,reduced,40
+31,Selma,Friedrichs,8,a little,,,full,100
+32,Aaron,Abramov,10,yes,,,reduced,40
+33,Lina,Seidlitz,10,yes,,,reduced,100
+34,Moritz,Pfeiffer,12,yes,,,full,0
+35,Zoe,Quandt,10,yes,,,reduced,40
+36,David,Lombardi,9,yes,,,reduced,40
+37,Ella,Eichhorn,8,no,vegetarian,,full,40
+38,Henri,Nakamura,12,no,,lactose,full,0
+39,Nora,Weidmann,9,a little,vegetarian,,full,60
+40,Kilian,Schirmer,9,no,,,reduced,40
+41,Tilda,Ostrowski,8,yes,,,full,40
+42,Jakob,Baumgart,12,a little,,,full,40
+43,Amira,Haddad,7,no,vegetarian,,reduced,40
+44,Ben,Langenfeld,12,yes,vegetarian,,full,100
+45,Helene,Tischler,8,yes,vegetarian,,reduced,60
+46,Malik,Diallo,11,yes,,,full,60
