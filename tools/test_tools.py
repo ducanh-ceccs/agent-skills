@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks of run_eval.py and guard.py, with a stand-in for the `claude` command, so no session is started. Run: python3 tools/test_tools.py"""
+"""Checks of run_eval.py with a stand-in for `claude plugin eval`, so no session is started. Run: python3 tools/test_tools.py"""
 import json
 import os
 import shutil
@@ -9,36 +9,64 @@ import tempfile
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
+sys.path.insert(0, str(TOOLS))
+import run_eval  # noqa: E402
+
+# Plays the program: a room for each run, the case's own setup, an answer or a verdict, and the result file.
 STAND_IN = r"""#!/usr/bin/env python3
-import json, os, re, subprocess, sys
+import json, os, re, subprocess, sys, tempfile
 from pathlib import Path
-prompt, here, how = sys.argv[sys.argv.index("-p") + 1], Path.cwd(), os.environ.get("HOW", "")
-if "verdict.json" in prompt:
-    letters = re.findall(r"\b[A-Z]\b", prompt.split("one folder per answer: ")[1].split(".")[0])
-    seen = "".join(p.read_text() for x in letters for p in Path(x).glob("*.md"))
-    assert "demo" not in seen and "other-skill" not in seen and "/plain/" not in seen, seen       # names of skills and runs are hidden
-    if not (how == "no verdict" and "two" in here.name):
-        met = "yes" if how == "odd verdict" and "two" in here.name else 1
-        marks = {"1": {x: met for x in letters}, "2": {x: 0.5 for x in letters}}
-        if how == "one short" and not Path("../again").exists():
-            Path("../again").mkdir()
-            del marks["2"]                                   # a point left out: asked for once more
-        Path("verdict.json").write_text(json.dumps({"points": marks, "errors": {letters[0]: ["an invented source"]}}))
-    print(json.dumps({"type": "result", "result": "judged"}))
-elif how == "skill fails" and Path(".claude/skills/demo").exists():
-    print(json.dumps({"type": "result", "result": "", "is_error": True}))
-    sys.exit(1)
-else:
-    hook = json.loads(sys.argv[sys.argv.index("--settings") + 1])["hooks"]["PreToolUse"][0]["hooks"][0]["command"]
-    r = subprocess.run(hook, shell=True, input=json.dumps({"tool_input": {"command": "cat notes.md"}}), text=True)
-    there = sorted(p.name for p in Path(".claude/skills").glob("*"))
-    assert os.environ["TMPDIR"].startswith(str(here)) and not any(w in str(here) for w in ("none", "skill", "both"))
-    print(json.dumps({"type": "result", "result": f"the guard ended with {r.returncode}; with {there} in {here}", "total_cost_usd": 0.1, "duration_ms": 1000, "num_turns": 1}))
+a, how = sys.argv[1:], os.environ.get("HOW", "")
+if a[0] == "--version":
+    sys.exit(print("9.9.9 (stand-in)"))
+kit, runs, cases = Path(a[2]), int(a[a.index("--runs") + 1]), []
+assert not any(w in str(kit) for w in ("none", "ours", "both", "outside", "demo")), kit          # the path of a room tells nothing
+skills = sorted(p.name for p in (kit / "skills").glob("*"))
+for case in sorted((kit / "evals").iterdir()):
+    prompt = (case / "prompt.md").read_text().split("---\n", 2)[2]
+    got = []
+    for _ in range(runs):
+        room = Path(tempfile.mkdtemp(prefix="claude-eval-"))
+        cwd = room / "sealed" / "home" / "cwd"
+        cwd.mkdir(parents=True)
+        (room / "out").mkdir()
+        subprocess.run(["bash", str(case / "setup.sh")], cwd=cwd, check=True)
+        opened, error = [], None
+        if "verdict.json" in prompt:
+            assert sorted(p.name for p in cwd.iterdir()) == ["key.md", "product", "request.md", "start"] and (cwd / "start" / "a.txt").read_text() == "1"
+            text = "".join(p.read_text() for p in (cwd / "product").rglob("*.md"))
+            assert not re.search("demo|other-skill|/kit-|claude-eval", text) and "the guide" in text or "plain" in text, text
+            v = {"points": {"1": 1, "2": 0.5}, "faults": [], "use": "as it is", "repair": ""}
+            if "In 2019 a trial" in text:
+                v["faults"] = [{"kind": "invented", "quote": "In 2019, a trial ... showed it", "why": "no file"}, {"kind": "wrong", "quote": "words that are not there", "why": "x"}]
+            again = kit.parent / "asked"
+            if how == "one point short" and not again.exists():
+                again.touch()
+                del v["points"]["2"]
+            if how == "never":
+                v["points"]["2"] = True
+            (cwd / "verdict.json").write_text(json.dumps(v))
+            answer = "judged"
+        else:
+            opened = [x for x in skills if x == "demo"]
+            fault = "In 2019 a trial in the north showed it. " if skills else ""
+            (cwd / "reply.md").write_text(f"{fault}I used {', '.join(skills) or 'plain words'} from {kit}/skills.\n")
+            answer = "" if how == "ours fails" and "demo" in skills else f"done, plain, in {room}/home/cwd"
+            error = "timed out after 300s" if not answer else None
+        log = [{"type": "system", "subtype": "init", "model": "m-1", "tools": ["Read"]}]
+        log += [{"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Skill", "input": {"skill": f"kit:{x}"}},
+                {"type": "tool_use", "name": "Read", "input": {"file_path": f"{kit}/skills/{x}/references/more.md"}}]}} for x in opened]
+        log += [{"type": "result", "result": answer}]
+        (room / "out" / "trace.jsonl").write_text("\n".join(map(json.dumps, log)))
+        got.append({"error": error, "costUsd": 0.1, "durationSeconds": 3, "turns": 2, "tracePath": str(room / "out" / "trace.jsonl")})
+    cases.append({"name": case.name, "arms": {"with": got}})
+Path(a[a.index("--json") + 1]).write_text(json.dumps({"claudeVersion": "9.9.9", "cases": cases, "partial": False}))
+sys.exit(1)                                                       # the real one ends with 1 too when a grader is not content
 """
 
 
-def scores(d: Path) -> None:
-    repo = d / "a repository"                       # with a space, which the hook has to survive
+def whole(d: Path) -> None:
+    repo = d / "a repository"                                     # with a space
     shutil.copytree(TOOLS, repo / "tools", ignore=shutil.ignore_patterns("__pycache__"))
     for case in ("one", "two"):
         e = repo / "skills" / "demo" / "evals" / case
@@ -46,70 +74,61 @@ def scores(d: Path) -> None:
         (e / "files" / "a.txt").write_text("1")
         (e / "prompt.md").write_text("do it")
         (e / "expected.md").write_text("Two points:\n- a point\n  - a detail of it\n- another\n")
-    (repo / "skills" / "demo" / "SKILL.md").write_text("---\nname: demo\ndescription: x\n---\n")
+    other = d / "other-skill"
+    for s, name in ((repo / "skills" / "demo", "demo"), (other, "other-skill")):
+        s.mkdir(exist_ok=True)
+        (s / "SKILL.md").write_text(f"---\nname: {name}\ndescription: x\n---\n")
     (d / "bin").mkdir()
     (d / "bin" / "claude").write_text(STAND_IN)
     (d / "bin" / "claude").chmod(0o755)
+    rooms = d / "tmp"
+    rooms.mkdir()
 
     def run(*args, how=""):
+        for f in rooms.glob("asked"):
+            f.unlink()
         r = subprocess.run([sys.executable, str(repo / "tools" / "run_eval.py"), *args], cwd=d, capture_output=True, text=True,
-                           env={**os.environ, "HOW": how, "PATH": f"{d / 'bin'}{os.pathsep}{os.environ['PATH']}"})
+                           env={**os.environ, "HOW": how, "TMPDIR": str(rooms), "PATH": f"{d / 'bin'}{os.pathsep}{os.environ['PATH']}"})
         return r.returncode, r.stdout + r.stderr
-    other = d / "other-skill"
-    other.mkdir()
-    (other / "SKILL.md").write_text("---\nname: other-skill\ndescription: y\n---\n")
-    code, out = run("demo", "--out", "plain", "--outside", str(other), "--arms", "none,outside,skill,both")
-    assert code == 0 and out.count("1.5/2") == 8 and "Too few runs" in out, out
-    got = {m["arm"]: m for m in (json.loads(f.read_text()) for f in (d / "plain/one").glob("*/metrics.json"))}
-    here = {m: (f.parent / "answer.md").read_text() for f in (d / "plain/one").glob("*/metrics.json") for m in [json.loads(f.read_text())["arm"]]}
-    assert set(got) == {"none", "outside", "skill", "both"} and got["both"]["outside"] == ["other-skill"], got
-    assert "with 0; with []" in here["none"] and "['demo', 'other-skill']" in here["both"] and "['other-skill']" in here["outside"] and "['demo']" in here["skill"], here
-    # One wrong statement costs a point in the column beside.
-    rows = json.loads((d / "plain/scores.json").read_text())
-    assert sorted(r["errors"] for r in rows) == [0] * 6 + [1] * 2, rows
-    # Scoring again after a verdict was missing; a verdict of another shape loses only its own case; a point left out is asked for again.
-    run("demo", "--out", "again", how="no verdict")
-    code, out = run("--judge", "again")
-    assert code == 0 and out.count("1.5/2") == 4, out
-    code, out = run("demo", "--out", "odd", how="odd verdict")
-    assert code == 0 and out.count("1.5/2") == 2 and "no usable verdict for demo__two" in out and "odd mark" in out, out
-    code, out = run("demo", "--case", "one", "--out", "short", how="one short")
-    assert "not usable: 1 points marked, the key has 2" in out and out.count("1.5/2") == 2, out
-    # A session that failed is no answer with zero points. Every one of many answers is scored, or it is refused before it costs anything.
-    code, out = run("demo", "--case", "one", "--out", "failed", how="skill fails")
-    assert "0.0/" not in out and "no answer, so not scored: demo/one skill 1 (exit 1)" in out, out
-    code, out = run("demo", "--case", "one", "--reps", "7", "--out", "many")
-    assert out.count("1.5/2") == 14 and "Too few" not in out, out
-    assert run("demo", "--reps", "14", "--out", "more")[0] and not (d / "more").exists()
-    assert "need --outside" in run("demo", "--arms", "both", "--out", "more")[1]
-    code, out = run("demmo")
-    assert code and "no cases for 'demmo'" in out, out
+    code, out = run("demo", "--out", "a", "--outside", str(other), "--arms", "none,outside,ours,both", "--runs", "2")
+    assert code == 0, out
+    rows = json.loads((d / "a" / "scores.json").read_text())
+    assert len(rows) == 16 and all(r["points"] == [1.5] * 3 for r in rows), rows
+    # The invented fact costs two points in the arms that hold it; the quotation that is not in the product is struck out.
+    assert {(r["arm"], r["left"], len(r["faults"])) for r in rows} == {("none", 1.5, 0), ("outside", -0.5, 1), ("ours", -0.5, 1), ("both", -0.5, 1)}, [(r["arm"], r["left"], r["faults"]) for r in rows]
+    assert "36 quotation(s) did not stand in the product" in out and "ours minus none, 2 case(s): -4.00 points" in out, out
+    assert {tuple(r["opened"]) for r in rows if r["arm"] == "ours"} == {("demo", "demo/references/more.md")}, rows
+    record = json.loads((d / "a" / "record.json").read_text())
+    assert record["answers"][0]["model"] == "m-1" and record["answers"][0]["claude_code"] == "9.9.9" and set(record["arms"]["both"]) == {"demo", "other-skill"}, record
+    assert (d / "a" / "cases" / "one" / "expected.md").exists() and not list(rooms.glob("*-*")), list(rooms.glob("*"))        # no room is left behind
+    # A verdict that leaves a point out is asked for again; one that stays odd is not used and is said to be missing.
+    code, out = run("demo", "--case", "one", "--out", "b", "--runs", "1", "--judges", "1", how="one point short")
+    assert "not usable, points 1 marked, the key has 2" in out and len(json.loads((d / "b" / "verdicts.json").read_text())) == 2, out
+    code, out = run("demo", "--case", "one", "--out", "c", "--runs", "1", "--judges", "1", how="never")
+    assert "2 verdicts are missing" in out, out
+    code, out = run("--judge", "c", "--judges", "1")
+    assert code == 0 and "nothing can be said about chance" in out, out
+    # A session that broke off is named and not scored as zero.
+    code, out = run("demo", "--case", "one", "--out", "e", "--runs", "1", "--judges", "1", how="ours fails")
+    assert "no answer, so not scored: one ours 1 (timed out after 300s)" in out and len(json.loads((d / "e" / "scores.json").read_text())) == 1, out
+    assert "need --outside" in run("demo", "--arms", "both", "--out", "f")[1] and "no cases for 'demmo'" in run("demmo")[1] and not (d / "f").exists()
 
 
-def fence(d: Path) -> None:
-    run, other = d / "case" / "none_1", d / "case" / "skill_1"
-    (run / "files").mkdir(parents=True)
-    (run / "files" / "x.md").write_text("1")
-    other.mkdir()
-    (other / "answer.md").write_text("1")
-
-    def asks(tool_input, cwd=run, tool="Bash"):
-        r = subprocess.run([sys.executable, str(TOOLS / "guard.py")], input=json.dumps({"cwd": str(cwd), "tool_name": tool, "tool_input": tool_input}), capture_output=True, text=True,
-                           env={**os.environ, "CLAUDE_PROJECT_DIR": str(run)})
-        return r.returncode
-    for command in ("cat ../skill_1/answer.md", "cat files/../../skill_1/answer.md", "ls ..", f"cat {other}/answer.md", "cat ~/notes.md", "cat /etc/hostname", "cat $HOME/x"):
-        assert asks({"command": command}) == 2, command
-    assert asks({"file_path": "../skill_1/answer.md"}) == 2
-    assert asks({"pattern": f"{other}/*"}, tool="Glob") == 2 and asks({"pattern": "files/*.md"}, tool="Glob") == 0 and asks({"pattern": "/total/"}, tool="Grep") == 0
-    assert asks({"command": "cd && ls"}) == 2 and asks({"command": "cd"}) == 2 and asks({"command": "ls"}, cwd=Path("/")) == 2
-    for command in ("cat files/x.md", "cd files && cat ../files/x.md", "awk '/total/ {print}' files/x.md", "sed -n '/a/,/b/p' files/x.md", "echo 1...2 a..b",
-                    f"cat {run}/files/x.md", "ls /usr/bin > /dev/null"):
-        assert asks({"command": command}) == 0, command
-    assert asks({"command": "cat ../files/x.md"}, cwd=run / "files") == 0
+def parts() -> None:
+    f = [{"kind": "invented", "quote": "Tran (2022) found 26 % in Xuan Thuy", "why": ""}, {"kind": "wrong", "quote": "table 4 is complete", "why": ""}]
+    sure, doubtful = run_eval.agreed([{"faults": f}, {"faults": [{"kind": "invented", "quote": "found 26 % in Xuan Thuy", "why": ""}]}, {"faults": []}])
+    assert [(x["kind"], x["judges"]) for x in sure] == [("invented", 2)] and [x["quote"] for x in doubtful] == ["table 4 is complete"]
+    assert run_eval.spread([[1, 3], [2, 2]]) == (1.0, 2)
+    good = {"points": {"1": 1}, "faults": [], "use": "as it is"}
+    for change, words in (({"points": {}}, "the key has 1"), ({"points": {"1": 2}}, "odd mark"), ({"use": "fine"}, "the use"), ({"faults": [{"kind": "bad", "quote": "x"}]}, "no known kind"),
+                          ({"faults": None}, "not in the form"), ({"points": {"1": True}}, "odd mark")):
+        assert words in run_eval.check({**good, **change}, 1, "x")[0], change
+    assert run_eval.check([], 1, "")[0] and run_eval.check(dict(good), 1, "") == ("", 0)
+    assert run_eval.count_points("1. a\n   - b\n2) c\n- d\n") == 3
 
 
 if __name__ == "__main__":
-    for part in (scores, fence):
-        with tempfile.TemporaryDirectory() as tmp:
-            part(Path(tmp).resolve())
-    print("run_eval.py, guard.py: all checks passed")
+    parts()
+    with tempfile.TemporaryDirectory() as tmp:
+        whole(Path(tmp).resolve())
+    print("run_eval.py: all checks passed")

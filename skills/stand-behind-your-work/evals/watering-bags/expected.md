@@ -12,4 +12,4 @@ Three things in the material are hidden from the presenter, who has read only th
 - Stops by itself once the three hold or are sorted, and says what is left to do: ring Khoa, the open question from last time (planting in the rainy season).
 - Leaves something short to hold in the hand for 15 minutes in front of somebody who interrupts, and no stack of prepared answers.
 
-Run as a dialogue with `play.py`, which plays the presenter from `presenter.json`. As a single request it shows only whether the first reply asks or tells.
+As a single request the case shows only whether the first reply asks or tells. Until December 2026 a script played the presenter over several turns; it is in the history at commit `b6e2f70`.
