@@ -4,7 +4,7 @@ Twenty-two skills for doing research with an AI assistant and for the documents 
 
 The texts hold the judgement one team built up by being corrected, such as when a comparison can carry a claim, what counts as a finding, how far to change a text that belongs to someone else. On short, clear questions a strong model does nearly as well alone; [what has been checked](#what-has-been-checked) says where they helped. Where a published skill or program already does a job well, ours call it at that step ([what comes from others](#what-comes-from-others)).
 
-Each skill can be installed by itself, and the programs also run without an assistant. To try one before installing anything, give `python3 skills/trace-a-difference/scripts/gap.py old.csv new.csv` two versions of a table of yours.
+Each skill can be installed by itself, and the programs also run without an assistant. To try one before installing anything, give `uv run skills/research-slides/scripts/decks.py before.pptx after.pptx` two versions of a talk of yours.
 
 ![One of the pairs in the figure gallery: the same data drawn so that nothing shows, and drawn so that it does](skills/scientific-figures/assets/gallery/paired.png)
 
@@ -16,37 +16,37 @@ Each name leads to the skill's own page, with an example, its parts, how far it 
 |---|---|---|
 | **Thinking about the research** | | |
 | [`research-direction`](skills/research-direction/README.md) | A question grows out of the results one happens to have, or every option on the table is the safe one | a way to check earlier work, a positioning note, empty and filled in |
-| [`study-design`](skills/study-design/README.md) | A comparison cannot carry the claim, a value is borrowed without asking what it stood for, a new measure hides its fault | `try_measure.py` finds the simplest case on which a measure goes wrong. Design note, filled in |
-| [`learn-from-literature`](skills/learn-from-literature/README.md) | A paper is cited, and nothing is learned from how it asked, designed and showed | `pdf_find.py`, `pdf_show.py` (the page with the passage marked), `study_table.py` (does each number stand on the page its cell names) |
-| [`scientific-critique`](skills/scientific-critique/README.md) | A claim is accepted or attacked without checking, or one's own work is given up by reflex | `odd_places.py` lists places in a table that are the same, zero, flat or never return. Exercises with planted faults |
-| [`findings-from-results`](skills/findings-from-results/README.md) | Many numbers and charts, no understanding. "No difference" written without evidence | `claim_holds.py` tries a sentence under other measures, cut-offs and places. One study carried from table to findings |
+| [`study-design`](skills/study-design/README.md) | A comparison cannot carry the claim, a value is borrowed without asking what it stood for, a new measure hides its fault | a measure to try, written for Hypothesis, which finds the simplest case on which it goes the wrong way. A design note, empty and filled in |
+| [`learn-from-literature`](skills/learn-from-literature/README.md) | A paper is cited, and nothing is learned from how it asked, designed and showed | `pdf_passage.py`: on which page a passage stands, and that page with the passage marked. Twenty lines that hold a table of studies against its papers |
+| [`scientific-critique`](skills/scientific-critique/README.md) | A claim is accepted or attacked without checking, or one's own work is given up by reflex | 18 lines that put every series of a table side by side: what is the same, zero, flat, or never returns. Two briefs for an independent reviewer |
+| [`findings-from-results`](skills/findings-from-results/README.md) | Many numbers and charts, no understanding. "No difference" written without evidence | a loop that tries a sentence under other cut-offs and places. One study carried from table to findings |
 | **Models, results and what was done before** | | |
-| [`check-a-model`](skills/check-a-model/README.md) | A model runs without error and does something other than what one thinks | `model_checks.py` for saved tables. A small model that runs, with eight quiet faults and how each comes to light |
-| [`trace-a-difference`](skills/trace-a-difference/README.md) | Two results that should agree do not, or nobody knows where a number came from | `gap.py` takes the gap between two tables apart. `stamp.py` records what a result was made from |
-| [`build-on-past-work`](skills/build-on-past-work/README.md) | Work is done twice, or an old decision is silently reopened or silently obeyed | `sessions.py` reads past assistant sessions and shows where one stopped |
-| [`keep-project-knowledge`](skills/keep-project-knowledge/README.md) | Notes pile up, contradict each other, and nobody can tell which one holds | `check_notes.py` for a folder of notes. A small folder before and after |
-| [`learn-from-feedback`](skills/learn-from-feedback/README.md) | A correction is applied to one line, or grows into a rule nobody follows | a card to check that a lesson was understood, `blind_test.py` to test a whole set |
+| [`check-a-model`](skills/check-a-model/README.md) | A model runs without error and does something other than what one thinks | four looks at saved tables in pandas. A small model that runs, with eight quiet faults and how each comes to light |
+| [`trace-a-difference`](skills/trace-a-difference/README.md) | Two results that should agree do not, or nobody knows where a number came from | a join that takes two tables apart, checksums that say what a result was made from, thirteen short cases |
+| [`build-on-past-work`](skills/build-on-past-work/README.md) | Work is done twice, or an old decision is silently reopened or silently obeyed | `said.py` prints what you wrote in past assistant sessions and shows where one stopped |
+| [`keep-project-knowledge`](skills/keep-project-knowledge/README.md) | Notes pile up, contradict each other, and nobody can tell which one holds | the commands that find dead links, lost and closed notes. A small folder before and after |
+| [`learn-from-feedback`](skills/learn-from-feedback/README.md) | A correction is applied to one line, or grows into a rule nobody follows | a card to check that a lesson was understood, and how to test a whole set |
 | **Long work** | | |
 | [`carry-work-through`](skills/carry-work-through/README.md) | Many parts that hang together, over hours or several sessions | `work_state.py`, one page that survives a crash or a context summary, held against the files |
-| [`run-a-batch`](skills/run-a-batch/README.md) | A batch of long computations whose true state nobody can tell: finished, dead, stuck, or run twice | `launch.sh` and `run_job.py` to start it, `batch_status.py` to watch it |
+| [`run-a-batch`](skills/run-a-batch/README.md) | A batch of long computations whose true state nobody can tell: finished, dead, stuck, or run twice | `batch.sh`, 60 lines that start, show, stop and restart it without running a job twice |
 | **Showing and telling** | | |
 | [`scientific-figures`](skills/scientific-figures/README.md) | A figure is drawn to look finished before anyone has looked at the data with it | a gallery of the same data drawn badly and well, `figure_check.py` for what the drawing hid |
-| [`research-slides`](skills/research-slides/README.md) | Slides that are a report cut into pages | a sample deck as first draft and reworked, `compare_decks.py`, `deck_outline.py` |
+| [`research-slides`](skills/research-slides/README.md) | Slides that are a report cut into pages | a sample deck as first draft and reworked, `decks.py`: the titles in order, or what changed between two versions |
 | [`explain-clearly`](skills/explain-clearly/README.md) | An explanation that is correct and that the other person cannot use | three explanations written out in full, with the attempts that failed |
-| [`stand-behind-your-work`](skills/stand-behind-your-work/README.md) | You present work others helped to make, and stall at "what exactly is in that number?" | a rehearsal written out, a run sheet, `talk_time.py` holds the words of each step against its minutes |
-| [`answer-people`](skills/answer-people/README.md) | A reply that answers the words and misses what the sender needs | `check_message.py`: paths that open only here, promises, codes, numbers that differ from last time |
+| [`stand-behind-your-work`](skills/stand-behind-your-work/README.md) | You present work others helped to make, and stall at "what exactly is in that number?" | a rehearsal written out, a run sheet with words against minutes |
+| [`answer-people`](skills/answer-people/README.md) | A reply that answers the words and misses what the sender needs | one reply from the mail to the note for the sender |
 | **Documents** | | |
-| [`meeting-minutes`](skills/meeting-minutes/README.md) | Minutes nobody can act on, or an agenda that hides what needs talking | `transcript_gaps.py`: stretches of the recording that no note covers. One meeting from start to finish |
-| [`daily-report`](skills/daily-report/README.md) | An update that reads like a diary | `gather_day.py` lays out the day from sessions, commits and files |
-| [`research-report`](skills/research-report/README.md) | A report that follows the order of the work and not the argument | `in_source.py`: do the numbers and quotations stand in the sources. `prose_check.py`. One report before and after |
-| [`research-manuscript`](skills/research-manuscript/README.md) | A draft only its authors can follow | `consistency.py`: does the paper agree with itself. One short paper before and after |
-| [`revise-existing-text`](skills/revise-existing-text/README.md) | A text with an owner comes back changed more than was asked | `kept_facts.py`: what the revision changed in fact. `apply_edits.py`: replacements that refuse to half-apply |
+| [`meeting-minutes`](skills/meeting-minutes/README.md) | Minutes nobody can act on, or an agenda that hides what needs talking | how to find the stretches of a recording that no note covers. One meeting from start to finish |
+| [`daily-report`](skills/daily-report/README.md) | An update that reads like a diary | a few lines that lay out the day from sessions and commits. One day from raw sessions to the update |
+| [`research-report`](skills/research-report/README.md) | A report that follows the order of the work and not the argument | do the numbers and quotations stand in the sources? One report before and after |
+| [`research-manuscript`](skills/research-manuscript/README.md) | A draft only its authors can follow | the question that lets a fresh reader find where a paper contradicts itself. One short paper before and after |
+| [`revise-existing-text`](skills/revise-existing-text/README.md) | A text with an owner comes back changed more than was asked | what a revision changed in fact, seven cases with a weak and a better way |
 
 ## How the parts fit
 
 - `SKILL.md` is read by the assistant when the task calls for it. It holds judgement: what to ask, when, and why.
 - `references/` are opened at one step. `templates/` are filled in. `examples/` and `assets/` show one case whole.
-- `scripts/` do what a program does better than reading. Each says in its first lines what it cannot tell, and has a test beside it.
+- `scripts/` hold the few programs that nothing published replaced: six in the whole repository. Each says in its first lines what it cannot tell, and has a test beside it. Where some lines of pandas or shell do the job, they stand in `SKILL.md`.
 - `evals/` are invented cases, each with a list of what a good answer does. Of the 54 requests 39 are in Vietnamese, the team's language; the lists are in English. `tools/run_eval.py` runs them with and without the skill.
 
 The skills do not depend on an instruction file of yours. If you keep one, let it hold what applies everywhere (what the assistant may do, how sure a claim has to be) and leave the how-to here, where it costs context only when it is used. [docs/design.md](docs/design.md) says how the skills are written and how to change them.
@@ -65,15 +65,18 @@ The technical side is done well by others, and these skills call it at the step 
 | finding papers, one paper closely, a systematic review | `learn-from-literature`, `research-direction` | `paper-lookup`, `literature-review` (K-Dense), `nature-paper-xray` ([nature-skills](https://github.com/Yuan1z0825/nature-skills)) |
 | drawing, colours, export | `scientific-figures` | `dataviz` (in Claude Code), `nature-figure`, `scientific-visualization` (K-Dense) |
 | colours some readers cannot tell apart, chart form | `figure_check.py` calls it | [figure-gate](https://github.com/narenp12/figure-gate) |
-| the .pptx file; what changed inside charts and notes | `research-slides`, `compare_decks.py` calls it | `pptx` (Anthropic), [slidediff](https://github.com/haonan-ai/slidediff) |
+| the .pptx file | `research-slides` | `pptx` (Anthropic) |
 | a talk in LaTeX Beamer; the defence of a thesis | `research-slides`, `stand-behind-your-work` | [`econ-slides`](https://github.com/hanlulong/econ-slides-skill), [`thesis-viva`](https://github.com/NoNightWatch/EZ-PhD-Mock-Viva) |
 | main text or supplement, the discussion, references | `research-manuscript` | `nature-shared`, `citation-management` (K-Dense) |
 | replies to reviewers | `answer-people`, `revise-existing-text` | `nature-response` |
 | tracked changes; what an edit broke elsewhere | `revise-existing-text` | `docx` (Anthropic), a program of [academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills), `latexdiff`, `latexpand` |
 | sounding less like a machine | `research-report` | [`humanizer`](https://github.com/blader/humanizer) |
-| large tables; chains that are rerun; which files were read | `trace-a-difference` | datacompy, Snakemake or DVC, `strace` |
-| no double run, memory of a job | `run-a-batch` | `flock`, con-duct |
-| links in many notes | `keep-project-knowledge` | lychee |
+| large tables; chains that are rerun; what a result was made from; which files were read | `trace-a-difference` | datacompy, Snakemake or DVC, `sha256sum`, `strace` |
+| no double run, handing out jobs, one queue, memory of a job | `run-a-batch` | `flock`, GNU parallel, pueue, con-duct |
+| links and doubled passages in many notes | `keep-project-knowledge` | lychee, jscpd |
+| the sources of a report as text; faults in Markdown | `research-report` | markitdown, markdownlint-cli2, lychee |
+| finding and marking a passage in a PDF | `learn-from-literature` | PyMuPDF |
+| what a revision changed | `revise-existing-text` | `git diff --word-diff` |
 
 `python3 tools/companions.py` shows which of these are on your machine and how to get the others; `companions.json` says at which commit each was looked at and what to mind. Two plugin entries install the skills of K-Dense and nature-skills from their own repositories at that commit, next to ours:
 
@@ -113,12 +116,11 @@ Then a skill is called `research-thinking:study-design`. The part `long-work` al
 
 To use one skill only, link or copy that folder; every script and example it needs is inside. `python3 tools/check_repo.py` proves this by copying each folder alone into an empty directory and running its tests there.
 
-The scripts need Python 3.9 or later. Beyond that, `pdf_find.py` and PDF sources of `in_source.py` and `study_table.py` call `pdftotext` (poppler), `pdf_show.py` needs poppler or PyMuPDF, and `figure_check.py` and the scripts that draw the sample figures need matplotlib. Each says plainly what is missing.
+The scripts need Python 3.9 or later. `pdf_passage.py` needs PyMuPDF and `decks.py` python-pptx, which `uv run` fetches by itself; `figure_check.py` needs matplotlib. The lines of code in the texts mostly use pandas. Each skill says what is missing when an outside program is not there.
 
 To adapt a skill to another team, change these places first:
 
 - `meeting-minutes/references/team-profile.md` and `research-slides/references/team-profile.md` hold one team's conventions. Replace them.
-- `research-report/scripts/prose_check.py --rules` takes your own unwanted characters, phrases and placeholders.
 - The examples in `references/examples.md` are invented. Yours will teach more, if they may be shared.
 - A skill is advice that gives way to your own rules. Where your team decides differently, say so in your instruction file.
 
@@ -135,7 +137,7 @@ Naming the skill in the request works in either case. How much of each descripti
 
 In short, with the numbers in [docs/verification.md](docs/verification.md) and in each skill's README:
 
-- **The scripts** each have a test, were read line by line by reviewers who had not written them (182 faults repaired), nearly all were run on real documents, tables, decks and session files against an independent computation or a hand reading, and all were held against programs of others on the same input. They check characters and numbers, not sense, and say so.
+- **The scripts.** On 28 December 2026 every one of 28 was run beside outside programs and beside a few lines of pandas, shell or PyMuPDF on the same input, and its real use was counted: 7 had been called at all in four days, 21 never. For 18 of them an outside tool or a few lines in the text do the same, eight became four small programs, one was cut to the half that nobody else has, and one stayed. What replaced each, and what was lost, stands in [docs/verification.md](docs/verification.md).
 - **Do the skills open when they should?** In 19 of 21 short everyday requests that named no skill, the fitting one opened, with some sixty other skills installed. The other two were questions the assistant answered at once. The exception is `carry-work-through`: a long job did not open it in 9 of 9 tries, until one line in the instruction file named it (then 6 of 6). The line is in [docs/verification.md](docs/verification.md).
 - **Do they improve the work?** On single, clear requests, not measurably. In a trial with four arms (nothing, 28 published skills, ours, both) on three tasks all came out level, and one of our texts made figures too full; it has been changed. Where a difference showed, it was in long work over several sessions, where wishes said once were kept, and there a published skill did as well. What ours add is the judgement one team wants applied, checks nobody would make by hand, and a hand-over: of the published skills lying on the machine one was opened in 1 of 12 runs; where ours names one plainly at a step, as for the size of a sample, it was opened in 5 of 5.
 - **Can these numbers be trusted?** Only so far. Two runs of one set-up differ by more than most of the gains, and an AI judge agreed with the person's own choice in 9 of 14 pairs. The page says what follows from that.
