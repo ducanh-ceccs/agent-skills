@@ -25,7 +25,7 @@
     },
     {
       "name": "long-work",
-      "description": "Work that lasts longer than one session: carrying many parts to the end, batches of long computations, using and keeping what is known, learning from corrections. In Claude Code it adds one line to each session, which says when to open carry-work-through",
+      "description": "Work that lasts longer than one session: carrying many parts to the end, batches of long computations, using and keeping what is known, learning from corrections. In Claude Code it adds one line to each session, which says when to open carry-work-through, and shows the state pages of the folder when there are any",
       "source": "./",
       "strict": false,
       "license": "MIT",
@@ -40,11 +40,16 @@
       "hooks": {
         "SessionStart": [
           {
-            "matcher": "startup|clear|compact",
+            "matcher": "startup|resume|clear|compact",
             "hooks": [
               {
                 "type": "command",
                 "command": "echo 'Before the first step of long or many-part work (parts that depend on each other, work left to run while the user is away, or going on after a context summary), open the skill carry-work-through.'"
+              },
+              {
+                "type": "command",
+                "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/carry-work-through/scripts/state_hook.py\"",
+                "timeout": 10
               }
             ]
           }

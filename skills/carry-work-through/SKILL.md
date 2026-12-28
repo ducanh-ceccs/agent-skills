@@ -50,15 +50,17 @@ The easy parts fill the gaps. Between equals, take the one that leaves something
 
 Two parts can go side by side when neither reads what the other writes, they do not write to the same place, and the result of one would not change how you do the other. The third is the one overlooked: ten letters written at once before the first was judged are ten letters to rewrite.
 
+When helpers come back, open their files and not only their report, and see whether two results clash. Report every variant you sent out, also those that disagree. Trying twenty and telling about the one that worked is choosing by the answer.
+
 When a part waits for an input, bring it up to the gap: the text with a hole that cannot be missed, the calculation tried on last year's figures. When the input comes, little is left to do. Do not fill the hole with a likely number, since later nobody sees that it was one.
 
 ## Keep the state outside the conversation
 
 What was said only in conversation is lost first, at a context summary, a crash or in the next session. A new session that looks around finds a half-made file or a changed input by itself. It cannot find a wish that was spoken once and written nowhere, and it does not know that something is missing. The request itself is usually among what is lost.
 
-So keep one page, the state file, whenever the work may outlast the session or the person has said things that hold for all of it. Where the project has a plan or tracker of its own, use that and add what it lacks. The to-do list built into the tool you run in belongs to the session; it is good for steps and not for this.
+So keep one page, the state file, whenever the work may outlast the session or the person has said things that hold for all of it. Where the project has a plan or tracker of its own, use that and add what it lacks. With `planning-with-files` that is its `task_plan.md`: the wishes go to the very top, since its hooks show the first fifty lines, and with two unfinished plans in one folder they show neither. The to-do list built into the tool you run in belongs to the session; it is good for steps and not for this.
 
-`python3 <skill folder>/scripts/work_state.py new work_state.md` writes a blank one (from `templates/work_state.md`) into the working folder, not among the things that will be handed over. It holds:
+`python3 <skill folder>/scripts/work_state.py new work_state.md` writes a blank one (from `templates/work_state.md`) into the working folder, not among the things that will be handed over. One page for each piece of work, named `work_state.md` or `work_state_<what>.md`: by that name the start hook finds it (`scripts/state_hook.py`, where it is installed) and puts it before the next session, which may not know that there is one. Your own layout and language are fine too; the script then cannot check the parts, and everything else works. It holds:
 
 - the request in their words, its use, and what would make them send it back,
 - what holds for every part: the wishes and refusals they gave along the way, each with its reason. Said about one table, it often holds for all of them. What they mention for later work ("the talk should open with a family, but leave that for now") goes here on the day it is said, even if today's job is small, because nobody will miss it until the talk has been written without it,
@@ -126,7 +128,7 @@ For another round of checking, ask what it could find that would change what you
 
 A summary or an old note reads like memory. It keeps the latest steps and loses the first request, the refusals, the reasons and the state of half-made parts. So, before the next action:
 
-1. `python3 <skill folder>/scripts/work_state.py resume work_state.md` prints the request, the wishes and what holds against the files now. Without a state file, collect the same from the first request, the files and their dates, and write one.
+1. Find the page of this work (the start hook names the pages in the folder; otherwise look for `work_state*.md`) and read it. `python3 <skill folder>/scripts/work_state.py resume work_state.md` prints the request, the wishes and what holds against the files now. Without a state file, collect the same from the first request, the files and their dates, and write one.
 2. For each part in hand: is it still running, and is the result whole? Starting a second copy of something that still runs is the usual damage.
 3. Does the step it broke off in serve the request? Breaks often come inside a side road.
 4. Say in one line what you go on from.

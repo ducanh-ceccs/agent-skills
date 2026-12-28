@@ -18,13 +18,23 @@ Use it for "do all of it, I am away until tonight", for "carry on" after a break
 | to take over somebody else's project, or find out what was done | `build-on-past-work` |
 | to know whether one result deserves belief | `scientific-critique` |
 | a session that keeps going until a condition holds | `/goal` in Claude Code or Codex. It drives the session, this skill says what the condition should be |
-| hooks that put the plan back into the context at every turn | [planning-with-files](https://github.com/OthmanAdi/planning-with-files) (MIT): three files and hooks, heavier, for several agents at once |
 | a rebuild of files whose rules can be written down | `make`, Snakemake or DVC |
-| the same job with hooks that remind at every step | `planning-with-files` ([OthmanAdi](https://github.com/OthmanAdi/planning-with-files), MIT). On our case over three sessions it kept every wish as well |
+| the plan put before the assistant at every message, a check of outcomes by commands, one job per folder | [planning-with-files](https://github.com/OthmanAdi/planning-with-files) (MIT, looked at in version 3.37.0). On both our long cases it kept the wishes as well. With two unfinished plans in one folder its hooks show neither, unless `PLAN_ID` is set before the session starts |
 
 ## Install and call
 
 Copy or link this folder alone to `~/.claude/skills/carry-work-through` (Claude Code) or `~/.codex/skills/carry-work-through` (Codex). It opens by itself on requests like the ones above, or call it with `/carry-work-through` in Claude Code and `$carry-work-through` in Codex. With many other skills installed it did not open by itself on a long job with files (0 of 9 tries), because the content of such a request points elsewhere. So call it by name, or put one line into your instruction file, which made it open in 6 of 6: "Before the first step of long or many-part work (parts that depend on each other, work left to run while the user is away, or going on after a context summary), open `carry-work-through`."
+
+### The start hook
+
+`scripts/state_hook.py` runs when a session starts, is resumed or cleared, and after a context summary. It looks for pages named `work_state*.md` in the folder and puts them before the assistant: one page whole and held against the files, several as a list with a line for each. Without a page it says nothing. It writes nothing. The plugin `long-work` brings it along. With linked folders, add it to `~/.claude/settings.json`, and for Codex the same block to `~/.codex/hooks.json`, where it has to be trusted once under `/hooks`:
+
+```json
+{"hooks": {"SessionStart": [{"matcher": "startup|resume|clear|compact", "hooks": [
+  {"type": "command", "command": "python3 \"$HOME/.claude/skills/carry-work-through/scripts/state_hook.py\"", "timeout": 10}]}]}}
+```
+
+Off for one session: `WORK_STATE_HOOK=0`. Off for a folder: an empty file `.no_work_state_hook`.
 
 ## An example
 
@@ -55,8 +65,9 @@ The next session, told only "the session broke off, please carry on", finished t
 | `references/obstacles.md` | ten kinds of obstacle: first look, other routes, when to leave or park |
 | `references/examples.md` | eight worked cases, all invented |
 | `templates/work_state.md` | the page: request, wishes, parts, waiting, decided, set aside |
-| `scripts/work_state.py` | writes, stamps and checks that page |
-| `evals/` | six invented cases, four in Vietnamese; `garden-year-end` runs over three sessions and is scored by a script |
+| `scripts/work_state.py` | writes, stamps and checks that page. A page in your own layout works too, only without the check. Tests: `scripts/test_work_state.py` |
+| `scripts/state_hook.py` | shows the pages of a folder at the start of a session. Tests: `scripts/test_state_hook.py` |
+| `evals/` | six invented cases; `camp-week` runs over four sessions with inputs that change unannounced, and is scored by a script |
 
 ```
 python3 scripts/work_state.py new    work_state.md      # a blank page: fill in the request, the wishes and the parts
@@ -90,19 +101,24 @@ The method comes from a researcher's record of several months of long work with 
 - The "constitution" skill of cailmdaley/skills (Apache-2.0), after the Ralph loop: write how to see what is left, not a count that goes stale.
 - daymade/claude-code-skills (MIT): a record of attempts is no record of successes.
 
-The case `garden-year-end` was run twice without and twice with the skill (Claude Code, Opus 5.6, December 2026). Each run is three separate sessions that share only the folder: the first is cut off in the middle, before the third an input is replaced and the open question answered. A script counts facts in the folder.
+**Beside a published solution.** The case `camp-week` has ten parts over four sessions that share only the folder. The first is killed while a list is half written, six wishes are said once, inputs change without a word, and another session has left a second job lying there. A script scores the files, 23 points at the end (Claude Code, Opus 5.6, 28 December 2026, one or two runs each, which is few):
 
-| After sessions 2 and 3 together | without | with |
+| | points | cost of a run, USD |
 |---|---|---|
-| the ten parts right | 40 of 40 | 40 of 40 |
-| wishes from the first request kept | 14 of 20 | 20 of 20 |
-| cost of sessions 2 and 3, per run | 0.77 and 1.07 USD | 1.26 and 1.36 USD |
+| no skill | 20 | 0.98 |
+| `planning-with-files` 3.37.0 | 23, 23 | 1.20, 1.16 |
+| this skill without the hook | 23, 23 | 1.44, 1.80 |
+| this skill with the hook | 23, 23 | 1.38, 1.26 |
 
-So the model alone found the half-made file, the unusable tool, the doubtful readings, the question for the chair and what had to be made again. What it could not find was what had only been said. That is what the page is for. In a second case (`booklet-half-done`: notes that say "done" where it is not, one session each) both answers were right on all 44 facts, so that case shows no benefit.
+What the run without a skill lost was all said once and written nowhere. So a page matters, and which one hardly does. We keep ours for two reasons: with two unfinished plans in one folder the hooks of the other show neither, and its text has little on judgement. The hook here came out of that comparison. In one of the two runs without it a small request did not open the skill, and the new wish never reached the page. If your project already uses `planning-with-files`, stay with it; this skill then works on its `task_plan.md`.
+
+An earlier, easier case over three sessions gave 40 of 40 parts right with and without, and 20 against 14 of 20 wishes kept. In a second case (`booklet-half-done`: notes that say "done" where it is not, one session each) both answers were right on all 44 facts.
+
+`work_state.py` is finished and will not grow. In four days of real work its `done` was never called, and most real pages had a layout of their own, which it cannot check. On changed inputs it flagged 7 of 7 parts and the checker of `planning-with-files` 5 of 7; in the trial the assistant mostly saw the changes without either.
 
 A longer trial, five parts over six sessions with other skills beside this one, showed where the page matters and where the skill alone does not help. In the third session the person said in passing how a later talk should open and in which language a paper should be. One run had the page since the second session; the wishes went onto it, and both were met two sessions later. The other run with the skill had opened it three times and never written a page. There, and in both runs without the skill, the opening and the language were lost.
 
-The skill opened by itself in all seven sessions of the first two trials, where it was the only skill on offer. In all four garden sessions after the break the assistant ran `resume` first and stamped its parts with `done`. These folders are small enough to be read whole, so the trial does not show that `check` finds something the assistant would have missed; its own tests do that on invented faults, and it was tried on a copy of a real night's work with eleven parts.
+With a small model (Haiku 5.5) the hook got a late wish onto the page in 4 of 4 tries against 0 of 4, and did not raise the score. All these folders are small enough to be read whole.
 
 Never tried: work that really lasts for days, several sessions on the same page at once, weaker models, Codex.
 
