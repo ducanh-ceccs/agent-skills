@@ -70,6 +70,49 @@
         "./skills/research-manuscript",
         "./skills/revise-existing-text"
       ]
+    },
+    {
+      "name": "companions-k-dense",
+      "description": "Skills by K-Dense-AI, fetched from their own repository at a fixed commit. Ours call them at a step: statistical-analysis, statistical-power, experimental-design, hypothesis-generation, uncertainty-and-units, paper-lookup, literature-review, citation-management, scientific-visualization",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
+        "path": "skills",
+        "sha": "e4e38c16181e688f379e7fbe287a9fae882b447d"
+      },
+      "strict": false,
+      "license": "MIT",
+      "homepage": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "skills": [
+        "./statistical-analysis",
+        "./statistical-power",
+        "./experimental-design",
+        "./hypothesis-generation",
+        "./uncertainty-and-units",
+        "./paper-lookup",
+        "./literature-review",
+        "./citation-management",
+        "./scientific-visualization"
+      ]
+    },
+    {
+      "name": "companions-nature",
+      "description": "Skills by Yuan1z0825, fetched from their own repository at a fixed commit. Ours call them at a step: nature-figure, nature-paper-xray, nature-response, nature-shared",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Yuan1z0825/nature-skills.git",
+        "path": "skills",
+        "sha": "6ea4342e58661a1947bf598a93a4076214a8d8e8"
+      },
+      "strict": false,
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/Yuan1z0825/nature-skills",
+      "skills": [
+        "./nature-figure",
+        "./nature-paper-xray",
+        "./nature-response",
+        "./nature-shared"
+      ]
     }
   ]
 }

@@ -114,7 +114,7 @@ Rewriting everything is the expensive way, and it loses things. Begin with use.
 python3 scripts/check_notes.py FOLDER [--base DIR] [--only gone date retired]
 ```
 
-It reads every note and lists links and paths that lead nowhere, contents lists with wrong line numbers, "last updated" dates older than the content, closed notes that others still point to, passages that stand in two notes, table values that differ between notes, and notes nothing leads to. Reading does not give you this, because each note looks fine by itself. It cannot say what is true. The last four kinds are candidates, and on two real folders about four in ten of them needed nothing. Web links are not opened; `lychee` does that.
+It reads every note and lists links and paths that lead nowhere, contents lists with wrong line numbers, "last updated" dates older than the content, closed notes that others still point to, passages that stand in two notes, table values that differ between notes, and notes nothing leads to. Reading does not give you this, because each note looks fine by itself. It cannot say what is true. The last four kinds are candidates, and on two real folders about four in ten of them needed nothing. For links alone, web links and links to headings, [`lychee`](https://github.com/lycheeverse/lychee) is more complete and faster when it is installed: `lychee --offline --include-fragments --root-dir / --no-progress 'FOLDER/**/*.md'`. Without `--offline` it calls every address in the notes.
 
 ## Let a stranger try it
 

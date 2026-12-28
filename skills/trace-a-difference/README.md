@@ -79,6 +79,8 @@ Snakemake or DVC keep track better than stamps do.
 
 Not tried: comparing model fields on grids, databases, more than two versions at once.
 
+Beside programs of others, on the same input (28 December 2026, more in [docs/verification.md](../../docs/verification.md)): on two published versions of a table with 23,000 rows and 130 columns, `gap.py` and datacompy report the same 65 changed columns; datacompy needs the key and 0.6 seconds, ours finds the key and takes 7.5. A fault came to light: with whole numbers only and one case twice, what was counted was taken for the name of a case. `stamp.py check` called a figure up to date whose source had changed two steps back. Both are repaired. Snakemake gets chains right and does not notice a result edited by hand.
+
 ## Use it in your field
 
 Nothing in it is tied to one. What may need adapting is the size of a gap that matters, which only the people who use the number can

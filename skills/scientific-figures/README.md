@@ -78,6 +78,8 @@ The text needs nothing. The checker and the gallery need Python 3.9 or later wit
 - **With and without the skill:** on two real earlier tasks, before the gallery and the checker existed, 8.5 of 14 points with it and 6.25 without, one session each, with chance differences up to 1.75. On the new case `bakery-mornings` two sessions with it scored 9 and 9 of 9, two without it 9 and 8, so no difference to speak of, at nearly twice the time. On `town-noise`, one session with the skill ran the checker and reported all four planted faults. That case was not run without it.
 - **Not tried:** the checker on scripts of other people or fields, R, Plotly, Windows; whether the gallery by itself changes what gets drawn.
 
+Beside programs of others, on the same input (28 December 2026, more in [docs/verification.md](../../docs/verification.md)): on 226 figures of the matplotlib gallery, drawn by other people, `figure_check.py` made 18 LOOK remarks on 16 figures; of 11 held against the picture 9 were true, 7 worth a change. The two false ones, a crash on colour scales with classes and blindness for inset panels are repaired. No other program of five saw cut scales, cut bars or missing steps. On twelve published kinds of misleading chart it finds one, figure-gate four, and seven are found by neither, so looking stays necessary. figure-gate is now called when it is installed.
+
 ## Adapt it
 
 - The gallery teaches most when it shows your own field. Copy a function of `make_gallery.py`, put your data in, and add the pair to the table in `references/gallery.md`.

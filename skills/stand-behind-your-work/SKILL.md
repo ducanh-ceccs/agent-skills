@@ -84,6 +84,8 @@ Then look in these places:
 
 Ask of each answer what the next question would be. Choose the likely few, since nobody searches a long list while people wait.
 
+Before the defence of a thesis, the skill `thesis-viva`, if you have it, is good at drawing questions out of the text. Tell it "thesis only, one question at a time, no answer before mine".
+
 This is for finding questions, and it says nothing about motives. A question in the room is a question. Somebody may ask to learn, to check or to think aloud, and the wording does not tell which. Answer what was asked.
 
 ## With the person who presents beside them

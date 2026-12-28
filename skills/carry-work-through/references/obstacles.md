@@ -1,19 +1,15 @@
 # Obstacles, kind by kind
 
-For the moment when something does not work and the message has been read. Find the kind first, because the ways out differ. The last column says when to stop trying.
+For the moment when something does not work and the message has been read. Find the kind first, because the ways out differ. The last column says when to stop trying. A program that fails or gives a wrong result is a matter of ordinary debugging: the smallest input that still fails, what is different from when it worked, one guess at a time. Leave that route when you are repairing the repair.
 
 | What it looks like | First look | Other routes | Leave or park when |
 |---|---|---|---|
-| **A tool is missing or fails** ("not found", crashes on start) | Does it run on the smallest input? Did it ever run here, and what is different? | Install it for this work only; another tool with the same output; the format it writes, made directly from the template or from an older result; by hand when there are few | You are repairing the repair. |
 | **An input is missing** | Where else must it exist, given what is there? A summary has a source, a reply has a letter, a chart has a table | An older version, an attachment, a copy in a report or a log, the sender's folder, a public source; rebuilding it from what was made out of it | It exists only in somebody's head or drawer. Then ask for exactly that, and say what it is for. |
 | **An input is half there** (a file breaks off, one month is lacking) | Is something still writing to it? Does it have a closing line? Compare the count with what it should be | Let it finish; go on from the last whole piece; make it again under another name | Never build on it as it is. Half a year adds up without an error. |
 | **Two sources disagree** | What would each make of a third thing you can look at: last year, the total, the size of the object? | The one nearest to the measurement or the decision; the later one if it replaced the other; the reason why they differ | Both fit the third thing. Then carry both, mark where it matters, and ask. |
 | **It cannot be read** (scan, picture, odd format, a page that only loads in a browser) | Look at it as an image. What is it, and how many pages? | Read the pages as pictures; text recognition, with the numbers checked on the picture; another edition of the same document | Reading is possible and only slow. That is not a block. |
 | **No permission, or a lock** | Did somebody set it on purpose? | The same thing from a place you may use | It was on purpose. It is a decision of that person, so prepare the question. |
-| **It runs and the result is wrong** | The smallest case you can compute by hand. Then the first step where hand and program part | Halve the way: is it still right in the middle? | You are changing things without a guess about the cause. |
-| **It is too slow** | Time one piece and multiply | Fewer pieces first (one case, one month); run it in the background and work on something else; several at once if they do not touch the same file | The whole takes longer than the use allows. Say what a smaller one could still answer. |
 | **Nobody has decided** | Is it really open, or was it decided in something you have not opened? | Everything both answers share; both versions if cheap | It is theirs. One question, two or three ways, what each leads to, your lean. |
-| **You do not know how** | How do others do it? One good example, read to the end | A smaller version that you do know | More reading brings no first step to try. Say what is unclear. |
 
 ## Two traps
 

@@ -74,6 +74,8 @@ From one accepted paper, one set of proofs, a joint grant application and severa
 - One case with and one without the skill (`evals/new-numbers`), read by us and not blind: both met all ten points we had set beforehand. The model used needs no help to see these faults in a text of one page.
 - Not tried: whether it holds back an eager assistant over a long document, and Codex with the scripts.
 
+Beside programs of others, on the same input (28 December 2026, more in [docs/verification.md](../../docs/verification.md)): `kept_facts.py` found both lost "not" and both claims made firmer, which two other checkers passed as "no drift". It says nothing about sentences nobody touched; the program of `academic-writing-skills` does, and is called now.
+
 ## Make it yours
 
 If your group has a fixed way of showing changes, such as suggestions in a shared document or a redline PDF, say so in your own instruction file. The words `kept_facts.py` watches are two lists near the end of the script and can be extended for another language.

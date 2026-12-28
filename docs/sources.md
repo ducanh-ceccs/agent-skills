@@ -6,6 +6,8 @@ Three files go further than an idea and follow a published source closely: `rese
 
 The parts used are under the MIT licence unless the table says otherwise. The licence of each source was read in its licence file, except where a row says how it is known. "Idea only" marks a source with no licence, or with one that does not fit this repository.
 
+Skills and programs that ours call, and that are not restated here, stand in [companions.json](../companions.json).
+
 ## Published skills and tools
 
 | Source | What it contributed | Used in |
@@ -91,6 +93,11 @@ The parts used are under the MIT licence unless the table says otherwise. The li
 | [EvoSkills](https://github.com/EvoScientist/EvoSkills), `academic-slides` (Apache-2.0) | Three rehearsals with different jobs | `stand-behind-your-work` |
 | [mattpocock/skills](https://github.com/mattpocock/skills), `grilling` | One question after another, each following from the last answer | `stand-behind-your-work` |
 | [obra/superpowers](https://github.com/obra/superpowers), `writing-skills` | Letting the kind of failure decide the form of the guidance | `docs/design.md` |
+| [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep), `paper-claim-audit` | A reader who gets only the text and the raw files, and what to ask of each number. Without its second provider | `research-report` |
+| [pedrohcgs/claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow), `challenge` | Writing the other choices down before seeing results; keeping apart those that change what is estimated | `findings-from-results` |
+| [transferwise/wise-pizza](https://github.com/transferwise/wise-pizza) (Apache-2.0) | Letting every direction compete for where a change sits. The lines here are our own and add what chance alone would reach | `findings-from-results/references/exploring.md` |
+| [DeclareDesign](https://declaredesign.org) (MIT) | Simulating a whole design with no effect in it | `study-design` |
+| [K-Dense-AI/science-superpowers](https://github.com/K-Dense-AI/science-superpowers), `preregistering-analysis` | Showing from git that the note came before the result. The lines are our own and allow additions at the end | `study-design/templates/design-note.md` |
 
 ## Papers, books and guides
 

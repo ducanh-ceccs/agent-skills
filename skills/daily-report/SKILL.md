@@ -103,9 +103,7 @@ Take them from where the work stands when the update goes out. An earlier plan m
 ## Before handing over
 
 - Reading only the items, does someone who was not there know what each was for and what came out?
-- If the lead had asked one of these questions, would the item satisfy them?
-- Is each reading, proposal and plan in the text one that the author made?
-- Which line could be cut without anyone missing it? Is everything the author picked still there?
+- Is each reading, proposal and plan in the text one that the author made, and is everything the author picked still there?
 - Does every number, state and next step match the latest records, and does each result name the version it comes from when that matters?
 - Does anything in the last update need correcting here?
 

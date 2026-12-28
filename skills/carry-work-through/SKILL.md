@@ -78,7 +78,7 @@ python3 <skill folder>/scripts/work_state.py done work_state.md 3 --checked "36 
 python3 <skill folder>/scripts/work_state.py check work_state.md
 ```
 
-`done` refuses when the evidence is missing or something below it does not hold. `check` says what reading the page cannot: which finished parts no longer hold because an input changed, what rests on them, which have not been held against a wish added later, what is ready now and what is blocked by what. It compares files. Whether the content is right is still yours to look at.
+`done` refuses when the evidence is missing or something below it does not hold. `check` says what reading the page cannot: which finished parts no longer hold because an input changed, what rests on them, which have not been held against a wish added later, what is ready now and what is blocked by what. It compares files. Whether the content is right is still yours to look at. When the parts are made by commands that will run many times, a build tool the project has (make, Snakemake, DVC) keeps that side better; the page then holds the request, the wishes and what waits.
 
 ## Get past an obstacle
 

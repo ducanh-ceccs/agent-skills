@@ -26,7 +26,7 @@ Where you are not the expert and the step only supports your study, do not look 
 
 ## On one scale before you compare or combine
 
-Two numbers may differ only in price year, averaging time, unit or date. Convert first, note the factor, and then say whether they disagree. Take more care when combining. Forty days from one trial times three hours from another gives a figure that both sources seem to support and neither ever stated.
+Two numbers may differ only in price year, averaging time, unit or date. Convert first, note the factor, and then say whether they disagree. For physical units, and for a value that carries an uncertainty, use the skill `uncertainty-and-units`, if you have it. Take more care when combining. Forty days from one trial times three hours from another gives a figure that both sources seem to support and neither ever stated.
 
 ## "There is none"
 

@@ -7,9 +7,6 @@
 |---|---|---|---|
 | `templates/launch.sh` (xargs) | one machine, nothing to install | places can be added and taken away while it runs | yes: killed launcher, killed job, killed wrapper, closed terminal, restart |
 | GNU parallel | one machine or several over ssh, limits on load or memory | `--memfree`, `--load`, `--sshlogin`, `--nice`, `--eta` | version 20231122, one machine: kill and restart |
-| Slurm and its kin | a cluster that has one | the queue, fair shares, memory limits that hold, mail at the end | no |
-| Make, Snakemake, Nextflow | stages that depend on each other, inputs that change | reruns only what is missing or older than its input | no |
-| task-spooler (`tsp`) | a personal queue you add to by hand | reorder and wait | no |
 
 ## xargs
 
@@ -40,16 +37,9 @@ line, and `--resume` starts them again beside the first copy. In the test this h
 the second start left them alone. `--joblog` files of batches that were started without the wrapper can still be read by
 `batch_status.py --joblog`.
 
-## Slurm
+## A cluster with a scheduler, stages that depend on each other
 
-```bash
-sbatch --array=1-60%8 --time=00:40:00 --mem=6G --wrap \
-    'id=$(sed -n "${SLURM_ARRAY_TASK_ID}p" jobs.txt); W --id $id --result "out/{id}.csv" --records records -- python3 sim.py {id} --out {out}'
-```
-
-Slurm keeps states, limits and exit codes itself (`squeue`, `sacct`), and a time limit in one place is enough. What the
-wrapper adds there is the complete-or-absent result, the checksum of code and inputs, and one format for `batch_status.py`. Its lock
-works within one machine, and on a cluster two copies of a job may land on two machines, so let Slurm hand out each name once.
+Slurm keeps states, limits and exit codes itself (`squeue`, `sacct`), and Snakemake or Nextflow rerun what follows from a changed input. Use them there; none was tried with this wrapper. After a kill, Snakemake refuses to start at first, which is a good warning, and then ran two living jobs a second time in a trial. A lock inside the rule (the lines in `SKILL.md`) prevents it.
 
 ## Several machines without a scheduler
 

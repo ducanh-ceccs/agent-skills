@@ -29,6 +29,8 @@ A school wants to study whether a later start improves attendance. Each route te
 
 Take the first route and at least one that comes at the idea through other concepts. How far to go depends on how much rests on the answer. For choosing between two ideas, stop when further searches no longer change the comparison, and say that this was why. A paper built on a gap needs more, because it will be judged by somebody who has worked on the matter for years: go through the main outlets of the field, at least by title, until such a reader could not surprise you.
 
+Run the searches with the skill `paper-lookup`, if you have it: it knows the addresses of eighteen databases and how each of them fails without an error. It may ask for an e-mail address or a key; go without unless the person gives one.
+
 For each search, note the date, where you searched, the words used, what came up and how far you read it. A search that found nothing still records what was looked at. A search that failed (a timeout, a login wall, no access to the full text) is a different thing from a search that came up empty, so write down which it was.
 
 ## Set it beside the nearest work

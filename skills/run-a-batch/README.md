@@ -10,8 +10,9 @@ result is a third of the size of the others. The terminal that started it all wa
 is missing" again, some of those jobs may still be alive, and two copies now write to the same file.
 
 GNU parallel and its kin keep a job log, but write a line only when a job ends. We tried it: seven jobs, three at a time, parallel killed in the
-middle and started again with `--resume`. Three jobs that were still alive were started a second time. With the small wrapper in this
-folder around each job, every job ran once.
+middle and started again with `--resume`. Three jobs that were still alive were started a second time. A lock around each job prevents that. Five lines with `flock`, printed in
+`SKILL.md`, are enough for a small batch; the wrapper in this folder adds the reason of a failure, a check on cut results and the version
+of the code each job read.
 
 ## When to use it, and when not
 
@@ -91,6 +92,8 @@ the same answer, with a launcher of 81 lines written for the occasion. On a batc
 tested by breaking it, and not a better answer.
 
 Not tried: Slurm, records on a network drive, batches over days, a real Mac. Peak memory is that of the largest single process.
+
+Beside programs of others, on the same input (28 December 2026, more in [docs/verification.md](../../docs/verification.md)): with the launcher killed in the middle, GNU parallel, pueue, rush and Snakemake started living jobs a second time. `run_job.py` did not, and neither did five lines with `flock`, which an earlier version of this page had denied. A job that ended well after its wrapper was killed used to be computed again; now its result is taken over.
 
 ## Make it yours
 

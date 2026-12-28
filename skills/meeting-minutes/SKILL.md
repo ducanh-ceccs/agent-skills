@@ -121,15 +121,12 @@ When it is unclear what the meeting is for, or the choice of items is itself del
 
 ## Read the finished text once more
 
-Questions answered from memory come out as "yes". For the first three, open the sources again.
+Questions answered from memory come out as "yes". For the first two, open the sources again.
 
 - Which results, requests or colleagues' points in the sources are not in the text, and would someone miss them?
 - For each "blocked" and "decided", what are the grounds? For each copied number, does the document still say so?
-- Which lines repeat the previous minutes?
 - For each discussion item, can you say in one sentence what you want from the room? Has a result been dressed up as a choice, or a new result worth working through shrunk to a line in the updates?
-- Where results or versions disagree, can the room see it, or is it buried in a paragraph or mentioned only in your reply?
 - Does any leaning, cause, option or date read as the team's when it is yours?
-- Can the room get through this in the time it has?
 - After a meeting: what may someone ask in a month ("did we agree to X, and until when?"), and do the headings, decisions and to-dos answer it without the prose?
 
 These questions are for you. In your reply, mention what the person responsible has to know or approve: a result left out that someone may miss, something you could not check, a position that is yours.

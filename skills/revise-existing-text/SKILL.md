@@ -67,17 +67,15 @@ What needs your attention is the word next to the number. "A slight increase" wa
 
 ## Show it so that the owner can decide
 
-Let the owner see where something changed, from what, to what and why. Tracked changes do this, and so does a short table. For plain text, `git diff --no-index --word-diff old new` shows it word by word, and `latexdiff` does it for LaTeX. Changes of wording can be grouped, changes of meaning have to be seen one by one. Keep apart what you changed, what you propose, and what you noticed and left alone. Say what you deleted. Do not present something as new that was already there. When the text you check is itself a revision, say of each remark whether the sentence is new, changed or old, since the old ones may have been through review already.
+Let the owner see where something changed, from what, to what and why. Tracked changes do this, and so does a short table. For a Word file the skill `docx`, if you have it, writes real tracked changes and checks that none went in unmarked. For plain text, `git diff --no-index --word-diff old new` shows it word by word, and `latexdiff` does it for LaTeX. Changes of wording can be grouped, changes of meaning have to be seen one by one. Keep apart what you changed, what you propose, and what you noticed and left alone. Say what you deleted. Do not present something as new that was already there. When the text you check is itself a revision, say of each remark whether the sentence is new, changed or old, since the old ones may have been through review already.
 
 When the owner turns a change down, drop it everywhere it occurs, including the places that followed from it, and drop only that. "You changed my column headings" asks for the headings back and not for the whole table as it was. If you cannot tell how far an objection reaches, name what you will restore and what you will keep.
 
 ## Answer questions and comments about the text
 
-Before writing the answer, be able to say what is being asked, what is wrong if anything is, and in which version: the one submitted, the proof, or your own reply. Then answer that question, briefly, and say what was changed and where.
+A full reply to the reviewers of a paper, with a letter and a marked manuscript, is a job of its own: open the skill `nature-response` for it, if you have it.
 
-- A comment can rest on a wrong premise. Say so politely, with the source. Then ask whether the text invited the misreading. If it did, make it clearer; if not, leave it.
-- Do not add questions or corrections of your own to a reply that goes out in someone else's name. Tell the owner separately, and let them choose whether to raise it.
-- Do not write that something was done when it is only planned.
+For a single comment, be able to say what is being asked, what is wrong if anything is, and in which version: the one submitted, the proof, or your own reply. A comment can rest on a wrong premise that the text itself invited; then make the text clearer. Do not add questions or corrections of your own to a reply that goes out in someone else's name. Tell the owner separately, and let them choose whether to raise it.
 
 ## Before you hand it over
 
@@ -96,5 +94,15 @@ python3 scripts/apply_edits.py text.md edits.json --dry-run
 `kept_facts.py` sets the two versions side by side (Markdown, LaTeX, text, .docx) and lists numbers and citations that are gone or new, a "not" that disappeared, sentences where "may", "some" or "suggests" gave way to something firmer or the other way round, and new numbers beside old words. It shows where to look first. A clean result does not show that the meaning survived.
 
 `apply_edits.py` is for many replacements at once. It takes them as a list and writes nothing unless each one fits exactly as often as expected, which catches the replacement that matched nothing and the one that also hit a place nobody looked at.
+
+For a LaTeX paper in several files, run `latexpand main.tex > whole.tex` on both versions first, since the scripts read one file.
+
+Neither looks at the sentences you did not touch, and there an old number or a "for this reason" whose reason was cut stays behind. A program from another project (`academic-writing-skills`, MIT) does, if it has been fetched:
+
+```
+python3 ~/.local/share/research-companions/academic-writing-skills/skills/academic-writing-skills/scripts/audit_revision_coherence.py compare before after
+```
+
+Read the lines marked COHER first, then its list of passages to reread. On two versions of a well-known published paper its first line was a result that the last version still gives with the old number. Without it, take each number that `kept_facts.py` shows with fewer places than before, and search the new text for the place that is left.
 
 These questions are for you. In your reply, say which of these checks you ran and what they returned, and give the number and kind of changes, the few that affect meaning first, and what you saw and did not touch.

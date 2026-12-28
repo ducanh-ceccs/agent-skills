@@ -21,7 +21,7 @@ Three consequences follow, and the trials in [verification.md](verification.md) 
 
 ## How a skill is written here
 
-- **It stands alone.** It works where none of our rules exist, names no other skill of this set as a requirement, and can be installed by itself.
+- **It works alone, and does not do alone what others do well.** It works where none of our rules exist and can be installed by itself. That is no reason to write again what a published skill or an ordinary program already does. Where one does the job, `SKILL.md` calls it **at the step where it is needed**, with the exact command or the name of the skill, says what to keep from this page when the two differ, and says what remains undone when it is not there. A script of ours that covers part of the same ground calls it itself (`figure_check.py` calls figure-gate, `compare_decks.py` calls slidediff) and goes on without it.
 - **Judgement with its reason.** A step says what it is for and when it applies. Words such as "always" and "never" are kept for the few things without exception, because an assistant follows an absolute into the cases where it is wrong.
 - **Short by default.** `SKILL.md` is read whole every time the skill opens, so it holds the moves that change the outcome and stays near 200 lines. This is a default with a reason and not a limit: what is needed at one step goes into `references/` and is named at that step, and a skill is not cut below what the work needs. When one skill was shortened by a third, each removed idea was traced back to the experience it came from, and those that carried real experience were put back. One published collection reports in its own notes that it grew a rule for every fault it met, nearly doubled in six weeks and had to be rolled back, which is the other way to get it wrong.
 - **The description decides whether it opens.** It names the situations and the words people use ("why did this change?", "is it finished?"), and says what the skill is not for, in at most 300 characters, because both tools cut what stands after that when many skills are installed.
@@ -31,7 +31,7 @@ Three consequences follow, and the trials in [verification.md](verification.md) 
 - **English text, output in the user's language.**
 - **Invented examples** from varied fields. No names, paths, numbers or findings of a real project.
 - **A hand-over that can be checked.** Where a skill has something to open or run, its last section asks the reply to say what was opened or run and what it showed.
-- **Borrowed ideas are restated and credited** in [sources.md](sources.md). Published sentences and code are not copied in. A file that follows the structure of a published source closely says so near its top, and the source's licence notice goes into `THIRD_PARTY_NOTICES.md`. Where a published tool does the job, the README names it.
+- **Borrowed ideas are restated and credited** in [sources.md](sources.md). Published sentences and code are not copied in. A file that follows the structure of a published source closely says so near its top, and the source's licence notice goes into `THIRD_PARTY_NOTICES.md`. An earlier version of this page said that the README names a tool that does the job. The assistant does not read the README, so for months good tools were listed and never called.
 
 ## Which kind of sentence
 
@@ -39,22 +39,39 @@ What was going wrong decides the form, an idea taken from `writing-skills` in ob
 
 ## When a script belongs in a skill
 
-A script was added when three things held: the assistant had written the same small program many times (a scan of three months of sessions on one machine counted this: exact replacements with a count check in 155 sessions, finding a phrase in a PDF in 131, checking quotations and numbers against a source in 53), a wrong result would look like a right one, and no installed tool already did it.
+A script was added when three things held: the assistant had written the same small program many times (a scan of three months of sessions on one machine counted this: exact replacements with a count check in 155 sessions, finding a phrase in a PDF in 131, checking quotations and numbers against a source in 53), a wrong result would look like a right one, and no installed tool already did it. The last condition was checked too lightly at first: on 28 December 2026 each script was run against outside programs on the same input ([verification.md](verification.md), section 2). Most stayed, five got repairs that the comparison brought to light, two now call an outside program, and the claim of one was wrong.
 
 A script is worth having even where the assistant usually gets the same answer without it. It does the same thing every time, its output can be shown to someone else, and it can run where no one is reading.
 
-What stays out of a skill: code for one project's data formats (it belongs in that project), checks that should run on every file whether or not anyone asks (a hook or a test in the project), and anything a mature tool already does (the README points to it).
+What stays out of a skill: code for one project's data formats (it belongs in that project), checks that should run on every file whether or not anyone asks (a hook or a test in the project), and anything a mature tool already does (`SKILL.md` calls it).
 
 Each script here uses the standard library by default, so that it runs on any machine without set-up. It may call an installed program or library when that is clearly better (`pdftotext` for PDFs is one), and then says plainly what is missing when it is not there. Each starts with a docstring that ends by saying what it cannot tell you, returns a status code that means something, and has a `test_<name>.py` beside it with invented inputs.
 
+## Five ways to deal with what exists
+
+Asked for each ability inside a skill, and not for the skill as a whole:
+
+| | When | Here, for example |
+|---|---|---|
+| Use it as it is | it does the job, and nothing of ours changes how it is used | equivalence tests, sample size, units, Word and PowerPoint files, tracked changes, replies to reviewers |
+| Use it and add to it | it does the mechanical half, and the judgement is ours | how many repeats (theirs), whether the comparison can carry the claim (ours); how to draw (theirs), what to compare with what (ours) |
+| Join several | the job has steps that different tools do best | a revision: `kept_facts.py` for what changed, an outside program for what the change broke elsewhere, `docx` to show it |
+| Take over an idea, and say so | the idea is right, and the thing around it does not fit (forced steps, a second provider, a private format) | the fresh reader who gets only the text and the raw files |
+| Build | nobody has it, or what exists fails on our inputs | what still stands after a rerun; an old number that survives elsewhere in the deck; the person's own words told from those of other agents |
+
+`companions.json` lists what is called, by whom, at which commit it was looked at, and what to mind. `python3 tools/companions.py` shows what is here, `--moved` what its publisher has changed since. `tools/check_repo.py` fails when a skill calls something that is not on the list, or the other way round. The same file feeds two plugin entries (`companions-k-dense`, `companions-nature`) that install the named skills from their own repositories at that commit, so that nothing is copied here.
+
+An outside skill comes with habits. Many force a fixed order of steps, ask for records nobody wanted, send text to a service, or ask to be cited. The hand-over says which part to take. The person's own rules go before all of it.
+
 ## Changing or adding
 
-1. Where a change answers a fault, watch the fault happen without the new text first, on a real or invented task. If it does not appear, the text may not be needed. This is a check against adding words that do nothing, not a condition for writing down experience: what a person has learned over years belongs in a skill before an assistant has failed at it in front of you.
-2. Look for what can go before adding. Ask which existing sentence was meant to cover the case and why it did not.
-3. Put the change at the step where it is needed, with its reason.
-4. Run `python3 tools/check_repo.py`.
-5. Run the skill's cases with `python3 tools/run_eval.py <skill> --reps 2` (it starts Claude Code sessions, which cost money or quota), and add a case when the change is about something no case covers. A case is a folder under `evals/` with `prompt.md` (the request as a person would write it), `files/` and `expected.md` (what a good answer does, written before any answer exists).
-6. Correct the skill's `README.md` and, if a number changed, [verification.md](verification.md). Both are edited in place and say what holds now.
+1. Look first whether somebody has solved it: installed skills, GitHub, ordinary programs. Run the candidate on the same input as ours before judging either.
+2. Where a change answers a fault, watch the fault happen without the new text first, on a real or invented task. If it does not appear, the text may not be needed. This is a check against adding words that do nothing, not a condition for writing down experience: what a person has learned over years belongs in a skill before an assistant has failed at it in front of you.
+3. Look for what can go before adding. Ask which existing sentence was meant to cover the case and why it did not.
+4. Put the change at the step where it is needed, with its reason.
+5. Run `python3 tools/check_repo.py`.
+6. Run the skill's cases with `python3 tools/run_eval.py <skill> --reps 2` (it starts Claude Code sessions, which cost money or quota), and add a case when the change is about something no case covers. For the question what a skill adds when good outside skills are there too, use `--outside FOLDER --arms none,outside,skill,both`. A case is a folder under `evals/` with `prompt.md` (the request as a person would write it), `files/` and `expected.md` (what a good answer does, written before any answer exists).
+7. Correct the skill's `README.md` and, if a number changed, [verification.md](verification.md). Both are edited in place and say what holds now.
 
 ## Layout
 
@@ -66,7 +83,9 @@ skills/<name>/templates/      filled in
 skills/<name>/examples/, assets/   one case whole, sample figures and decks, with the script that makes them
 skills/<name>/scripts/        run; each with its test
 skills/<name>/evals/          invented cases with expected answers
-tools/run_eval.py             runs the cases with and without a skill, then scores
+tools/run_eval.py             runs the cases with and without a skill, also beside skills of others, then scores
 tools/check_repo.py           copies each skill alone and checks form, paths and all script tests there
+companions.json               skills and programs of others that ours call, with commit and what to mind
+tools/companions.py           which of them are here, which have moved, how to fetch the rest
 docs/                         this page, what was checked, where ideas came from
 ```

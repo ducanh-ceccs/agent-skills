@@ -121,7 +121,7 @@ Where nothing can be shown, such as how to choose or when to stop, give the less
 
 The last one does the work. If the obvious reading of their words leads to the same, choose another case, since a yes would tell you nothing. The "because" is worth more than the yes.
 
-Whether a whole set of lessons is worth having shows in the work done with it and without it, on tasks the lessons were not drawn from. Foretelling how one person will react is not what lessons are for. But past reactions are a good place to look for lessons that are too wide or missing: hide the reaction, let a fresh session say what is wrong with the piece, once with the lessons and once without, and read the misses. `references/check-understanding.md` says how, and what a poor result does not mean. The script does the parts that go wrong by hand:
+Whether a whole set of lessons is worth having shows in the work done with it and without it, on tasks the lessons were not drawn from. For a skill or a plugin, Claude Code runs that comparison itself (`claude plugin eval`; it spends the person's quota, so ask first). Foretelling how one person will react is not what lessons are for. But past reactions are a good place to look for lessons that are too wide or missing: hide the reaction, let a fresh session say what is wrong with the piece, once with the lessons and once without, and read the misses. `references/check-understanding.md` says how, and what a poor result does not mean. The script does the parts that go wrong by hand:
 
 ```
 python3 scripts/blind_test.py find ~/.claude/projects/my-project --out moments.json   # moments where the person reacted, from session logs
@@ -134,10 +134,6 @@ It refuses a moment whose reaction shows through in the visible part or whose ke
 
 ## Before you call it learned
 
-- Can you give the reason without the words of the repair?
-- Which part comes from them, and which from you?
-- Did you widen the fault, or the repair?
-- Where would this lesson do harm? Did you look for a moment that speaks against it, or only for more that agree?
-- Did it exist already? Then why was it not followed?
+Give the reason once more without using the words of the repair, and name a situation in which the lesson would do harm. If either fails, it is not learned yet.
 
-These questions are for you. The reply shows the work done, then what you took from it in a few sentences, and the points you need confirmed.
+The reply shows the work done, then what you took from it in a few sentences, and the points you need confirmed.

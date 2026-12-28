@@ -23,7 +23,22 @@ Whether a batch can be watched is decided at launch, and is hard to add once six
 ./launch.sh stop      # nothing new starts; start again later with the same command
 ```
 
-Under another launcher, put `python3 scripts/run_job.py --id NAME --result 'out/{id}.csv' --log 'logs/{id}.log' --records records --limit 40m -- COMMAND {out}` around each job. It writes a record at the start and not only at the end, gives the result its real name only when it is complete, notes duration, memory, exit and the version of the code, and holds a lock as long as the job lives. A program that can end well with a cut file needs a check of the result inside the command, such as a count of the rows. That lock is what a launcher alone does not give. After GNU parallel was killed and started again with `--resume`, it ran three living jobs a second time; with the wrapper each ran once.
+Under another launcher, put `python3 scripts/run_job.py --id NAME --result 'out/{id}.csv' --log 'logs/{id}.log' --records records --limit 40m -- COMMAND {out}` around each job. It writes a record at the start and not only at the end, gives the result its real name only when it is complete, notes duration, memory, exit and the version of the code, and holds a lock as long as the job lives. A program that can end well with a cut file needs a check of the result inside the command, such as a count of the rows.
+
+A launcher alone does not give that lock: after GNU parallel was killed and started again with `--resume`, it ran three living jobs a second time. If all you need is no double run, a time limit and a whole result or none, skip the wrapper. A few lines do it with what every Linux has:
+
+```bash
+#!/bin/sh
+# one.sh NAME: skipped when done, never two copies at once, a time limit, a whole result or none
+exec flock -w 2 "locks/$1" timeout 40m sh -c '
+    [ -s "out/$1.csv" ] && exit 0
+    python3 sim.py "$1" --out "out/.$1.part" > "logs/$1.log" 2>&1 &&
+    mv "out/.$1.part" "out/$1.csv"' _ "$1"
+```
+
+`mkdir -p out logs locks; setsid nohup xargs -a jobs.txt -P 4 -I@ ./one.sh @ > batch.log 2>&1 < /dev/null &`, and the same line again after a crash. Keep `-w 2`: with `-n`, a job was skipped without a word whenever something looked at its lock in that instant. What `run_job.py` adds is the reason of a failure, a check on results that were cut later, the version of the code each job read, and one limit for all launchers together.
+
+For the trial job of a program that starts several processes, `uvx --from con-duct con-duct run -p logs/try_ -- COMMAND` measures the memory of all of them together; `run_job.py` gives that of the largest one.
 
 **Try one job first, on each kind of machine, and open what it wrote.** It gives time and memory as measured numbers and catches the fault that would kill every job in the same way: a path that does not exist over there, a missing package, an input that was linked and not copied. If jobs differ much in size, try a large one, since the small ones say nothing about memory.
 

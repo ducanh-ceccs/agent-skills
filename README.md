@@ -2,9 +2,9 @@
 
 Twenty-two skills for doing research with an AI assistant and for the documents a research team writes every week. A skill is a folder with a text that the assistant reads when a task calls for it, here with small programs, templates and worked cases beside it. They work in Claude Code and Codex.
 
-The texts hold the judgement one team built up by being corrected, such as when a comparison can carry a claim, what counts as a finding, how far to change a text that belongs to someone else. On short, clear questions a strong model does nearly as well alone; [what has been checked](#what-has-been-checked) says where they helped. Where a published tool already does a job well, this repository points to it.
+The texts hold the judgement one team built up by being corrected, such as when a comparison can carry a claim, what counts as a finding, how far to change a text that belongs to someone else. On short, clear questions a strong model does nearly as well alone; [what has been checked](#what-has-been-checked) says where they helped. Where a published skill or program already does a job well, ours call it at that step ([what comes from others](#what-comes-from-others)).
 
-Each skill stands alone, and the programs also run without an assistant. To try one before installing anything, give `python3 skills/trace-a-difference/scripts/gap.py old.csv new.csv` two versions of a table of yours.
+Each skill can be installed by itself, and the programs also run without an assistant. To try one before installing anything, give `python3 skills/trace-a-difference/scripts/gap.py old.csv new.csv` two versions of a table of yours.
 
 ![One of the pairs in the figure gallery: the same data drawn so that nothing shows, and drawn so that it does](skills/scientific-figures/assets/gallery/paired.png)
 
@@ -51,26 +51,39 @@ Each name leads to the skill's own page, with an example, its parts, how far it 
 
 The skills do not depend on an instruction file of yours. If you keep one, let it hold what applies everywhere (what the assistant may do, how sure a claim has to be) and leave the how-to here, where it costs context only when it is used. [docs/design.md](docs/design.md) says how the skills are written and how to change them.
 
-## What to take from others
+## What comes from others
 
-For the technical side good skills and tools exist. Use them alongside.
+The technical side is done well by others, and these skills call it at the step where it is needed. They hold the judgement around it: what to compare with what, whether a result is a finding, which view shows it, how far to change a text. None of the parts below is required. Where one is missing, the skill says what then remains undone.
 
-| For | Use | Together with |
+| At this step | our skill | calls |
 |---|---|---|
-| Plot code, colours, axes, export | [K-Dense](https://github.com/K-Dense-AI/scientific-agent-skills) `scientific-visualization`, or `nature-figure` from [nature-skills](https://github.com/Yuan1z0825/nature-skills) | `scientific-figures` |
-| Checking a finished figure by program | [`figure-gate`](https://github.com/narenp12/figure-gate) (contrast, line weight, labels lying on data); `nature-figure/scripts/audit_figure_collisions.py` and `audit_pdf_text.py` (text on text, off the page, too small); `preflight.py --checks` from [iris](https://github.com/JLSteenwyk/iris) (a number printed on the figure against the data); `pdffonts` (a font that was replaced). Tried on one invented figure with planted faults: they found all of them | `scientific-figures` |
-| Slide, document, spreadsheet and PDF files | [Anthropic](https://github.com/anthropics/skills) `pptx`, `docx`, `xlsx`, `pdf` | `research-slides`, `research-report` |
-| Reading one paper closely, claim by claim | `nature-paper-xray` from nature-skills | `learn-from-literature` |
-| Finding papers, checking references, systematic reviews | K-Dense `paper-lookup`, `citation-management`, `literature-review` | `learn-from-literature` |
-| Assigning units, sample size, statistical tests | K-Dense `experimental-design`, `statistical-power`, `statistical-analysis` | `study-design`, `findings-from-results` |
-| Fixing an analysis plan before the results, with an audit from git | `prereg.sh` from [science-superpowers](https://github.com/K-Dense-AI/science-superpowers) | `study-design` |
-| Units and measurement uncertainty | K-Dense `uncertainty-and-units` | `check-a-model` |
-| Pipelines whose stages are rerun often, large data | Make, Snakemake, DVC, DataLad | `trace-a-difference` |
-| A full reader for broken-off Claude Code sessions | `read-claude-code-history` from [daymade](https://github.com/daymade/claude-code-skills) | `build-on-past-work` |
-| Journal formats, what goes in the main text, replies to reviewers | `nature-shared` and `nature-response` from nature-skills | `research-manuscript` |
-| Citation keys against entries in LaTeX, changes shown word by word | `pandoc --citeproc` warnings, `latexdiff`, `git diff --word-diff` | `research-manuscript`, `revise-existing-text` |
+| tests, intervals, "no difference" | `findings-from-results` | `statistical-analysis` (K-Dense) |
+| how many units, how to assign them, kinds of rival explanation | `study-design` | `statistical-power`, `experimental-design`, `hypothesis-generation` (K-Dense) |
+| rare corners in which a new measure goes wrong | `study-design` | Hypothesis |
+| units, uncertain values | `check-a-model`, `study-design` | `uncertainty-and-units` (K-Dense) |
+| rules for the input tables of a model | `check-a-model` | pandera |
+| finding papers, one paper closely, a systematic review | `learn-from-literature`, `research-direction` | `paper-lookup`, `literature-review` (K-Dense), `nature-paper-xray` ([nature-skills](https://github.com/Yuan1z0825/nature-skills)) |
+| drawing, colours, export | `scientific-figures` | `dataviz` (in Claude Code), `nature-figure`, `scientific-visualization` (K-Dense) |
+| colours some readers cannot tell apart, chart form | `figure_check.py` calls it | [figure-gate](https://github.com/narenp12/figure-gate) |
+| the .pptx file; what changed inside charts and notes | `research-slides`, `compare_decks.py` calls it | `pptx` (Anthropic), [slidediff](https://github.com/haonan-ai/slidediff) |
+| a talk in LaTeX Beamer; the defence of a thesis | `research-slides`, `stand-behind-your-work` | [`econ-slides`](https://github.com/hanlulong/econ-slides-skill), [`thesis-viva`](https://github.com/NoNightWatch/EZ-PhD-Mock-Viva) |
+| main text or supplement, the discussion, references | `research-manuscript` | `nature-shared`, `citation-management` (K-Dense) |
+| replies to reviewers | `answer-people`, `revise-existing-text` | `nature-response` |
+| tracked changes; what an edit broke elsewhere | `revise-existing-text` | `docx` (Anthropic), a program of [academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills), `latexdiff`, `latexpand` |
+| sounding less like a machine | `research-report` | [`humanizer`](https://github.com/blader/humanizer) |
+| large tables; chains that are rerun; which files were read | `trace-a-difference` | datacompy, Snakemake or DVC, `strace` |
+| no double run, memory of a job | `run-a-batch` | `flock`, con-duct |
+| links in many notes | `keep-project-knowledge` | lychee |
 
-Some K-Dense skills tell the assistant to add the publisher's own paper to your references. Cite it only if you want to.
+`python3 tools/companions.py` shows which of these are on your machine and how to get the others; `companions.json` says at which commit each was looked at and what to mind. Two plugin entries install the skills of K-Dense and nature-skills from their own repositories at that commit, next to ours:
+
+```bash
+claude plugin install companions-k-dense --marketplace ducanh-ceccs/agent-skills
+claude plugin install companions-nature --marketplace ducanh-ceccs/agent-skills
+codex plugin add companions-k-dense@research-work-skills          # after adding the marketplace, see below
+```
+
+The K-Dense skills tell the assistant to add the publisher's own paper to your references. Cite it only if you want to.
 
 For five skills there are close alternatives, worth a look if they fit your work better: `light-design` and `light-analysis` from [Light-Science](https://github.com/Light0305/Light-Science) (in Chinese, built around a project folder with fixed files, and the stronger base for experiments with subjects or machine-learning benchmarks) for `study-design` and `findings-from-results`; `nature-writing` from nature-skills for `research-manuscript`; [Karthik's collection](https://github.com/skthewimp/karthik-data-visualization-skill) and [viz](https://github.com/SNL-UCSB/data-visualization-skill) for `scientific-figures`; [academic-pptx](https://github.com/Gabberflast/academic-pptx-skill) for `research-slides`.
 

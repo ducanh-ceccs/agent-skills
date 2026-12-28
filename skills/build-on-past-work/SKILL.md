@@ -55,6 +55,8 @@ Old work carries the name it had on the day it was made. Ask who once wanted to 
 
 An empty result tells you about the search first. Doubt it when someone who was there remembers otherwise, when the busiest months show nothing, or when you looked in one place with one word. An old note that says "no source found" records such a search too. How far to go on depends on what it would cost to be wrong. Then say where you looked and what you could not see.
 
+To find an old assistant session by its topic, use the search of the tool you work in, if it has one: it ranks, and nobody has to guess the exact word (in T3 Code the tool `t3_thread_search`, then `t3_thread_read`). It shows a few hits and not all of them. `python3 scripts/sessions.py messages --grep "<word>|<the word in the other language>"` lists every message the person typed that matches, in every session on the machine, and leaves out what other agents and programs wrote.
+
 ## Weigh what you find, and take it apart
 
 An old note is somebody's statement. Ask who wrote it, from what they had in front of them, and about which version of the work.

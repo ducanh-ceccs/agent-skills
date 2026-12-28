@@ -18,17 +18,7 @@ An answer to "why" needs something that could have gone against it, such as a co
 | a result can be trusted | reproduce a case whose answer is known, before the unknown one | the known case must exercise the part you doubt |
 | it holds beyond this case | repeat it where the conditions differ in a known way | agreement in similar cases adds little |
 
-When the claim is not a difference between cases:
-
-| To establish that | A common move | Watch for |
-|---|---|---|
-| a description is faithful | say what counts as a case and how cases were found, and measure part of them by a second route | a change of definition can create or remove the pattern |
-| a set of types is real | recover it with another method or in new cases, and show that the types differ in something not used to form them | most grouping methods return groups whether there are any or not |
-| a pattern found by looking around deserves attention | say how much was looked at and what else was seen, and report the pattern for these cases; to claim that it holds elsewhere, find it again where it was not found first | telling it as if it had been the question from the start |
-| an interpretation is fair | show the passages, events or statements it rests on, those that fit badly, and what another reading would make of them | examples picked because they fit |
-| a new model captures what matters | show a case the old one gets wrong and the new one gets right, and cases where the two should agree and do | tests that never touch the new part, or data already used to build it |
-| a theoretical result is more than its assumptions | relax the assumption that does the work, or push it to an extreme where the answer is known | a conclusion that restates an assumption |
-| a mechanism is possible at all | a small model with only that mechanism in it | it shows that the mechanism could do it, not that it does |
+These are moves for differences between cases. A description, a set of types, an interpretation or a theory is shown otherwise: by what counted as a case, by the evidence that fits badly, by types that differ in something not used to form them, or by relaxing the assumption that does the work. Ask of such a paper which of these it did, and do not mark it down for having no comparison.
 
 ## Three of them at work
 

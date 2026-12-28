@@ -1,6 +1,6 @@
 # What has been checked, and what has not
 
-Last updated 25 December 2026. Each skill's `README.md` gives the detail for that skill; this page puts the results side by side and says how far they go.
+Last updated 28 December 2026. Each skill's `README.md` gives the detail for that skill; this page puts the results side by side and says how far they go.
 
 A skill can fail in three ways: it does not open when it should, it opens and does not improve the work, or a script in it gives a wrong answer. A fourth question belongs to these skills in particular: do they hold the experience they claim to hold?
 
@@ -39,6 +39,26 @@ Each script has a test on invented input with planted faults. Except for `check_
 
 What stays true after this: the scripts see characters and numbers, not sense. A number that stands in the source may be the wrong number for the sentence. The real material came mostly from one project and two languages, so false alarm rates will differ elsewhere.
 
+**Beside the programs of others, 28 December 2026.** Until then the scripts had been tested and never held against what already exists. Five AI sessions ran them and about sixty outside programs on the same input. They had read our scripts before they planted the faults, which favours ours; where a public file or a published paper served as input, that is said.
+
+| Ours | Beside it | What came out |
+|---|---|---|
+| `consistency.py`, a paper with 23 planted faults | 10 checkers of medsci-skills, `manuscript_check.py`, LanguageTool, Vale and others | ours 9, the best of the others 7, all together 12. Eleven are found by no program |
+| `kept_facts.py`, a text before and after a revision | three checkers of others, among them `audit_revision_coherence.py` | ours finds lost "not" and "may"; the outside one finds what the edit broke in sentences nobody touched, on a published paper as well. Now called |
+| `in_source.py`, altered quotations | two matchers of others | ours refused all five; one of the others accepted a quotation that had lost its "not" |
+| `pdf_show.py`, 119 sentences of four published papers | `pdf-proof`, PyMuPDF | marked 118, 85 and at most 105 |
+| `pdf_find.py`, the same | a 15-line search on PyMuPDF | 115 against 117; on ten hard pages 10 against 6 |
+| `odd_places.py`, 10 planted kinds of fault | saqc, pvanalytics, ioos_qc, ruptures, stumpy, ydata-profiling | copies and repeated stretches are seen only by ours and stumpy, the rest by several |
+| `try_measure.py`, faults in rare corners | Hypothesis | two such faults: 0 of 5 against 10 of 10. Now called |
+| `figure_check.py`, 226 figures of the matplotlib gallery | figure-gate and four others | nobody else sees cut scales, cut bars or missing steps. Three faults of ours came to light and are repaired. On twelve published kinds of misleading chart ours finds 1, figure-gate 4, seven are found by nobody. Now called |
+| `compare_decks.py`, 12 changes | slidediff and three others | of the changes 7 against 10; what the change broke only by ours. Now called |
+| `gap.py`, two versions of a public table of 23,000 rows | datacompy and four others | the same 65 changed columns, 7.5 against 0.6 seconds. The others need the key and give no direction. A fault with whole-number keys repaired |
+| `stamp.py`, a chain of three files | Snakemake, DVC, doit, make | ours called a figure up to date whose source had changed two steps back. Repaired. Only ours and DVC see a result edited by hand |
+| `run_job.py`, launcher killed | thirteen launchers | none ran twice with it. The same holds for five lines with `flock`, which our text had denied. Corrected, and the lines are printed now |
+| `work_state.py`, a changed input | DVC, planning-with-files, doit, beads | equal on files; wishes added later and waiting parts only by ours |
+| `sessions.py`, 41 real session files | memex, deja, claude-code-log | 55 of 67 "user" messages came from other agents; the others call them the person's |
+| `check_notes.py`, real notes | lychee, mdite, jscpd | lychee found 43 dead links that ours missed; two forms of link repaired |
+
 Tried and dropped, because reading does it better: finding promises in a transcript by their wording, comparing minutes with the previous ones line by line.
 
 ## 3. Do the skills open when they should?
@@ -52,7 +72,7 @@ Short everyday requests in the user's language that named no skill, before the 2
 | The same kind of request in the middle of a session about something else | 7 of 8 opened the fitting skill |
 | A long job with many parts (`carry-work-through`) | 0 of 9, at the start of a session or in the middle: the content of such a request points elsewhere. With one line in the always-loaded instruction file, 6 of 6, and none of three small tasks opened it by mistake |
 
-In the long trial of section 4, where all 22 were on offer and nobody named one, the fitting ones opened in every part, one to five at a time, among them `research-direction` with `study-design`, and `research-slides` with `research-manuscript` and `scientific-figures`. That line was in place there.
+In the long trial of section 4, where 21 were on offer and nobody named one, the fitting ones opened in every part, one to five at a time, among them `research-direction` with `study-design`, and `research-slides` with `research-manuscript` and `scientific-figures`. That line was in place there.
 
 The line that did it: "Before the first step of long or many-part work (parts that depend on each other, work left to run while the user is away, or going on after a context summary), open `carry-work-through`."
 
@@ -60,7 +80,12 @@ Both tools cut the list of skills to a budget. Descriptions here are under 300 c
 
 ## 4. Do they improve the work?
 
-Read this section with three cautions. Two answers from the same set-up differ by up to two points on a case. The judges were the same model family, or the person who wrote the case. And the strongest model of the day gets most points of a small, clear task unaided, so such a task can show harm and hardly a benefit.
+Read this section with these cautions, most of them measured on 28 December 2026 by a session asked to show that our numbers mean less than we wrote.
+
+- Two answers from the same set-up differed by up to 3.75 points on a part of 16 points, and two whole runs by up to 4.75 of 73. Two runs a side can only show a gap of about 6 to 15 points of 73. To see a gain of 3 one would need about ten runs a side (4 to 13, depending on the spread), and a second judge does not replace a second run.
+- The judge reads well. Of 25 marks changed on purpose by adding or removing a point, it moved 48 of 50 the right way in two rounds, and padding or cutting an answer bought nothing.
+- The judge is not the person. In 14 pairs where it is known which version the person accepted or sent, a Claude judge without a key chose the same one 9 times and a Codex judge 5 times, no better than a coin. It prefers the longer version with one more useful thing in it. The scores say whether points of a key are met, not whether the text would be accepted.
+- The judges were the same model family, or the person who wrote the case. Two of them agree with each other far more (94.5 % of marks) than with a judge of another family (86 to 87 %). And the strongest model of the day gets most points of a small, clear task unaided, so such a task can show harm and hardly a benefit.
 
 **Long work over several sessions.** `carry-work-through`, an invented year-end with ten parts over three sessions that share only the files, the first one cut off in the middle, an input replaced before the third. Scored by a script. Two runs each.
 
@@ -71,7 +96,7 @@ Read this section with three cautions. Two answers from the same set-up differ b
 
 On a second long case both sides had everything right.
 
-**One research project from question to talk, with several skills together.** An invented study of surplus meals in school kitchens, made by an AI session that never saw the skills: scattered notes, contradicting papers, a model with quiet faults, a co-worker's wrong remarks, an input that turns out to be wrong after the results have been sent. Six sessions that share only the folder, the second cut off in the middle. Two runs with all 22 skills on offer, two without. Two blind judges per part, with the hidden truth in hand.
+**One research project from question to talk, with several skills together.** An invented study of surplus meals in school kitchens, made by an AI session that never saw the skills, after a brief by the session that wrote them, which named the kinds of traps: scattered notes, contradicting papers, a model with quiet faults, a co-worker's wrong remarks, an input that turns out to be wrong after the results have been sent. Six sessions that share only the folder, the second cut off in the middle. Two runs with 21 of the 22 skills on offer, two without. Two judge sessions of the same model per part, not told which answer was which, with the hidden truth in hand.
 
 | Part (points) | with | without |
 |---|---|---|
@@ -83,7 +108,7 @@ On a second long case both sides had everything right.
 | all (73) | 66.0, 68.25 | 64.0, 64.25 |
 | cost in USD | 9.33, 9.03 | 6.67, 6.80 |
 
-The points that had been marked as hard beforehand were met to 88 % with and to 73 % without, the easy ones to 99 and 95 %. That is two runs a side, so a hint and no proof, and a gain of about 5 % for 36 % more cost. Two things in it are worth more than the total. In the fourth part the skills did harm: the reply was longer than the lead had asked for. The text was changed, see [answer-people](../skills/answer-people/README.md). And in the last part the best result came from the one run that had kept a page with the wishes since the second session, see [carry-work-through](../skills/carry-work-through/README.md). The case and its key are not in this repository.
+**This does not show that the skills improve the work.** Codex as judge gave 64.4 against 62.5 where the first judges gave 67.1 against 64.1. The best run stayed the best, the order of the others changed, and most of the lead comes from that one run in the last part. The hard points were met to 88 against 73 % by the first judges and to 91 against 81 % by Codex. The deductions that the key provides for errors are not in these figures. The runs with skills cost 36 % more. Two things in it are worth more than the total. In the fourth part the replies with skills were longer than asked (227 and 189 words against 140 and 155) and scored about half a point lower with both families of judges. The text was changed, see [answer-people](../skills/answer-people/README.md). And in the last part the best result came from the one run that had kept a page with the wishes since the second session, see [carry-work-through](../skills/carry-work-through/README.md). The case and its key are not in this repository.
 
 **Earlier real tasks that had been corrected at the time.** The corrections served as the key, two blind judge sessions.
 
@@ -97,7 +122,7 @@ The points that had been marked as hard beforehand were met to 88 % with and to 
 
 The two slide rows were scored again after a fault in the trial itself had hidden some answers from the judges; the figures above are the corrected ones. The slide text had been revised with these two tasks in view, so its gain there proves little. On three other real requests about decks the skill scored 5.5, 7.5 and 6.5 against 4, 7 and 6.5, and only the last was close to unseen. The task-table skill did not open by itself in 7 of 9 sessions; its text and description have been changed since.
 
-**Invented single tasks, with and without the skill, one or two runs each.** Level within chance for `check-a-model`, `run-a-batch`, `findings-from-results`, `scientific-critique`, `scientific-figures`, `daily-report`, `meeting-minutes`, `revise-existing-text`, `keep-project-knowledge`. Slightly in favour of the skill, not beyond chance, for `study-design` (7.0 and 7.0 against 5.5 and 6.5 of 8), `learn-from-feedback` (11 against 9 of 11) and, on a real paper of 18,000 words with planted faults, `research-manuscript` (10 against 8 of 12).
+**Invented single tasks, with and without the skill, one or two runs each.** No clear difference, in too few runs to say that there is none, for `check-a-model`, `run-a-batch`, `findings-from-results`, `scientific-critique`, `scientific-figures`, `daily-report`, `meeting-minutes`, `revise-existing-text`, `keep-project-knowledge`. Slightly in favour of the skill, not beyond chance, for `study-design` (7.0 and 7.0 against 5.5 and 6.5 of 8), `learn-from-feedback` (11 against 9 of 11) and, on a real paper of 18,000 words with planted faults, `research-manuscript` (10 against 8 of 12).
 
 **Preparing somebody to be questioned.** `stand-behind-your-work`, nine conversations with a scripted presenter: on paper no difference; in the conversation, 17 of 18 weak spots were put to the presenter before the answer was given, without the skill none of 9. Scored by its authors.
 
@@ -130,9 +155,10 @@ Taking ten specialised sentences out of a full instruction file, with the skills
 ```bash
 python3 tools/check_repo.py                          # form and script tests
 python3 tools/run_eval.py study-design               # each invented case with and without the skill, then scored
-python3 tools/run_eval.py study-design --reps 3      # repeat before reading a small difference as real
+python3 tools/run_eval.py study-design --reps 5      # below five a side the table says that it is too few
+python3 tools/run_eval.py study-design --outside ~/.agents/skills/statistical-power --arms none,outside,skill,both    # what does ours add to theirs?
 python3 tools/run_eval.py --all --arms skill         # does every skill open on its own cases?
 python3 skills/carry-work-through/evals/garden-year-end/run_sessions.py --help    # the case over three sessions
 ```
 
-Sessions start in a clean folder with `--setting-sources project,local`, so your own instruction file, skills and plugins are not loaded unless you pass them. Compare tasks, not points.
+Sessions start in a clean folder with `--setting-sources project,local`, so your own instruction file, skills and plugins are not loaded unless you pass them. This is not a sealed room: a session that builds a path in a program can still read other files. Compare tasks, not points.

@@ -18,6 +18,28 @@ A total that stays put is no sign that nothing happened. Parts may have moved ag
 
 When the question is how much, the size is the answer, and the shape tells you whether one number is a fair summary.
 
+**When two versions ran on the same units and you do not know where to look,** let every direction and every pair of directions compete, and hold the winners against the same table with the two versions swapped by lot. What chance reaches in one table out of twenty is no lead. This ran as it stands on `examples/canteens/results.csv`; change the names for yours:
+
+```python
+import itertools, numpy as np, pandas as pd
+d = pd.read_csv("results.csv")
+w = d.pivot_table(index=["school", "year", "week", "day", "week_kind"], columns="rule", values="without").dropna().reset_index()
+x = (w["sign-up"] - w["last week"]).to_numpy()          # one pair for each school and day
+ways = ["school", "year", "day", "week_kind"]
+cuts = {" + ".join(c): w[list(c)].astype(str).agg(" ".join, axis=1) for n in (1, 2) for c in itertools.combinations(ways, n)}
+
+def scan(x):
+    t = pd.concat({k: pd.DataFrame({"sum": x, "sq": x * x}).groupby(v.to_numpy()).sum() for k, v in cuts.items()})
+    return t.assign(strength=(t["sum"].abs() / np.sqrt(t["sq"])).fillna(0)).sort_values("strength", ascending=False)
+
+rng = np.random.default_rng(1)
+by_lot = [scan(x * rng.choice([-1, 1], len(x)))["strength"].iloc[0] for _ in range(200)]
+found, limit = scan(x), np.quantile(by_lot, 0.95)
+print(round(limit, 1), found[found["strength"] > limit].head(8), sep="\n")
+```
+
+There the limit is 3.2, and Mondays (15.2) and the weeks after a trip (13.2, the other way round) stand far above it. The scan treats the pairs as independent, which neighbouring days are only roughly, so it gives leads and no proof.
+
 ## The cut is yours
 
 A threshold, a season, a region, a "top 20" are choices, and the result may be about the choice. Cut where two explanations would show different things, and at the grain at which the thing happens. If it comes in days, a year hides it. Four seasons can hide that one town has its peak in September and another in October.

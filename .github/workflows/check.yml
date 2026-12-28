@@ -30,7 +30,7 @@ jobs:
         run: |
           python - <<'PY'
           import json, pathlib
-          listed = sorted(s for p in json.load(open(".claude-plugin/marketplace.json"))["plugins"] for s in p["skills"])
+          listed = sorted(s for p in json.load(open(".claude-plugin/marketplace.json"))["plugins"] if p["source"] == "./" for s in p["skills"])
           there = sorted(f"./{d.parent}" for d in pathlib.Path("skills").glob("*/SKILL.md"))
           assert listed == there, sorted(set(listed) ^ set(there)) or "a skill is listed twice"
           PY

@@ -99,6 +99,8 @@ Most of it was drawn from the corrections one researcher gave to an assistant wh
 
 Not tried: studies with people or animals, for which the tools named above are made.
 
+Beside programs of others, on the same input (28 December 2026, more in [docs/verification.md](../../docs/verification.md)): `try_measure.py` missed two faults of a measure that show only in a rare corner, in five tries of five; the library Hypothesis found them in ten of ten, so the page on measures now calls it. The script stays for what Hypothesis does not do: setting a measure beside the established ones.
+
 ## Adapting it
 
 `templates/design-note.md` is meant to be cut to what your team really reads. If your team has fixed conventions (a baseline, a set of years, a threshold), keep them in your own instruction file and leave the skill as it is.

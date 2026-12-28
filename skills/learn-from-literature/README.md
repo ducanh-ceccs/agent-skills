@@ -103,6 +103,8 @@ The method was drawn from the corrections one researcher gave to an assistant ov
 
 Not tried: papers in right-to-left scripts, and tables of several hundred studies.
 
+Beside programs of others, on the same input (28 December 2026, more in [docs/verification.md](../../docs/verification.md)): of 119 sentences from four published papers `pdf_show.py` marked 118 on the page, `pdf-proof` 85, PyMuPDF at most 105. `pdf_find.py` placed 115, a short search on PyMuPDF 117; on ten hard pages (notes and running heads between two pages, two ways of writing a tone mark) it was right on ten against six.
+
 ## Adapting it
 
 The headings that `study_table.py` knows are in the table `ROLES` near its top, in English and Vietnamese; add your language there, and the words for page and figure in `PLACE`. The columns of the study table are meant to be renamed after your question.

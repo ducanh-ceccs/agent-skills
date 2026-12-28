@@ -10,7 +10,8 @@ repository says that a skill can be installed by itself:
   every file there is named in one of the Markdown files of the skill, so nothing points nowhere and nothing is orphaned;
 - no file names another skill's folder as a path it needs;
 - every test_*.py passes in the copy.
-For the repository: scripts that exist in two skills are byte-identical, README.md names every skill, no long dashes, the
+For the repository: scripts that exist in two skills are byte-identical and functions written out in several stay equal,
+companions.json, the skills and marketplace.json agree on the parts made by others, README.md names every skill, no long dashes, the
 tests of tools/ pass, and a note is printed when a SKILL.md is longer than about 200 lines (a default, not a fault).
 
 Status 0 when everything holds, 1 otherwise, 2 for a skill that is not there. It checks form only. Whether a skill helps is a question for tools/run_eval.py
@@ -18,6 +19,7 @@ and for use.
 """
 from __future__ import annotations
 
+import ast
 import os
 import re
 import shutil
@@ -27,6 +29,8 @@ import tempfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+import companions
 
 REPO = Path(__file__).resolve().parent.parent
 SKILLS = REPO / "skills"
@@ -119,6 +123,17 @@ def main() -> int:
     for fname, files in sorted(copies.items()):
         if len({f.read_bytes() for f in files}) > 1:
             bad.append(f"{fname}: the copies differ: " + ", ".join(str(f.relative_to(REPO)) for f in files))
+    # Reading a Word file or a number is written out in several scripts, because each skill is copied alone. The copies stay equal.
+    for names_, files in ((("unzip", "paragraphs", "text_of"), ("research-manuscript/scripts/consistency.py", "research-report/scripts/in_source.py", "revise-existing-text/scripts/kept_facts.py")),
+                          (("number", "plain_numbers", "read"), ("scientific-critique/scripts/odd_places.py", "findings-from-results/scripts/claim_holds.py"))):
+        for fn in names_:
+            seen = {}
+            for f in files:
+                source = (SKILLS / f).read_text(encoding="utf-8")
+                seen[f] = next((ast.get_source_segment(source, n) for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == fn), None)
+            if None in seen.values() or len(set(seen.values())) > 1:
+                bad.append(f"the function {fn} is not the same in " + ", ".join(files))
+    bad += companions.problems(companions.load())
     front = (REPO / "README.md").read_text(encoding="utf-8")
     bad += [f"{f.relative_to(REPO)}: long dash" for f in [REPO / "README.md", *sorted((REPO / "docs").glob("*.md"))] if "\u2014" in f.read_text(encoding="utf-8")]
     missing = [n for n in names if f"skills/{n}" not in front]

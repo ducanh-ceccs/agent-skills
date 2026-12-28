@@ -18,8 +18,11 @@ What comes with this file, each named again where it helps:
 - `references/examples.md`, short cases of advice and deck changes that went wrong, and what was better
 - `scripts/deck_outline.py` and `scripts/compare_decks.py`, for .pptx and LaTeX Beamer
 - `references/team-profile.md`, the conventions of one team, to be replaced with yours
+- `references/for-a-class.md`, when the talk is a lesson
 
 These paths start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
+
+This page decides what the talk says. For the file itself open the skill that handles it: `pptx` for .pptx (build, edit, check that it opens), and for a single figure `scientific-figures` or a plotting skill. For a talk in LaTeX Beamer, `econ-slides` (also outside economics) has better tools than the two scripts here. Where the fixed frame of another skill, such as a set order of sections or a last slide of a certain kind, differs from what this room needs, the room decides.
 
 ## What is the meeting for?
 
@@ -134,10 +137,6 @@ When the deck is longer than the time, mark which slides will be shown and which
 
 A script that sounds natural from one slide to the next is the best sign that the story holds.
 
-## For a class
-
-Decide what they should be able to do at the end, and work back. One example that runs through the whole session, gaining one step on each slide, teaches more than many small ones. Give them something to do at the point where people usually go wrong: a guess before the answer, a minute to break the method. Use quantities they can picture, spoonfuls and not grams per litre, and stay with them. Every new kind of step, such as a ratio, a curve to read or a second example of another size, costs as much as a new idea, and these tend to pile up in the second half. Definitions come when they are needed. Textbook knowledge needs no source on each slide; keep the sources in a file for whoever asks. A link to another lesson is worth making only if this one leans on it.
-
 ## Changing a deck that is alive
 
 A deck that has gone through many rounds holds decisions that are written nowhere. Before changing a part, find out who has touched it and why it looks as it does. Then make the smallest change that does the job. Tidying usually means merging, hiding and moving. Building a cleaner deck from the start throws away what others have settled. It is right when the results underneath have been replaced or the person asks for a new structure, and then go through the old deck to see what has to come along.
@@ -152,7 +151,7 @@ The first two are hard to do by reading, because in the new version nothing show
 
 `python3 scripts/compare_decks.py before.pptx after.pptx`
 
-It prints what moved, went, came or was hidden, titles before and after, slides whose words changed while their notes did not, what only the slides that went had (comments, pictures, explained names, terms that later slides still use), the sentences that now point to the wrong slide, and the new pairs of neighbours to say aloud. It also answers "what did they change since last week?" for a deck that someone else worked on. The list is a draft of your report on the changes. It does not say whether the new order is better.
+It prints what moved, went, came or was hidden, titles before and after, slides whose words changed while their notes did not, what only the slides that went had (comments, pictures, explained names, terms that later slides still use), the sentences that now point to the wrong slide, and the new pairs of neighbours to say aloud. It also answers "what did they change since last week?" for a deck that someone else worked on. With `slidediff` installed (`pip install slidediff==0.4.0`) it also names the slides on which something inside a chart, a table, a picture or the notes changed. The list is a draft of your report on the changes. It does not say whether the new order is better.
 
 Asked "is the flow fine now?", answer that first, then name the places where it breaks and the fewest moves that mend them. A new order for the whole deck is seldom what was asked, and it makes everybody judge everything again. If you believe the deck needs one, say so in two sentences and offer it.
 
@@ -165,7 +164,7 @@ A comment that asks for something definite, a chart before the difference, this 
 ## Before you hand it over
 
 - Read the titles in order once more. Is it still one story, and could any slide stand anywhere without being missed? `python3 scripts/deck_outline.py talk.pptx` (or `talk.tex`) prints them in show order with the words on each slide, and marks a slide without a title and a title used twice. `--shown` leaves out hidden slides, as the audience does, and `--terms "word one,word two"` tells on which slide the room first meets a word. Exported decks often have no title placeholders; it then prints its best guess and says that it is one.
-- Look at the slides as they will be shown. What is noticed first, and can the back row read it?
+- Render the deck and look at every changed slide: `soffice --headless --convert-to pdf talk.pptx`, then `pdftoppm -r 60 -png talk.pdf seen`. What is noticed first, and can the back row read it? A text box that slid off the page shows here and in no list of changes.
 - Does one quantity have one value and one name in the whole deck?
 - Would someone who never saw your conversation with the user understand every word?
 

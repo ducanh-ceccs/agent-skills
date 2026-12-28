@@ -17,6 +17,8 @@ python3 scripts/gap.py old.csv new.csv
 
 It finds what names a case, says which cases only one side has, and shows for every column how much changed, in which direction and where most. It points at cases that are exactly 0 on one side only, which is how a missing value that was read as zero shows. Months or years as columns are recognised. For the column that matters, the line it prints at the end takes the gap apart into parts that add up, by group if you add `--by`. Comparing by hand is where cases without a partner drop out unseen, a decimal comma turns numbers into blanks, and two changes that cancel look like none. The script says what it assumed in its first lines and refuses what it cannot read safely. It cannot know whether the two columns mean the same thing.
 
+For parquet, tables above about a million rows or a tolerance for each column, `datacompy` does this faster: `uvx datacompy compare --left old.csv --right new.csv --on site,year --rel-tol 1e-9` (it fetches a large package the first time, so ask before). Check first that the key is unique, because it pairs repeated keys in the order of the rows. To split a gap by more than one column, write a short group-by over a full join: rows only on one side, rows changed, sum of the change, zeros on one side, the middle ratio.
+
 Paths such as `scripts/...` and `references/...` start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
 
 ## Is it a difference at all?
@@ -39,10 +41,9 @@ Neither side is the reference just because it is older, newer or published. A ne
 
 - **Compare the cases both sides have,** and say how many that is. Part of a gap in the total is often only a gap in coverage. `gap.py` with `--value` prints this split.
 - **Look at the ratio as well as the difference.** If new divided by old is nearly the same in most cases, one factor stands behind them, such as a unit, a rate or a share that is now taken off, and the few cases that lie elsewhere have a cause of their own. A gap that has both is the usual reason why an explanation "fits" and still leaves the interesting part out.
-- **Go to the smallest unit.** One hour, one household, one cell of the grid. An average tells you that there is a gap, the parts tell you where. When a run is long, shrink it to the smallest one that still differs, and keep the one command that shows the gap on it, so that every later idea can be tried in seconds. When the two sides are two versions of the code, `git bisect` finds the change that did it.
+- **Go to the smallest unit.** One hour, one household, one cell of the grid. An average tells you that there is a gap, the parts tell you where. When a run is long, shrink it to the smallest one that still differs, and keep the one command that shows the gap on it, so that every later idea can be tried in seconds. Saved output, the input file and the code path come before a new run. When the two sides are two versions of the code, `git bisect` finds the change that did it.
 - **Find a pair that differs in one thing.** Or walk from one side to the other, one change at a time, and note the gap at each step. When changes interact, the order affects the shares, so say which order you used. Ask first whether the parts can be told apart at all: two things that only ever changed together have one effect between them, and a share for each would be invented.
 - **Follow the quantity.** Water, money, people and energy go somewhere. Where the flow changes, the cause is near. In a chain of steps, count at each hand-over from raw data to result (rows, blanks, range, total) on both sides, and the first step where the counts part is where to look.
-- **Take the cheapest check that could rule something out.** Saved output, the input file and the code path come before a new run.
 - **Test an explanation on something else it predicts.** That it fits the gap counts for little.
 
 The cause can sit in the drawing, the code, the input data, a rule built into the model, the way the measure is computed, or the world, and there can be more than one. Keep them open for a while. A strange result can be real. Two causes hide well. A program did not find its data and quietly used something else, such as zeros, a default or last year's values. Or a limit was reached on one side, so that the quantity could not follow the change; ask which limits were in force before you judge what it ought to have done.
@@ -89,7 +90,19 @@ python3 scripts/stamp.py check results/            # what has changed since?
 python3 scripts/stamp.py uses survey.csv --in .    # what was made from this, and where is it named?
 ```
 
-The script writes a small file beside the result and knows only the inputs it is told about. `check` ends with status 1 only when something has changed or gone since the stamp, so it can stand in front of a step that should not run on stale inputs. If the project already has a way of recording this, use that, and when stages are rerun often, a pipeline tool (Make, Snakemake, DVC) does more than stamps can.
+The script writes a small file beside the result and knows only the inputs it is told about. `check` ends with status 1 only when something has changed or gone since the stamp, so it can stand in front of a step that should not run on stale inputs. `check` and `uses` follow a chain of stamped results to its end. If the project already has a way of recording this, use that.
+
+When stages are rerun often, use Snakemake or DVC: `snakemake -n` names everything that follows from a changed input, with the reason. It does not notice a result that was edited by hand, which `stamp.py check` does. In Julia, DrWatson's `produce_or_load(f, params, dir; tag=true)` stores the commit in the result, but it looks at the parameters only and returns the old result when an input file has changed.
+
+To see which files a program really read, and not only those you know of (Linux, any language):
+
+```bash
+strace -f -qq -e trace=openat,open -e status=successful -o reads.txt python3 plot.py
+sed -nE 's/.*open(at)?\((AT_FDCWD, )?"([^"]+)", (O_[A-Z]+).*/\4 \3/p' reads.txt | sort -u | while read -r m f; do
+    case $(realpath -m "$f") in "$PWD"/*) echo "$m $f";; esac; done
+```
+
+Give what it lists under O_RDONLY to `--input`. An input that nobody declared is the one no other tool here notices.
 
 To pack results for someone else, ask what they will do with them: look a number up, redraw a figure, rerun, or change something and run again. Then try it as they would, in an empty folder without your settings. Say what cannot be rebuilt and why, and look for keys, personal data and private paths before it leaves.
 

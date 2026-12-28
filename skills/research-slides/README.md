@@ -61,6 +61,7 @@ The titles alone read smoothly in the new order, which is why such things are fo
 | `references/sample-deck.md` | Why each slide of the draft became what it is |
 | `references/examples.md` | Short cases: the answer that comes first to mind, what it would do, what was better |
 | `references/team-profile.md` | One team's conventions, kept apart from the advice. Replace it with yours |
+| `references/for-a-class.md` | What changes when the talk is a lesson |
 | `scripts/deck_outline.py` | `python3 scripts/deck_outline.py talk.pptx`: titles in show order with word counts, missing and repeated titles. `--shown` leaves out hidden slides, `--terms "dwell time,ward B"` says where the room first meets a word |
 | `scripts/compare_decks.py` | `python3 scripts/compare_decks.py before.pptx after.pptx`: what moved, went, came or was reworded, which numbers changed and where the old one still stands, what only the dropped slides held, which sentences now point to the wrong slide |
 
@@ -83,6 +84,8 @@ What was tried in December 2026:
 - The sample decks pass a schema check and were looked at slide by slide in LibreOffice, not in PowerPoint or Google Slides.
 
 Not tested: decks in languages written without spaces, talks of an hour or more, posters, and whether listeners understand more. The advice comes from one group in one field, with mostly technical listeners.
+
+Beside programs of others, on the same input (28 December 2026, more in [docs/verification.md](../../docs/verification.md)): of 12 changes between two versions of a deck `compare_decks.py` reported 7 and slidediff 10, among them those inside charts, pictures and notes, so it is now called when it is installed. What the change had broken (an old number still standing in three places, an explanation that went with a dropped slide, a pointer to the wrong slide) was reported only by ours.
 
 ## Making it yours
 

@@ -74,6 +74,8 @@ From the rebuilding of one journal paper over a week, with some 230 different ma
 - **An earlier trial** on two real tasks: 9.75 of 15 key points with the skill, 8.0 without, 8.5 with `nature-writing`. That was an older text of this skill, and differences of this size also occurred between two runs of the same set-up.
 - Not tried: papers outside engineering, Codex with the checker, a PDF as input (convert it first).
 
+Beside programs of others, on the same input (28 December 2026, more in [docs/verification.md](../../docs/verification.md)): in a paper with 23 planted faults `consistency.py` found 9, the best of the other checkers 7, all together 12. Eleven, such as a wrong sum or a claim against its own table, are found by no program and need a reader. It passes a published paper in which one sentence still has the number of an earlier version; the check named in `revise-existing-text` finds that.
+
 ## Make it yours
 
 Journal style, spelling and glossary belong in your own instruction file. If your field divides papers differently, the section "What each part has to do" is the one to rewrite. The names your group tends to mix up can go into a one-line command in your build: `--names "..." "..."`, one group for each thing.

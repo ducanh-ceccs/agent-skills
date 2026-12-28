@@ -82,7 +82,7 @@ Failing to find a difference is not finding that there is none.
 
 Most rows are adapted from Light0305/Light-Science, `light-analysis` (MIT, (c) 2026 Light0305).
 
-The table is for results with chance in them: samples, random draws, noisy measurements. The interval itself, and the test that suits your data, are the business of a statistics tool (the skill `statistical-analysis`, if you have it). When you have every case there is, or a model that gives the same answer each time, such an interval has little to say. Give the size of the difference, hold it against a size that matters, and say how far it moves under other settings one could defend. Hold it also against what the calculation itself leaves open: a model that optimises stops within a tolerance, and two plans of equal cost can look very different on a map. `references/what-the-calculation-leaves-open.md` says how to size each kind of numerical error before a small difference is read as real, and has a tally of planned against actual runs. A sentence that compares two numbers does not need a test for that reason alone.
+The table is for results with chance in them: samples, random draws, noisy measurements. The interval itself, and the test that suits your data, are the business of a statistics tool (the skill `statistical-analysis`, if you have it; for "no difference" ask it for an equivalence test). When you have every case there is, or a model that gives the same answer each time, such an interval has little to say. Give the size of the difference, hold it against a size that matters, and say how far it moves under other settings one could defend. Hold it also against what the calculation itself leaves open: a model that optimises stops within a tolerance, and two plans of equal cost can look very different on a map. `references/what-the-calculation-leaves-open.md` says how to size each kind of numerical error before a small difference is read as real, and has a tally of planned against actual runs. A sentence that compares two numbers does not need a test for that reason alone.
 
 A run that failed, is still going or has not been looked at fits no row of the table. Call it not assessed, and do not count it among the cases without an effect.
 
@@ -94,7 +94,7 @@ One effect being significant and another not does not show that they differ; com
 
 A finding is robust when the sentence stays true under the other choices a reasonable analyst could have made. Numbers will move; ask whether the claim does. Where the size is part of the claim, or decides what people will do with it, ask the same of the size. A claim that survives a choice does not show that the choice was sound: an assumption needs grounds of its own.
 
-- Vary the choices most able to break it, include those that give an ugly answer, and leave out those nobody would defend.
+- Vary the choices most able to break it, include those that give an ugly answer, and leave out those nobody would defend. Write them down before you see what they do. Keep apart those that change what is being measured, a total or a rate, from those that only measure the same thing in another way: when the first kind turns the answer round, there are two findings and not a weak one.
 - Say what the weakness of each choice is.
 - A check the claim could not have failed adds nothing.
 - The sentence should hold for every measure and case listed under it. If one of three measures agrees, name that measure.

@@ -15,7 +15,8 @@ root = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or d.get("cwd") or 
 tmp = os.path.realpath(tempfile.gettempdir())
 i = d.get("tool_input") or {}
 # File tools: only the path they act on. Shell: the command. The text being written is not a path.
-text = " ".join(str(i.get(k) or "") for k in ("file_path", "path", "notebook_path", "command"))
+keys = ("file_path", "path", "notebook_path", "command") + (("pattern",) if d.get("tool_name") == "Glob" else ("glob",))
+text = " ".join(str(i.get(k) or "") for k in keys)
 
 
 def refuse(what: str) -> None:
@@ -30,6 +31,10 @@ def allowed(real: str) -> bool:
         or bool(re.match(r"/(usr|bin|lib|lib64|opt|etc/(ssl|fonts)|dev/null|proc/cpuinfo)(/|$)", real))      # long output saved by the harness; the system
 
 
+if i.get("command") and re.search(r"(^|[;&|(\n])\s*(cd|pushd)\s*($|[;&|)\n]|-(\s|$))", str(i["command"])):
+    refuse("cd without a folder, which leads home")
+if d.get("cwd") and not allowed(os.path.realpath(d["cwd"])):
+    refuse(f"working from {d['cwd']}")
 if re.search(r"(^|[\s\"'=(])(~|\$HOME|\$\{HOME\})(/|\b)", text):
     refuse("a path in the home folder")
 for path in re.findall(r"(?<![\w.$-])/(?:[\w.@+-]+/)*[\w.@+-]+", text):
