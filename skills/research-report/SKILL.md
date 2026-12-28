@@ -109,12 +109,13 @@ def plain(s): return re.sub(r"(?<!\d)[.,]|[.,](?!\d)|[^\w.,]|_", "", unicodedata
 NUMBER = r"\d[\d.,]*\d|\d"
 sources = {f: text(f) for f in sys.argv[2:]}
 flat = {f: plain(t) for f, t in sources.items()}
-numbers = {n.replace(",", "") for t in sources.values() for n in re.findall(NUMBER, t)}      # decimal commas in one of them: replace them first
+def ways(n): return {n.replace(",", ""), n.replace(".", "").replace(",", ".")}             # 1,234.5 or 1.234,5
+numbers = {w for t in sources.values() for n in re.findall(NUMBER, t) for w in ways(n)}
 for i, line in enumerate(text(sys.argv[1]).splitlines(), 1):
     for q in re.findall(r'["\u201c\u00ab]([^"\u201d\u00bb]{20,})["\u201d\u00bb]', line):
         print(i, "quotation", next((f for f in flat if plain(q) in flat[f]), "NOT FOUND"), q[:80])
     for n in re.findall(NUMBER, line):
-        if n.replace(",", "") not in numbers:
+        if not ways(n) & numbers:
             print(i, "number NOT FOUND", n, "|", line.strip()[:80])
 ```
 

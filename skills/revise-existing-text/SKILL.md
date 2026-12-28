@@ -95,12 +95,12 @@ git diff --no-index --word-diff -U0 before.md after.md                      # ev
 ```python
 import re, sys                                                              # python3 gone.py before.md after.md
 from collections import Counter
-WATCH = r"\d[\d.,]*\d\s?%?|\d\s?%?|\[@[^\]]+\]|\\cite\w*\{[^}]+\}|\b(?:not|no|never|without|cannot|\w+n't|may|might|could|likely|suggests?|shows?|only|all|most|always|some|about|caused?)\b"
+WATCH = r"\d[\d.,]*\d\s?%?|\d\s?%?|\[@[^\]]+\]|\\cite\w*\{[^}]+\}|\b(?:not|no|never|without|cannot|\w+n't|may|might|could|likely|suggests?|shows?|only|all|most|always|some|about|caused?|không|chưa|có thể|chỉ|mọi|khoảng|gây ra)\b"
 old, new = (Counter(m.strip().lower() for m in re.findall(WATCH, open(f, encoding="utf-8").read(), re.I)) for f in sys.argv[1:3])
 print("gone:", dict((old - new).most_common()), "\nnew: ", dict((new - old).most_common()))
 ```
 
-The first shows what you changed. The second counts, over the whole text, the numbers, citations, "not" and words of strength that are gone or new; a sentence that only moved does not show, and a "not" that disappeared does, however well the new sentence reads. Look up each entry in the first. Add the words of your language. A clean result does not show that the meaning survived.
+The first shows what you changed. The second counts, over the whole text, the numbers, citations, "not" and words of strength that are gone or new; a sentence that only moved does not show, and a "not" that disappeared does, however well the new sentence reads. Look up each entry in the first. The last seven words are Vietnamese; put those of your language there. A clean result does not show that the meaning survived.
 
 Many replacements at once go wrong in two quiet ways: one matches nothing, and one also hits a place nobody looked at. The edit tools of Claude Code and Codex refuse both, one edit at a time. In a script of your own, count first and write only when every old text stands there exactly as often as expected (`assert all(text.count(old) == n for old, new, n in edits)`).
 
