@@ -106,7 +106,7 @@ Many replacements at once go wrong in two quiet ways: one matches nothing, and o
 
 For a LaTeX paper in several files, run `latexpand main.tex > whole.tex` on both versions first.
 
-Neither looks at the sentences you did not touch, and there an old number or a "for this reason" whose reason was cut stays behind. A program from another project (`academic-writing-skills`, MIT) does, if it has been fetched:
+Neither looks at the sentences you did not touch, and there an old number or a "for this reason" whose reason was cut stays behind. A program from another project does (`academic-writing-skills`, MIT; fetch it once with `git clone --depth 1 https://github.com/WenyuChiou/academic-writing-skills ~/.local/share/research-companions/academic-writing-skills`):
 
 ```
 python3 ~/.local/share/research-companions/academic-writing-skills/skills/academic-writing-skills/scripts/audit_revision_coherence.py compare before after

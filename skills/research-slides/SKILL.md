@@ -137,6 +137,15 @@ When the deck is longer than the time, mark which slides will be shown and which
 
 A script that sounds natural from one slide to the next is the best sign that the story holds.
 
+## Before you hand it over
+
+- Read the titles in order once more. Is it still one story, and could any slide stand anywhere without being missed? `uv run scripts/decks.py talk.pptx` prints them in show order with the words on each slide and marks hidden ones. Exported decks often have no title placeholders; then it takes the largest text near the top and puts a question mark before it. Where does the room first meet each word it may not know?
+- Render the deck and look at every changed slide: `soffice --headless --convert-to pdf talk.pptx`, then `pdftoppm -r 60 -png talk.pdf seen`. What is noticed first, and can the back row read it? A text box that slid off the page shows here and in no list of changes.
+- Does one quantity have one value and one name in the whole deck?
+- Would someone who never saw your conversation with the user understand every word?
+
+These are for you, not for the reply. In the reply, say what you opened or ran and what it showed, and give the presenter the titles in their new order, one sentence on the intent of each new or changed slide, what you took out, and the questions to prepare for. The person who stands in front has to own the story, and a deck they have to read in order to know what it says is not finished.
+
 ## Changing a deck that is alive
 
 A deck that has gone through many rounds holds decisions that are written nowhere. Before changing a part, find out who has touched it and why it looks as it does. Then make the smallest change that does the job. Tidying usually means merging, hiding and moving. Building a cleaner deck from the start throws away what others have settled. It is right when the results underneath have been replaced or the person asks for a new structure, and then go through the old deck to see what has to come along.
@@ -160,12 +169,3 @@ When asked to rearrange, find out which slides people have a stake in: asked for
 If your order turns on something you cannot know, such as whether the room still doubts the problem, give your order, name the fork in a line or two, and say what the other order would look like. Keep the reordering apart from proposals to drop, so that each can be accepted alone.
 
 A comment that asks for something definite, a chart before the difference, this block at the front, is a request: do it, or say why not. One that says "confusing" or "why?" shows where a listener stumbled and not what to build. One slide for each of those makes a deck that answers comments. Ask which step they could not follow, and repair it there, which may be an earlier slide. Several comments often come from one gap. "Someone asked for it" is no reason to keep a slide, and it is no reason to pass over the comment either: say what you did not do, and why. What the lead has edited by hand shows best what they want, for the part they touched. If they went over the titles, the text below is still open.
-
-## Before you hand it over
-
-- Read the titles in order once more. Is it still one story, and could any slide stand anywhere without being missed? `uv run scripts/decks.py talk.pptx` prints them in show order with the words on each slide and marks hidden ones. Exported decks often have no title placeholders; then it takes the largest text near the top and puts a question mark before it. Where does the room first meet each word it may not know?
-- Render the deck and look at every changed slide: `soffice --headless --convert-to pdf talk.pptx`, then `pdftoppm -r 60 -png talk.pdf seen`. What is noticed first, and can the back row read it? A text box that slid off the page shows here and in no list of changes.
-- Does one quantity have one value and one name in the whole deck?
-- Would someone who never saw your conversation with the user understand every word?
-
-These are for you, not for the reply. In the reply, say what you opened or ran and what it showed, and give the presenter the titles in their new order, one sentence on the intent of each new or changed slide, what you took out, and the questions to prepare for. The person who stands in front has to own the story, and a deck they have to read in order to know what it says is not finished.

@@ -12,7 +12,7 @@ The three plugins were installed, updated and removed from a copy on one machine
 
 ## 2. The scripts
 
-**What is left, and how it was tried.** Six programs, each with a test beside it, and a short hook of `carry-work-through`, described there.
+**What is left, and how it was tried.** Seven programs, each with a test beside it, and a short hook of `carry-work-through`, described there.
 
 | Program | Tried on | What came out |
 |---|---|---|
@@ -21,6 +21,7 @@ The three plugins were installed, updated and removed from a copy on one machine
 | `decks.py` | two versions of a real deck of 145 and 173 slides; a pair of ten slides with twelve changes | the same slides gone, new and moved as before, but for four of 38; ten of the twelve |
 | `batch.sh` | eight jobs, three at once: one fails, one hangs, one is killed, the launcher is killed and started again | nothing twice, never more at once than allowed, whole results, the cause of each failure |
 | `figure_check.py` | 74 real plotting scripts and 226 figures of the matplotlib gallery before it was cut; 70 gallery scripts and eleven planted figures after | the same remarks of the kept kinds |
+| `transcript_gaps.py` | ten real meetings whose notes carry line numbers or times | none to 24 stretches, eight on average; 5 of 34 read by hand held something the notes lacked. In real work it was called three times in one session and raised the share of a meeting covered by notes from 71 to 93 %. No outside program does this, and 25 lines that were tried in its place cannot read times, so it stayed |
 | `work_state.py` | invented work with changed inputs, lost evidence and late wishes, beside DVC, doit, beads and planning-with-files | equal on files; wishes added later and waiting parts only by ours |
 
 What stays true: programs see characters and numbers, not sense. The real material came mostly from one project and two languages.
@@ -45,7 +46,6 @@ What stays true: programs see characters and numbers, not sense. The real materi
 | `run_job.py`, 327; `batch_status.py`, 513; `launch.sh`, 119 | `batch.sh`, 63 lines | the same end after the same kills. No memory, no checksum of the code, no estimate of the end |
 | `sessions.py`, 673, twice; `gather_day.py`, 374 | `said.py`, 110 lines, and `git log` | see above |
 | `check_notes.py`, 604 | lychee, jscpd, a loop with grep | 2,246 real notes: lychee 3 seconds, the script 41; lychee had found 43 dead links that it missed. Contents lists with wrong line numbers and table values that differ are no longer looked for |
-| `transcript_gaps.py`, 289 | 25 lines of Python | the same two gaps in the sample meeting; on eight real meetings 59 of the 67 stretches, and 11 that the script had not listed. Notes with times instead of lines are not read. This one had been used in real work, three times in one session, and raised the share of a meeting covered by notes from 71 to 93 % |
 | `check_message.py`, 147 | two searches | the same path and code in the sample. Of five real calls three found nothing |
 | `talk_time.py`, 199 | two lines of awk | the same words for each step, except that numbers count as one word |
 | `blind_test.py`, 299 | the five steps in words | not run beside each other. It had been used once, for the test in section 5 |

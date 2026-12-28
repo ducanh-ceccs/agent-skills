@@ -12,13 +12,14 @@ repository says that a skill can be installed by itself:
 - every test_*.py passes in the copy.
 For the repository: scripts that exist in two skills are byte-identical,
 companions.json, the skills and marketplace.json agree on the parts made by others, README.md names every skill, no long dashes, the
-tests of tools/ pass, and a note is printed when a SKILL.md is longer than about 200 lines (a default, not a fault).
+tests of tools/ pass, and a note says which sections of a long SKILL.md are lost when a session is summarized.
 
 Status 0 when everything holds, 1 otherwise, 2 for a skill that is not there. It checks form only. Whether a skill helps is a question for tools/run_eval.py
 and for use.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
@@ -29,14 +30,13 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import companions
-
 REPO = Path(__file__).resolve().parent.parent
 SKILLS = REPO / "skills"
 PARTS = ("references", "templates", "scripts", "assets", "examples")
 PATH = re.compile(r"(?<![\w/.-])((?:%s)/[\w./-]*[\w/])" % "|".join(PARTS))
 SKIP = shutil.ignore_patterns("__pycache__", "*.pyc", "runs", "eval_runs")
 LIMIT = 300
+KEPT = 20000          # 5,000 tokens, https://code.claude.com/docs/en/skills
 
 
 def run_test(job: tuple[str, Path, Path]) -> str:
@@ -65,8 +65,9 @@ def look(name: str, d: Path, names: list[str]) -> tuple[list[str], list[str]]:
         bad.append(f"{name}: the description has {len(fields['description'])} characters, more than {LIMIT}")
     if ": " in fields.get("description", "") and fields["description"][:1] not in "\"'":
         bad.append(f"{name}: the description holds a colon and a space, which strict YAML readers refuse")
-    if text.count("\n") > 220:
-        notes.append(f"{name}: SKILL.md has {text.count(chr(10))} lines; could a part move to references/?")
+    if len(text) > KEPT:
+        cut = [h for h in re.findall(r"(?m)^## (.+)", text) if text.index(f"## {h}") + len(h) > KEPT]
+        notes.append(f"{name}: after a context summary Claude Code keeps about the first {KEPT} of {len(text)} characters. Lost would be: {'; '.join(cut) or 'the end of the last section'}")
     readme = d / "README.md"
     if not readme.exists():
         bad.append(f"{name}: no README.md")
@@ -90,6 +91,31 @@ def look(name: str, d: Path, names: list[str]) -> tuple[list[str], list[str]]:
         if other != name and re.search(rf"(?:\.\./|skills/){other}/(?:scripts|references|templates|assets)/", text):
             bad.append(f"{name}: SKILL.md needs a file of {other}, so it cannot be installed alone")
     return bad, notes
+
+
+def outside() -> list[str]:
+    """Do companions.json, the skills and the marketplace file say the same about what comes from others?"""
+    d, out = json.loads((REPO / "companions.json").read_text(encoding="utf-8")), []
+    ours = {p.parent.name for p in (REPO / "skills").glob("*/SKILL.md")}
+    text = {n: "\n".join(f.read_text(encoding="utf-8") for f in [REPO / "skills" / n / "SKILL.md", *(REPO / "skills" / n / "references").glob("*.md")]) for n in ours}
+    calls = {**{n: u for s in d["skills"] for n, u in s["take"].items()}, **{c["name"]: c["for"] for c in d["programs"]}}
+    for name, users in calls.items():
+        for u in users:
+            if u not in ours:
+                out.append(f"companions.json: {name} is for {u}, which is no skill here")
+            elif not re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", text[u]):
+                out.append(f"companions.json says that {u} calls {name}, and neither its SKILL.md nor its references name it")
+    for n in ours:
+        for said in re.findall(r"\bskills? `([a-z0-9-]+)`", text[n]):
+            if said not in ours and said not in calls:
+                out.append(f"{n} names the skill {said}, which is not in companions.json")
+    shop = {p["name"]: p for p in json.loads((REPO / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))["plugins"]}
+    for s in d["skills"]:
+        if s["plugin"].startswith("companions-"):
+            p = shop.get(s["plugin"])
+            if not p or p["source"].get("sha") != s["commit"] or sorted(p["skills"]) != sorted(f"./{n}" for n in s["take"]):
+                out.append(f"marketplace.json and companions.json differ on {s['plugin']}")
+    return out
 
 
 def main() -> int:
@@ -122,7 +148,7 @@ def main() -> int:
     for fname, files in sorted(copies.items()):
         if len({f.read_bytes() for f in files}) > 1:
             bad.append(f"{fname}: the copies differ: " + ", ".join(str(f.relative_to(REPO)) for f in files))
-    bad += companions.problems(companions.load())
+    bad += outside()
     front = (REPO / "README.md").read_text(encoding="utf-8")
     bad += [f"{f.relative_to(REPO)}: long dash" for f in [REPO / "README.md", *sorted((REPO / "docs").glob("*.md"))] if "\u2014" in f.read_text(encoding="utf-8")]
     missing = [n for n in names if f"skills/{n}" not in front]

@@ -106,24 +106,7 @@ A finding is robust when the sentence stays true under the other choices a reaso
 - A pass rate hides which choice breaks it, and means little across checks that measure different things.
 - When the thing you study depends on its surroundings, say whose property the sentence describes. "Night buses are used by shift workers" may be true of the bus or only of the one town with a hospital on the line.
 
-For a table of results the trying-out is a short loop. It is worth it because by hand one or two choices get tried, and seldom the one that hurts:
-
-```python
-import pandas as pd
-d = pd.read_csv("results.csv")
-def said(t, what="late"):                                         # the comparison that the sentence makes: new against old
-    s = t.groupby("rule")[what].sum()
-    return f"{s['new']:.4g} against {s['old']:.4g}"
-print("all", said(d), "| of all calls", said(d.assign(late=d.late / d.calls.sum())))
-for by in ["season", "year", "site"]:
-    for v, t in d.groupby(by):
-        print(by, v, "alone:", said(t), "| without it:", said(d[d[by] != v]))
-for n in (5, 10, 20):
-    t = d[d.calls >= n]
-    print("calls >=", n, said(t), "| rows with the event:", (t.late > 0).sum(), "of", (d.late > 0).sum())
-```
-
-Read which choice breaks it. A break that comes from the measuring is about your counting, one that comes from the place or the time is about the world. When the total holds and the parts do not, the total hides a move, and that is often the finding. Look also whether the rows a cut-off picks contain the event at all. The loop tries only what you name and cannot tell whether a choice is defensible, so naming the choice most able to break the sentence remains your part.
+For a table of results the trying-out is a short loop, ready to copy in `references/exploring.md` (last part). It is worth it because by hand one or two choices get tried, and seldom the one that hurts. A break that comes from the measuring is about your counting, one that comes from the place or the time is about the world. When the total holds and the parts do not, the total hides a move, and that is often the finding.
 
 ## Write it for someone outside the project
 
@@ -134,6 +117,18 @@ Call something a type when it has appeared in more than one place and you can sa
 Begin with one plain sentence: what happens or how things relate, under which conditions, and the reason if it is supported. Where the conditions or the reason need room, a few more sentences serve better than one that is crammed. A number belongs in it when the reader needs that number to understand the point. The others go to the evidence, with the configuration they come from and the limits. A limit the sentence would be false without belongs in the sentence as a condition. A sentence that has grown long is often two findings, or carries its own evidence.
 
 A common order of parts helps readers compare findings: how things stood before, what came out, whether it holds, what follows. Showing first how things stood lets them form an expectation of their own. A common sentence does not help, and a set of identical sentences usually means the thinking was skipped. Where a table has a row for a result that was dropped or cannot yet be stated, leave the finding blank and say why beside it.
+
+## Read the finished text once more
+
+- Which finding sentences only read out or compare values, with or without the digits, although that was not the question? Say what the values show, or present the sentence as context or evidence. Which say more about how the thing behaves than the cases allow?
+- For each reason given: what was done that could have shown it wrong? If nothing was, is it named as a hypothesis, in a sentence of its own, and kept out of the headline?
+- Does any finding sentence clash with the limits written beside it?
+- Does every "no effect", "unchanged" and "similar" rest on something that shows how large a difference could still be there?
+- Would someone outside the project understand each sentence without the scenario table?
+- What did the draft or the sources say that your text no longer says, and would a reader miss it?
+- Did hedges pile up where the evidence is strong? Can the text be shorter without losing a claim?
+
+These questions are for you. Tell the user which claims you weakened or dropped and why, what you added yourself, and, if one check would change a finding, which.
 
 ## Few findings, and the ones that matter
 
@@ -163,15 +158,3 @@ When a claim is meant to be about your case in particular, ask whether it would 
 An implication follows from the finding and says what changes, for whom and in which direction. That can be a decision, or how people understand, measure or model the thing. Do not attach a policy line to a finding that only adds understanding, and do not drop a finding because no decision waits for it.
 
 When an implication is meant for people who decide, set it beside what they do now: which measure or rule of thumb they use today, and what your finding shows that theirs cannot. State it with its conditions, in the form "if the second depot opens on time, the evening route is the one to add; if not, this does not hold". Name what the study left out that they will have to weigh. That makes it an input to their decision and not the decision. The study has not balanced what it did not model, such as money, other needs or what is fair, and a recommendation written as if it had will be set aside by the people who know those things.
-
-## Read the finished text once more
-
-- Which finding sentences only read out or compare values, with or without the digits, although that was not the question? Say what the values show, or present the sentence as context or evidence. Which say more about how the thing behaves than the cases allow?
-- For each reason given: what was done that could have shown it wrong? If nothing was, is it named as a hypothesis, in a sentence of its own, and kept out of the headline?
-- Does any finding sentence clash with the limits written beside it?
-- Does every "no effect", "unchanged" and "similar" rest on something that shows how large a difference could still be there?
-- Would someone outside the project understand each sentence without the scenario table?
-- What did the draft or the sources say that your text no longer says, and would a reader miss it?
-- Did hedges pile up where the evidence is strong? Can the text be shorter without losing a claim?
-
-These questions are for you. Tell the user which claims you weakened or dropped and why, what you added yourself, and, if one check would change a finding, which.

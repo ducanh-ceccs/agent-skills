@@ -27,7 +27,7 @@ Each name leads to the skill's own page, with an example, its parts, how far it 
 | [`keep-project-knowledge`](skills/keep-project-knowledge/README.md) | Notes pile up, contradict each other, and nobody can tell which one holds | the commands that find dead links, lost and closed notes. A small folder before and after |
 | [`learn-from-feedback`](skills/learn-from-feedback/README.md) | A correction is applied to one line, or grows into a rule nobody follows | a card to check that a lesson was understood, and how to test a whole set |
 | **Long work** | | |
-| [`carry-work-through`](skills/carry-work-through/README.md) | Many parts that hang together, over hours or several sessions | `work_state.py`, one page that survives a crash or a context summary, held against the files |
+| [`carry-work-through`](skills/carry-work-through/README.md) | Many parts that hang together, over hours or several sessions | one page that survives a crash or a context summary, a hook that shows it at the start of a session, `work_state.py` to hold it against the files |
 | [`run-a-batch`](skills/run-a-batch/README.md) | A batch of long computations whose true state nobody can tell: finished, dead, stuck, or run twice | `batch.sh`, 60 lines that start, show, stop and restart it without running a job twice |
 | **Showing and telling** | | |
 | [`scientific-figures`](skills/scientific-figures/README.md) | A figure is drawn to look finished before anyone has looked at the data with it | a gallery of the same data drawn badly and well, `figure_check.py` for what the drawing hid |
@@ -36,7 +36,7 @@ Each name leads to the skill's own page, with an example, its parts, how far it 
 | [`stand-behind-your-work`](skills/stand-behind-your-work/README.md) | You present work others helped to make, and stall at "what exactly is in that number?" | a rehearsal written out, a run sheet with words against minutes |
 | [`answer-people`](skills/answer-people/README.md) | A reply that answers the words and misses what the sender needs | one reply from the mail to the note for the sender |
 | **Documents** | | |
-| [`meeting-minutes`](skills/meeting-minutes/README.md) | Minutes nobody can act on, or an agenda that hides what needs talking | how to find the stretches of a recording that no note covers. One meeting from start to finish |
+| [`meeting-minutes`](skills/meeting-minutes/README.md) | Minutes nobody can act on, or an agenda that hides what needs talking | `transcript_gaps.py`: stretches of the recording that no note covers. One meeting from start to finish |
 | [`daily-report`](skills/daily-report/README.md) | An update that reads like a diary | a few lines that lay out the day from sessions and commits. One day from raw sessions to the update |
 | [`research-report`](skills/research-report/README.md) | A report that follows the order of the work and not the argument | do the numbers and quotations stand in the sources? One report before and after |
 | [`research-manuscript`](skills/research-manuscript/README.md) | A draft only its authors can follow | the question that lets a fresh reader find where a paper contradicts itself. One short paper before and after |
@@ -46,8 +46,8 @@ Each name leads to the skill's own page, with an example, its parts, how far it 
 
 - `SKILL.md` is read by the assistant when the task calls for it. It holds judgement: what to ask, when, and why.
 - `references/` are opened at one step. `templates/` are filled in. `examples/` and `assets/` show one case whole.
-- `scripts/` hold the few programs that nothing published replaced: seven in the whole repository. Each says in its first lines what it cannot tell, and has a test beside it. Where some lines of pandas or shell do the job, they stand in `SKILL.md`.
-- `evals/` are invented cases, each with a list of what a good answer does. Of the 54 requests 39 are in Vietnamese, the team's language; the lists are in English. `tools/run_eval.py` runs them with and without the skill.
+- `scripts/` hold the few programs that nothing published replaced: eight in the whole repository. Each says in its first lines what it cannot tell, and has a test beside it. Where some lines of pandas or shell do the job, they stand in `SKILL.md`.
+- `evals/` are invented cases, each with a list of what a good answer does. Of the 54 requests 39 are in Vietnamese, the team's language; the lists are in English. `tools/run_eval.py` runs them with and without the skill, in sealed rooms, and has the products judged blind.
 
 The skills do not depend on an instruction file of yours. If you keep one, let it hold what applies everywhere (what the assistant may do, how sure a claim has to be) and leave the how-to here, where it costs context only when it is used. [docs/design.md](docs/design.md) says how the skills are written and how to change them.
 
@@ -67,7 +67,9 @@ The technical side is done well by others, and these skills call it at the step 
 | colours some readers cannot tell apart, chart form | `figure_check.py` calls it | [figure-gate](https://github.com/narenp12/figure-gate) |
 | the .pptx file | `research-slides` | `pptx` (Anthropic) |
 | a talk in LaTeX Beamer; the defence of a thesis | `research-slides`, `stand-behind-your-work` | [`econ-slides`](https://github.com/hanlulong/econ-slides-skill), [`thesis-viva`](https://github.com/NoNightWatch/EZ-PhD-Mock-Viva) |
-| main text or supplement, the discussion, references | `research-manuscript` | `nature-shared`, `citation-management` (K-Dense) |
+| main text or supplement, the discussion, what goes with a submission, references | `research-manuscript` | `nature-shared`, `nature-writing`, `citation-management` (K-Dense) |
+| the report of a referee | `scientific-critique` | `peer-review` (K-Dense) |
+| many uncertain inputs | `study-design` | [SALib](https://github.com/SALib/SALib) |
 | replies to reviewers | `answer-people`, `revise-existing-text` | `nature-response` |
 | tracked changes; what an edit broke elsewhere | `revise-existing-text` | `docx` (Anthropic), a program of [academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills), `latexdiff`, `latexpand` |
 | sounding less like a machine | `research-report` | [`humanizer`](https://github.com/blader/humanizer) |
@@ -78,13 +80,7 @@ The technical side is done well by others, and these skills call it at the step 
 | finding and marking a passage in a PDF | `learn-from-literature` | PyMuPDF |
 | what a revision changed | `revise-existing-text` | `git diff --word-diff` |
 
-`python3 tools/companions.py` shows which of these are on your machine and how to get the others; `companions.json` says at which commit each was looked at and what to mind. Two plugin entries install the skills of K-Dense and nature-skills from their own repositories at that commit, next to ours:
-
-```bash
-claude plugin install companions-k-dense --marketplace ducanh-ceccs/agent-skills
-claude plugin install companions-nature --marketplace ducanh-ceccs/agent-skills
-codex plugin add companions-k-dense@research-work-skills          # after adding the marketplace, see below
-```
+`companions.json` says at which commit each was looked at and what to mind. `npx skills check -g` tells which of the installed ones have moved since.
 
 The K-Dense skills tell the assistant to add the publisher's own paper to your references. Cite it only if you want to.
 
@@ -92,27 +88,31 @@ For five skills there are close alternatives, worth a look if they fit your work
 
 ## Install, update, adapt
 
-Link the skill folders you want into the skills folder of the tool. Name them in the second line, or write `$(ls skills)` for all:
+**Claude Code and Codex together,** with the installer [`skills`](https://github.com/vercel-labs/skills). It keeps one copy in `~/.agents/skills`, which both read, and updates it:
 
 ```bash
-git clone https://github.com/ducanh-ceccs/agent-skills && cd agent-skills
-for n in study-design scientific-critique; do
-  for d in ~/.claude/skills ~/.codex/skills; do mkdir -p "$d"; ln -sfn "$PWD/skills/$n" "$d/$n"; done
-done
+npx skills add ducanh-ceccs/agent-skills -g -a claude-code -a codex                    # pick from a list, or name them: -s study-design -s research-report
+npx skills add K-Dense-AI/scientific-agent-skills -g -a claude-code -a codex -s statistical-analysis -s statistical-power -s experimental-design -s hypothesis-generation \
+    -s uncertainty-and-units -s paper-lookup -s literature-review -s citation-management -s peer-review -s scientific-visualization
+npx skills add Yuan1z0825/nature-skills -g -a claude-code -a codex -s nature-figure -s nature-paper-xray -s nature-response -s nature-shared -s nature-writing
+npx skills check -g && npx skills update -g
 ```
 
-To update, `git pull`. The links follow.
-
-Or install them as plugins, in three parts (`research-thinking`, `long-work`, `research-documents`):
+**Claude Code alone, everything in one step,** ours and the companions at the commits we looked at:
 
 ```bash
-claude plugin install research-thinking --marketplace ducanh-ceccs/agent-skills
-claude plugin install long-work --marketplace ducanh-ceccs/agent-skills
-claude plugin install research-documents --marketplace ducanh-ceccs/agent-skills
-codex plugin marketplace add ducanh-ceccs/agent-skills && codex plugin add research-thinking@research-work-skills
+claude plugin install research-everything --marketplace ducanh-ceccs/agent-skills
 ```
 
-Then a skill is called `research-thinking:study-design`. The part `long-work` also adds one line to each session of Claude Code that says when to open `carry-work-through`. Use links or plugins, not both, or every skill is listed twice.
+The parts can be had one by one: `research-thinking`, `long-work`, `research-documents`, `companions-k-dense`, `companions-nature`. A skill is then called `research-thinking:study-design`. The part `long-work` also adds a hook: one line to each session that says when to open `carry-work-through`, and the state pages of the folder when there are any. In Codex: `codex plugin marketplace add ducanh-ceccs/agent-skills && codex plugin add research-thinking@research-work-skills`.
+
+**To work on the skills,** clone the repository and link the folders:
+
+```bash
+for n in $(ls skills); do for d in ~/.claude/skills ~/.codex/skills; do mkdir -p "$d"; ln -sfn "$PWD/skills/$n" "$d/$n"; done; done
+```
+
+Use one of the three ways, or every skill is listed twice.
 
 To use one skill only, link or copy that folder; every script and example it needs is inside. `python3 tools/check_repo.py` proves this by copying each folder alone into an empty directory and running its tests there.
 
@@ -137,9 +137,10 @@ Naming the skill in the request works in either case. How much of each descripti
 
 In short, with the numbers in [docs/verification.md](docs/verification.md) and in each skill's README:
 
-- **The scripts.** On 28 December 2026 every one of 28 was run beside outside programs and beside a few lines of pandas, shell or PyMuPDF on the same input, and its real use was counted: 7 had been called at all in four days, 21 never. For 18 of them an outside tool or a few lines in the text do the same, eight became four small programs, one was cut to the half that nobody else has, and one stayed. What replaced each, and what was lost, stands in [docs/verification.md](docs/verification.md).
+- **The scripts.** On 28 December 2026 every one of 28 was run beside outside programs and beside a few lines of pandas, shell or PyMuPDF on the same input, and its real use was counted: 7 had been called at all in four days, 21 never. For 17 of them an outside tool or a few lines in the text do the same, eight became four small programs, one was cut to the half that nobody else has, and two stayed. What replaced each, and what was lost, stands in [docs/verification.md](docs/verification.md).
 - **Do the skills open when they should?** In 19 of 21 short everyday requests that named no skill, the fitting one opened, with some sixty other skills installed. The other two were questions the assistant answered at once. The exception is `carry-work-through`: a long job did not open it in 9 of 9 tries, until one line in the instruction file named it (then 6 of 6). The line is in [docs/verification.md](docs/verification.md).
-- **Do they improve the work?** On single, clear requests, not measurably. In a trial with four arms (nothing, 28 published skills, ours, both) on three tasks all came out level, and one of our texts made figures too full; it has been changed. Where a difference showed, it was in long work over several sessions, where wishes said once were kept, and there a published skill did as well. What ours add is the judgement one team wants applied, checks nobody would make by hand, and a hand-over: of the published skills lying on the machine one was opened in 1 of 12 runs; where ours names one plainly at a step, as for the size of a sample, it was opened in 5 of 5.
+- **Do they improve the work?** On single, clear requests, not measurably. In a trial with four arms (nothing, 28 published skills, ours, both) on three tasks all came out level, and one of our texts made figures too full; it has been changed. Where a difference showed, it was in long work over several sessions, where wishes said once were kept, and there a published skill did as well. What ours add is the judgement one team wants applied.
+- **Do they get along with the skills of others?** With 22 of ours and 16 of others on offer, a skill made for the whole request opened in 10 of 10 sessions, whether ours were there or not, and ours stayed closed beside it. For a step inside a larger job ours call the other one.
 - **Can these numbers be trusted?** Only so far. Two runs of one set-up differ by more than most of the gains, and an AI judge agreed with the person's own choice in 9 of 14 pairs. The page says what follows from that.
 - **Do they capture the experience they came from?** The words were checked against the records, cases against the lessons were searched for, and the person ruled on the main ones. A blind test says that they do not make an assistant foresee that person's reactions. See [learn-from-feedback](skills/learn-from-feedback/README.md).
 

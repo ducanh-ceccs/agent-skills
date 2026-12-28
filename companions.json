@@ -1,5 +1,5 @@
 {
- "about": "Skills and programs made by others that our skills call at a step. Pinned to what was read or run on the date given. tools/companions.py shows what is there and what has moved.",
+ "about": "Skills and programs made by others that our skills call at a step. Pinned to what was read or run on the date given. `npx skills check -g` tells which installed skills have moved.",
  "skills": [
   {"from": "K-Dense-AI/scientific-agent-skills", "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d", "path": "skills", "licence": "MIT", "looked_at": "2026-12-28", "plugin": "companions-k-dense",
    "take": {
@@ -37,6 +37,7 @@
  ],
  "programs": [
   {"name": "figure-gate", "version": "0.10.0", "get": "pip install figure-gate==0.10.0", "module": "figure_gate", "licence": "MIT", "for": ["scientific-figures"], "why": "colour-blind safety, contrast, chart form; called by figure_check.py", "tried": "ran on 250 figures"},
+  {"name": "SALib", "version": "1.6.0", "get": "pip install SALib", "module": "SALib", "licence": "MIT", "for": ["study-design"], "why": "screening and variance shares for many uncertain inputs", "tried": "ran on the example"},
   {"name": "academic-writing-skills", "commit": "1878310b5fa51afabdcd1757154852a4f3e8b8cd", "clone": "https://github.com/WenyuChiou/academic-writing-skills", "folder": "skills/academic-writing-skills/scripts", "file": "audit_revision_coherence.py", "licence": "MIT", "for": ["revise-existing-text"], "why": "sentences nobody touched that an edit made wrong", "tried": "ran on invented and on published revisions"},
   {"name": "hypothesis", "version": "6.179.0", "get": "pip install hypothesis", "module": "hypothesis", "licence": "MPL-2.0", "for": ["study-design"], "why": "rare corners in which a new measure goes wrong", "tried": "found two rare faults in ten of ten tries; templates/measure_to_try.py is written for it"},
   {"name": "pandera", "version": "0.37.1", "get": "pip install pandera", "module": "pandera", "licence": "MIT", "for": ["check-a-model"], "why": "rules for input tables of a Python model", "tried": "ran on the example"},

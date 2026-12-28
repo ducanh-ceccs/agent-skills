@@ -29,26 +29,6 @@ Before you design something new, look at what this project has tried, answered o
 
 When a result hangs on a reference point that nothing in the model or a source supplies, offer to leave the analysis out, beside the repairs.
 
-## Simple enough
-
-When a design feels tangled, name the one thing you are worried about and look for the simplest approach that deals with it.
-
-| A simple version will do when | It needs more when |
-|---|---|
-| a rough estimate of its error is small beside the difference you are looking for | the error runs one way and falls on the very thing you measure |
-| the part is not what the question is about | the simple version behaves as the real thing never would, in the place you are looking |
-| the detail would need data nobody has, and guesses across its plausible range hardly move the answer | the property left out is the one being asked about |
-
-That a more realistic version exists is no reason to switch to it, and "good enough" is none until you have said for what. When your own estimate shows that a part is small, draw a consequence from it, and do not let the percentage draw it for you. A ranking of two close options can turn on half a percent, while ten percent of a total nobody uses can rest. Ask what the question turns on, how the part compares with the uncertainty of the result, whether it always pushes the same way, and what it means for those it falls on. Then recommend leaving it out, bounding it or modelling it, and say which of these decided. "It would be correct in principle" is no reason by itself, and neither is "it is only two percent".
-
-When a cheap model and an expensive one stand side by side, the expensive one earns its place with what the cheap one cannot show. Then ask what that result moves with. A figure that follows one input nearly one to one is that input read back, and the part worth telling is how the model turns the one into the other. Where both give the same, the expensive one has checked the cheap one, and the claim stands on more.
-
-## Reasons that only sound like reasons
-
-It is already coded. We used it last time. It was approved. The lead mentioned it. These say how you got here and leave open whether it is right. Their opposites, "we do not do that", "it was not planned" or "nobody has used such a measure", are no reason for rejecting something either. The last one is a reason to look closer: ask what the people who measure this for a living would object to, and find out whether they are right.
-
-A precedent is different. It is evidence when its purpose and conditions are close to yours. You do not need one in order to propose something. Look at how others met the same need, and say where your case differs. The mistake that is hard to notice is to start from what is running and then collect papers that support it. A useful order for presenting a choice is: what is required, what the options are, which one and why, and only at the end what already exists. Cost is a real reason of its own kind. Between two sound options take the cheaper one, and say that this was why. For a supporting step outside your own field, a published procedure taken whole spares you from arguing for a design of your own. It does not spare you from checking that it was meant for this use, that its assumptions hold for your data, and that your implementation reproduces a case with a known answer.
-
 ## Try to break the comparison on paper
 
 Many designs that fail could have been seen to fail before anything ran. Ask the questions that threaten this one:
@@ -117,7 +97,7 @@ Start with one complete case from beginning to end, look at it, and then decide 
 
 Before a long run, list the analyses you will want and what has to be saved for them, in the smallest unit you may need: totals can be made from it later, and it cannot be made from totals. Let a program record what a program can, such as the inputs, the version of the code and the time. Write down what nobody could work out later from the files: what was set or changed by hand, why this version, which earlier result it replaces and what it may not be used for. More random draws make the noise smaller; they add no new years, sites or model structures. Decide what will count as enough.
 
-When many inputs of a model are uncertain, follow the quantity the conclusion hangs on, keep what somebody decides apart from what nobody knows, and look for the value at which the conclusion turns. `references/uncertain-inputs.md` goes through it, with SALib for the runs; one input at a time misses what two unlucky ones do together.
+When many inputs of a model are uncertain, open `references/uncertain-inputs.md`. It follows the quantity the conclusion hangs on and looks for the value at which it turns, with SALib for the runs.
 
 ## Choose on grounds that do not depend on the answer
 
@@ -140,3 +120,23 @@ A strict rule made to cure one fault often brings on the opposite one. "Publishe
 - What is the smallest first step that would teach something?
 
 These questions are for you. In the reply, give the design in a few sentences first: what is compared with what, on which cases, measured how, and what each outcome would mean. Then the doubts that matter. What is sound, what is affordable and what is permitted are three questions, and a reader who has to decide needs to see which of them you have answered.
+
+## Simple enough
+
+When a design feels tangled, name the one thing you are worried about and look for the simplest approach that deals with it.
+
+| A simple version will do when | It needs more when |
+|---|---|
+| a rough estimate of its error is small beside the difference you are looking for | the error runs one way and falls on the very thing you measure |
+| the part is not what the question is about | the simple version behaves as the real thing never would, in the place you are looking |
+| the detail would need data nobody has, and guesses across its plausible range hardly move the answer | the property left out is the one being asked about |
+
+That a more realistic version exists is no reason to switch to it, and "good enough" is none until you have said for what. When your own estimate shows that a part is small, draw a consequence from it, and do not let the percentage draw it for you. A ranking of two close options can turn on half a percent, while ten percent of a total nobody uses can rest. Ask what the question turns on, how the part compares with the uncertainty of the result, whether it always pushes the same way, and what it means for those it falls on. Then recommend leaving it out, bounding it or modelling it, and say which of these decided. "It would be correct in principle" is no reason by itself, and neither is "it is only two percent".
+
+When a cheap model and an expensive one stand side by side, the expensive one earns its place with what the cheap one cannot show. Then ask what that result moves with. A figure that follows one input nearly one to one is that input read back, and the part worth telling is how the model turns the one into the other. Where both give the same, the expensive one has checked the cheap one, and the claim stands on more.
+
+## Reasons that only sound like reasons
+
+It is already coded. We used it last time. It was approved. The lead mentioned it. These say how you got here and leave open whether it is right. Their opposites, "we do not do that", "it was not planned" or "nobody has used such a measure", are no reason for rejecting something either. The last one is a reason to look closer: ask what the people who measure this for a living would object to, and find out whether they are right.
+
+A precedent is different. It is evidence when its purpose and conditions are close to yours. You do not need one in order to propose something. Look at how others met the same need, and say where your case differs. The mistake that is hard to notice is to start from what is running and then collect papers that support it. A useful order for presenting a choice is: what is required, what the options are, which one and why, and only at the end what already exists. Cost is a real reason of its own kind. Between two sound options take the cheaper one, and say that this was why. For a supporting step outside your own field, a published procedure taken whole spares you from arguing for a design of your own. It does not spare you from checking that it was meant for this use, that its assumptions hold for your data, and that your implementation reproduces a case with a known answer.

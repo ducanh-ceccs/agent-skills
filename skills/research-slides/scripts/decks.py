@@ -100,6 +100,8 @@ def compare(a, b):
             what.append("NOTES AS BEFORE")
         if what:
             print(f"CHANGED  {i:3} -> {j:3}  {y['title']}\n" + "\n".join(f"                    {w}" for w in what))
+    if len(pair) == len(a) == len(b) and all(x["text"] == y["text"] and x["notes"] == y["notes"] and x["n"] == y["n"] for x, y in zip(a, b)):
+        print("The same words, numbers and notes on every slide. Pictures and layout were not compared.")
     for s in b:
         for m in re.finditer(r"(?i)[^.\n]*\b(?:(?:next|previous|last) slide|slide \d+|slide (?:sau|trước))\b[^.\n]*", s["text"] + "\n" + s["notes"]):
             if s["shown"]:
@@ -107,7 +109,7 @@ def compare(a, b):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (2, 3):
+    if len(sys.argv) not in (2, 3) or sys.argv[1] in ("-h", "--help"):
         raise SystemExit(__doc__)
     decks = [slides(f) for f in sys.argv[1:]]
     if len(decks) == 2:

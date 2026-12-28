@@ -170,3 +170,24 @@ So the next step is not chart 44 but the school. Its inlet turned out to stand a
 > The figure shows uncovered hours by time of day, one line per ward. Ward C has a second peak at 14:00 which I cannot explain. It starts in March, when its rota changed, so I would look at that next.
 >
 > This came from looking around in one year of rotas. I also cut by weekday, by season and by seniority, and none of those showed much. Before anyone changes the rota I would check a second year.
+
+## Try one sentence under other choices
+
+The sentence says something about a table: more under the new rule than under the old. This loop asks it again in every part and without every part, and under other cut-offs:
+
+```python
+import pandas as pd
+d = pd.read_csv("results.csv")
+def said(t, what="late"):                                         # the comparison that the sentence makes: new against old
+    s = t.groupby("rule")[what].sum()
+    return f"{s['new']:.4g} against {s['old']:.4g}"
+print("all", said(d), "| of all calls", said(d.assign(late=d.late / d.calls.sum())))
+for by in ["season", "year", "site"]:
+    for v, t in d.groupby(by):
+        print(by, v, "alone:", said(t), "| without it:", said(d[d[by] != v]))
+for n in (5, 10, 20):
+    t = d[d.calls >= n]
+    print("calls >=", n, said(t), "| rows with the event:", (t.late > 0).sum(), "of", (d.late > 0).sum())
+```
+
+Read which choice breaks it. A break that comes from the measuring is about your counting, one that comes from the place or the time is about the world. When the total holds and the parts do not, the total hides a move, and that is often the finding. Look also whether the rows a cut-off picks contain the event at all. The loop tries only what you name and cannot tell whether a choice is defensible, so naming the choice most able to break the sentence remains your part.
