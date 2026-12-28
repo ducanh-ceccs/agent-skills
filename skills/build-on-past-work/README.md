@@ -48,26 +48,25 @@ It opens by itself on requests like those above. By name: `/build-on-past-work` 
 
 ## The script
 
-`scripts/sessions.py` reads the session files that Claude Code and Codex keep on your machine and prints your own messages, without tool output and without text that programs added. An invented session, shortened (`list` shows yours):
+`scripts/said.py` reads the session files that Claude Code and Codex keep on your machine and prints your own messages, without tool output and without text that programs or other agents added. An invented session, shortened:
 
 ```
-$ python3 scripts/sessions.py resume 5e1c0f3a
-first request, 2025-05-06 08:00:
-    Results of the spring regatta as one page for the club newsletter
-later messages from the user (2):
-  2025-05-06 08:10
-    No times to the hundredth, and leave the junior heats out
-  2025-05-06 08:16 [not answered]
-    Can the photo caption name the cox?
-last tool call, 2025-05-06 08:15: Bash {"command": "python3 crews.py"}
-  it has no result: the session was interrupted there, or is still running
+$ python3 scripts/said.py 5e1c0f3a
+2025-05-06 08:00  PERSON
+Results of the spring regatta as one page for the club newsletter
+...
+2025-05-06 08:16  PERSON
+Can the photo caption name the cox?
+
+ends with: a message that got no answer
 ```
 
 | Command | What it prints |
 |---|---|
-| `sessions.py list --since yesterday` | past sessions with their time, folder and first request |
-| `sessions.py messages --since 2025-05-01 --grep budget` | what you wrote, in order of time |
-| `sessions.py resume ID` | where one session stopped, and what was never answered |
+| `said.py yesterday` | what you wrote since then, one line each, with the session |
+| `said.py 2025-05-01 "budget"` | only what matches |
+| `said.py today --answers` | whole, with the last words of the assistant after each |
+| `said.py ID` | one session from both sides, and where it stopped |
 
 Values that look like passwords or keys are printed as `***`. It only reads, and nothing leaves the machine. It cannot tell whether a request was carried out; look at the files for that.
 

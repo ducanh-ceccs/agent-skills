@@ -6,7 +6,7 @@ For people who have to tell a lead or a team in a few lines what they did today,
 
 Two things go wrong with updates written by an assistant. The first is the material: the late session, the commit made by hand and the correction at eight in the evening are not in view, so the update reports the morning. The second is the choice: the draft is either the whole day retold or a list of task names, and in both cases the lead still does not know what came out.
 
-`gather_day.py` takes care of the first. The rest of the skill is about the second: what each piece of work was for, what the reader can use, whose reading it is, and what to leave out. Most of it was learned from drafts that were sent back with "too long", "too thin", "that is not what the lead asked" or "I never proposed that".
+A few lines in `SKILL.md` take care of the first. The rest of the skill is about the second: what each piece of work was for, what the reader can use, whose reading it is, and what to leave out. Most of it was learned from drafts that were sent back with "too long", "too thin", "that is not what the lead asked" or "I never proposed that".
 
 ## When to use it
 
@@ -34,7 +34,7 @@ The commands on this page start in the folder of the skill. It opens by itself w
 
 ## One day, start to finish
 
-[`examples/canteen-noise`](examples/canteen-noise/README.md) holds an invented day as files: yesterday's update with the lead's question, three raw sessions, the sheet the script makes of them, a draft that is too long, one that is too thin, the update that can go out, and what changed. One item, shortened:
+[`examples/canteen-noise`](examples/canteen-noise/README.md) holds an invented day as files: yesterday's update with the lead's question, three raw sessions, the sheet made of them, a draft that is too long, one that is too thin, the update that can go out, and what changed. One item, shortened:
 
 > **Too long.** Checked the recorder's clock against the school bell and found that it was still on winter time, so all times since 29 March were one hour early. Corrected import_levels.py and made all daily curves again.
 >
@@ -49,35 +49,26 @@ The commands on this page start in the folder of the skill. It opens by itself w
 | `SKILL.md` | Collecting, choosing and wording an update |
 | `references/examples.md` | Weak and better pairs for the usual problems |
 | `examples/canteen-noise/` | The worked day |
-| `scripts/gather_day.py` | One day, or any stretch of days, on one sheet |
-| `scripts/sessions.py` | The author's own messages from the session files, whole or one line each. The same file as in `build-on-past-work`, where its test is |
+| `scripts/said.py` | The author's own messages from the session files of Claude Code and Codex, with what came back. The same file as in `build-on-past-work`, where its test is |
 | `evals/` | Two exercises (`bus-timetable` in Vietnamese), with a list in English of what a good answer does |
 
 ```
-$ python3 scripts/gather_day.py --root examples/canteen-noise/sessions --since 2026-05-12 --until 2026-05-12 --tz UTC --out /tmp/day.md
-1 project folders, 8 requests, 0 commits, 0 files changed and not committed, 0 without a reply
-written to /tmp/day.md
+$ python3 scripts/said.py 2026-05-12 --answers examples/canteen-noise/sessions
+2026-05-12 10:15  1_mornin  Ah. Then it is not the overlap of the two year groups. At 13:10 they bring the trays back.
+    -> The bell plan agrees: both groups are seated from 12:00 to 12:30, and the tray return opens at 13:05.
 ```
 
-That is the invented day. For your own, `--since yesterday --until yesterday` is enough. The sheet reads like this:
+That is the invented day (times are those of your machine). For your own, `today` or `yesterday` is enough. It only reads, and it prints private messages, so the output is for you and not for sending. The commits come from `git log`; the lines stand in `SKILL.md`.
 
-```
-**claude/cli 1_mornin**, 4 requests
-- 10:15 asked: Ah. Then it is not the overlap of the two year groups. At 13:10 they bring the trays back.
-  10:17 came back: The bell plan agrees: both groups are seated from 12:00 to 12:30, and the tray return opens at 13:05.
-```
-
-It reads the session files of Claude Code and Codex, the local branches of the repositories those sessions worked in, and any `--repo` or `--folder` you add. It writes only the file you name with `--out`. The sheet contains private messages, so it is for you and not for sending. `--help` says what it cannot tell.
-
-Python 3.9 or later (run on 3.12 and 3.13), nothing to install. Git is needed for the commits. The tests run with `python3 scripts/test_gather_day.py`. A day with a gigabyte of session files takes up to a minute.
+Python 3.9 or later, nothing to install. Three days with 600 session files took seven seconds.
 
 ## Where it comes from, and how far it was tried
 
 From one researcher's updates to a lead between August and December 2026: several dozen messages asking for them or correcting them, eight rounds in which both the rejected and the accepted version are known, and a comparison with 183 updates sent by the same team.
 
-The script replaces throw-away programs that were written again in session after session. Run on one real day, it put 110 requests from 11 sessions and 36 commits on one sheet in under half a minute. For another day, the names in all three items of the update that had been accepted were on the sheet.
+Until 28 December 2026 a script of 374 lines put sessions, commits and changed files on one sheet. It had worked on one real day (110 requests, 36 commits) and was never called in real work, also not in the session that opened this skill twice for a daily. `said.py` and two git commands give the same material.
 
-The skill was compared twice with the same model without it. On the invented day `seed-bank`, one run each, both updates were good and we could not prefer one: both took the evening result over the morning one, answered the lead's question and left the private session out. In an earlier round, on tasks that had once been corrected by their author, two blind judges gave 7.5 points with the skill and 6.75 without, of 12, which is within what two runs of the same thing can differ by. So do not expect better sentences on a small, clean day. The use lies in days that are neither, and in the script.
+The skill was compared twice with the same model without it. On the invented day `seed-bank`, one run each, both updates were good and we could not prefer one: both took the evening result over the morning one, answered the lead's question and left the private session out. In an earlier round, on tasks that had once been corrected by their author, two blind judges gave 7.5 points with the skill and 6.75 without, of 12, which is within what two runs of the same thing can differ by. So do not expect better sentences on a small, clean day. The use lies in days that are neither.
 
 What nobody has tried: updates for readers outside research, teams that write in the third person, and session files of other assistants.
 

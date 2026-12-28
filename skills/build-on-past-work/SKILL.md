@@ -55,7 +55,7 @@ Old work carries the name it had on the day it was made. Ask who once wanted to 
 
 An empty result tells you about the search first. Doubt it when someone who was there remembers otherwise, when the busiest months show nothing, or when you looked in one place with one word. An old note that says "no source found" records such a search too. How far to go on depends on what it would cost to be wrong. Then say where you looked and what you could not see.
 
-To find an old assistant session by its topic, use the search of the tool you work in, if it has one: it ranks, and nobody has to guess the exact word (in T3 Code the tool `t3_thread_search`, then `t3_thread_read`). It shows a few hits and not all of them. `python3 scripts/sessions.py messages --grep "<word>|<the word in the other language>"` lists every message the person typed that matches, in every session on the machine, and leaves out what other agents and programs wrote.
+To find an old assistant session by its topic, use the search of the tool you work in, if it has one: it ranks, and nobody has to guess the exact word (in T3 Code the tool `t3_thread_search`, then `t3_thread_read`). It shows a few hits and not all of them. `python3 scripts/said.py 2021-03-01 "<word>|<the word in the other language>"` lists every message the person typed since that day that matches, in every session on the machine, and leaves out what other agents and programs wrote.
 
 ## Weigh what you find, and take it apart
 
@@ -98,7 +98,7 @@ Then say it back in two or three sentences that could be wrong, and end with the
 - **A row is something somebody will ask about.** A step inside another row, the upkeep of the list itself and one task in three wordings are not. A list that takes in everything hides what matters.
 - **Merging and removing rows is for the owner to confirm,** since you cannot see from the files what a row still means to someone. Give them as a short list with the reason for each, and do the rest.
 
-Then say what the updated list shows: which important row nobody has started, and which small one could be closed today. `python3 scripts/sessions.py messages --since <date>` prints what the person asked for in earlier assistant sessions, where requests sit that never reached a list. The street festival in the examples walks through one table.
+Then say what the updated list shows: which important row nobody has started, and which small one could be closed today. `python3 scripts/said.py <date>` prints what the person asked for in earlier assistant sessions, where requests sit that never reached a list. The street festival in the examples walks through one table.
 
 ## Resuming a session that broke off
 
@@ -114,7 +114,7 @@ Only assumed:       what you believe and have not seen
 Next step:          one action that serves the request, not the step the session happened to be in
 ```
 
-`python3 scripts/sessions.py` in this skill reads Claude Code and Codex session files. `python3 scripts/sessions.py list` shows past sessions, and `python3 scripts/sessions.py resume <id>` shows where one stopped. Start there, before searching the raw files by hand.
+`python3 scripts/said.py <date>` lists what the person typed since a day, with the id of each session of Claude Code or Codex, and `python3 scripts/said.py <id>` shows one session from both sides and where it stopped. To go on in it, `claude --resume <id>`. Start there, before searching the raw files by hand.
 
 ## Handing it on
 
