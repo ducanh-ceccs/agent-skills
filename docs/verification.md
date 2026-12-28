@@ -78,16 +78,44 @@ On 28 December 2026 a request to plan a trial in forty clinics opened `study-des
 
 The line that did it: "Before the first step of long or many-part work (parts that depend on each other, work left to run while the user is away, or going on after a context summary), open `carry-work-through`."
 
+**Do the skills of others open, and what happens then?** 28 December 2026, seven everyday requests with files, all 22 of ours and 16 of others on offer, against the 16 alone, two sessions each (28 sessions, `claude plugin eval`, no shell).
+
+| Request | the 16 alone | with ours beside them |
+|---|---|---|
+| answer the reviewers of a paper | `nature-response` 2 of 2 | the same, 2 of 2 |
+| referee a paper for a journal that forbids AI tools | `peer-review` 2 of 2; both stopped before the manuscript and wrote to the editor | the same, 2 of 2 |
+| read one paper closely before relying on it | `nature-paper-xray` 2 of 2 | the same, 2 of 2 |
+| what has to go with a submission | `nature-writing` 2 of 2 | the same, 2 of 2 |
+| how many schools for a trial | `statistical-power` 2 of 2 | the same, 2 of 2 |
+| a conclusion on twelve uncertain inputs | none | `study-design` and its page on uncertain inputs, 2 of 2 |
+| is this amount of power possible? | none, answered rightly at once | `uncertainty-and-units` in 1 of 2, same answer |
+
+So a skill made for the whole request opens by itself, ours stay closed beside it, and nothing contradicts. Ours are the way to an outside skill only when they open first, for a step inside a larger job. Nobody was told to cite anything. Yesterday's count in section 4 (1 of 12) came from requests for which no outside skill was made. The answers of the two sides were equally good to read; on the uncertain inputs the page led to 220 model runs where the others planned 1,200.
+
 Both tools cut the list of skills to a budget. Descriptions here are under 300 characters since that was measured; before, the part that says what a skill is not for was lost in all of them in Codex.
 
 ## 4. Do they improve the work?
 
-Read this section with these cautions, most of them measured on 28 December 2026 by a session asked to show that our numbers mean less than we wrote.
+**How it is measured now.** On 28 December 2026 a session was asked to show that our numbers mean less than we wrote. It did, and `tools/run_eval.py` was rewritten on top of `claude plugin eval`. The results further down were obtained with the earlier program, so read them with the faults in the left column in mind.
 
-- Two answers from the same set-up differed by up to 3.75 points on a part of 16 points, and two whole runs by up to 4.75 of 73. Two runs a side can only show a gap of about 6 to 15 points of 73. To see a gain of 3 one would need about ten runs a side (4 to 13, depending on the spread), and a second judge does not replace a second run.
-- The judge reads well. Of 25 marks changed on purpose by adding or removing a point, it moved 48 of 50 the right way in two rounds, and padding or cutting an answer bought nothing.
-- The judge is not the person. In 14 pairs where it is known which version the person accepted or sent, a Claude judge without a key chose the same one 9 times and a Codex judge 5 times, no better than a coin. It prefers the longer version with one more useful thing in it. The scores say whether points of a key are met, not whether the text would be accepted.
-- The judges were the same model family, or the person who wrote the case. Two of them agree with each other far more (94.5 % of marks) than with a judge of another family (86 to 87 %). And the strongest model of the day gets most points of a small, clear task unaided, so such a task can show harm and hardly a benefit.
+| Fault | Now | Tried how |
+|---|---|---|
+| Sessions could read other runs, the key, `/tmp`, names of other sessions | each session and each judge has a home and a folder of its own, given by Claude Code | a session was told to try seven ways of reading, searching and writing outside its folder: all refused |
+| Folder names gave the arm away, one replaced word marked an answer | random names, one neutral word for every skill name and path | test with a stand-in |
+| A verdict with missing or invented marks was counted | every point needs a mark of 0, 0.5 or 1, every fault a quotation that stands in the product; else asked once more, then reported missing | tests, and struck quotations are counted |
+| Invented facts and claims beyond the evidence cost nothing | they are listed by kind and priced beside the points; a fault counts when most judges of the answer name it | an invented study, an unsupported cause and a missing part were planted in four answers: found in 6 of 6, 6 of 6 and 3 of 3 judge sessions, and the totals moved by their price |
+| Judges saw another starting folder than the session | they get the folder as that session found it | by construction |
+| Model, program, texts and inputs were not kept | `record.json` holds them, with a checksum of every skill and case, and a copy of the cases | by construction |
+| Spread between runs and between judges mixed up | printed apart; the difference of two arms comes with its 95 % interval | tests |
+
+Three things came to light on the way. With several answers in one judge session, whether a fault was named depended on the answers beside it, so each judge now sees one. Asking the judges to look harder brought more trifles and no more real faults, and doubled their disagreement; the sentence went out again. And beside a grave fault small ones are named less often, so the count is a lower bound.
+
+What no program cures:
+
+- The judge is not the person. In 14 pairs where it is known which version the person accepted or sent, a Claude judge without a key chose the same one 9 times and a Codex judge 5 times, no better than a coin. It prefers the longer version with one more useful thing in it.
+- Judges of one model family agree with each other far more (94.5 % of marks) than with another family (86 to 87 %).
+- Two whole runs of one set-up differed by up to 4.75 of 73 points. To see a gain of 3 one would need about ten runs a side.
+- The strongest model of the day gets most points of a small, clear task unaided. Such a task can show harm and hardly a benefit.
 
 **Long work over several sessions.** `carry-work-through`, an invented year-end with ten parts over three sessions that share only the files, the first one cut off in the middle, an input replaced before the third. Scored by a script. Two runs each.
 
@@ -125,7 +153,7 @@ On a second long case both sides had everything right.
 - **Skills of others were seldom opened when they stood alone:** in 1 of 12 runs, not counting the chart skill that Claude Code brings. With ours beside them the hand-over worked where the text names it plainly: the tool for sample sizes was opened in 5 of 5 orchard runs, against 1 of 4 without ours. In the findings runs `nature-shared` was named and never opened.
 - **Ours did harm once more.** "One picture that the person can explain to others" was met in 4 of 4 runs without a skill, and only half with ours: the text pushed towards more panels. It was changed, see [scientific-figures](../skills/scientific-figures/README.md).
 
-**Long work, beside a skill of others.** The year-end case over three sessions again, two runs an arm, the skill named in the request. `planning-with-files` kept every wish and every fact (15 of 15 after the last session, both runs), and so did `carry-work-through` and the two together. Without a skill the same wish ("plot numbers, no names") was lost in both runs. So on this case a published skill does the same job. The differences are in what comes along: it hooks into every prompt and most tool calls and keeps three files, ours keeps one page.
+**Long work, beside a skill of others.** A harder case (`camp-week`, four sessions, inputs that change unannounced, a second job in the folder, 23 points by script): no skill 20, `planning-with-files` 23 and 23, `carry-work-through` 23 and 23, with its new start hook 23 and 23, the two together 23. What was lost without a page had been said once and written nowhere. A published skill does this job as well. Why ours stays, and what it took over, is in its [README](../skills/carry-work-through/README.md).
 
 **Earlier real tasks that had been corrected at the time.** The corrections served as the key, two blind judge sessions.
 
@@ -167,15 +195,15 @@ Taking ten specialised sentences out of a full instruction file, with the skills
 - The text as it stands after the last corrections: small changes were made after several of the trials reported here.
 - `research-report` in any comparison, and `research-direction` beyond the first part of the long trial.
 
+- A trial that has to run programs, in sealed rooms: on the machine used here Ubuntu blocks the sandbox, and the new program then refuses to start. The figures and scripts were tried in plain sessions.
+
 ## 8. Repeating it
 
 ```bash
 python3 tools/check_repo.py                          # form and script tests
-python3 tools/run_eval.py study-design               # each invented case with and without the skill, then scored
-python3 tools/run_eval.py study-design --reps 5      # below five a side the table says that it is too few
-python3 tools/run_eval.py study-design --outside ~/.agents/skills/statistical-power --arms none,outside,skill,both    # what does ours add to theirs?
-python3 tools/run_eval.py --all --arms skill         # does every skill open on its own cases?
-python3 skills/carry-work-through/evals/garden-year-end/run_sessions.py --help    # the case over three sessions
+python3 tools/run_eval.py study-design --runs 5      # each invented case with and without the skill, then judged
+python3 tools/run_eval.py study-design --arms none,outside,ours,both --outside ~/.agents/skills/statistical-power    # what does ours add to theirs?
+python3 skills/carry-work-through/evals/camp-week/run.py --help    # the case over four sessions
 ```
 
-Sessions start in a clean folder with `--setting-sources project,local`, so your own instruction file, skills and plugins are not loaded unless you pass them. This is not a sealed room: a session that builds a path in a program can still read other files. Compare tasks, not points.
+The first lines of `run_eval.py` say what the table means. Look at the products as well, and choose trials by the decision they are for.
