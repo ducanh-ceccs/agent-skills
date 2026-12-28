@@ -23,6 +23,7 @@ It looks for
 LOOK  the figure hides or changes something and does not say so.
 ASK   may well be intended. Be able to answer, or tell the reader.
 NOTE  a fact to have in mind.
+Lines marked "gate" come from figure-gate (MIT, `pip install figure-gate`) when it is installed in the same Python.
 
 It cannot tell whether the figure answers its question, whether the numbers are right, or whether anyone
 understands it. It sees only what is in the figure: rows dropped before plotting show up at most as a gap, and
@@ -99,6 +100,14 @@ def floats(a) -> np.ndarray:
         return np.array([])
 
 
+def panels(fig) -> list:
+    """All panels, also those placed inside or beside another one (inset_axes, secondary axes), which fig.axes leaves out."""
+    out = list(fig.axes)
+    for ax in out:
+        out.extend(c for c in ax.child_axes if c not in out)
+    return out
+
+
 def is_colorbar(ax) -> bool:
     return hasattr(ax, "_colorbar") or ax.get_label() == "<colorbar>"
 
@@ -110,7 +119,7 @@ def is_drawing(ax) -> bool:
 
 def names(fig) -> dict:
     """A name for each panel that a person can find: its letter or title, else its label, else its place."""
-    out, axes = {}, [a for a in fig.axes if a.get_visible() and not is_colorbar(a)]
+    out, axes = {}, [a for a in panels(fig) if a.get_visible() and not is_colorbar(a) and type(a).__name__ != "SecondaryAxis"]
     for i, ax in enumerate(axes, 1):
         title = next((t for t in (ax.get_title(loc=k).strip() for k in ("left", "center", "right")) if t), "")
         title = (title or ax.get_ylabel().strip() or ax.get_xlabel().strip()).replace("\n", " ")
@@ -149,7 +158,9 @@ def check_colour(ax, where):
         extend = getattr(bar, "extend", "neither") if bar is not None else "neither"
         for side, k, limit, reach in (("top", int((good > hi + tol).sum()), hi, good.max()),
                                       ("bottom", int((good < lo - tol).sum()), lo, good.min())):
-            past = float(np.ma.filled(art.norm(np.ma.array([good.max() if side == "top" else good.min()]), clip=False), np.nan)[0]) if k else 0
+            past = floats(art.norm(np.ma.array([good.max() if side == "top" else good.min()]), clip=False))[0] if k else 0
+            if isinstance(art.norm, matplotlib.colors.BoundaryNorm):
+                past = np.inf               # it gives class numbers and no share of the scale
             if k and np.isfinite(past) and -0.02 < past < 1.02:
                 continue                    # a hair beyond the end, no eye could tell
             if not k:                       # clipped before drawing leaves a pile of values exactly at the end
@@ -170,7 +181,10 @@ def check_colour(ax, where):
             seen = bad[:3] * bad[3] + ground * (1 - bad[3])
             at = np.linspace(0, 1, 21)                              # is this the colour of a value? In a two-sided scale it is often the middle
             far = np.linalg.norm(art.cmap(at)[:, :3] - seen, axis=1)
-            twin = float(np.ma.filled(art.norm.inverse(at[far.argmin()]), np.nan)) if far.min() < 0.15 else None
+            try:
+                twin = float(np.ma.filled(art.norm.inverse(at[far.argmin()]), np.nan)) if far.min() < 0.15 else None
+            except ValueError:                                      # classes cannot be turned back into a value
+                twin = None
             yield Finding("ASK", "gap", where, f"{share(blank, n)} cells have no value" +
                           (f" and look just like {num(twin)}. Is blank the same as that here, or not measured?" if twin is not None
                            else ". Does the reader learn what a blank cell means?"))
@@ -462,7 +476,7 @@ def check_marks(fig, name, rows):
 def texts(fig):
     """Text that is really drawn, with its panel. Matplotlib keeps labels of ticks outside the axes, which never reach the page."""
     hidden, home = set(), {}
-    for ax in fig.axes:
+    for ax in panels(fig):
         for axis in (getattr(ax, f"{k}axis", None) for k in "xyz"):
             if axis is None:
                 continue
@@ -525,7 +539,7 @@ def check_text(fig, name, width_mm, min_pt, tight):
             yield Finding("LOOK", "text", "the figure", f"{some(len(off), 'text')} off the page: {'; '.join(repr(s) for s in off[:4])}")
     across = defaultdict(list)                  # labels of one panel that lie over the data of another
     for b, s, t, panel in boxes:
-        for ax in fig.axes:
+        for ax in panels(fig):
             if panel is None or ax is panel or not ax.get_visible() or ax.bbox.bounds == panel.bbox.bounds or not ax.has_data():
                 continue
             if ax in panel.child_axes or panel in ax.child_axes or ax.bbox.fully_contains(*panel.bbox.get_points().mean(0)):
@@ -601,6 +615,22 @@ def show(found, title="", quiet=False) -> int:
         if not (quiet and f.level == "NOTE"):
             print(f"  {f.level:4}  {f.kind:6}  {f.where}: {f.text}")
     return n["LOOK"]
+
+
+def gate(fig, width_mm=None) -> list:
+    """What figure-gate (MIT, pip install figure-gate) finds and this program does not look for. Nothing when it is not installed."""
+    try:
+        from figure_gate.check_figure import audit
+    except ImportError:
+        return [Finding("NOTE", "gate", "the figure", "figure-gate is not installed, so colour-blind safety, contrast, line weight and labels on data were not checked")]
+    skip = {"Style sheet", "Alt text", "Ink coverage", "Fonts", "Banking", "Type size", "Text collision", "Clipping", "Axis redundancy"}
+    scale = width_mm / 25.4 / fig.get_figwidth() if width_mm else None
+    try:
+        rows = audit(fig, scale)[1]
+        return [Finding("LOOK" if state is False else "ASK", "gate", str(name).lower(), str(text).replace("\n", " ")[:200])
+                for name, state, text in rows if state is not True and name not in skip]
+    except Exception as e:                  # another version may answer in another form; our own remarks must not be lost with it
+        return [Finding("NOTE", "gate", "the figure", f"figure-gate stopped ({type(e).__name__}), so colour-blind safety, contrast, line weight and labels on data were not checked")]
 
 
 def report(fig, **kw) -> list:
@@ -713,6 +743,7 @@ def run(script, args, width_mm, min_pt, allow_writes, quiet, png=None) -> int:
         count += 1
         try:
             found = check(fig, data=dict(rows), width_mm=width_mm, min_pt=min_pt, tight=tight)
+            found = sorted(found + gate(fig, width_mm), key=lambda f: LEVELS.index(f.level))
         except Exception as e:          # a figure this program cannot read must not stop the script
             print(f"{title}: could not be read ({type(e).__name__}: {e})")
             found = None

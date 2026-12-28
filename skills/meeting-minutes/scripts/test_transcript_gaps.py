@@ -38,9 +38,11 @@ class Gaps(unittest.TestCase):
         self.assertIn("100 %", out)
 
     def test_a_short_stretch_is_not_listed(self):
-        code, out, _ = run("- [1]-[10] and [13]-[20]", lines(20))
+        # What counts as short follows the length of the meeting: forty words are a request in ten minutes and a breath in two hours.
+        self.assertEqual(run("- [1]-[10] and [13]-[20]", lines(20))[0], 1)
+        code, out, _ = run("\n".join(f"- [{a}]-[{a + 9}]" for a in range(1, 500, 10) if a != 11) + "\n- [13]-[20]", lines(500))
         self.assertEqual(code, 0, out)
-        self.assertEqual(run("- [1]-[10] and [13]-[20]", lines(20), "--min-words", "20")[0], 1)
+        self.assertEqual(run("- [1]-[10] and [13]-[20]", lines(20), "--min-words", "80")[0], 0)
 
     def test_a_wide_range_does_not_count_as_read(self):
         code, out, _ = run("- the whole talk [1]-[60]\n- one point [5]", lines(60))

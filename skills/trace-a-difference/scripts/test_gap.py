@@ -256,6 +256,18 @@ def main() -> None:
         assert "not checked, and not in the tables: whether 'cost' and 'cost_total' hold the same quantity in the same unit" in out, out
     without_options()
     nothing_passed_over()
+    with tempfile.TemporaryDirectory() as t:
+        d = Path(t)
+        # Whole numbers only, and one case twice: what was counted must not become the name of a case.
+        (d / "o.csv").write_text("stop,year,riders\n1,2020,40\n2,2020,55\n2,2020,60\n3,2020,71\n")
+        (d / "n.csv").write_text("stop,year,riders\n1,2020,41\n2,2020,56\n2,2020,61\n3,2020,72\n")
+        code, out = run("o.csv", "n.csv", cwd=d)
+        assert code == 2 and "no columns were found that name each row once" in out, out
+        # Rounding in the last digits is named and does not pass for a change of substance.
+        (d / "o.csv").write_text("stop,cost\nA,0.1\nB,2.5\nC,3.5\n")
+        (d / "n.csv").write_text("stop,cost\nA,0.10000000000000002\nB,2.5000000000000004\nC,4.5\n")
+        code, out = run("o.csv", "n.csv", cwd=d)
+        assert "2 of the 3 changes are smaller than a billionth" in out, out
     print("gap.py: all checks passed")
 
 

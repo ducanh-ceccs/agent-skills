@@ -57,6 +57,9 @@ ok("a line that says so itself is no news", g == [])
 d = folder({"n.md": "`src/deep/filter.py` holds the filter\n"})
 ok("a missing file in a folder that is there", [f["text"] for f in found(d, "gone", bases=[str(b)])] == ["src/deep/filter.py"])
 
+d = folder({"n.md": 'The [`count`](gone1.md) and the `list` of it, <img src="pics/gone2.png" width="40">, <a href="https://example.org/x.md">web</a>\n'})
+ok("links behind code marks and in HTML", sorted(f["text"] for f in found(d, "gone")) == ["gone1.md", "pics/gone2.png"])
+
 # heading
 d = folder({"n.md": "# Top\nContents: Results (line 9), Methods (line 7)\n\n\n\n\n## Methods\n\n\n## Results\n"})
 ok("a contents list with a wrong line", [f["text"] for f in found(d, "heading")] == ["Results"])

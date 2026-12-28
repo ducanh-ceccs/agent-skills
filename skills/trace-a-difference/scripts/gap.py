@@ -250,7 +250,9 @@ def guess_key(tables: list[dict], names: list[str], nums: list[str]) -> list[str
         if once([c]) and (c not in nums or c == next(iter(tables[0]["at"])) or re.search(r"(?i)(^|_)(id|key|no|nr|code|year|date|time|hour|day|month|step|seq)$", c)):
             return [c]
     # Add whole-number columns only when their names say that they count or name something, or they stand left of the first measure.
-    measures = [c for c in nums if c not in names]
+    # With whole numbers only, the last one that is not named like an id is what was counted, and no key.
+    idlike = re.compile(r"(?i)(^|_)(id|key|no|nr|code|year|date|time|hour|day|month|step|seq|seed)$")
+    measures = [c for c in nums if c not in names] or [c for c in nums if not idlike.search(c)][-1:]
     left = list(tables[0]["at"]).index(measures[0]) if measures else len(tables[0]["at"])
     order = [c for c in order if c not in nums or list(tables[0]["at"]).index(c) < left]
     if not order or not once(order):
@@ -334,13 +336,14 @@ def overview(old: dict, new: dict, keys: list[str], nums: list[str], names: list
         moved = [(k, p, q) for k, p, q in pairs if p is not None and q is not None and abs(q - p) > max(a.tol, a.rtol * max(abs(p), abs(q)))]
         blank = sum((p is None) != (q is None) for _, p, q in pairs)
         zeros = [k for k, p, q in moved if (q == 0) != (p == 0)]
+        tiny = sum(abs(q - p) <= 1e-9 * max(abs(p), abs(q)) for _, p, q in moved)
         odd = [k for k, p, q in pairs if p is None and q is None and x["unread"][k] != y["unread"][k]]
         if not moved and not blank and not odd:
             same.append(c)
             continue
         big = max(moved, key=lambda m: abs(m[2] - m[1]), default=None)
         rows.append({"c": c, "n": len(moved), "up": sum(q > p for _, p, q in moved), "net": math.fsum(q - p for _, p, q in moved),
-                     "base": math.fsum(p for _, p, q in pairs if p is not None and q is not None), "zeros": zeros, "blank": blank, "big": big, "said": said,
+                     "base": math.fsum(p for _, p, q in pairs if p is not None and q is not None), "zeros": zeros, "tiny": tiny, "blank": blank, "big": big, "said": said,
                      "odd": [f"{name(k)}: {x['unread'][k]!r} -> {y['unread'][k]!r}" for k in odd]})
     for c in names:
         if c not in nums and c not in keys:
@@ -362,6 +365,8 @@ def overview(old: dict, new: dict, keys: list[str], nums: list[str], names: list
             if r["zeros"]:
                 k = r["zeros"][0]
                 print(f"  look: {r['c']}: {len(r['zeros'])} cases are exactly 0 on one side and not on the other, for example {name(k)}. A real zero, or a blank that was read as zero?")
+            if r["tiny"]:
+                print(f"  look: {r['c']}: {r['tiny']} of the {r['n']} changes are smaller than a billionth of the value, the size of rounding in the last digits (--rtol 1e-9 leaves them out)")
             if r["blank"]:
                 print(f"  look: {r['c']}: {r['blank']} cases have a number on one side only")
             if r["odd"]:

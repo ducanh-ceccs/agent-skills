@@ -49,7 +49,8 @@ Write `predictions.json` in this folder: {{"NN": {{"main": "...", "reason": "...
 WITH = "\nThe file `lessons.md` holds lessons about this person. Read it first. For each moment ask which lesson applies, and which one looks as if it applied and does not.\n"
 NOISE = re.compile(r"^\s*(<|# AGENTS\.md|# Files mentioned|This session is being continued|\[Request interrupted|Caveat:)")
 
-
+# What another agent or the front end sent stands in the log like a typed message.
+PROGRAM = re.compile(r"\s*(?:\[[^\]\n]*\b(?:not the user|NOT USER INPUT)\b[^\]\n]*\]|Delegated task (?:node:|\"[^\"\n]*\" \[)|Context handoff \()")
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 
@@ -86,12 +87,16 @@ def turns(path: Path) -> list[tuple[str, str, str]]:
             who = m.get("role")
         if who not in ("user", "assistant") or not isinstance(m, dict):
             continue
+        origin = j.get("origin")
+        if who == "user" and (isinstance(origin, dict) and origin.get("kind") not in (None, "human")
+                              or j.get("promptSource") == "system" or j.get("turnOrigin") in ("task_notification", "scheduled", "system")):
+            continue
         c = m.get("content")
         if isinstance(c, list):
             if any(isinstance(b, dict) and b.get("type") == "tool_result" for b in c):
                 continue
             c = "\n".join(b.get("text") or "" for b in c if isinstance(b, dict) and b.get("type") in ("text", "input_text", "output_text"))
-        if isinstance(c, str) and c.strip() and not (who == "user" and NOISE.match(c)):
+        if isinstance(c, str) and c.strip() and not (who == "user" and (NOISE.match(c) or PROGRAM.match(c))):
             out.append((who, str(j.get("timestamp") or ""), c.strip()))
     return out
 

@@ -52,6 +52,7 @@ def main() -> None:
     spec.loader.exec_module(mod)
     assert mod.plain("the \ufb01rst  \u201c\ufb02ood\u201d \u2013 it\u2019s\nlate") == "the first \"flood\" - it's late"
     assert mod.plain("exam-\nple and COVID-\n19").replace(mod.M, "") == "example and COVID-19"
+    assert mod.plain("the pump \u2013 an old one \u2013 stood\u2014\nand it still") == mod.plain("the pump \u2013 an old one \u2013 stood\u2014and it still")
     text, starts = mod.join(["a long evapo-\n", "", "ration term\n"])
     assert text.replace(mod.M, "") == "a long evaporation term" and len(starts) == 3, (text, starts)
     assert mod.hits(text, "evaporation", False, False) == mod.hits(text, "evapo-?ration", True, False) == [(7, 19)]

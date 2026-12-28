@@ -145,6 +145,7 @@ def build_later(claude, cdx):
             isMeta=True, commandTextBlocks={"own": 1, "all": 2}),
         agent_note,
         row("08:21:00.000", "Delegated task node:n1 (count gulls) in child thread t1 [completed]:\nThere are 40 gulls."),
+        row("08:21:30.000", 'Delegated task "count gulls again" [completed] in child thread t2:\nThere are 41 gulls.'),
         row("08:22:00.000", "Context handoff (full_thread_summary):\nEarlier the ferry log was read."),
         row("08:23:00.000", "[Historical user; user_message; thread=t0; status=completed]\nAn old question about buoys"),
         row("08:24:00.000", "Wake up and check the buoys", turnOrigin="scheduled"),
@@ -194,7 +195,7 @@ def check_later(roots, claude):
     for absent in ("night run", "40 gulls", "ferry log was read", "old question about buoys", "Wake up", "Keep the deck dry",
                    "Active file", "timetable.csv:"):
         assert absent not in out, (absent, out)
-    assert "messages written by a program or another agent, left out: 4" in out, out
+    assert "messages written by a program or another agent, left out: 5" in out, out
     # What an editor puts in front of a request is cut, and a reply to a question is shown with the question.
     assert "\nShorten the crossing table\n" in out and "Sort it by departure\n[sent with: files mentioned by the user, not shown]" in out, out
     assert "[chose, to the question: Which unit for the depth?]\nmetres\n[answered, to the question: Which pier?]\nthe old stone one" in out, out
@@ -205,7 +206,7 @@ def check_later(roots, claude):
     code, out = run("resume", str(claude / "-work-ferry" / f"{F}.jsonl"), "--tz", "UTC")
     assert code == 0 and "[written by a program or another agent, not the user]\n    [Harbour Desk" in out, out
     assert "[copied from an earlier session]\n    An old question about buoys" in out and "last words of the assistant, 2021-03-05 08:41:\n    Done." in out, out
-    assert "messages written by a program or another agent, marked: 3" in out, out
+    assert "messages written by a program or another agent, marked: 4" in out, out
 
 
 def odd_rows(d: Path) -> None:

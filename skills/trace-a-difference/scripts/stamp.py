@@ -329,13 +329,28 @@ def check(side: Path) -> list[str]:
         return ["cannot be read as a stamp (fields are missing or of another kind), so not everything was compared"]
 
 
-def compare_blocks(found: list[dict], side: Path) -> list[str]:
+def upstream(path: Path, seen: set) -> list[str]:
+    """An input that is itself a stamped result: is it still up to date?"""
+    side = sidecar(path)
+    if side in seen or not side.exists():
+        return []
+    try:
+        found = [b for b in blocks(json.loads(side.read_text(encoding="utf-8"))) if path.name in [o["path"] for o in b.get("outputs", [])]]
+        said = compare_blocks(found, side, seen | {side})
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return []
+    return [f"input {path.name} is itself out of date: {s}" for s in said if not s.startswith(NOTE)]
+
+
+def compare_blocks(found: list[dict], side: Path, seen: set = frozenset()) -> list[str]:
     out = []
+    seen = seen | {side}
     for block in found:
         for o in block["outputs"]:
             out += compare(o, side.parent, "result")
         for i in block["inputs"]:
             out += compare(i, side.parent, "input")
+            out += upstream(side.parent / i["path"], seen)
         names = ", ".join(o["path"] for o in block["outputs"])
         if block.get("lost_inputs"):
             out.append(f"{NOTE}inputs of {names} were not kept by an older version of this script; stamp again")
@@ -425,7 +440,7 @@ def main() -> int:
               "Not compared: anything read without being declared. An unchanged file says nothing about whether the result is right.")
         return int(bad)
     same = lambda p: unicodedata.normalize("NFC", str(p))
-    target, hits, unread, read_as_stamps = same(Path(a.file).resolve()), 0, [], set()
+    hits, unread, read_as_stamps, made = 0, [], set(), []
     for side in sidecars(Path(a.folder)):
         try:
             found = blocks(json.loads(side.read_text(encoding="utf-8")))
@@ -433,12 +448,20 @@ def main() -> int:
                 read_as_stamps.add(side)
             for block in found:
                 used = [*block.get("inputs", []), *([block["script"]] if block.get("script") else [])]
-                if any(same((side.parent / i["path"]).resolve()) == target for i in used):
-                    for o in block["outputs"]:
-                        print(side.parent / o["path"])
-                        hits += 1
+                made.append(({same((side.parent / i["path"]).resolve()) for i in used}, [side.parent / o["path"] for o in block["outputs"]]))
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             unread.append(str(side))
+    # What was made from the file, then what was made from that, to the end of the chain.
+    todo, seen = [(same(Path(a.file).resolve()), "")], {same(Path(a.file).resolve())}
+    for target, through in todo:
+        for used, outputs in made:
+            for o in outputs if target in used else []:
+                me = same(o.resolve())
+                if me not in seen:
+                    seen.add(me)
+                    todo.append((me, o.name))
+                    print(f"{o}" + (f"  (through {through})" if through else ""))
+                    hits += 1
     if unread:
         print(f"stamp files that could not be read and were left out: {len(unread)} ({', '.join(unread[:5])})", file=sys.stderr)
     if not hits:

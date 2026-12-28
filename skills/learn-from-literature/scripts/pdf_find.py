@@ -85,6 +85,7 @@ TONE = {unicodedata.normalize("NFC", a + t) + b: a + unicodedata.normalize("NFC"
         for x, y in ("oa", "oe", "uy") for a in (x, x.upper()) for b in (y, y.upper()) for t in "\u0300\u0301\u0303\u0309\u0323"}
 TONE_RX = re.compile("|".join(TONE))
 INVISIBLE = re.compile("[\u00ad\u200b-\u200f\u2060\ufeff]")
+LINE_END_DASH = re.compile(r"(?<=\w)([\u2013\u2014])\n\s*(?=\w)")      # a long dash at a line end stands between two words
 LINE_END_HYPHEN = re.compile(r"(?<=\w)[-\u00ad\u2010\u2011]\n\s*(?=(\S))")
 PAGE_END_HYPHEN = re.compile(r"\w(-)$")
 
@@ -96,6 +97,7 @@ def stop(message: str) -> None:
 
 def plain(text: str) -> str:
     """One spelling for what only typesetting tells apart. A line-end hyphen before a small letter becomes M."""
+    text = LINE_END_DASH.sub(r"\1", text)
     text = LINE_END_HYPHEN.sub(lambda m: M if m.group(1).islower() else "-", text)
     text = unicodedata.normalize("NFC", INVISIBLE.sub("", text)).translate(CHARS)
     text = TONE_RX.sub(lambda m: TONE[m.group()], text)

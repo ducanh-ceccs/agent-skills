@@ -111,9 +111,10 @@ def killed(d: Path) -> None:
     p.kill()
     p.wait()
     assert "running        1   b" in status(d, "b")[1] and "left alone, it is running" in job(d, "b", 0)[1]
-    until(lambda: "b (died without an end" in status(d, "b")[1])
+    until(lambda: "running        0" in status(d, "b")[1] or "running" not in status(d, "b")[1])
+    assert "died" not in status(d, "b")[1], status(d, "b")[1]
     code, out = job(d, "b", 0.1)
-    assert code == 0 and "died without an end" in record(d, "b")["why"] and (d / "out/.part/b.csv.old").exists(), out
+    assert code == 0 and record(d, "b")["state"] == "done" and "after its wrapper was killed" in out, out
     # The wrapper is asked to end: it ends the job too, and says so.
     p = job(d, "c", 30, background=True)
     until(lambda: (d / "records/c.json").exists() and record(d, "c")["pid"])

@@ -2,6 +2,7 @@
 """Checks of compare_decks.py on small decks built here by hand. Run: python3 test_compare_decks.py"""
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 import tempfile
@@ -56,8 +57,8 @@ def deck() -> dict[str, dict]:
     }
 
 
-def run(*args: object) -> tuple[int, str, str]:
-    r = subprocess.run([sys.executable, str(TOOL), *map(str, args)], capture_output=True, text=True)
+def run(*args: object, path: str = "/nowhere") -> tuple[int, str, str]:
+    r = subprocess.run([sys.executable, str(TOOL), *map(str, args)], capture_output=True, text=True, env={**os.environ, "PATH": path})
     return r.returncode, r.stdout, r.stderr
 
 
@@ -158,6 +159,17 @@ def main() -> None:
         (d / "b.tex").write_text("".join(frames[k] for k in ("city", "vans", "def", "gap", "why", "end")))
         code, out, err = run(d / "a.tex", d / "b.tex")
         assert code == 0 and part(out, "MOVED").count("->") == 1, out + err
+
+        # Charts, tables, pictures and notes are read by slidediff when it is there; a stand-in shows both cases and a broken answer.
+        assert "slidediff is not installed" in run(before, after, path=str(d / "empty"))[1]
+        (d / "bin").mkdir()
+        for answer, want in (('{"slides": [{"old_index": 2, "new_index": 2, "new_title": "What it costs", "chart_diffs": [{"kind": "changed"}], "notes_diffs": [{"kind": "equal"}]}]}', "2  What it costs: chart"),
+                             ("no idea", "slidediff did not answer")):
+            tool = d / "bin" / "slidediff"
+            tool.write_text(f"#!/bin/sh\necho '{answer}'\n")
+            tool.chmod(0o755)
+            out = run(before, after, path=str(d / "bin") + ":/usr/bin:/bin")[1]
+            assert want in part(out, "CHANGED INSIDE"), out
 
         code, _, err = run(before, __file__)
         assert code == 2 and "not a readable" in err, err

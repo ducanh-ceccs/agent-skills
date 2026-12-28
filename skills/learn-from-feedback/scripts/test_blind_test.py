@@ -80,6 +80,11 @@ class BlindTest(unittest.TestCase):
                   {"type": "assistant", "timestamp": "2026-03-01T08:01:00Z", "message": {"content": [{"type": "text", "text": long}]}},
                   {"type": "user", "timestamp": "2026-03-01T08:01:30Z", "message": {"content": [{"type": "tool_result", "content": "x"}]}},
                   {"type": "user", "timestamp": "2026-03-01T08:01:40Z", "message": {"content": "<system-note>finished</system-note>"}},
+                  # Sent by another agent, by the front end and by a clock, and written into the log like typed messages.
+                  {"type": "user", "timestamp": "2026-03-01T08:01:45Z", "message": {"content": '[Harbour Desk: the agent in thread "tides" sent this message, not the user.]\n\nThe notice is too long.'}},
+                  {"type": "assistant", "timestamp": "2026-03-01T08:01:50Z", "message": {"content": [{"type": "text", "text": long}]}},
+                  {"type": "user", "timestamp": "2026-03-01T08:01:52Z", "message": {"content": 'Delegated task "count gulls" [completed] in child thread t1:\nThere are 40.'}},
+                  {"type": "user", "timestamp": "2026-03-01T08:01:54Z", "turnOrigin": "scheduled", "message": {"content": "check the buoys"}},
                   {"type": "user", "timestamp": "2026-03-01T08:02:00Z", "message": {"content": "the hours are missing"}},
                   {"type": "assistant", "timestamp": "2026-03-01T08:03:00Z", "message": {"content": [{"type": "text", "text": "Added."}]}},
                   {"type": "user", "timestamp": "2026-03-01T08:04:00Z", "message": {"content": "fine"}}]

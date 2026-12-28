@@ -17,7 +17,7 @@ longer line needs a place for every 300. Whoever read a long turn to its end giv
 
 What it prints: how much of the transcript the places cover, places that lie outside it, ranges too wide to prove that
 anyone read them closely (more than --wide lines, or ten minutes; they are not counted as covered), and the uncovered
-stretches of at least --min-words words, longest first, with their opening words and a mark when a wide range holds them. With --need it lists the items under
+stretches of at least --min-words words (20 in a short meeting, up to 80 in a long one), longest first, with their opening words and a mark when a wide range holds them. With --need it lists the items under
 the matching headings that carry no place.
 
 What it cannot tell: whether an uncovered stretch matters. Much of it is small talk, screen sharing, or a point the
@@ -153,7 +153,7 @@ def main() -> int:
     ap.add_argument("--by", choices=["lines", "paragraphs", "times"], help="what the places count (default: times when the notes hold more times than numbers, else lines)")
     ap.add_argument("--near", type=int, help="how far around a place still counts as covered (default: 0 lines, or 45 seconds)")
     ap.add_argument("--wide", type=int, default=30, help="a range of more lines than this is not counted (default: 30)")
-    ap.add_argument("--min-words", type=int, default=80, help="shortest stretch to list, in words (default: 80)")
+    ap.add_argument("--min-words", type=int, help="shortest stretch to list, in words (default: a hundredth of the transcript, at least 20 and at most 80)")
     ap.add_argument("--ignore", action="append", default=[], metavar="A-B", help="lines left out on purpose, repeatable")
     ap.add_argument("--show", type=int, default=0, metavar="N", help="print the N longest stretches in full")
     ap.add_argument("--need", metavar="PATTERN", help="list items without a place under headings that match this pattern")
@@ -228,6 +228,8 @@ def main() -> int:
             return 2
 
     words = [len(WORD.findall(p[1])) for p in pieces]
+    if a.min_words is None:      # a request takes thirty words; in a two-hour recording a list of all such places would not be read
+        a.min_words = max(20, min(80, sum(words) // 100))
     skip = {k for k, p in enumerate(pieces) if any(lo <= p[0] <= hi for lo, hi in ignored)}
     gaps, run = [], []
     for k in range(len(pieces) + 1):

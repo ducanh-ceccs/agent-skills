@@ -212,6 +212,17 @@ def main() -> int:
     if old.get("state") == "running" and old.get("host") != host and not a.take_over:
         print(f"{a.id}: left alone, {old.get('host')} started it at {old.get('started')} and this machine cannot see whether it lives (--take-over runs it here)")
         return 0
+    # A job whose wrapper was killed goes on, and leaves its exit status here. When it ended well, its result is taken over.
+    left = records / f"{a.id}.exit"
+    if old.get("state") == "running" and left.exists() and part.exists() and left.read_text().strip() == "0" and size(part) >= a.min_bytes and not a.again:
+        if result.exists():
+            aside(result)
+        os.replace(part, result)
+        ended = datetime.fromtimestamp(left.stat().st_mtime).strftime("%Y-%m-%d %H:%M:%S")
+        write(rec_path, {**old, "state": "done", "exit": 0, "ended": ended, "bytes": size(result), "note": "ended well after its wrapper was killed"})
+        print(f"{a.id}: done already, it ended well after its wrapper was killed")
+        return 0
+    left.unlink(missing_ok=True)
     why = "first run"
     if result.exists() and not a.again:
         if not old:
@@ -261,7 +272,10 @@ def main() -> int:
     t0 = time.monotonic()
     state, code, note = "failed", 127, ""
     try:
-        p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, start_new_session=True, pass_fds=keep)
+        if not shutil.which(cmd[0]):
+            raise FileNotFoundError(2, "No such file or directory", cmd[0])
+        keeper = ["/bin/sh", "-c", '"$@"; s=$?; echo $s > "$0.part" && mv "$0.part" "$0"; exit $s', str(left.resolve())]
+        p = subprocess.Popen([*keeper, *cmd], stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, start_new_session=True, pass_fds=keep)
     except OSError as e:
         note = f"cannot start: {e}"
         rec.update(state=state, ended=now(), exit=code, note=note)
@@ -283,7 +297,7 @@ def main() -> int:
                 break
             time.sleep(wait)
             wait = min(0.5, wait * 1.5)
-        code = p.returncode
+        code = p.returncode if p.returncode <= 128 or p.returncode - 128 not in set(signal.Signals) else 128 - p.returncode      # sh says 137 for a job ended by signal 9
         used = getattr(p, "usage", None)
         if state == "failed" and code == 0:
             if not part.exists():

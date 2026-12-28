@@ -52,6 +52,15 @@ fig, ax = new(); ax.imshow(hole, cmap="Reds"); expect("blank like low", fig, "AS
 fig, ax = new(); ax.imshow(hole - 5, cmap="RdBu", vmin=-5, vmax=5); expect("blank like the middle", fig, "ASK", "gap", "look just like 0")
 fig, axs = new(ncols=2); axs[0].imshow(grid, vmax=50); axs[1].imshow(grid / 10, vmax=5); expect("two scales", fig, "LOOK", "scale", "the same colours")
 
+from matplotlib.colors import BoundaryNorm  # noqa: E402
+classes = BoundaryNorm([0, 2, 5, 10, 12], plt.get_cmap("viridis").N)
+fig, ax = new(); fig.colorbar(ax.imshow(grid, norm=classes)); expect("classes cut", fig, "LOOK", "colour", "2 of 144")
+fig, ax = new(); ax.imshow(np.where(hole > 12, 12, hole), norm=classes); check(fig); plt.close(fig)      # once stopped here with an error
+
+# a panel inside a panel, and a second scale beside one
+fig, ax = new(); ax.plot([0, 1, 2], [1, 2, 3]); small = ax.inset_axes([.1, .6, .3, .3]); small.bar([0, 1], [10, 90]); small.set_ylim(0, 20); expect("bar cut in an inset", fig, "LOOK", "cut", "1 bar cut off")
+fig, ax = new(); ax.plot([0, 1, 2], [1, 2, 3]); ax.secondary_yaxis("right", functions=(lambda v: v * 3.6, lambda v: v / 3.6)).set_ylabel("km/h"); quiet("a second scale of the same axis", fig)
+
 # lines and points
 x, y = np.arange(40.0), 20 + 3 * np.sin(np.arange(40) / 5)
 fig, ax = new(); ax.plot(x, y); ax.set_ylim(18, 30); expect("points outside", fig, "LOOK", "cut", "outside the y axis")
@@ -178,6 +187,19 @@ line.set_ydata([1, 2, 30, 4]); fig.savefig("bad.png"); plt.show()
     Path(tmp, "broken.py").write_text("raise ValueError('x')")
     if call("broken.py").returncode != 2 or "stopped before its end" not in call("broken.py").stdout:
         bad.append("a failing script should give status 2 and say so")
+
+# figure-gate may be there, missing, or answer in a form this program does not know.
+import types  # noqa: E402
+import figure_check  # noqa: E402
+fig, ax = new(); ax.plot([1, 2, 3])
+for answer, level, words in ((None, "NOTE", "not installed"), (lambda f, s: (1, [("Chart form", False, "a pie"), ("Fonts", False, "x"), ("CVD", True, "")]), "LOOK", "a pie"), (lambda f, s: 7, "NOTE", "stopped (TypeError)")):
+    inner = types.ModuleType("figure_gate.check_figure")
+    if answer:
+        inner.audit = answer
+    sys.modules["figure_gate"], sys.modules["figure_gate.check_figure"] = types.ModuleType("figure_gate"), inner
+    got = figure_check.gate(fig)
+    if len(got) != 1 or got[0].level != level or words not in got[0].text:
+        bad.append(f"figure-gate, {words}: {got}")
 
 print("\n".join(bad) if bad else "all checks passed")
 raise SystemExit(bool(bad))

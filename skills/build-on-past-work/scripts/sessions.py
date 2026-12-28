@@ -106,7 +106,7 @@ PROJECT_RULES = re.compile(r"\A# AGENTS\.md instructions[^\n]*\n+<INSTRUCTIONS>.
 PREAMBLE = re.compile(r"\A# (Context from my IDE setup|Selected text|Files mentioned by the user|Files pasted by the user"
                       r"|Response annotations):.*?^## My request(?: for Codex)?:[ \t]*\n?", re.S | re.M)
 # Messages that say themselves that no person sent them, or that a front end writes for a program.
-APP = re.compile(r"\[[^\]\n]*\bnot the user\b[^\]\n]*\]|Delegated task node:|Context handoff \(")
+APP = re.compile(r"\[[^\]\n]*\b(?:not the user|NOT USER INPUT)\b[^\]\n]*\]|Delegated task (?:node:|\"[^\"\n]*\" \[)|Context handoff \(")
 HISTORY = re.compile(r"\[Historical user;[^\]\n]*\]\s*")   # history brought in from another session
 COMMAND = re.compile(r"<command-name>\s*(.*?)\s*</command-name>", re.S)
 COMMAND_ARGS = re.compile(r"<command-args>\s*(.*?)\s*</command-args>", re.S)

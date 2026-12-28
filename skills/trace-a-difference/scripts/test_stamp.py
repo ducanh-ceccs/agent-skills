@@ -46,7 +46,7 @@ def faults_met_on_real_folders(d: Path) -> None:
     assert code == 1 and "broken.provenance.json: cannot be read as a stamp" in out and "odd.provenance.json: cannot be read as a stamp" in out, out
     assert "Traceback" not in out and "list.provenance.json: note" in out, out
     code, out = run("uses", "visits.csv", cwd=d)
-    assert code == 0 and "could not be read and were left out: 1 (broken.provenance.json)" in out and "list.csv" in out, out
+    assert code == 0 and "could not be read and were left out: 2 (broken.provenance.json, odd.provenance.json)" in out and "list.csv" in out, out
     code, out = run("write", "broken.csv", "--input", "visits.csv", cwd=d)
     assert code != 0, out
     (d / "broken.csv").write_text("x\n")
@@ -244,6 +244,19 @@ def main() -> None:
         assert [o["path"] for o in record["stamp"]["outputs"]] == ["run.csv"]
         assert [o["path"] for b in record["earlier"] for o in b["outputs"]] == ["run.png"]
         assert "run.csv" not in run("uses", "a.csv", cwd=d)[1]
+
+        # raw -> clean -> figure: a changed raw file makes the figure stale too, and `uses` follows the chain to its end.
+        c = d / "chain"
+        c.mkdir()
+        for name in ("raw.csv", "clean.csv", "fig.png"):
+            (c / name).write_text(name)
+        assert run("write", "clean.csv", "--input", "raw.csv", cwd=c)[0] == run("write", "fig.png", "--input", "clean.csv", cwd=c)[0] == 0
+        code, out = run("uses", "raw.csv", cwd=c)
+        assert "clean.csv\n" in out and "fig.png  (through clean.csv)" in out, out
+        assert run("check", "fig.png", cwd=c)[0] == 0
+        (c / "raw.csv").write_text("corrected")
+        code, out = run("check", "fig.png", cwd=c)
+        assert code == 1 and "input clean.csv is itself out of date: input has changed: raw.csv" in out, (code, out)
 
         # A result that is gone, a secret in the command, a folder given as input.
         assert run("write", "run.csv", "--input", "a.csv", "--command", "make --api-key abc123 --token=xyz", cwd=d)[0] == 0

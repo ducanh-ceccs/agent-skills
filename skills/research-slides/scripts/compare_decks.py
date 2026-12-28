@@ -13,6 +13,8 @@ people what changed. It prints, leaving out any part with nothing in it:
   3. numbers that changed on a slide or in its notes, before and after, and the slides and notes where the old one
      still stands. 3,400, 3400 and 3.400 are one number. A year, or a number under 100, stands in many places by
      chance, so it is looked for only beside the same word
+     Changes inside charts, tables, pictures and notes are taken from slidediff (MIT, `pip install slidediff`) when
+     it is installed; without it a line says that they were not compared
   4. what only the slides that went had: comments, notes, pictures, words the listeners met there first
      and that later slides still use, and names whose explanation is gone
   5. words elsewhere that point at a slide ("slide 12", "next slide", "as shown earlier", "slide trước")
@@ -28,7 +30,7 @@ A slide that was rewritten from top to bottom therefore shows as one dropped and
 
 What it cannot tell you: whether the new order is better, whether a dropped slide deserved to go,
 whether a sentence without a pointing word ("the three groups") still has its groups before it, or
-anything that stands inside a picture or a chart. An old number that still stands somewhere may be right there, and a
+anything that stands inside a picture. Of a chart it says at most that something in it changed. An old number that still stands somewhere may be right there, and a
 word found under 4 can be harmless. Pictures are compared as
 files, so a chart that was redrawn counts as another picture. Titles in exported decks are guesses,
 as in deck_outline.py, whose reader is used here. For pixel differences use a visual comparison tool.
@@ -39,7 +41,10 @@ stands somewhere, or when anything is found under 4 to 6. A file that cannot be 
 from __future__ import annotations
 
 import argparse
+import json
 import re
+import shutil
+import subprocess
 import sys
 from collections import Counter
 from difflib import SequenceMatcher
@@ -205,6 +210,25 @@ def section(name: str, lines: list[str], limit: int | None = None) -> int:
     return len(lines)
 
 
+def inside(before: str, after: str) -> list[str]:
+    """Changes in charts, tables, pictures and notes, from slidediff (MIT) when it is installed. This program does not read them."""
+    tool = shutil.which("slidediff")
+    if not tool or not (before.lower().endswith(".pptx") and after.lower().endswith(".pptx")):
+        return ["not compared: charts, table cells, swapped pictures (slidediff is not installed: pip install slidediff)"] if not tool else []
+    try:
+        run = subprocess.run([tool, before, after, "--json", "-"], capture_output=True, text=True, timeout=120)
+        slides = json.loads(run.stdout[run.stdout.index("{"):])["slides"]
+    except (OSError, ValueError, KeyError, subprocess.TimeoutExpired) as e:
+        return [f"not compared: slidediff did not answer ({type(e).__name__})"]
+    parts = {"chart_diffs": "chart", "table_diffs": "table", "media_changes": "picture", "notes_diffs": "notes", "comment_changes": "comments"}
+    out = []
+    for s in slides:
+        found = [name for key, name in parts.items() if any(x.get("kind") not in ("equal", "unchanged") for x in s.get(key) or [])]
+        if found and s["old_index"] and s["new_index"]:
+            out.append(f"{s['new_index']}  {short(s['new_title'], 60)}: {', '.join(found)}")
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("before")
@@ -275,6 +299,8 @@ def main() -> int:
             if went:
                 lines.append(f"{j}, {where}: {', '.join(went)} gone")
     section("NUMBERS CHANGED", lines, limit)
+
+    section("CHANGED INSIDE (details: slidediff before.pptx after.pptx)", inside(a.before, a.after), limit)
 
     # 4. What only the slides that went had.
     kept_pics = {f for s in new if not s["hidden"] for f in s["files"]}

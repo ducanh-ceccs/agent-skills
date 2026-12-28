@@ -139,14 +139,17 @@ def collect(root, skip):
 
 LINK = re.compile(r'\]\((?:<([^<>\n]+)>|((?:[^()<>\s]|\([^()\s]*\))+))(?:\s+"[^"]*")?\)')
 REFERENCE = re.compile(r'\s{0,3}\[(?!\^)[^\]]+\]:\s*<?([^>\s]*(?:/|\.' + FILE_EXT + r'\b)[^>\s]*)', re.I)      # [name]: path.md
+HTML_LINK = re.compile(r'<(?:img|a|source)\b[^>]*?\s(?:src|href)\s*=\s*["\']([^"\'\n]+)["\']', re.I)
 PLACEHOLDER = re.compile(r'[*{}<>$|…\s=(),;"\'\\]|\.\.(?!/)|YYYY|(?:^|/)x\.\w+$')
 
 
 def pointers(note):
     """(line number, kind, target, line given after the target) for each link or path in the note."""
     for i, line in note.prose():
-        bare = re.sub(r'`[^`\n]*`(?!\])', ' ', line)            # an example of a link inside code is not a link
+        # An example of a link inside code is not a link. The marks are paired from the left, or `a`](x) would hide what follows.
+        bare = re.sub(r'`[^`\n]*`(\]?)', lambda m: m.group(0) if m.group(1) else ' ', line)
         found = [('link', m.group(1) or m.group(2)) for m in LINK.finditer(bare)] + [('link', m.group(1)) for m in [REFERENCE.match(bare)] if m]
+        found += [('link', m.group(1)) for m in HTML_LINK.finditer(bare)]
         found += [('wiki', m.group(1).split('|')[0]) for m in re.finditer(r'\[\[([^\]\n]+)\]\]', bare)]
         found += [('path', m.group(1)) for m in re.finditer(r'`([^`\n]+)`', line)]
         for kind, raw in found:

@@ -222,7 +222,10 @@ def look(a: argparse.Namespace, ids: list[str], now: datetime) -> dict:
         has = r["size"] is not None
         if w.get("state") == "running":
             begun = parse_time(w["started"])
-            if w.get("host") == host and not alive:
+            left = Path(a.records) / f"{i}.exit"        # the job leaves its exit status itself, for when its wrapper is killed
+            if w.get("host") == host and not alive and left.exists() and left.read_text(errors="replace").strip() == "0":
+                state[i], why[i] = "done", "ended well after its wrapper was killed; the next start puts its result in place"
+            elif w.get("host") == host and not alive:
                 state[i], why[i] = "failed", f"died without an end, started {w['started'][5:16]}"
             elif w.get("host") == host and paused(w.get("pid")):
                 state[i], why[i] = "silent", f"paused, process {w.get('pid')} was stopped by a signal"
