@@ -26,65 +26,40 @@ Copy or link this folder alone to `~/.claude/skills/trace-a-difference` or `~/.c
 
 ## What is in it
 
-**`scripts/gap.py`** compares two tables. Two files are enough:
+**`SKILL.md`** has a join of 20 lines in pandas for two tables. On two versions of a bus count (`evals/bus-counts/files`, months brought into the long form; the names are translated here):
 
 ```text
-$ cd evals/bus-counts/files && python3 ../../../scripts/gap.py luot_khach_v1.csv luot_khach_v2.csv
-key, found by trying: line (--key sets it)
-read as a wide table: 12 columns hold one quantity (month_1, month_2, month_3 ... month_12), so a case is a row and a column
-total: old 7,062,700, new 6,336,200, gap (new - old) -726,500
-  cases only in new   +236,800   (12 cases)
-  cases in both       -963,300   (60 cases)
-  look: 2 cases are exactly 0 on one side only (2 in new, 0 in old), adding to -390,400: T3 / month_10, T3 / month_11.
-        A real zero, or a blank that was read as zero?
-  new / old: middle value 0.9414, half of the cases between 0.92934 and 0.95076; 10 far from that: T3 / month_12 (0.8267) ...
-change of the cases in both, by line:
-  T3                             -677,300   (12 cases)
-  T1                             -104,500   (12 cases)
+60 in both | only old: [] | only new: [('T6', 'month_1'), ('T6', 'month_2'), ...]
+  column  changed  up  down      old    change  zero_one_side  middle_ratio            most_at
+passengers     60   0    60  7062700   -963300              2      0.940981  (T3, 'month_10')
 ```
 
-(shortened; the files are in Vietnamese, and the names are translated here). The colleague had said that version 2 no longer counts transfers twice. That can be, and would
-explain a drop of about 6 % on most lines. The two empty months of line T3 are a different matter, T3 loses more than the others in every
-month, and the new line T6 hides part of the drop.
+The colleague had said that version 2 no longer counts transfers twice. That can be, and would explain a drop of about 6 % on most lines. The
+two empty months of line T3 are a different matter, T3 loses more than the others in every month, and the new line T6 hides part of the drop.
 
-With several different columns it prints one line per column and proposes the command that takes the worst one apart. Shares, rates and
-averages have no total: when the name or the values of a column look like one, it says so, puts the changes of the single cases first and
-the sums last. A column of percentages called `result` it cannot recognise. It reads decimal
-commas, units and thousands separators when the file leaves no doubt, and stops when it does.
-
-**`scripts/stamp.py`** writes down what a result was made from, and later says what has changed since:
-
-```bash
-python3 scripts/stamp.py write fig.png --input survey.csv --script plot.py --note "two sites removed by hand"
-python3 scripts/stamp.py check results/            # status 1 when an input, the script or a result has changed
-python3 scripts/stamp.py uses survey.csv --in .    # what was made from this file, and which texts name it
-```
+It also has two lines of shell that write down with `sha256sum` what a result was made from, and later say what has changed since.
 
 **`references/examples.md`** has thirteen short cases from different fields: a better version with worse numbers, two results equal that should
 not be, a small gap that is not harmless, a decision nobody took.
 
-Both scripts need `python3` only. For tables of many millions of rows use a join in polars or duckdb. For pipelines that run often, Make,
-Snakemake or DVC keep track better than stamps do.
+The join needs pandas. For tables of many millions of rows use polars or duckdb. For pipelines that run often, Make,
+Snakemake or DVC keep track better than checksum files do.
 
 ## How far it was tested
 
-- `gap.py`: tests beside the script; on eight pairs of real result tables (8 to 55,000 shared cases) without any option it found the
-  right key columns in all eight, and its 48 column lines agree with an outer join in pandas. Earlier, with the key given, 12 real pairs
-  and 34 damaged copies.
-- `stamp.py`: tests beside the script, and one real figure script with its input.
-- In an earlier trial an assistant (Codex) read the skill and then compared the two tables with code of its own. The script asked for
-  a key and a value column then, which did not fit a table with months as columns. That is why it now needs nothing but the two files. In two
-  sessions since then (Claude Code, one of them on a case not used before) the script was the first comparison made, and both answers named every planted
-  cause. In Codex it was not tried again.
+- The join on two published versions of a table with 23,000 rows and 130 columns: the same 65 changed columns as `datacompy`, in 1.6 against 2.0 seconds.
+- The checksum lines on a chain of three files: silent when an input was only touched, right when an input, the script or the figure was changed.
+- Two scripts that went. Until 28 December 2026 one of 728 lines compared tables and one of 483 kept stamps. The first found the key by itself, read
+  decimal commas and units, and recognised months as columns; you now have to look at the header and say these things. The second followed a chain of
+  stamps to its end. In real work neither was called.
+- In an earlier trial an assistant (Codex) read the skill and then compared the two tables with code of its own. It named the causes all the same.
 
 Not tried: comparing model fields on grids, databases, more than two versions at once.
-
-Beside programs of others, on the same input (28 December 2026, more in [docs/verification.md](../../docs/verification.md)): on two published versions of a table with 23,000 rows and 130 columns, `gap.py` and datacompy report the same 65 changed columns; datacompy needs the key and 0.6 seconds, ours finds the key and takes 7.5. A fault came to light: with whole numbers only and one case twice, what was counted was taken for the name of a case. `stamp.py check` called a figure up to date whose source had changed two steps back. Both are repaired. Snakemake gets chains right and does not notice a result edited by hand.
 
 ## Use it in your field
 
 Nothing in it is tied to one. What may need adapting is the size of a gap that matters, which only the people who use the number can
-name. If your team has a fixed way of recording where results come from, keep that and leave `stamp.py` aside.
+name. If your team has a fixed way of recording where results come from, keep that and leave the checksum files aside.
 
 The walk from raw data to result, with a count at each hand-over, and the one command that shows the gap on the smallest case are restated from
 published debugging skills (K-Dense `investigating-anomalous-results`, Matt Pocock `diagnosing-bugs`, both MIT). The rest comes from

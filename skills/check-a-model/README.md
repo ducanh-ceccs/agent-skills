@@ -28,55 +28,46 @@ simulation, or the `simpy` skill of K-Dense.
 ## Install and call
 
 Copy or link this folder alone to `~/.claude/skills/check-a-model` (Claude Code) or `~/.codex/skills/check-a-model` (Codex). It opens
-by itself when a request fits, or call it with `/check-a-model` in Claude Code and `$check-a-model` in Codex. The script also works
-without any assistant.
+by itself when a request fits, or call it with `/check-a-model` in Claude Code and `$check-a-model` in Codex.
 
 ## What is in it
 
 | Part | What it is for |
 |---|---|
 | `SKILL.md` | the judgement: what to look at, in which order, what a finding means, when to stop |
-| `scripts/model_checks.py` | four checks on saved tables (CSV), below |
-| `examples/rain-tanks/` | a small model that runs, with eight quiet faults; `WALK.md` shows how each comes out, `model_repaired.py` the repairs |
+| `examples/rain-tanks/` | a small model that runs, with eight quiet faults; `WALK.md` shows how each comes out, `checks.py` the looks that bring it out, `model_repaired.py` the repairs |
 | `references/examples.md`, `evals/` | worked cases from other fields; two exercises (in Vietnamese) |
 
-`model_checks.py` has four commands. All need `python3` and nothing else.
+`examples/rain-tanks/checks.py` is 50 lines of pandas to copy from, one part for each question:
 
-| Command | Question it answers |
-|---|---|
-| `sweep` | Which series looks unlike the others: 0 all along, one value for months, a copy of a neighbour, blocks, blanks? |
-| `balance` | Does what goes in come out, stay or get lost, at every step? If not, where, and which column is the gap like? |
-| `arrived` | Which series and columns did a change reach, and did something move before it began? |
-| `winner` | Who wins by which measure, how many wins are ties, and does the winner do the job? |
+1. Which series looks unlike the others: 0 all along, one value for months, blanks, a copy of a neighbour?
+2. Does what goes in come out, stay or get lost, at every step? If not, where, and which column is the gap like?
+3. Which series and columns did a change reach, and did something move before it began?
+4. Who wins, does the winner do the job, and at which level does the choice turn?
 
-Example, from the model in this folder (shortened):
+From the model in this folder (shortened):
 
 ```text
-$ cd examples/rain-tanks && python3 model.py --out runs/base
-$ python3 ../../scripts/model_checks.py balance runs/base/daily.csv --unit tank --unit garden --time day \
-      --balance "rain_in = used + overflow + leak + change(store)"
-look: fails at 616 steps in 21 series. Left minus right adds to +53.8951 (net), ... 2.78 % of the left side
-  more comes in than is accounted for: a loss or a use is not recorded
-  the gap equals 'need' at 612 of these 616 steps
-  616 of the 616 steps have pump = 'broken', which stands in 783 of all 8760 rows: look at what the model does there
+$ cd examples/rain-tanks && python3 model.py --out runs/base && python3 model.py --out runs/dry --scenario dry_summer
+$ python3 checks.py runs/base runs/dry
+2. WHAT GOES IN COMES OUT, IS KEPT OR IS LOST, at every step of every series
+616 steps fail in 21 series, together 53.9
+the gap equals: {'need': 612, 'used': 0, 'short': 612, 'leak': 55} | pump: {'broken': 616}
 ```
 
-The model took water out of the tank while the pump was broken, and delivered none. In a file rounded to a few digits many more steps
-fail by a trifle. Those that rounding can explain are counted apart, and the others are named as here.
+The model took water out of the tank while the pump was broken, and delivered none.
 
-Schema tools check a table against rules you write down first. `sweep` is for the fault nobody thought of: it needs no rules and
-compares the series with each other. A pandas script can do the same, and usually looks at the one series its author had in mind.
+For rules you can write down beforehand (never blank, never negative, a name from a list), use [`pandera`](https://github.com/unionai-oss/pandera) on the inputs; `SKILL.md` has the line.
 
 ## How far it was tested
 
-- `scripts/test_model_checks.py` runs the example model with its faults and after the repairs. Seven of the eight faults show in the
+- `checks.py` on the example model with its faults and after the repairs. Seven of the eight faults show in the
   saved tables. The eighth, a repair time that already contains the wait, shows only when one breakdown is followed by hand.
-- On copies of nine tables from a real research model (up to 1 million cells, 2 seconds). On an input table with 327 series `sweep` named,
-  first in its list, the station whose zeros a person had noticed by eye weeks after it went into use, and three more of the same
-  kind that an audit had found separately. A balance that should hold over 96,349 steps was confirmed. On tables without a known fault it reported
-  between 0 and 6 things to look at. All were true, and harmless when opened, such as a store that stays full through the wet season.
+- Until 28 December 2026 a script of 666 lines did these four looks. On one real input table with 327 series it named first the station
+  whose zeros a person had noticed by eye weeks after it went into use. In real work it was never called. On the example and on
+  17 invented series with ten planted faults the pandas lines and one picture show the same, so the lines took its place.
 - One pair of model sessions on a new invented case (24 bike stations, 90 days, one harmless oddity). With the skill the assistant ran
-  `sweep`, `balance` and `arrived` in its first step. Without it, the assistant wrote five scripts of its own. Both found the same faults, one of
+  that script in its first step. Without it, the assistant wrote five scripts of its own. Both found the same faults, one of
   which the author of the case had not known about. So on small tables with a direct question a strong model does this alone, and
   a benefit of the skill was not shown. Larger inputs where nobody has asked yet were tried with the script only.
 
@@ -86,8 +77,7 @@ Not tried: event logs without a fixed step, tables larger than memory.
 ## Use it in your field
 
 Replace garden and day by patient and hour, or machine and shift: only the column names change. Export other formats to CSV first
-(`pandas.read_parquet(...).to_csv(...)`). To keep a check, put the command into the tests of your model: status 0 means nothing to look
-at, 1 something, 2 unusable. For teaching, hand out `model.py` with its inputs and keep `WALK.md` until people have looked.
+(`pandas.read_parquet(...).to_csv(...)`). To keep a check, put the line into the tests of your model with an `assert`. For teaching, hand out `model.py` with its inputs and keep `WALK.md` until people have looked.
 
 The approach comes from repeated work with simulation and optimisation models by one researcher, where nearly every costly fault was
 quiet. Verification and validation are treated at length by Sargent ("Verification and validation of simulation models").

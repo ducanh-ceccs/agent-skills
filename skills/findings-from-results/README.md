@@ -66,42 +66,30 @@ From the answer (a real run, shortened):
 | `references/what-the-calculation-leaves-open.md` | how small a difference between two computed results can be before it means nothing, and a tally of planned against finished runs |
 | `references/examples.md` | short cases from education, medicine, biology, transport and others |
 | `examples/canteens/` | one invented study from the table to the final text: `setup.md`, `results.csv`, `from_table_to_findings.md`, `findings.md`. `make_data.py` writes the table, `draw_figure.py` the figure above (needs matplotlib) |
-| `scripts/claim_holds.py` | tries a sentence under other choices |
 | `evals/` | four cases with data (two in Vietnamese) and a description of a good answer |
 
-**`claim_holds.py`** takes a table and a sentence in the form of a comparison, and makes the comparison again under every other choice you name:
+`SKILL.md` has a loop of a dozen lines that makes the comparison of a sentence again in each part of the data, without each part, and under other cut-offs. On the canteens, for "sign-up leaves as many pupils without a meal as last week's count":
 
 ```
-$ python3 scripts/claim_holds.py examples/canteens/results.csv --case rule --value without --how total \
-      --claim "sign-up = last week" --margin 5% --unit year --within day
-
-CLAIM   sign-up = last week
-base    holds: sign-up 8743, last week 8819 (1 % apart)   [without, total over rows, 5400 rows]
-
-Where and when: holds in 0 of 5
-  BREAKS  day Fri: sign-up 243, last week 1688 (86 % apart)
-  BREAKS  day Mon: sign-up 7773, last week 1634 (79 % apart)
-  ...
-Without one unit: holds in 1 of 2
-  BREAKS  without year 2: sign-up 4369, last week 4619 (5 % apart)
-
-Hidden in the total. sign-up against last week: the totals differ by 76, but between the levels of day 6139 moved.
-Most in day Mon (6139 more) and day Wed (1669 less)
+all            8743 against 8819
+day Mon alone: 7773 against 1634 | without it: 970 against 7185
+day Fri alone: 243 against 1688 | without it: 8500 against 7131
+...
 ```
 
-It handles orders ("A > B > C"), "A highest", "A = B" with a margin, and "peak month same". It can also run a file of sentences over an old and a new version of a table. It does not know whether a choice is defensible or what causes a difference, and it tries only what you name.
+The total holds and no day does.
 
 ## What it needs
 
-Nothing for the text. The script runs on Python 3.8 or newer without further packages.
+Nothing for the text. The lines of code need pandas.
 
 ## Where it comes from, and how far it was tested
 
 The method was drawn from several months of one research team's work with simulation results: what was corrected when findings were presented, and which looks turned a figure round. Tables and ideas from published skills are named in the files and in the repository's `docs/sources.md`.
 
-- **On real results.** `claim_holds.py` was run on copies of five real result tables, with 768 comparisons repeated in pandas: all agree except two exact ties, which pandas ordered by rounding error. On one of them it showed that a peak which looked the same under three rules moves in some of the cases, on another that the hours picked for a figure held none of the events under study. A million rows take about four seconds.
+- **A script that went.** Until 28 December 2026 a script of 538 lines tried the choices. Its numbers agreed with pandas in 766 of 768 comparisons on five real tables. The skill was opened in ten real sessions and the script in none; assistants wrote their own few lines, which give the same figures.
 - **On an assistant.** In a trial of an earlier version on two real tasks the answers with the skill met 11.0 of 17 points of the corrections made at the time, and without it 10.5. In one run each of the case above, the answers with and without the skill both met all its main points (read by the person who wrote the case, not blind). So a gain is not shown on single, well-posed requests, which a strong model handles unaided. In the run with the skill the assistant opened the script's help and then wrote its own calculation.
-- **Never tried:** results with a strong tree structure (people in wards in hospitals) in the script, and use by people outside the team it comes from.
+- **Never tried:** results with a strong tree structure (people in wards in hospitals) , and use by people outside the team it comes from.
 
 ## Adapting it
 

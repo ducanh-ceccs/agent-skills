@@ -44,7 +44,7 @@ There the limit is 3.2, and Mondays (15.2) and the weeks after a trip (13.2, the
 
 A threshold, a season, a region, a "top 20" are choices, and the result may be about the choice. Cut where two explanations would show different things, and at the grain at which the thing happens. If it comes in days, a year hides it. Four seasons can hide that one town has its peak in September and another in October.
 
-Then shift the cut and look at three things: what changes, what stays, and whether the group you picked contains the event you are studying at all. The twenty busiest hours need not include a single hour in which someone was turned away. `scripts/claim_holds.py` does this for a table in one command (`--top "calls:5,20,100,500" --event "late>0"`), so there is no reason to stop at the first number that came to mind. A limit set by law or by the field needs its source and no sweep. Once you know whether the result hangs on the cut, move on, since the perfect threshold is seldom the question.
+Then shift the cut and look at three things: what changes, what stays, and whether the group you picked contains the event you are studying at all. The twenty busiest hours need not include a single hour in which someone was turned away. A loop of two lines tries five cuts (`for n in (5, 20, 100, 500): t = d.nlargest(n, "calls"); print(n, said(t), (t.late > 0).sum())`, with `said` from `SKILL.md`), so there is no reason to stop at the first number that came to mind. A limit set by law or by the field needs its source and no sweep. Once you know whether the result hangs on the cut, move on, since the perfect threshold is seldom the question.
 
 ## Go back from where it happened
 

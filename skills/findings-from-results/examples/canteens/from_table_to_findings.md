@@ -45,41 +45,47 @@ And after a trip? Last week's count is then the count of a half-empty week.
 
 How c, d, e and f were tried:
 
-```
-python3 ../../scripts/claim_holds.py results.csv --case rule --value without --how total --claim "sign-up = last week" --margin 5% --unit year,school --within day,week_kind
+```python
+import pandas as pd
+d = pd.read_csv("results.csv")
+def said(t, a, b, what="without"):
+    s = t.groupby("rule")[what].sum()
+    return f"{s[a]:.0f} against {s[b]:.0f}"
+print("all", said(d, "sign-up", "last week"))
+for by in ["day", "week_kind", "year", "school"]:
+    for v, t in d.groupby(by):
+        print(by, v, "alone:", said(t, "sign-up", "last week"), "| without it:", said(d[d[by] != v], "sign-up", "last week"))
 
-base    holds: sign-up 8743, last week 8819 (1 % apart)
-Where and when: holds in 0 of 8
-  BREAKS  day Mon: sign-up 7773, last week 1634 (79 % apart)
-  BREAKS  day Tue: sign-up 222, last week 1824 (88 % apart)
-  BREAKS  week_kind after a trip: sign-up 1186, last week 7506 (84 % apart)
-Without one unit: holds in 7 of 8
-  BREAKS  without year 2: sign-up 4369, last week 4619 (5 % apart)
-Hidden in the total. sign-up against last week: the totals differ by 76, but between the levels of day 6139 moved.
+all 8743 against 8819
+day Mon alone: 7773 against 1634 | without it: 970 against 7185
+day Tue alone: 222 against 1824 | without it: 8521 against 6995
+week_kind after a trip alone: 1186 against 7506 | without it: 7557 against 1313
+year 1 alone: 4369 against 4619 | without it: 4374 against 4200
+...
 ```
 
 "The same" is true of the total and of nothing below it. That is the finding, and not the 1 %.
 
-```
-python3 ../../scripts/claim_holds.py results.csv --case rule --value without --how total --claim "second batch < sign-up" --margin 50% --within school --unit year
+The same with `said(t, "second batch", "sign-up")`, school by school:
 
-base    holds: second batch 4329, sign-up 8743 (50 % apart)
-Where and when: holds in 2 of 6
-  CLOSE   school Elm Park: second batch 1037, sign-up 1423 (27 % apart) (inside the margin)
-  CLOSE   school Harbour: second batch 693, sign-up 837 (17 % apart) (inside the margin)
-  CLOSE   school Quarry Lane: second batch 1651, sign-up 1651 (0 % apart) (equal)
-  CLOSE   school Station: second batch 918, sign-up 1150 (20 % apart) (inside the margin)
+```
+all 4329 against 8743
+school Elm Park alone: 1037 against 1423
+school Harbour alone: 693 against 837
+school Hillside alone: 14 against 2372
+school Mill Road alone: 16 against 1310
+school Quarry Lane alone: 1651 against 1651
+school Station alone: 918 against 1150
 ```
 
 It holds in two schools. What do they have that the four lack? Many late eaters *and* a second oven. Quarry Lane is
 the case worth most: it has the late eaters and not the oven, so late eaters alone are not enough.
 
-```
-python3 ../../scripts/claim_holds.py results.csv --case school --only "rule=sign-up" --value without,without/eaters --how total --claim "Hillside highest"
+And for f, two ways of counting:
 
-base    holds: Hillside 2372, Elm Park 1423, Harbour 837, ...
-How it was measured: holds in 0 of 1
-  BREAKS  without/eaters: Hillside 0.03058, ... Station 0.03213 (Hillside against Station goes the other way, by 5 %)
+```python
+s = d[d.rule == "sign-up"].groupby("school")[["without", "eaters"]].sum()
+print(s.without.idxmax(), "|", (s.without / s.eaters).idxmax())        # Hillside | Station
 ```
 
 c and f break when the *measure* changes, e breaks when the *school* changes. The first kind says something about our

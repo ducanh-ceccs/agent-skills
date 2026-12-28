@@ -1,13 +1,18 @@
-"""A measure to try with scripts/try_measure.py. Copy this file and put your own measure in; it runs as it is.
+"""Try a measure before you trust it, with Hypothesis (pip install hypothesis pytest), which looks for the simplest case that breaks a rule.
 
-The example is invented. A helpline promises that nobody waits more than 20 minutes. It wants one figure a day that says
-how badly the promise was broken. A case is the list of waits of one day, in minutes.
+    uvx --with hypothesis pytest -q measure_to_try.py          prints for each rule that fails the smallest case, as waits=[...]
+    python3 measure_to_try.py                                  prints how the candidates order cases beside the measures in use
+
+Copy this file and put your own measure in; it runs as it is. The example is invented. A helpline promises that nobody waits
+more than 20 minutes, and wants one figure a day that says how badly the promise was broken. A case is the list of waits of a day.
+A rule that fails is a finding and no accident: say whether the measure is wrong or whether you give that property up, and why.
 """
+from hypothesis import assume, given, settings, strategies as st
 
 PROMISE = 20
 
 
-# The candidates. Give a setting that you chose yourself a name, so that CHOICES can turn it.
+# The candidates.
 def mean_excess(waits, promise=PROMISE):
     """Minutes beyond the promise, averaged over those who waited beyond it."""
     beyond = [w - promise for w in waits if w > promise]
@@ -19,73 +24,47 @@ def excess_per_caller(waits, promise=PROMISE):
     return sum(max(0, w - promise) for w in waits) / len(waits)
 
 
-def excess_minutes(waits, promise=PROMISE):
-    """Minutes beyond the promise, all callers of the day together."""
-    return sum(max(0, w - promise) for w in waits)
+MEASURE = mean_excess                                          # the one that the rules below are held against
+CASES = st.lists(st.integers(0, 60), min_size=1, max_size=12)  # describe a case in the terms of Hypothesis, rare corners included
+TRY = settings(max_examples=2000, derandomize=True, database=None, deadline=None)
 
-
-MEASURES = {"mean excess": mean_excess, "excess per caller": excess_per_caller, "excess minutes": excess_minutes}
-
-# What is in use already, and simple things that the measure must not merely repeat.
-ESTABLISHED = {
-    "mean wait": lambda waits: sum(waits) / len(waits),
-    "share beyond the promise": lambda waits: sum(w > PROMISE for w in waits) / len(waits),
-    "longest wait": max,
-}
-NUISANCE = {"number of callers": len}
-
-
-# Cases: at random, as they might look in life, small ones among them, and three days worked out by hand.
-def case(rng):
-    return [rng.choice([rng.randint(0, 20), rng.randint(0, 60)]) for _ in range(rng.randint(2, 12))]
-
-
-CASES = {
-    "day A": [2, 4, 6, 8, 10, 12, 14, 16, 24, 24],
-    "day B": [2, 2, 2, 4, 4, 4, 6, 8, 44, 44],
-    "day C": [4, 4, 6, 8, 8, 10, 10, 12, 14, 44],
-}
 
 # Cases whose answer can be said without the measure.
-KNOWN = [
-    ("nobody waits beyond the promise", [3, 12, 20], 0),
-    ("one single caller, five minutes beyond", [25], 5),
-]
+def test_known():
+    assert MEASURE([3, 12, 20]) == 0
+    assert MEASURE([25]) == 5
 
 
-# What must move it, and what must not. Return None where the change does not apply.
-def served_sooner(waits, rng):
-    """One caller who waited beyond the promise is served up to ten minutes sooner."""
+# What must move it, and what must not.
+@TRY
+@given(CASES, st.data())
+def test_one_late_caller_served_sooner_must_not_raise_it(waits, data):
     late = [i for i, w in enumerate(waits) if w > PROMISE]
-    if not late:
-        return None
-    i = rng.choice(late)
-    return waits[:i] + [waits[i] - rng.randint(1, 10)] + waits[i + 1:]
+    assume(late)
+    i, less = data.draw(st.sampled_from(late)), data.draw(st.integers(1, 10))
+    assert MEASURE(waits[:i] + [waits[i] - less] + waits[i + 1:]) <= MEASURE(waits)
 
 
-def quick_question(waits, rng):
-    """Five people ask for the opening hours and are answered at once by a recording."""
-    return waits + [0] * 5 if any(w > PROMISE for w in waits) else None
+@TRY
+@given(CASES)
+def test_five_quick_questions_must_leave_it_alone(waits):
+    assert MEASURE(waits + [0] * 5) == MEASURE(waits)
 
 
-def twice_as_large(waits, rng):
-    """Two helplines like this one are counted as one."""
-    return waits * 2 if any(w > PROMISE for w in waits) else None
+@TRY
+@given(CASES)
+def test_two_equal_helplines_count_as_one(waits):
+    assert abs(MEASURE(waits * 2) - MEASURE(waits)) < 1e-9
 
 
-def another_order(waits, rng):
-    return rng.sample(waits, len(waits))
-
-
-CHANGES = [
-    ("a caller beyond the promise is served sooner", served_sooner, "down"),
-    ("five quick questions are added", quick_question, "same"),
-    ("two equal helplines are counted as one", twice_as_large, "same"),
-    ("the callers come in another order", another_order, "same"),
-]
-
-# Settings that somebody chose.
-CHOICES = {"promise": [15, 30]}
-
-# Properties given up on purpose, with the reason. Fill this after the first run.
-GIVEN_UP = {}
+# Beside the measures in use, a nuisance it must not merely repeat, and your own settings: how alike do they order the cases?
+if __name__ == "__main__":
+    import random
+    rng = random.Random(1)
+    days = [[rng.choice([rng.randint(0, 20), rng.randint(0, 60)]) for _ in range(rng.randint(2, 12))] for _ in range(400)]
+    beside = {"mean wait": lambda w: sum(w) / len(w), "longest wait": max, "number of callers": len,
+              "itself with a promise of 15": lambda w: MEASURE(w, 15), "itself with a promise of 30": lambda w: MEASURE(w, 30)}
+    for name, other in beside.items():
+        pairs = [(a, b) for a, b in zip(days, days[1:]) if MEASURE(a) != MEASURE(b) and other(a) != other(b)]
+        apart = [(a, b) for a, b in pairs if (MEASURE(a) > MEASURE(b)) != (other(a) > other(b))]
+        print(f"{name}: same order in {1 - len(apart) / len(pairs):.0%} of pairs", "; look at " + " and ".join(map(str, min(apart, key=lambda p: len(p[0] + p[1])))) if apart else "")
