@@ -53,7 +53,7 @@ The prose of a review can be good while nobody can tell what it stands on. Four 
 
 **What was found, sought and read.** Keep the counts apart: what the searches returned, what you tried to get in full, what you got, what you read and to which depth. Several reports of one study (a preprint, the article, a follow-up) are one study and are counted once. An identifier that resolves shows that a paper exists. It does not show that the paper supports the sentence it is cited for. For a systematic review the counts follow a standard (PRISMA); take them from the skill `literature-review`, if you have it.
 
-**The study table.** One row per study, columns named by the scientific idea (what was held fixed, what varied, on what system, measured how). A cell is filled only from a paper that was opened, with the place it came from, by whoever opened it. A cell taken from another review, an abstract or memory is marked as that or left empty. An empty cell is information. A filled one that nobody can trace is the most expensive thing in a review, because it will be copied. `templates/study-table.md` is such a table, blank and filled. `python3 scripts/study_table.py table.md --papers pdfs/` finds the cells without a place and the numbers that do not stand where the table says.
+**The study table.** One row per study, columns named by the scientific idea (what was held fixed, what varied, on what system, measured how). A cell is filled only from a paper that was opened, with the place it came from, by whoever opened it. A cell taken from another review, an abstract or memory is marked as that or left empty. An empty cell is information. A filled one that nobody can trace is the most expensive thing in a review, because it will be copied. `templates/study-table.md` is such a table, blank and filled. The lines at the end of this page find the cells without a place and the numbers that do not stand where the table says.
 
 **What could not be obtained.** For each paper, dataset or page: the reference, why it was wanted, which routes were tried, and what a person would have to do to get it. Keep these in one place. A review that leaves out the paper it could not get reads as if that paper did not matter.
 
@@ -96,3 +96,34 @@ What makes this note useful in a year is in four places. It says that a part was
 - Does the note say what the paper did not do, and whether that was read or only not found?
 - Is there one note for this paper, with its corrections in view?
 - For a review: could they repeat the search, and do they know which papers are missing and why?
+
+## Hold a study table against its papers
+
+For a table in the form of `templates/study-table.md`, with the PDFs in one folder:
+
+```python
+import re, sys                                                 # python3 check_table.py studies.md pdfs/
+sys.path.insert(0, "scripts")                                  # the folder of pdf_passage.py
+from pdf_passage import load, plain
+
+for line in open(sys.argv[1], encoding="utf-8"):
+    cells = [c.strip() for c in line.strip().strip("|").split("|")]
+    pdf = next((c for c in cells if c.endswith(".pdf")), None)
+    if not pdf:
+        continue
+    doc, text, at = load(f"{sys.argv[2]}/{pdf}")
+    page = {p.number + 1: p.get_text() for p in doc}
+    has = lambda n, number: re.search(r"(?<![\d.,])" + re.escape(number).replace(r"\ ", r"\s?") + r"(?!\d|[.,]\d)", page.get(n, ""))
+    for cell in cells[3:-1]:                                   # without study, file, how far read, and the last column, which is ours
+        pages = [n for a, b in re.findall(r"\bp\. (\d+)(?:-(\d+))?", cell) for n in range(int(a), int(b or a) + 1)]
+        said = re.sub(r"\([^)]*\)", "", cell)
+        if said.strip() and not re.search(r"\((p\. |Table|Fig|abstract)|no such part", cell):
+            print(cells[0], "| no place:", cell[:60])
+        for quote, number in re.findall(r'"([^"]{8,})"|(\d[\d.,]*\d(?:\s%)?|\d(?:\s%)?)', said):
+            if pages and number and not any(has(n, number) for n in pages):
+                print(cells[0], "|", number, "not on p.", *pages, "but on", [n for n in page if has(n, number)] or "no page")
+            if quote and plain(quote) not in text:
+                print(cells[0], "| not in the paper:", quote)
+```
+
+It needs PyMuPDF (`uv run --with pymupdf python check_table.py ...`). Read each line it prints on the page: a number that is there may still be the number of something else, and one that is not may stand in a figure. When a whole row fails, ask whether the file is another version of the paper than the one the row was made from.

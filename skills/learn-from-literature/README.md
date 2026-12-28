@@ -24,7 +24,7 @@ An assistant that reads papers tends to come back with one of two things. Either
 | run a systematic or scoping review with its protocol | `literature-review` (K-Dense) |
 | understand one paper to the last formula | `nature-paper-xray`, or `nature-paper-card` for a fixed form (nature-skills) |
 | choose between methods for your own question when the reading is done | `study-design` in this repository |
-| check the quotations and numbers of a finished text against its sources | `research-report/scripts/in_source.py` in this repository |
+| check the quotations and numbers of a finished text against its sources | `research-report` in this repository |
 
 ## Install and call
 
@@ -49,33 +49,26 @@ From the answer (a real run, shortened and translated). It came with pictures of
 > Page 6: stops **without** a bench rose by 2 % as well.
 > Page 7: the difference is one percentage point, and it is not certain that it is there. *"The interval runs from -1 to 3 points, so that a stop with a bench may as well have lost riders against the others."*
 
-## The three scripts
+## The script
 
-They work on any PDF with a text layer. The commands below run as they stand from this folder, on an invented paper in `assets/`; the output is shortened.
-
-**`pdf_show.py`** draws the page with a passage marked.
+`scripts/pdf_passage.py` finds a passage in any PDF with a text layer and draws its page with the passage marked. This runs as it stands from this folder, on an invented paper in `assets/`:
 
 ```
-$ python3 scripts/pdf_show.py assets/petrov_2016.pdf "one percentage point larger than at the stops without one. The interval runs from -1 to 3 points" -o shots/ --crop
-assets/petrov_2016.pdf, page 7 of 10: shots/petrov_2016_p7.png (831 x 281)
-  ...The rise at the stops with a bench is >>one percentage point lar- ger than at the stops without one.7 The interval runs from -1 to 3 points,<< so that a stop ...
-  passed over in the middle, so read it on the page: [7]
+$ uv run scripts/pdf_passage.py assets/petrov_2016.pdf "one percentage point larger than at the stops without one. The interval runs from -1 to 3 points" --png shots/
+"one percentage point larger than at the stops without one. The interva" -> page 7
+    ...4.1 How sure The rise at the stops with a bench is one percentage point lar- ger than at the stops without one.7 The interval runs from -1 to 3 points, so that a stop with a bench may as well have...
+picture: shots/petrov_2016_p7.png
 ```
 
 The passage is broken in the middle of a word and has a footnote number in it. An ordinary search finds neither half.
 
-**`study_table.py`** holds a table of studies against the papers.
+For a table of studies, `references/notes-and-review-record.md` has twenty lines that hold each number and quotation against the page its cell names:
 
 ```
-$ python3 scripts/study_table.py assets/table_with_faults.md --papers assets
-line 3, Petrov 2016, "System or people, how many": 24 is nowhere in the text of petrov_2016.pdf
-line 3, Petrov 2016, "What came out": 3 % is not on page 4 but on page 1, page 6 of petrov_2016.pdf
-line 3, Petrov 2016, "What came out": "benches raise ridership strongly" is nowhere in the text of petrov_2016.pdf
-line 4, Adeyemi 2020, "What came out": names Fig. 3, and the study was read only as an abstract
-line 4, Adeyemi 2020: filled, and no place is named: "System or people, how many"
+Petrov 2016 | 24 not on p. 3 but on no page
+Petrov 2016 | 3 % not on p. 4 7 9 but on [1, 6]
+Petrov 2016 | not in the paper: benches raise ridership strongly
 ```
-
-**`pdf_find.py`** finds a phrase and gives the page, or prints pages to read. It also searches text and Markdown files.
 
 ## The rest of the folder
 
@@ -91,22 +84,21 @@ line 4, Adeyemi 2020: filled, and no place is named: "System or people, how many
 
 ## What it needs
 
-Python 3.9 or later. For PDFs either poppler (`pdftotext`, `pdftoppm`) or the Python library PyMuPDF; the scripts say what to install when both are missing. No scan can be searched before OCR.
+Python and the library [PyMuPDF](https://pymupdf.readthedocs.io) (AGPL-3.0, up to 90 MB; its present version asks for Python 3.11). `uv run` fetches both by itself, otherwise `pip install pymupdf`. No scan can be searched before OCR.
 
 ## Where it comes from, and how far it was tried
 
 The method was drawn from the corrections one researcher gave to an assistant over some months of reading for a simulation study, and from guidance of the project's lead. The tables on theory, interpretation and description were added by the assistant so that the skill does not measure every paper by an experiment.
 
-- `pdf_show.py`: a set of 48 passages, marked by hand for earlier work on 14 pages of 7 real reports and papers, came out on the same 14 pages, with either PDF tool. Of 557 pieces of running text drawn at random from 100 papers, 516 were marked on the right page and 6 on another page with the same words. Of the 35 not found, most ran across a heading or a caption, and for 34 the longest part that the script names was on the right page. Of 50 pieces from Vietnamese documents, 48 were found.
-- `study_table.py`: on one real table of 11 rows, 63 of 72 numbers and quotations stood on the page named and 9 did not. Opened by hand, five of the nine came from a row made with the journal print while the file at hand was the authors' manuscript, and the others from a page that the table had left out. The script now says when a row looks like the first kind.
+- `pdf_passage.py`: 160 sentences taken from the LaTeX sources of four published papers were all found in their PDFs, and none of 48 sentences with one word changed. Of 137 pieces of ten words drawn at random from 12 real papers and reports it found 135, 130 of them on the right page. All ten small PDFs with a known difficulty came out right (columns, page number and footnote between two pages, two ways of writing a Vietnamese tone mark).
+- Until 28 December 2026 two scripts of 877 lines did this. On the same input they found 156 and 157 of the 160 sentences, 99 of the 137 pieces, and one of them failed on a sentence that runs into the next column.
+- The lines for the study table find the same faults as an earlier script of 333 lines on the sample. That script had been run on one real table of 11 rows: 63 of 72 numbers and quotations stood on the page named and 9 did not. Opened by hand, five of the nine came from a row made with the journal print while the file at hand was the authors' manuscript.
 - The assistant opened the skill by itself in the exercise above, used the script and looked at the pictures. That is one run. Whether the reading itself gets better with the skill has not been shown: in earlier blind comparisons on small invented cases answers with and without it were close.
 
 Not tried: papers in right-to-left scripts, and tables of several hundred studies.
 
-Beside programs of others, on the same input (28 December 2026, more in [docs/verification.md](../../docs/verification.md)): of 119 sentences from four published papers `pdf_show.py` marked 118 on the page, `pdf-proof` 85, PyMuPDF at most 105. `pdf_find.py` placed 115, a short search on PyMuPDF 117; on ten hard pages (notes and running heads between two pages, two ways of writing a tone mark) it was right on ten against six.
-
 ## Adapting it
 
-The headings that `study_table.py` knows are in the table `ROLES` near its top, in English and Vietnamese; add your language there, and the words for page and figure in `PLACE`. The columns of the study table are meant to be renamed after your question.
+The columns of the study table are meant to be renamed after your question.
 
 MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

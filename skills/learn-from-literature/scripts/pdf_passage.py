@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+# /// script
+# dependencies = ["pymupdf"]
+# ///
+"""Find a passage in a PDF, say on which page it stands, and draw that page with the passage marked.
+
+    uv run pdf_passage.py paper.pdf "the difference disappears when both groups"      the page, and the words around it
+    uv run pdf_passage.py paper.pdf "first passage" "second passage" --png shots/     and a picture of each page, marked
+    python3 pdf_passage.py ...                                                        when PyMuPDF is installed
+
+Line ends, hyphens, columns, ligatures, quotes, capitals, accents and what stands between two pages make no difference.
+It compares letters. No hit is no proof of absence: a scan has no text, and a formula or table can come out in another order.
+Status 0 when every passage stands there in one piece, 1 when one was not found or has something in its middle.
+"""
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+import pymupdf
+
+
+def plain(s):
+    """Letters and digits only; a point stays between two digits, so that 1.5 is not 15."""
+    s = unicodedata.normalize("NFKD", unicodedata.normalize("NFKC", s).lower())
+    return re.sub(r"(?<!\d)\.|\.(?!\d)|[^\w.]|_", "", "".join(c for c in s if not unicodedata.combining(c)))
+
+
+def load(pdf):
+    """The document, its letters in one string, and for each letter its page and the word it belongs to."""
+    doc, text, at = pymupdf.open(pdf), [], []
+    for page in doc:
+        for w in page.get_text("words"):
+            p = plain(w[4])
+            text.append(p)
+            at += [(page.number, w)] * len(p)
+    return doc, "".join(text), at
+
+
+def find(text, at, phrase):
+    """The words of the passage in one or two parts: a page number, footnote or running head can stand in the middle."""
+    q = plain(phrase)
+    i = text.find(q)
+    if q and i >= 0:
+        return [at[i:i + len(q)]]
+    for cut in range(len(q) - 8, 7, -1):
+        a = text.find(q[:cut])
+        while a >= 0:
+            b = text.find(q[cut:], a + cut, a + cut + 1500)
+            if b >= 0:
+                return [at[a:a + cut], at[b:b + len(q) - cut]]
+            a = text.find(q[:cut], a + 1)
+    return []
+
+
+def main(args):
+    folder = args.pop(args.index("--png") + 1) if "--png" in args else None
+    args = [a for a in args if a != "--png"]
+    if len(args) < 2:
+        raise SystemExit(__doc__)
+    doc, text, at = load(args[0])
+    empty = [p.number + 1 for p in doc if not p.get_text().strip()]
+    if empty:
+        print("no text, needs OCR first: pages", *empty)
+    missing = 0
+    for phrase in args[1:]:
+        parts = find(text, at, phrase)
+        pages = sorted({p for part in parts for p, _ in part})
+        printed = [doc[p].get_label() for p in pages]
+        between = ""
+        if len(parts) == 2:                                  # what the phrase leaves out: a footnote, or a "not"
+            a, b = parts[0][-1][1], parts[1][0][1]
+            words = [w for p in range(pages[0], pages[-1] + 1) for w in doc[p].get_text("words")]
+            between = " ".join(w[4] for w in words[words.index(a) + 1:words.index(b)])
+        missing += not pages or bool(between)
+        print(f'"{phrase[:70]}"', "-> page", ", ".join(str(p + 1) for p in pages) + (f" (printed {', '.join(printed)})" if any(printed) else "") if pages else "NOT FOUND",
+              f'NOT IN ONE PIECE, between its parts stands: "{between[:200]}"' if between else "")
+        if parts:
+            words = [w for w in doc[pages[0]].get_text("words")]
+            k = words.index(parts[0][0][1])
+            print("    ..." + " ".join(w[4] for w in words[max(0, k - 12):k + len(phrase.split()) + 12]) + "...")
+        for p in pages if folder else ():
+            for box in {w[:4] for part in parts for n, w in part if n == p}:
+                doc[p].add_highlight_annot(pymupdf.Rect(box))
+    for p in doc if folder else ():
+        if p.first_annot and any(a.type[1] == "Highlight" for a in p.annots()):
+            Path(folder).mkdir(parents=True, exist_ok=True)
+            out = Path(folder) / f"{Path(args[0]).stem}_p{p.number + 1}.png"
+            p.get_pixmap(dpi=130).save(out)
+            print("picture:", out)
+    return int(missing > 0)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
