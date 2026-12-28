@@ -1,6 +1,6 @@
 ---
 name: study-design
-description: Decide how to answer a research question, that is what to compare, which method, measure, baseline, values and runs, how much detail. For planning an analysis or simulation, "which value do I use?", "can we borrow this number?", "do we need more runs?", a new metric. Not for sample size.
+description: Decide how to answer a research question, that is what to compare, which method, measure, baseline, values and runs, how much detail. For planning a trial, analysis or simulation, "how do we test this?", "which value do I use?", "how many do we need?", a new metric. Not for testing data you have.
 ---
 
 # Study design
@@ -57,6 +57,7 @@ Many designs that fail could have been seen to fail before anything ran. Ask the
 - **Where would the rival explanation give the same result?** Runs in that place teach nothing, however clean they are. Look for the case, the quantity or the period in which the two part. If you can think of only one rival, the skill `hypothesis-generation`, if you have it, lists the usual kinds: selection, a common cause, the measurement itself.
 - **What else moves?** If it moves for another reason, the difference has several sources. If it moves because of what you changed, as when a shop plans its staff anew around a new price, it is part of the effect, and you have to say what you want to know. To learn how much each cause does, make that second choice once and hold it in every case. To learn what happens in the end, let it adapt. The gap between the two is what adapting is worth, and neither answers the other's question.
 - **Does the thing you exchange bring several traits along?** Another supplier brings another price and another delivery day. To learn what the day does, give both the same price.
+- **Why these exchanges and not others?** A handful of replacements looks picked at random, and somebody will ask. Derive them from what the thing supplies. A night bus gives seats and it gives safety on the way home, so replace neither, each alone, and both. Where a ratio is free, such as how many taxis for one bus, show the whole range and mark the one you ran.
 - **Exchange one part at a time between two real cases,** the weather, then the demand, then the stock, and in both directions, since the effect of a part depends on what surrounds it. Do it for a question that is already clear, and remember that the cells in between never existed. Then exchange everything at once: that has to turn the first case into the second. If it does not, something differs that is not on your list, a step was only half done, or the noise is larger than you think.
 - **Can the thing you vary come into play?** If a limit is never reached, "no difference" says nothing about the limit.
 - **How far does the result move when nothing is changed?** A simulation has its draws. An optimiser stops within a tolerance and may hold several plans that are equally good. A difference no larger than that may come from there, so find out its size before you plan to read small ones. Repeat the unchanged case a few times, and remember that a handful of repeats shows the spread only roughly.

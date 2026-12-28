@@ -80,6 +80,8 @@ The text needs nothing. The checker and the gallery need Python 3.9 or later wit
 
 Beside programs of others, on the same input (28 December 2026, more in [docs/verification.md](../../docs/verification.md)): on 226 figures of the matplotlib gallery, drawn by other people, `figure_check.py` made 18 LOOK remarks on 16 figures; of 11 held against the picture 9 were true, 7 worth a change. The two false ones, a crash on colour scales with classes and blindness for inset panels are repaired. No other program of five saw cut scales, cut bars or missing steps. On twelve published kinds of misleading chart it finds one, figure-gate four, and seven are found by neither, so looking stays necessary. figure-gate is now called when it is installed.
 
+A blind trial on 28 December 2026 showed a fault of the text. Asked "can you plot that?", runs with this skill drew sheets of four and five panels where one picture was wanted, and like all other runs they drew worked-out margins and not the limit the person had asked about. Two paragraphs were added ("Asked to see a thing, draw the thing", "One request, one picture first"). On the same case the three things the person had asked for in three rounds (the limit itself, by kind of source, by region) rose from 1.4 to 2.8 of 3, and the overview of all days went. On a new case, a swimming pool closed on a Sunday, the first wording made the pictures fuller than they needed to be; with the condition that is there now all four runs drew two plain panels. One judge, four runs each.
+
 ## Adapt it
 
 - The gallery teaches most when it shows your own field. Copy a function of `make_gallery.py`, put your data in, and add the pair to the table in `references/gallery.md`.

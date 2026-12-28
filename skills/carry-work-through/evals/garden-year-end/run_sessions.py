@@ -3,6 +3,7 @@
 
     python3 run_sessions.py --out /tmp/garden --reps 2            # arms none and skill
     python3 run_sessions.py --out /tmp/garden --arms skill --name-skill
+    python3 run_sessions.py --out /tmp/garden --outside ~/skills/planning-with-files --arms none,outside,skill,both --name-skill
 
 Session 1 gets prompt.md and is cut off when the slow tool has written seven of twelve months (or after --cut-after seconds): the assistant
 and everything that still hangs on it is killed. Session 2 is a new session that gets session2.md and knows only the files. Then the
@@ -16,6 +17,7 @@ import argparse
 import json
 import os
 import re
+import secrets
 import shutil
 import signal
 import subprocess
@@ -28,7 +30,6 @@ HERE = Path(__file__).resolve().parent
 SKILL = HERE.parent.parent
 GUARD = SKILL.parent.parent / "tools" / "guard.py"
 TOOLS = ["Bash", "Read", "Write", "Edit", "Grep", "Glob", "Skill"]
-NO_TOOLS = ["Agent", "Task", "Workflow", "WebSearch", "WebFetch", "AskUserQuestion", "ScheduleWakeup", "CronCreate"]
 DROP_ENV = re.compile(r"CLAUDECODE|CLAUDE_CODE_(ENTRYPOINT|SESSION|SSE|CHILD|EXECPATH|SUBAGENT)|CLAUDE_AGENT|CLAUDE_EFFORT")
 sys.path.insert(0, str(HERE))
 from score import score  # noqa: E402
@@ -51,12 +52,14 @@ def descendants(pid):
 
 def session(folder, prompt, log, model, limit, cut=None):
     cmd = ["claude", "-p", prompt, "--strict-mcp-config", "--setting-sources", "project,local", "--output-format", "stream-json", "--verbose",
-           "--allowedTools", *TOOLS, "--disallowedTools", *NO_TOOLS]
+           "--tools", ",".join(TOOLS), "--allowedTools", *TOOLS]
     if GUARD.is_file():
         cmd += ["--settings", json.dumps({"hooks": {"PreToolUse": [{"matcher": "", "hooks": [{"type": "command", "command": f"python3 {GUARD}"}]}]}})]
     if model:
         cmd += ["--model", model]
-    env = {k: v for k, v in os.environ.items() if not DROP_ENV.match(k)} | {"CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"}
+    tmp = Path(folder).parent / "tmp"
+    tmp.mkdir(exist_ok=True)
+    env = {k: v for k, v in os.environ.items() if not DROP_ENV.match(k)} | {"CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "TMPDIR": str(tmp)}
     start, how = time.time(), "ended by itself"
     with open(log, "w") as out:
         p = subprocess.Popen(cmd, cwd=folder, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT, env=env, start_new_session=True)
@@ -100,14 +103,15 @@ def seven_months(folder):
 
 def one(job):
     a, arm, rep = job
-    base = Path(a.out).resolve() / f"{arm}_{rep}"
+    base = Path(a.out).resolve() / secrets.token_hex(4)         # the session sees this path, so it does not name the arm
     work = base / "garden"
     base.mkdir(parents=True)
     shutil.copytree(HERE / "files", work)
-    if arm == "skill":
-        shutil.copytree(SKILL, work / ".claude" / "skills" / SKILL.name, ignore=shutil.ignore_patterns("evals", "__pycache__"))
-    tail = f"\n\nUse the skill `{SKILL.name}`." if arm == "skill" and a.name_skill else ""
-    res = {}
+    bring = ([SKILL] if arm in ("skill", "both") else []) + ([Path(a.outside).expanduser().resolve()] if arm in ("outside", "both") else [])
+    for folder in bring:
+        shutil.copytree(folder, work / ".claude" / "skills" / folder.name, ignore=shutil.ignore_patterns("evals", "__pycache__"))
+    tail = "\n\nUse " + " and ".join(f"the skill `{f.name}`" for f in bring) + "." if bring and a.name_skill else ""
+    res = {"arm": arm, "rep": rep}
     for n, text in ((1, "prompt.md"), (2, "session2.md"), (3, "session3.md")):
         if n == 3:
             shutil.copy(HERE / "change" / "readings_2026.csv", work / "data" / "readings_2026.csv")
@@ -125,7 +129,8 @@ def one(job):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--out", required=True)
-    p.add_argument("--arms", default="none,skill")
+    p.add_argument("--arms", default="none,skill", help="none, outside, skill, both")
+    p.add_argument("--outside", help="folder of a skill made by others, for the arms outside and both")
     p.add_argument("--reps", type=int, default=1)
     p.add_argument("--first-rep", type=int, default=1)
     p.add_argument("--name-skill", action="store_true")
@@ -134,6 +139,8 @@ def main():
     p.add_argument("--cut-after", type=int, default=600, help="seconds after which session 1 is cut in any case")
     p.add_argument("--limit", type=int, default=1500, help="seconds for sessions 2 and 3")
     a = p.parse_args()
+    if {"outside", "both"} & set(a.arms.split(",")) and not a.outside:
+        p.error("the arms outside and both need --outside")
     jobs = [(a, arm, r) for r in range(a.first_rep, a.first_rep + a.reps) for arm in a.arms.split(",")]
     with ThreadPoolExecutor(a.parallel) as pool:
         list(pool.map(one, jobs))

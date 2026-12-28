@@ -20,6 +20,7 @@ Use it for "do all of it, I am away until tonight", for "carry on" after a break
 | a session that keeps going until a condition holds | `/goal` in Claude Code or Codex. It drives the session, this skill says what the condition should be |
 | hooks that put the plan back into the context at every turn | [planning-with-files](https://github.com/OthmanAdi/planning-with-files) (MIT): three files and hooks, heavier, for several agents at once |
 | a rebuild of files whose rules can be written down | `make`, Snakemake or DVC |
+| the same job with hooks that remind at every step | `planning-with-files` ([OthmanAdi](https://github.com/OthmanAdi/planning-with-files), MIT). On our case over three sessions it kept every wish as well |
 
 ## Install and call
 

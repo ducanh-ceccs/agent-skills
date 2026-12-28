@@ -74,6 +74,8 @@ Short everyday requests in the user's language that named no skill, before the 2
 
 In the long trial of section 4, where 21 were on offer and nobody named one, the fitting ones opened in every part, one to five at a time, among them `research-direction` with `study-design`, and `research-slides` with `research-manuscript` and `scientific-figures`. That line was in place there.
 
+On 28 December 2026 a request to plan a trial in forty clinics opened `study-design` in 1 of 4 sessions. Its description ended with "Not for sample size", and the request asked for the number of clinics. Without that ending it opened in 4 of 4. A description that turns away what the skill now hands over keeps the whole skill shut. In those four sessions the tool for sample sizes, which the text names, was not opened; they simulated the design themselves and came to sound numbers.
+
 The line that did it: "Before the first step of long or many-part work (parts that depend on each other, work left to run while the user is away, or going on after a context summary), open `carry-work-through`."
 
 Both tools cut the list of skills to a budget. Descriptions here are under 300 characters since that was measured; before, the part that says what a skill is not for was lost in all of them in Codex.
@@ -109,6 +111,21 @@ On a second long case both sides had everything right.
 | cost in USD | 9.33, 9.03 | 6.67, 6.80 |
 
 **This does not show that the skills improve the work.** Codex as judge gave 64.4 against 62.5 where the first judges gave 67.1 against 64.1. The best run stayed the best, the order of the others changed, and most of the lead comes from that one run in the last part. The hard points were met to 88 against 73 % by the first judges and to 91 against 81 % by Codex. The deductions that the key provides for errors are not in these figures. The runs with skills cost 36 % more. Two things in it are worth more than the total. In the fourth part the replies with skills were longer than asked (227 and 189 words against 140 and 155) and scored about half a point lower with both families of judges. The text was changed, see [answer-people](../skills/answer-people/README.md). And in the last part the best result came from the one run that had kept a page with the wishes since the second session, see [carry-work-through](../skills/carry-work-through/README.md). The case and its key are not in this repository.
+
+**What do these skills add when good skills of others are there too?** 28 December 2026, four arms: nothing but what Claude Code brings itself; 28 published skills (K-Dense, nature-skills, Light-Science, Anthropic's for documents); our 22; both. Three single tasks, four runs each, one judge session of the same family for eight answers, keys written before any answer. Two tasks are real ones from the days after the skills were last changed, with what the person had said about the first versions as the key: rewriting findings that were still raw, and a figure to explain a constraint of a model. The third is an invented trial in orchards with planted faults (grouped units, gallons for litres, zeros for missing).
+
+| | nothing | others' | ours | both |
+|---|---|---|---|---|
+| findings (12 points) | 10.25 | 9.5 | 10.4 | 9.9 |
+| figure (10) | 7.9 | 7.5 | 7.25 | 7.9 |
+| orchards (10) | 9.4 | 9.4 | 9.6 | 9.6 |
+| cost for a run, USD | 0.80 | 0.90 | 0.99 | 0.98 |
+
+- **On single tasks neither set adds anything that shows.** The spread inside an arm (standard deviation 0.3 to 0.85) is as large as the differences. A strong model met most points alone, also the traps.
+- **Skills of others were seldom opened when they stood alone:** in 1 of 12 runs, not counting the chart skill that Claude Code brings. With ours beside them the hand-over worked where the text names it plainly: the tool for sample sizes was opened in 5 of 5 orchard runs, against 1 of 4 without ours. In the findings runs `nature-shared` was named and never opened.
+- **Ours did harm once more.** "One picture that the person can explain to others" was met in 4 of 4 runs without a skill, and only half with ours: the text pushed towards more panels. It was changed, see [scientific-figures](../skills/scientific-figures/README.md).
+
+**Long work, beside a skill of others.** The year-end case over three sessions again, two runs an arm, the skill named in the request. `planning-with-files` kept every wish and every fact (15 of 15 after the last session, both runs), and so did `carry-work-through` and the two together. Without a skill the same wish ("plot numbers, no names") was lost in both runs. So on this case a published skill does the same job. The differences are in what comes along: it hooks into every prompt and most tool calls and keeps three files, ours keeps one page.
 
 **Earlier real tasks that had been corrected at the time.** The corrections served as the key, two blind judge sessions.
 
