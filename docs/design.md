@@ -41,7 +41,7 @@ What was going wrong decides the form, an idea taken from `writing-skills` in ob
 
 At first a script was added when the assistant had written the same small program many times, a wrong result would look like a right one, and no installed tool did the job. A scan of three months of sessions counted exact replacements with a count check in 155 of them, finding a phrase in a PDF in 131, checking quotations and numbers against a source in 53. So there were 28 scripts in December 2026, 13,700 lines and 5,400 lines of tests, kept by one person.
 
-Then their use was counted. In the first four days 21 of them were never called in real work, also in sessions that had opened the skill: ten sessions opened `findings-from-results`, and none ran its script. The assistants wrote their own few lines, fitted to the table at hand, and those gave the same figures. Run on the same input, ten to thirty lines of pandas, shell or PyMuPDF, a mature tool, or a fresh reader with one question did as well as nearly all of them, and in two cases better.
+Then their use was counted. In the first four days 21 of them were never called in real work, also in sessions that had opened the skill: four sessions opened `findings-from-results`, and none ran its script. The assistants wrote their own few lines, fitted to the table at hand, and those gave the same figures. Run on the same input, ten to thirty lines of pandas, shell or PyMuPDF, a mature tool, or a fresh reader with one question did as well as nearly all of them, and in two cases better.
 
 A script stays or is added now when all of these hold:
 

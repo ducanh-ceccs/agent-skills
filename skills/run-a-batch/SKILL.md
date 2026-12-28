@@ -38,7 +38,7 @@ one() {
 
 A launcher alone does not give that lock: after GNU parallel was killed and started again with `--resume`, it ran three living jobs a second time, and so did pueue, rush and Snakemake. Keep `-w 2`: with `-n`, a job was skipped without a word whenever something looked at its lock in that instant. A program that can end well with a cut file needs a check of the result inside the job, such as a count of the rows.
 
-One queue for several batches and sessions is the business of [pueue](https://github.com/Nukesor/pueue) (one program and its daemon, no root needed): `pueue parallel 4`, `pueue add -- ./one.sh scan07`, `pueue status`, `pueue log`, `pueue restart --all-failed`. After its daemon was killed it called living jobs killed, so put the function above inside.
+One queue for several batches and sessions is the business of [pueue](https://github.com/Nukesor/pueue) (one program and its daemon, no root needed): `pueue parallel 4`, `pueue add -- ./one.sh scan07`, `pueue status`, `pueue log`, `pueue restart --all-failed`. After its daemon was killed it called living jobs killed, so put the function above into `one.sh`.
 
 For the trial job of a program that starts several processes, `uvx --from con-duct con-duct run -p logs/try_ -- COMMAND` measures the memory of all of them together; for a single process `/usr/bin/time -v` does.
 
