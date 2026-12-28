@@ -84,13 +84,17 @@ The sender has to stand behind every sentence and answer the question that comes
 
 ## Before you hand it over
 
-When the message carries files, promises or numbers, let the script look first. It finds what one no longer sees in one's own draft: a path that opens only here, a file named without a link, each sentence that promises something, a code the reader has never used, a number that differs from what they were told before.
+Reading your own draft, you no longer see a path that opens only on your disk, or a code the reader has never used. Two searches do, when the message carries files or numbers:
 
-```
-python3 scripts/check_message.py message.md --theirs their_mail.txt --sent last_week.txt
+```bash
+grep -nE '(^|[^[:alnum:]])(/(home|mnt|srv|tmp|Users)/|[A-Z]:\\|file://|localhost)' message.md                     # opens only for you
+names() { grep -ohE '[[:alnum:]._-]*[0-9][[:alnum:]._-]*' "$@" | sort -u; }
+comm -23 <(names message.md) <(names their_mail.txt last_week.txt)                                             # codes and numbers they have not had from you or used themselves
 ```
 
-Every line it prints is a place to look at and not a fault. Whether the message answers the question is yours to judge:
+A code they use every day is no fault, so give all you have of their messages. A number that is new to them is either news, and then the message says so, or it differs from what they were told before.
+
+Then read the draft once for each sentence that promises something (we will, by Friday, already done, checked, never again). Is it true, and is it yours to promise? If they asked for a line or a few sentences, count yours. Whether the message answers the question is the rest:
 
 - After reading this, can they go on with their work?
 - Is something in it because it worries you and not them?

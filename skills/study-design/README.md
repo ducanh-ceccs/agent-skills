@@ -62,44 +62,34 @@ The score multiplies three ratings from 1 to 5. From the answer (a real run, sho
 | `references/examples.md` | nine worked cases, each a design improved before anything ran |
 | `templates/design-note.md`, `references/design-note-filled.md` | a note to fill before the first code, and one filled in, with the weak entry beside the better one |
 | `templates/method-map.md` | one page for a study with several questions: which method answers which, and who used it for that |
-| `scripts/try_measure.py`, `templates/measure_to_try.py` | the tests for a measure, and a complete example to start from |
+| `templates/measure_to_try.py` | the tests for a measure, written for the library Hypothesis, as a complete example to copy |
 | `evals/` | four exercises (in Vietnamese), with a list in English of what a good answer does |
 
-**`try_measure.py`** tries a measure on thousands of cases and prints the simplest one on which it goes the wrong way. The example has a helpline that promises no wait beyond 20 minutes, and three ways to say how badly a day broke the promise. A part of the output:
+**Trying a measure.** The example has a helpline that promises no wait beyond 20 minutes, and asks how badly a day broke the promise. Hypothesis looks for the simplest day on which the measure goes the wrong way:
 
 ```
-$ python3 scripts/try_measure.py templates/measure_to_try.py
-
-2. What must move it, and what must not
-   a caller beyond the promise is served sooner: must go down
-     mean excess        fails in 154 of 1732  <--
-                        [53, 25] gives 19, [53, 17] gives 33
-     excess per caller  holds in all 1732
-     excess minutes     holds in all 1732
-   five quick questions are added: must stay the same
-     mean excess        holds in all 1732
-     excess per caller  fails in 1732 of 1732  <--
-                        [52, 1] gives 16, [52, 1, 0, 0, 0, 0, 0] gives 4.571
-     excess minutes     holds in all 1732
+$ uvx --with hypothesis pytest -q templates/measure_to_try.py
+E       assert 2.0 <= 1.5
+E       Failing test case: test_one_late_caller_served_sooner_must_not_raise_it(
+E           waits=[21, 22], ...
+1 failed, 3 passed
 ```
 
-"Average lateness of the late" sounds best of the three, and it goes from 19 to 33 when somebody is helped. Each of the three breaks one wish, and the reference shows in four lines that no measure can keep all of them. The script also moves your own settings, puts the measure beside those in use, and says when it merely follows the number of rows. For testing program code in this manner, the Python library `hypothesis` is the better tool.
+"Average lateness of the late" sounds best of three candidates. With waits of 21 and 22 minutes it is 1.5; serve the first caller one minute sooner and it rises to 2. Each of the three breaks one wish, and the reference shows in four lines that no measure can keep all of them. Run as a program, the same file tells how often the measure orders cases as those in use do, as the mere number of rows does, and as it would with other settings of yours.
 
 ## What it needs
 
-Python 3.9 or later and nothing else.
+Nothing for the text. Trying a measure needs Python and [Hypothesis](https://hypothesis.readthedocs.io) (MPL-2.0) with pytest: `uvx --with hypothesis pytest ...` fetches both without installing them for good.
 
 ## Where it comes from, and how far it was tried
 
 Most of it was drawn from the corrections one researcher gave to an assistant while planning model studies, in both directions: too many runs and too much detail one day, too little care the next. Some rows and tests were added by the assistant and hold no such experience: the table on when a simple version will do, the advice to take the cheaper of two sound options, the rule of thumb for repeats. The page on measures rests on literature from testing in psychology, the economics of poverty, finance and machine learning, named at its end.
 
-- `try_measure.py` was run on the example and on 56 real cases of one simulation study, where it showed at once that the average length of an event goes up when the mildest event is taken away.
+- The tests were first a script of our own, 296 lines, which showed on 56 real cases of one simulation study that the average length of an event goes up when the mildest event is taken away. In five real sessions that opened the skill it was never called. Two faults of a measure that show only in a rare corner it missed in five tries of five, and Hypothesis found them in ten of ten. So on 28 December 2026 the template was rewritten for Hypothesis and the script went.
 - With and without the skill, two runs each on the playground exercise: 7.0 and 7.0 of 8 points with it, 5.5 and 6.5 without. The scorer counted one misleading statement in each answer with the skill and none in those without. Both kinds chose the same three items. Two runs cannot tell this from chance.
 - In an earlier trial on two real tasks, with a full set of team rules loaded in every run, answers with and without the skill were about as far apart as two runs of the same kind.
 
 Not tried: studies with people or animals, for which the tools named above are made.
-
-Beside programs of others, on the same input (28 December 2026, more in [docs/verification.md](../../docs/verification.md)): `try_measure.py` missed two faults of a measure that show only in a rare corner, in five tries of five; the library Hypothesis found them in ten of ten, so the page on measures now calls it. The script stays for what Hypothesis does not do: setting a measure beside the established ones.
 
 ## Adapting it
 

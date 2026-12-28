@@ -20,13 +20,27 @@ Before reading the explanation, picture what the result ought to look like if it
 - The same cause works in more than one place. Where else was it, and what happened there?
 - What was changed usually shows first close by. An effect far away needs a path that leads there.
 
-Then look for the place that does not fit, in the data themselves and in their smallest unit, since an average hides most of these. For a table with a series per shop, patient or year,
+Then look for the place that does not fit, in the data themselves and in their smallest unit, since an average hides most of these. For a table with a series per shop, patient or year, put all series side by side and draw all of them. By hand one looks at a few and the average.
 
-```
-python3 scripts/odd_places.py table.csv --value sold --by shop --order date
+```python
+import pandas as pd
+d = pd.read_csv("table.csv")
+w = d.pivot(index="date", columns="shop", values="sold")                                 # one column for each series
+held = w.apply(lambda s: s.groupby((s != s.shift()).cumsum()).transform("size").max())   # the longest stretch of one value
+print(pd.DataFrame({"blank": w.isna().sum(), "zero": (w == 0).sum(), "longest_same": held, "distinct": w.nunique(), "min": w.min(), "median": w.median(), "max": w.max()}))
+seen = {}                                                                                # ten values in a row that come twice, in one series or in two
+for name in w:
+    v = w[name].tolist()
+    for i in range(len(v) - 9):
+        if len(set(v[i:i + 10])) > 5:
+            seen.setdefault(tuple(v[i:i + 10]), []).append((name, w.index[i]))
+print({(p[0][0], p[1][0]): p[0][1] for p in reversed(seen.values()) if len(p) > 1})      # which two, and where it begins
+c = w.corr().stack()
+print("multiples:", [p for p in c[c > 0.99999].index if p[0] < p[1]])
+w.plot(subplots=True, figsize=(12, w.shape[1]), lw=0.8)[0].figure.savefig("series.png", dpi=70)
 ```
 
-goes through all of them and lists places that are the same, zero, flat, stepped, blank or never return, each with the question it raises. By hand one looks at a few series and the average. `--wide` takes one column per series, and `--block 24` evens out a daily rhythm in hourly data. It does not know what the numbers mean: a wrong unit or denominator passes unseen, and a full tank is flat for a good reason.
+The table shows what is blank, zero, held or copied. The picture shows a step, a drift and what never comes back; with hundreds of series, draw those that stand out in the table and a dozen others. `pivot` stops when a shop has two rows for one date, which is worth knowing too. None of it knows what the numbers mean: a wrong unit or denominator passes unseen, and a full tank is flat for a good reason.
 
 A broken expectation is a reason to check, and no fault yet. The expectation itself may be wrong, or belong to another case or quantity: storms come every year, and a damaged roof on one given house does not. Or the drawing misleads: a mean over cases that move in opposite directions is flat although none of them is. If it is a fault, find out what produced it, where else the same thing happened, and whether anything rests on it. Many end there, with one line.
 

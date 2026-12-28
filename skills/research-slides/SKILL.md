@@ -16,11 +16,11 @@ What comes with this file, each named again where it helps:
 - `templates/storyline.md`, one line for each slide, empty and filled in
 - `references/sample-deck.md`, one invented study as a first draft and reworked, with the reason for each change; look at `assets/sample-deck/draft.png` and `assets/sample-deck/reworked.png` first
 - `references/examples.md`, short cases of advice and deck changes that went wrong, and what was better
-- `scripts/deck_outline.py` and `scripts/compare_decks.py`, for .pptx and LaTeX Beamer
+- `scripts/decks.py`, for .pptx: the titles in order, or what changed between two versions
 - `references/team-profile.md`, the conventions of one team, to be replaced with yours
 - `references/for-a-class.md`, when the talk is a lesson
 
-These paths start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
+These paths start at the folder that holds this file, not at the folder you are working in. Run the script as `uv run <that folder>/scripts/decks.py`, which fetches the library python-pptx the first time, or with `python3` when that is installed.
 
 This page decides what the talk says. For the file itself open the skill that handles it: `pptx` for .pptx (build, edit, check that it opens), and for a single figure `scientific-figures` or a plotting skill. For a talk in LaTeX Beamer, `econ-slides` (also outside economics) has better tools than the two scripts here. Where the fixed frame of another skill, such as a set order of sections or a last slide of a certain kind, differs from what this room needs, the room decides.
 
@@ -149,9 +149,9 @@ A deck that has gone through many rounds holds decisions that are written nowher
 
 The first two are hard to do by reading, because in the new version nothing shows that something is missing. Keep a copy from before, and compare:
 
-`python3 scripts/compare_decks.py before.pptx after.pptx`
+`uv run scripts/decks.py before.pptx after.pptx`
 
-It prints what moved, went, came or was hidden, titles before and after, slides whose words changed while their notes did not, what only the slides that went had (comments, pictures, explained names, terms that later slides still use), the sentences that now point to the wrong slide, and the new pairs of neighbours to say aloud. It also answers "what did they change since last week?" for a deck that someone else worked on. With `slidediff` installed (`pip install slidediff==0.4.0`) it also names the slides on which something inside a chart, a table, a picture or the notes changed. The list is a draft of your report on the changes. It does not say whether the new order is better.
+It prints what moved, went, came or was hidden, titles before and after, numbers and pictures that changed on a slide, also inside charts and tables, where an old number still stands on other slides or in the notes, slides whose notes stayed as they were, and the sentences that point to another slide. It also answers "what did they change since last week?" for a deck that someone else worked on. Then look yourself at two things: what only the slides that went had explained and later slides still use, and the new pairs of neighbours, which you say aloud. The list is a draft of your report on the changes. It does not say whether the new order is better. For LaTeX Beamer compare the sources (`git diff --word-diff`) and pull out the titles with `grep -nE 'frametitle|begin\{frame\}' talk.tex`; the skill `econ-slides`, if you have it, brings programs for such decks.
 
 Asked "is the flow fine now?", answer that first, then name the places where it breaks and the fewest moves that mend them. A new order for the whole deck is seldom what was asked, and it makes everybody judge everything again. If you believe the deck needs one, say so in two sentences and offer it.
 
@@ -163,7 +163,7 @@ A comment that asks for something definite, a chart before the difference, this 
 
 ## Before you hand it over
 
-- Read the titles in order once more. Is it still one story, and could any slide stand anywhere without being missed? `python3 scripts/deck_outline.py talk.pptx` (or `talk.tex`) prints them in show order with the words on each slide, and marks a slide without a title and a title used twice. `--shown` leaves out hidden slides, as the audience does, and `--terms "word one,word two"` tells on which slide the room first meets a word. Exported decks often have no title placeholders; it then prints its best guess and says that it is one.
+- Read the titles in order once more. Is it still one story, and could any slide stand anywhere without being missed? `uv run scripts/decks.py talk.pptx` prints them in show order with the words on each slide and marks hidden ones. Exported decks often have no title placeholders; then it takes the largest text near the top and puts a question mark before it. Where does the room first meet each word it may not know?
 - Render the deck and look at every changed slide: `soffice --headless --convert-to pdf talk.pptx`, then `pdftoppm -r 60 -png talk.pdf seen`. What is noticed first, and can the back row read it? A text box that slid off the page shows here and in no list of changes.
 - Does one quantity have one value and one name in the whole deck?
 - Would someone who never saw your conversation with the user understand every word?

@@ -9,17 +9,33 @@ When two numbers disagree, there are three things to find out: what is different
 
 What follows is what usually helps, with the reason. Rules in the user's own environment about runs, permissions and records take precedence. `references/examples.md` has worked cases.
 
-**If both sides are tables, begin with one command.** It needs no options and no look at the columns first:
+**If both sides are tables, begin by joining them,** before you look at any single value. Comparing by hand is where cases without a partner drop out unseen, a blank that was read as zero passes for a value, and two changes that cancel look like none.
 
-```bash
-python3 scripts/gap.py old.csv new.csv
+```python
+import pandas as pd
+key = ["site", "year"]                                                    # what names a case in both tables
+a, b = (pd.read_csv(f).set_index(key) for f in ("old.csv", "new.csv"))     # decimal commas: decimal=",", sep=";"
+assert a.index.is_unique and b.index.is_unique, "the key names some cases twice"
+both = a.index.intersection(b.index)
+print(len(both), "in both | only old:", list(a.index.difference(both)[:5]), "| only new:", list(b.index.difference(both)[:5]))
+rows = []
+for c in a.columns.intersection(b.columns):
+    x, y = a.loc[both, c], b.loc[both, c]
+    differ = (x != y) & ~(x.isna() & y.isna())
+    if differ.any() and pd.api.types.is_numeric_dtype(x) and pd.api.types.is_numeric_dtype(y):
+        d = y - x
+        rows.append(dict(column=c, changed=differ.sum(), up=(d > 0).sum(), down=(d < 0).sum(), old=x.sum(), change=d.sum(), zero_one_side=((x == 0) ^ (y == 0)).sum(),
+                         blank_one_side=(x.isna() ^ y.isna()).sum(), middle_ratio=(y / x)[differ].median(), most_at=d.abs().idxmax()))
+    elif differ.any():
+        rows.append(dict(column=c, changed=differ.sum()))
+print(pd.DataFrame(rows).to_string())
 ```
 
-It finds what names a case, says which cases only one side has, and shows for every column how much changed, in which direction and where most. It points at cases that are exactly 0 on one side only, which is how a missing value that was read as zero shows. Months or years as columns are recognised. For the column that matters, the line it prints at the end takes the gap apart into parts that add up, by group if you add `--by`. Comparing by hand is where cases without a partner drop out unseen, a decimal comma turns numbers into blanks, and two changes that cancel look like none. The script says what it assumed in its first lines and refuses what it cannot read safely. It cannot know whether the two columns mean the same thing.
+Read it for: cases that only one side has (their sum is part of the gap in the total), values that are zero or blank on one side only, a middle ratio far from 1, and where the change is largest. For the column that matters, split the change by a group: `(b.loc[both, c] - a.loc[both, c]).groupby("site").sum().sort_values()`. When months or years stand as columns, bring both tables into the long form first (`melt`). The join cannot know whether two columns mean the same thing.
 
-For parquet, tables above about a million rows or a tolerance for each column, `datacompy` does this faster: `uvx datacompy compare --left old.csv --right new.csv --on site,year --rel-tol 1e-9` (it fetches a large package the first time, so ask before). Check first that the key is unique, because it pairs repeated keys in the order of the rows. To split a gap by more than one column, write a short group-by over a full join: rows only on one side, rows changed, sum of the change, zeros on one side, the middle ratio.
+For large tables, parquet or a tolerance for each column, `datacompy` does the first part and writes a report: `uvx datacompy compare --left old.csv --right new.csv --on site,year --rel-tol 1e-9` (it fetches a large package the first time, so ask before). Look at "Any duplicates on match values", because it pairs repeated keys in the order of the rows.
 
-Paths such as `scripts/...` and `references/...` start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
+Paths such as `references/...` start at the folder that holds this file, not at the folder you are working in.
 
 ## Is it a difference at all?
 
@@ -39,7 +55,7 @@ Neither side is the reference just because it is older, newer or published. A ne
 
 ## Take the gap apart
 
-- **Compare the cases both sides have,** and say how many that is. Part of a gap in the total is often only a gap in coverage. `gap.py` with `--value` prints this split.
+- **Compare the cases both sides have,** and say how many that is. Part of a gap in the total is often only a gap in coverage.
 - **Look at the ratio as well as the difference.** If new divided by old is nearly the same in most cases, one factor stands behind them, such as a unit, a rate or a share that is now taken off, and the few cases that lie elsewhere have a cause of their own. A gap that has both is the usual reason why an explanation "fits" and still leaves the interesting part out.
 - **Go to the smallest unit.** One hour, one household, one cell of the grid. An average tells you that there is a gap, the parts tell you where. When a run is long, shrink it to the smallest one that still differs, and keep the one command that shows the gap on it, so that every later idea can be tried in seconds. Saved output, the input file and the code path come before a new run. When the two sides are two versions of the code, `git bisect` finds the change that did it.
 - **Find a pair that differs in one thing.** Or walk from one side to the other, one change at a time, and note the gap at each step. When changes interact, the order affects the shares, so say which order you used. Ask first whether the parts can be told apart at all: two things that only ever changed together have one effect between them, and a share for each would be invented.
@@ -72,7 +88,7 @@ For a statement that is gone, find out what it had rested on. A queue at the bri
 
 If the change is what everyone expected from the repair, report it as progress.
 
-The same walk is due whenever an input, a script or a result is repaired. List what was made from it: tables, figures, sentences typed by hand, slides others have already seen, decisions. `python3 scripts/stamp.py uses input.csv --in FOLDER` gives a first list, from the stamps where there are any and from every text that names the file. It finds no number that was typed by hand, so go through what other people rely on yourself, and begin there. Leave no mixture of old and new numbers in one text.
+The same walk is due whenever an input, a script or a result is repaired. List what was made from it: tables, figures, sentences typed by hand, slides others have already seen, decisions. `grep -rl --include='*.sha256' input.csv .` lists the results whose checksum file names it (below), and `grep -rIl input.csv .` every text that does; take each result found and ask the same of it. Neither finds a number that was typed by hand, so go through what other people rely on yourself, and begin there. Leave no mixture of old and new numbers in one text.
 
 ## Where does it come from?
 
@@ -87,14 +103,13 @@ Let a machine write down what a machine can: the command, the inputs with their 
 Keep what came from outside in a folder of its own, read-only, with where and when it was fetched, and write every change to a new file. Keep the environment beside the result as the lock file of the tool the project uses (`uv.lock`, `Manifest.toml`, `renv.lock`), and note the seed. Months later the packages are as likely a cause of a difference as the data.
 
 ```bash
-python3 scripts/stamp.py write fig.png fig.csv --input survey.csv --script plot.py --note "two sites removed by hand"
-python3 scripts/stamp.py check results/            # what has changed since?
-python3 scripts/stamp.py uses survey.csv --in .    # what was made from this, and where is it named?
+{ echo "# $(date '+%F %T') commit $(git rev-parse --short HEAD) | two sites removed by hand"; sha256sum survey.csv plot.py fig.png; } > fig.png.sha256
+for f in results/*.sha256; do sha256sum -c --quiet "$f" || echo "   see $f"; done      # what has changed since? silent when nothing has
 ```
 
-The script writes a small file beside the result and knows only the inputs it is told about. `check` ends with status 1 only when something has changed or gone since the stamp, so it can stand in front of a step that should not run on stale inputs. `check` and `uses` follow a chain of stamped results to its end. If the project already has a way of recording this, use that.
+The file beside the result names its inputs, the script and the result with their checksums. `sha256sum`, which every Linux has (`shasum -a 256` on a Mac), skips the line with `#`, tells a file that was only touched from one that changed, and also notices a result that was edited by hand. Its status is 1 when something differs, so the loop can stand in front of a step that should not run on stale inputs. Check the whole folder: when a figure is made from a table that is itself out of date, only the table's file says so. If the project already has a way of recording this, use that.
 
-When stages are rerun often, use Snakemake or DVC: `snakemake -n` names everything that follows from a changed input, with the reason. It does not notice a result that was edited by hand, which `stamp.py check` does. In Julia, DrWatson's `produce_or_load(f, params, dir; tag=true)` stores the commit in the result, but it looks at the parameters only and returns the old result when an input file has changed.
+When stages are rerun often, use Snakemake or DVC: `snakemake -n` names everything that follows from a changed input, with the reason. It does not notice a result that was edited by hand, which a checksum does. In Julia, DrWatson's `produce_or_load(f, params, dir; tag=true)` stores the commit in the result, but it looks at the parameters only and returns the old result when an input file has changed.
 
 To see which files a program really read, and not only those you know of (Linux, any language):
 
@@ -104,7 +119,7 @@ sed -nE 's/.*open(at)?\((AT_FDCWD, )?"([^"]+)", (O_[A-Z]+).*/\4 \3/p' reads.txt 
     case $(realpath -m "$f") in "$PWD"/*) echo "$m $f";; esac; done
 ```
 
-Give what it lists under O_RDONLY to `--input`. An input that nobody declared is the one no other tool here notices.
+Put what it lists under O_RDONLY into the checksum file. An input that nobody declared is the one no other tool here notices.
 
 To pack results for someone else, ask what they will do with them: look a number up, redraw a figure, rerun, or change something and run again. Then try it as they would, in an empty folder without your settings. Say what cannot be rebuilt and why, and look for keys, personal data and private paths before it leaves.
 

@@ -103,18 +103,26 @@ Delete only what is a true copy, holds nothing of its own and is pointed to by n
 Rewriting everything is the expensive way, and it loses things. Begin with use.
 
 1. Collect the questions people really ask of it: what holds now, why this and not that, what was tried, what is open, where the data are. Try to answer them from the folder. The ones that fail show where to work.
-2. Run the checker below for what a machine can see.
+2. Run the commands below for what a machine can see.
 3. For each failing question choose the home. It is often a file that exists. Bring in what is scattered, settle what disagrees, close what is replaced.
 4. Put the way in on one page: the present state in a few lines, then "you want to know / look in".
 5. Leave the rest alone and say that you did.
 
 `references/examples.md` walks through one small folder in this way. The folder itself is in `assets/textile-store/`, before and after.
 
-```
-python3 scripts/check_notes.py FOLDER [--base DIR] [--only gone date retired]
+Each note looks fine by itself, so reading does not give you what follows. From inside the folder:
+
+```bash
+lychee --offline --include-fragments --root-dir / --no-progress './**/*.md'                        # links to files and headings that are not there
+npx jscpd . -f markdown --min-tokens 25 --min-lines 1 --max-size 2mb --max-lines 50000 --no-gitignore   # passages that stand in two notes
+for f in $(find . -name '*.md'); do n=$(basename "$f")
+    grep -rqF --include='*.md' --exclude="$n" "$n" . || echo "nothing leads to $f"
+    s=$(grep -ioEm1 '(last )?updated:? *[0-9].*' "$f") && echo "$f says \"$s\", last changed $(git log -1 --format=%cs -- "$f")"
+    head -n 8 "$f" | grep -qiE 'replaced by|superseded|closed|no longer valid' && grep -rnF --include='*.md' "$n" . | sed 's/^/points to a closed note: /'
+done
 ```
 
-It reads every note and lists links and paths that lead nowhere, contents lists with wrong line numbers, "last updated" dates older than the content, closed notes that others still point to, passages that stand in two notes, table values that differ between notes, and notes nothing leads to. Reading does not give you this, because each note looks fine by itself. It cannot say what is true. The last four kinds are candidates, and on two real folders about four in ten of them needed nothing. For links alone, web links and links to headings, [`lychee`](https://github.com/lycheeverse/lychee) is more complete and faster when it is installed: `lychee --offline --include-fragments --root-dir / --no-progress 'FOLDER/**/*.md'`. Without `--offline` it calls every address in the notes.
+`lychee` is one file from its [release page](https://github.com/lycheeverse/lychee/releases) and by far the most complete of these; without `--offline` it calls every web address in the notes. `jscpd` needs Node. If neither is there, take each link target and ask with `ls` whether it exists. All but the first line give candidates, and about four in ten needed nothing on two real folders. A contents list that gives line numbers goes wrong with the next edit; use links to headings, which `lychee` can check. What no command finds is the same quantity with two values: search the folder for the name of each quantity that matters, and read the hits side by side. None of this says what is true.
 
 ## Let a stranger try it
 

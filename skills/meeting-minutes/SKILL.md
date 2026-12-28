@@ -101,7 +101,7 @@ What someone states as a fact in a meeting is a statement. Before a task or a te
 
 If someone asked for a change that you cannot identify, such as "fix that slide", leave a visible gap for the person responsible. If speakers are not labelled, or the labels jump, name one only where the content makes it plain. A garbled name or number stays marked as uncertain; do not smooth it into a fact. Say which parts of the meeting the recording lacks.
 
-**For a recording too long to keep in view while you write, or whenever much hangs on the minutes,** read `references/long-recordings.md`. The way there is to note piece by piece, in a file beside the transcript, with the line or time of each point. That makes a check possible which no careful reading can replace: `python3 scripts/transcript_gaps.py notes.md transcript.txt --show 3` lists the stretches of the recording that no note points to. Read those before you write the minutes.
+**For a recording too long to keep in view while you write, or whenever much hangs on the minutes,** read `references/long-recordings.md`. The way there is to note piece by piece, in a file beside the transcript, with the line of each point. That makes a check possible which no careful reading can replace: a few lines of code there list the stretches of the recording that no note points to. Read those before you write the minutes.
 
 ### To-dos
 

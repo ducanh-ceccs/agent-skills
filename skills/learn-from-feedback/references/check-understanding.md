@@ -26,7 +26,7 @@ Ask for one line back: "yes", or "no, because ...". The "because" is worth more 
 
 ## Blind test
 
-1. **Find moments.** `scripts/blind_test.py find` lists the messages a person typed after a longer reply, from session logs. Comments in a document or marks on a draft serve as well; write them into the same JSON by hand. Leave out reactions that are quoted in the lessons or in the notes behind them (`--skip-quoted-in`), because those would test whether the text remembers its own examples.
+1. **Find moments.** The messages a person typed after a longer reply, in the session logs, or their comments in a document and marks on a draft. Keep for each what they were looking at, what they said, and leave the reaction out of what the predictor sees (`examples/front-desk/moments.json` shows the form). Leave out reactions that are quoted in the lessons or in the notes behind them, because those would test whether the text remembers its own examples.
 2. **Choose.** This decides whether the test means anything. Keep a moment when
    - the message judges the work in front of them. Most messages do not. They ask for the next thing, or bring up something only the person knew;
    - at least one lesson makes a claim about it;
@@ -35,7 +35,7 @@ Ask for one line back: "yes", or "no, because ...". The "because" is worth more 
    Keep plain approvals too. Without them, "objects" is always a good guess. Take several kinds of work.
 3. **Write the point.** For each moment say in a sentence what a prediction must contain to count, before any prediction exists. Otherwise you will find that nearly everything was nearly right.
 4. **Predict twice.** Fresh sessions without your own rules and memory, once with the lessons and once without. Two or more sessions per arm, since a single one changes its mind from run to run.
-5. **Score blind,** with the arms hidden: 2 for the point, 1 for the right thing with another demand, 0 for something else. If somebody else can score, better.
+5. **Score blind.** Let somebody or a small program copy all predictions into one list in random order, with the arm noted in a second file that stays closed until the scores are written: 2 for the point, 1 for the right thing with another demand, 0 for something else. If somebody else can score, better.
 6. **Read the misses.** The totals are the least interesting part. For each moment ask:
    - Hit without the lessons: general sense was enough, and the lesson is not proved by it.
    - Hit with them and not without: the lesson carries something.

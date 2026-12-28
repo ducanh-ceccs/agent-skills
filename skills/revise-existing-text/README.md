@@ -29,34 +29,21 @@ Copy or link this folder to `~/.claude/skills/revise-existing-text` (Claude Code
 |---|---|
 | `SKILL.md` | how far to go at which stage, what to leave, new numbers in old sentences, how to show changes, answering a publisher's questions |
 | `references/examples.md` | seven invented cases with a weak and a better way |
-| `scripts/kept_facts.py` | what is no longer the same between two versions |
-| `scripts/apply_edits.py` | many exact replacements, all or none |
+
+`SKILL.md` has six lines that count what came and went between two versions, beside `git diff --word-diff`. For a draft in which "may shorten the stay of some patients" became "shortens the stay of all patients" and 3 % became 17 %:
 
 ```
-$ python3 scripts/kept_facts.py before.docx after.docx
-...
-words of strength that differ: 1
-  gone: may, some; new: all
-      before: The drug may shorten the stay of some patients.
-      after:  The drug shortens the stay of all patients.
-
-new numbers beside the same words of size or order: 1
-  does it still fit: rose, slightly
-      before: Visits rose slightly, by 3 %.
-      after:  Visits rose slightly, by 17 %.
+gone: {'may': 1, 'some': 1, '3 %': 1}
+new:  {'all': 1, '17 %': 1}
 ```
 
-It also lists numbers and citations that are gone or new, and a "not" that disappeared. It reads Word, Markdown, LaTeX and text, in English and Vietnamese. A clean result does not show that the meaning survived.
+The word diff shows the sentence, and there that "rose slightly" still stands beside 17 %.
 
-```
-$ python3 scripts/apply_edits.py report.md edits.json --dry-run
-```
-
-takes a list of old and new texts and refuses the whole list when one of them is not found, or is found more often than you said. It keeps a copy of the file. In the sessions we watched, the assistant wrote such a replacement script itself for a short text and did not use this one, so its place is the long list on a long file.
+A clean result does not show that the meaning survived.
 
 ## What it needs
 
-Python 3.9 or newer, standard library only. To show changes, `git diff --word-diff` and `latexdiff` do better than anything bundled here; Word's own tracked changes need Word, LibreOffice or a docx skill.
+`git`, and Python for the six lines. To show changes to others, `git diff --word-diff` and `latexdiff`; Word's own tracked changes need Word, LibreOffice or a docx skill.
 
 ## When something else fits better
 
@@ -69,15 +56,12 @@ Python 3.9 or newer, standard library only. To show changes, `git diff --word-di
 
 From one accepted paper, one set of proofs, a joint grant application and several rounds of co-author comments, in which an assistant changed too much, or quietly deleted a colleague's idea because it had found no source. The parts on accepted papers and proofs rest on one paper each.
 
-- `kept_facts.py`: ten real pairs of versions up to 118,000 words; 10 of 10 planted changes caught that it can catch at all. The two lists on wording are new. On a real paper whose results had been computed again they named 30 sentences to look at, in under a second, and one after a light language edit.
-- `apply_edits.py`: 47 real edits reproduced the later version of ten documents byte for byte.
+- **Two scripts that went.** Until 28 December 2026 a script of 490 lines compared two versions, and one of 241 lines applied lists of replacements. On four real pairs of versions up to 400,000 characters the six lines name every number that was really gone or new, and beside them pieces of dates and codes. On one pair the script called 48 numbers gone that still stood there, because an interval written in square brackets looked like a citation to it. What went with the first: footnotes of Word files read directly, 3.50 and 3.5 taken as one number, and old words of size listed beside new numbers; the word diff has to be read for these. The second repeats what the edit tools of an assistant now do. Neither was used in real work.
 - One case with and one without the skill (`evals/new-numbers`), read by us and not blind: both met all ten points we had set beforehand. The model used needs no help to see these faults in a text of one page.
-- Not tried: whether it holds back an eager assistant over a long document, and Codex with the scripts.
-
-Beside programs of others, on the same input (28 December 2026, more in [docs/verification.md](../../docs/verification.md)): `kept_facts.py` found both lost "not" and both claims made firmer, which two other checkers passed as "no drift". It says nothing about sentences nobody touched; the program of `academic-writing-skills` does, and is called now.
+- Not tried: whether it holds back an eager assistant over a long document.
 
 ## Make it yours
 
-If your group has a fixed way of showing changes, such as suggestions in a shared document or a redline PDF, say so in your own instruction file. The words `kept_facts.py` watches are two lists near the end of the script and can be extended for another language.
+If your group has a fixed way of showing changes, such as suggestions in a shared document or a redline PDF, say so in your own instruction file. The words to watch stand in one line in `SKILL.md`; add those of your language.
 
 MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

@@ -33,7 +33,7 @@ The study that seemed to say the opposite [2] turned into support once its footn
 
 ## The two names, and the numbers
 
-`python3 scripts/consistency.py draft.md table2.csv --names "repair stand|service station"`, run in the skill folder with the paths of these files, listed what reading had passed over: 2.1 days in the abstract against 1.9 in the text, a fourth town in the last paragraph of a study of three, and "service station" for "repair stand" in the discussion. Table 2 has 1.9. Run on a first version of the rebuilt text, it found that the number of commuters stood in the abstract and nowhere else.
+A comparison of every number and name with the others, which is now done by a fresh reader (see "Does the paper agree with itself?" in `SKILL.md`), listed what reading had passed over: 2.1 days in the abstract against 1.9 in the text, a fourth town in the last paragraph of a study of three, and "service station" for "repair stand" in the discussion. Table 2 has 1.9. Run on a first version of the rebuilt text, it found that the number of commuters stood in the abstract and nowhere else.
 
 ## What the authors have to decide
 

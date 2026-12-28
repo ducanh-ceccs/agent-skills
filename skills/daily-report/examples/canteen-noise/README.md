@@ -6,7 +6,7 @@ An invented project: Ann measures the noise in a school canteen, and Marta leads
 |---|---|
 | `0_previous_update.md` | What the team was told the day before, with Marta's question |
 | `sessions/` | Three work sessions of 12 May, in the format Claude Code stores them |
-| `1_raw_day.md` | What `gather_day.py` makes of them |
+| `1_raw_day.md` | What `said.py` makes of them |
 | `2_weak_too_long.md` | Everything that happened |
 | `3_weak_too_thin.md` | The same draft after "shorter, please" |
 | `4_good.md` | The update that can go out |
@@ -15,7 +15,7 @@ An invented project: Ann measures the noise in a school canteen, and Marta leads
 The raw day, made in this folder:
 
 ```
-python3 ../../scripts/gather_day.py --root sessions --since 2026-05-12 --until 2026-05-12 --tz UTC --out 1_raw_day.md
+TZ=UTC python3 ../../scripts/said.py 2026-05-12 --answers sessions > 1_raw_day.md
 ```
 
 ## What changed, and why

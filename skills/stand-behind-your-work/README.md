@@ -57,17 +57,9 @@ Nothing had been weighed, and what stayed broken was counted in. The page now sa
 | `examples/repair-cafe/` | the material, four lines before and after, the rehearsal, the sheet, the note of the same evening with a correction to send |
 | `templates/four-lines.md` | for each thing that will be seen: what was done, what others do, why this way, what is not known |
 | `templates/run-sheet.md` | the hour step by step, "if asked" beside the step, what not to say, and the few lines for the same day |
-| `scripts/talk_time.py` | the words of each step against its minutes, for English and Vietnamese, at a usual range, a given speed or one measured from a sample of you |
-| `scripts/test_talk_time.py` | its tests |
 | `evals/watering-bags/` | an exercise in Vietnamese, held as a conversation: a script plays a presenter who is vague on three things |
 
-```
-$ python3 scripts/talk_time.py sheet.md --slot 50
-...
-- words for 6:40-9:20 in a slot of 50:00. The rest has to come from the room, or from work you have not planned to show
-```
-
-Python 3.9 or later, standard library only. The script counts words. It cannot tell whether they are worth saying.
+Two lines of `awk` in `SKILL.md` count the words of each step against its minutes. They cannot tell whether the words are worth saying. Nothing has to be installed.
 
 ## Where it comes from, and how far it was tried
 
@@ -77,7 +69,7 @@ The idea of three rehearsals with different jobs is in `academic-slides` of EvoS
 
 - **Held as a conversation, with and without the skill.** In `evals/watering-bags`, a script plays a presenter who is vague on three things the material explains. Nine conversations with one strong model, six with the skill. **On paper there was no difference:** all nine found the three faults of the page and wrote a talk, answers and a corrected page. **With the person there was:** with the skill, 17 of the 18 weak spots were put to the presenter before the answer was given, without it none of 9. In the last four conversations, after repairs to the script and small changes to the text, the presenter ended up saying 10 of the 12 in their own words. The narrower second question came on the first weak spot only, and one run went over to writing without saying why it stopped asking. We scored this ourselves.
 - **Foreseeing questions, one real meeting.** From the agenda, four sessions listed 20 questions each, two with the section "Where questions come from" and two on a plain request. Held against the 18 questions really asked, a third of them about people, tools and versions, the plain lists touched 5 and 6, the others 8 and 7. A close match was rare: none in the plain lists, one in each of the others. One meeting, scored by us, so read it as a hint.
-- **`talk_time.py` on two real scripts.** For one of 23 steps, the start times it worked out were within half a minute of those its author had set. The other turned out to hold 8 to 11 minutes of speech. The Vietnamese range comes from the captions of two recorded meetings; the English one is a convention we did not measure.
+- **Words against minutes, on two real scripts.** For one of 23 steps, the start times worked out from the words were within half a minute of those its author had set. The other turned out to hold 8 to 11 minutes of speech. The Vietnamese range comes from the captions of two recorded meetings; the English one is a convention we did not measure.
 - **Not tried:** a real person preparing a real talk with it. Whether they then answer better in the room, nobody knows yet. Count next time how many questions got an answer on the spot and how many statements had to be corrected afterwards.
 
 ## Adapting it

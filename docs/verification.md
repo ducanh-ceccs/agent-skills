@@ -6,60 +6,55 @@ A skill can fail in three ways: it does not open when it should, it opens and do
 
 ## 1. Form, and whether a skill stands alone
 
-`python3 tools/check_repo.py` copies every skill folder alone into an empty directory and checks it there, from another working folder: the frontmatter, the length of the description, that every path named in `SKILL.md` or `README.md` exists, that no file is left over, that no other skill is needed, and that every test passes. The tests run with an empty home folder, so that they cannot lean on what happens to be on one machine. 22 skills, 29 test files, no problem, about half a minute. The same check runs on GitHub at every push, on Python 3.9 and 3.13. Its first run failed, on a real fault: `sessions.py` could not read a file given by its path on a machine without any session folder.
+`python3 tools/check_repo.py` copies every skill folder alone into an empty directory and checks it there, from another working folder: the frontmatter, the length of the description, that every path named in `SKILL.md` or `README.md` exists, that no file is left over, that no other skill is needed, and that every test passes. The tests run with an empty home folder, so that they cannot lean on what happens to be on one machine. 22 skills, 9 test files, no problem, about ten seconds. The same check runs on GitHub at every push, on Python 3.9 and 3.13. Its first run failed, on a real fault: a script could not read a file given by its path on a machine without any session folder.
 
 The three plugins were installed, updated and removed from a copy on one machine, in Claude Code and in Codex, each into an empty configuration. From GitHub itself only one was installed, in Claude Code. In each case the skills of the installed part were on offer and the others were not.
 
 ## 2. The scripts
 
-Each script has a test on invented input with planted faults. Except for `check_message.py`, `blind_test.py`, `run_job.py` and `work_state.py`, which had little or no real material, each was also run on copies of real documents, tables, decks, transcripts, plotting scripts or session files, against an independent computation or a reading by hand.
+**What is left, and how it was tried.** Six programs, each with a test beside it, and a short hook of `carry-work-through`, described there.
 
-| Script | Tried on | What came out |
+| Program | Tried on | What came out |
 |---|---|---|
-| `apply_edits.py` | 47 real edits from the history of documents | reproduces the later version byte for byte. An early version corrupted a file silently; repaired |
-| `gap.py` | 12 real pairs of tables with the key given, 8 pairs without any option, against pandas | all match; the right key found in 8 of 8. An early version printed a wrong split with confidence; repaired |
-| `kept_facts.py` | 10 real pairs of versions up to 118,000 words; planted changes | 10 of 10 caught that it can catch at all |
-| `consistency.py` | 20 real drafts; a finished paper with 14 planted faults | 24 of 24 sampled findings confirmed, 13 of 14 faults listed |
-| `in_source.py` | 11 notes against their PDFs, 10 workbooks | about 4,000 findings rechecked without a wrong one; 82 to 95 % are small numbers or years, which prove little, and it says so |
-| `prose_check.py` | 11 real documents, 12 planted faults | 11 caught |
-| `pdf_find.py`, `pdf_show.py` | real papers and reports; 48 passages once marked by hand; 557 passages drawn at random | the 48 on the same 14 pages; 516 of 557 on the right page, 6 on another page with the same words |
-| `study_table.py` | one real table | 63 of 72 entries stood on the page named; the other 9 were real slips of the table |
-| `model_checks.py` | 9 real tables | named first the series whose zeros came from missing data, and three more of the kind. 0 to 6 harmless items on tables without a known fault |
-| `odd_places.py` | 7 real tables, 1,400 random tables of 14 kinds | found a step that came from how the input was given; 60 of 60 lasting drops of 40 % and 180 of 180 stretches of zeros. 28 false alarms (2.0 %), most in slowly wandering series, up to 7 of 100 there. An earlier version of this page said one in 600, after a trial on one kind of table |
-| `claim_holds.py` | 5 real tables, 768 comparisons repeated in pandas | 766 agree, 2 are exact ties |
-| `try_measure.py` | 56 real cases | showed on the first one that an average length rises when the mildest event is taken away |
-| `figure_check.py` | 74 real plotting scripts, 85 figures | 28 remarks, all true, about 16 worth a change. False alarms had been tuned out on these same figures |
-| `check_notes.py` | two real folders of notes | of the certain kinds 26 of 32 sampled findings worth acting on, of the candidate kinds 18 of 30 |
-| `deck_outline.py`, `compare_decks.py` | 104 and 11 real decks | 160 of 162 guessed titles right; replaying one real reordering, 3 of 6 known faults found |
-| `transcript_gaps.py` | 10 real meetings | the share of a meeting it calls covered was 41 points too high; after repair less than 2 off. In two meetings read by hand, before the repair, 5 of 34 stretches held something the notes lacked |
-| `sessions.py`, `gather_day.py` | 877 transcripts; one real day | an early version showed 731 messages the person had not written; repaired. One day with 110 requests laid out in 22 seconds |
-| `stamp.py`, `batch_status.py`, `run_job.py`, `launch.sh` | one real figure; invented batches broken on purpose (killed jobs, killed launchers, cut results) | states right in every case tried. With GNU parallel alone, three living jobs were started twice after a restart; wrapped, each ran once |
+| `said.py` (in two skills) | 619 session files of three days | 860 of the 876 messages that the former script of 673 lines listed, and 32 others, some of which it had missed. The rest are answers picked from a list and a few briefs written by programs |
+| `pdf_passage.py` | 160 sentences from the LaTeX sources of four published papers, 48 of them again with one word changed; 137 pieces drawn at random from 12 real papers and reports; ten hard small PDFs | 160 found and none of the 48; 135 found, 130 on the right page; ten of ten |
+| `decks.py` | two versions of a real deck of 145 and 173 slides; a pair of ten slides with twelve changes | the same slides gone, new and moved as before, but for four of 38; ten of the twelve |
+| `batch.sh` | eight jobs, three at once: one fails, one hangs, one is killed, the launcher is killed and started again | nothing twice, never more at once than allowed, whole results, the cause of each failure |
+| `figure_check.py` | 74 real plotting scripts and 226 figures of the matplotlib gallery before it was cut; 70 gallery scripts and eleven planted figures after | the same remarks of the kept kinds |
+| `work_state.py` | invented work with changed inputs, lost evidence and late wishes, beside DVC, doit, beads and planning-with-files | equal on files; wishes added later and waiting parts only by ours |
 
-**Two reviews of all the code.** Two AI sessions that had not written the scripts read every line and tried to break them. They found 182 faults, 85 of which gave a wrong result without a word. The worst: two scripts lost records when several sessions wrote at once (66 of 80 marks, 47 of 120 stamps), `gap.py` called tables equal that were not, `batch_status.py` called finished jobs dead, `sessions.py` printed a password that stood inside a command, and `figure_check.py` let the script under test write files. Then two more sessions, given only the repository, followed every README and found faults the review had missed. All are repaired, each with a test that fails on the old code except for a few that could only be tried by hand, and the tests pass on Python 3.9 to 3.13. `run_eval.py` had counted a session that broke off as zero points; in the 109 sessions still stored none had broken off.
+What stays true: programs see characters and numbers, not sense. The real material came mostly from one project and two languages.
 
-What stays true after this: the scripts see characters and numbers, not sense. A number that stands in the source may be the wrong number for the sentence. The real material came mostly from one project and two languages, so false alarm rates will differ elsewhere.
+**What went on 28 December 2026.** There had been 28 scripts (one of them in two skills), 13,700 lines and 5,400 of tests. Each had been tested and read by reviewers who had not written it (182 faults repaired), and none had been asked whether it was needed. So their calls were counted in the session records of the first four days, leaving out every session that built or tested the skills: 7 had been called at all (22 calls in 7 sessions) and 21 never, among them the script of a skill that had been opened in ten sessions. Four days are a short time, so a missing call alone removed nothing. Then each was run beside an outside program, a few lines written for the purpose, or a fresh reader, on the same input.
 
-**Beside the programs of others, 28 December 2026.** Until then the scripts had been tested and never held against what already exists. Five AI sessions ran them and about sixty outside programs on the same input. They had read our scripts before they planted the faults, which favours ours; where a public file or a published paper served as input, that is said.
-
-| Ours | Beside it | What came out |
+| Went | What stands in its place | On the same input |
 |---|---|---|
-| `consistency.py`, a paper with 23 planted faults | 10 checkers of medsci-skills, `manuscript_check.py`, LanguageTool, Vale and others | ours 9, the best of the others 7, all together 12. Eleven are found by no program |
-| `kept_facts.py`, a text before and after a revision | three checkers of others, among them `audit_revision_coherence.py` | ours finds lost "not" and "may"; the outside one finds what the edit broke in sentences nobody touched, on a published paper as well. Now called |
-| `in_source.py`, altered quotations | two matchers of others | ours refused all five; one of the others accepted a quotation that had lost its "not" |
-| `pdf_show.py`, 119 sentences of four published papers | `pdf-proof`, PyMuPDF | marked 118, 85 and at most 105 |
-| `pdf_find.py`, the same | a 15-line search on PyMuPDF | 115 against 117; on ten hard pages 10 against 6 |
-| `odd_places.py`, 10 planted kinds of fault | saqc, pvanalytics, ioos_qc, ruptures, stumpy, ydata-profiling | copies and repeated stretches are seen only by ours and stumpy, the rest by several |
-| `try_measure.py`, faults in rare corners | Hypothesis | two such faults: 0 of 5 against 10 of 10. Now called |
-| `figure_check.py`, 226 figures of the matplotlib gallery | figure-gate and four others | nobody else sees cut scales, cut bars or missing steps. Three faults of ours came to light and are repaired. On twelve published kinds of misleading chart ours finds 1, figure-gate 4, seven are found by nobody. Now called |
-| `compare_decks.py`, 12 changes | slidediff and three others | of the changes 7 against 10; what the change broke only by ours. Now called |
-| `gap.py`, two versions of a public table of 23,000 rows | datacompy and four others | the same 65 changed columns, 7.5 against 0.6 seconds. The others need the key and give no direction. A fault with whole-number keys repaired |
-| `stamp.py`, a chain of three files | Snakemake, DVC, doit, make | ours called a figure up to date whose source had changed two steps back. Repaired. Only ours and DVC see a result edited by hand |
-| `run_job.py`, launcher killed | thirteen launchers | none ran twice with it. The same holds for five lines with `flock`, which our text had denied. Corrected, and the lines are printed now |
-| `work_state.py`, a changed input | DVC, planning-with-files, doit, beads | equal on files; wishes added later and waiting parts only by ours |
-| `sessions.py`, 41 real session files | memex, deja, claude-code-log | 55 of 67 "user" messages came from other agents; the others call them the person's |
-| `check_notes.py`, real notes | lychee, mdite, jscpd | lychee found 43 dead links that ours missed; two forms of link repaired |
+| `gap.py`, 728 lines | a join of 20 lines in pandas; datacompy | two versions of a public table, 23,232 shared rows: the same 65 changed columns, in 1.6 and 2.0 against 8.9 seconds. You have to name the key |
+| `stamp.py`, 483 | `sha256sum`, two lines of shell | the same answers for a touched input, a changed input, a changed script, a result edited by hand |
+| `model_checks.py`, 666; `odd_places.py`, 578 | 10 to 18 lines of pandas and one picture; pandera for rules | ten of ten planted faults in 17 series; the balance fails at the same 616 steps |
+| `claim_holds.py`, 538 | a loop of a dozen lines | the same figures for every part of the sample study |
+| `try_measure.py`, 296 | Hypothesis, with the template rewritten for it | finds the same broken wish, and two rare faults that the script missed in five of five tries |
+| `pdf_find.py`, 497; `pdf_show.py`, 380 | `pdf_passage.py`, 100 lines on PyMuPDF | 160 sentences: 160 against 156 and 157. 137 pieces of real papers: 135 against 99 |
+| `study_table.py`, 333 | twenty lines on top of `pdf_passage.py` | the same three faults in the sample paper |
+| `consistency.py`, 862 | a fresh reader with one question | eleven slips planted in a published paper: 10 named by each of two models, for 0.30 and 0.65 USD, against 7. The eleventh was no contradiction |
+| `in_source.py`, 887 | twenty lines with markitdown | a real report against two sources: the same 13 open items. No page numbers, no nearest passage |
+| `prose_check.py`, 264 | markdownlint-cli2, lychee, grep | six of seven planted leftovers; not a heading that comes back at another level |
+| `kept_facts.py`, 490 | `git diff --word-diff` and six lines that count | four real pairs of versions: every number really gone or new, with pieces of dates and codes beside them. The script called 48 numbers gone on one pair that still stood there |
+| `apply_edits.py`, 241 | the edit tools of the assistants | not run beside each other |
+| `deck_outline.py`, 453; `compare_decks.py`, 403 | `decks.py`, 120 lines on python-pptx | see above. slidediff, called until then, printed 193,000 characters on the real pair |
+| `run_job.py`, 327; `batch_status.py`, 513; `launch.sh`, 119 | `batch.sh`, 63 lines | the same end after the same kills. No memory, no checksum of the code, no estimate of the end |
+| `sessions.py`, 673, twice; `gather_day.py`, 374 | `said.py`, 110 lines, and `git log` | see above |
+| `check_notes.py`, 604 | lychee, jscpd, a loop with grep | 2,246 real notes: lychee 3 seconds, the script 41; lychee had found 43 dead links that it missed. Contents lists with wrong line numbers and table values that differ are no longer looked for |
+| `transcript_gaps.py`, 289 | 25 lines of Python | the same two gaps in the sample meeting; on eight real meetings 59 of the 67 stretches, and 11 that the script had not listed. Notes with times instead of lines are not read. This one had been used in real work, three times in one session, and raised the share of a meeting covered by notes from 71 to 93 % |
+| `check_message.py`, 147 | two searches | the same path and code in the sample. Of five real calls three found nothing |
+| `talk_time.py`, 199 | two lines of awk | the same words for each step, except that numbers count as one word |
+| `blind_test.py`, 299 | the five steps in words | not run beside each other. It had been used once, for the test in section 5 |
 
-Tried and dropped, because reading does it better: finding promises in a transcript by their wording, comparing minutes with the previous ones line by line.
+What this does not show: that an assistant always writes these lines, or writes them right. They stand in the text so that it need not start from nothing, and each was run as it stands there.
+
+**Beside the programs of others.** The comparisons of the morning of the same day covered some sixty outside programs. What they showed beyond the table: with the launcher killed, GNU parallel, pueue, rush and Snakemake each ran living jobs a second time, and none did with a lock inside the job; no other program of five saw cut colour scales, cut bars or missing steps in a figure, and of twelve published kinds of misleading chart seven are found by nobody; of 67 "user" messages in 41 real session files 55 came from other agents, and memex, deja and claude-code-log call them the person's; an outside checker finds what an edit broke in sentences nobody touched, and is called in `revise-existing-text`.
+
+Tried and dropped earlier, because reading does it better: finding promises in a transcript by their wording, comparing minutes with the previous ones line by line.
 
 ## 3. Do the skills open when they should?
 

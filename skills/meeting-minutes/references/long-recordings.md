@@ -32,15 +32,39 @@ Search the rest of the meeting for the same topic. "Order the larger room" at mi
 
 ## Find what nothing points to
 
+Write the line of the transcript beside each note, as `[118]` or `[118-131]` (`nl -ba transcript.txt` prints it with its line numbers). Then:
+
+```python
+import re
+from collections import Counter
+lines = open("transcript.txt", encoding="utf-8").read().splitlines()
+notes = re.sub(r"\]\s*[-\u2013]\s*\[", "-", open("notes.md", encoding="utf-8").read())      # [118]-[131] as [118-131]
+named = Counter()
+for inner in re.findall(r"\[([\d\s,;\u2013-]+)\]", notes):
+    for part in re.split("[,;]", inner):
+        ends = [int(n) for n in re.findall(r"\d+", part)]
+        if ends and ends[-1] - ends[0] < 40:             # a wider range does not show that anyone read it closely
+            named.update(range(ends[0], ends[-1] + 1))
+words = [len(t.split()) for t in lines]
+seen = {i for i, n in enumerate(words, 1) if named[i] and named[i] * 300 >= n}      # a long line needs a note for every 300 words
+gaps, run = [], []
+for i in range(1, len(lines) + 2):
+    if i in seen or i > len(lines):
+        gaps.append((sum(words[k - 1] for k in run), run[:1], run[-1:]))
+        run = []
+    else:
+        run.append(i)
+print("covered:", sum(words[i - 1] for i in seen), "of", sum(words), "words")
+for n, first, last in sorted(gaps, reverse=True)[:12]:
+    if n >= 20:                                          # 60 to 80 for a long meeting
+        print(f"\n{n} words, lines {first[0]}-{last[0]}:", " ".join(lines[first[0] - 1:last[0]])[:400])
 ```
-python3 scripts/transcript_gaps.py notes.md transcript.txt --show 3
-```
 
-It lists the stretches of the transcript that no place in your notes falls in, longest first, and prints the longest ones for you to read. Reading your own notes again cannot show this, since a gap looks like nothing.
+It lists the stretches that no place in your notes falls in, longest first. Reading your own notes again cannot show this, since a gap looks like nothing. A line of the transcript can be one person's turn of six minutes, and a note at its start hides a decision at its end. So one place stands for 300 words at most. Shorter lines give a sharper answer: `fold -s -w 300 transcript.txt` before you begin to take notes.
 
-Expect most stretches to be harmless. On ten real meetings it listed between none and 24, about eight on average. In the two whose stretches we read by hand, 5 of 34 held something the summary lacked, among them a standing request that surfaced only two days later, when the next meeting was being prepared. The others were small talk, someone looking for a file, or points already noted under another place. So the list is a reading list and not a score. `--ignore 250-336` takes out what was left out on purpose, such as private talk after the meeting, which has no business in the notes and need not be quoted anywhere.
+Expect most stretches to be harmless. On ten real meetings it listed between none and 24, about eight on average. In the two whose stretches we read by hand, 5 of 34 held something the summary lacked, among them a standing request that surfaced only two days later, when the next meeting was being prepared. The others were small talk, someone looking for a file, or points already noted under another place. So the list is a reading list and not a score. What was left out on purpose, such as private talk after the meeting, has no business in the notes and need not be quoted anywhere.
 
-`--need "Decided|To do"` lists the decisions and tasks that carry no place, which are the lines somebody will want to trace.
+Look also for decisions and tasks that carry no place, since those are the lines somebody will want to trace.
 
 ## Ask what will be looked up in a month
 

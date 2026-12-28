@@ -65,7 +65,7 @@ The visitor counts of a museum report were corrected. The request: "Only put the
 | "In all four seasons the new wing had more visitors than the old one." | unchanged, since it holds no number | "In three of the four seasons". In winter it is now 210 against 260. |
 | "The café earned 12,400 euros." | "The café earned 12,900 euros." | the same |
 
-**Weak.** The middle column. Every number is right, and three sentences are false. `kept_facts.py` lists the first two, because "slightly" and "most" stand unchanged beside new numbers. It cannot list the third, in which nothing changed. That one is found by going through the new table and asking of each sentence built on it whether it still holds.
+**Weak.** The middle column. Every number is right, and three sentences are false. A word diff shows the first two, if you read the words around each new number: "slightly" and "most" stand there unchanged. It cannot show the third, in which nothing changed. That one is found by going through the new table and asking of each sentence built on it whether it still holds.
 
 **Too much.** A section written anew, which the director has to read and approve again.
 

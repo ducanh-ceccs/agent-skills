@@ -15,7 +15,7 @@ Leaf through and write down what the piece is made of. Then hold two things side
 | a formula | its units, a case whose answer you know, and the code or the spreadsheet that really ran |
 | a term or a definition | the other places that use the word. Does it still mean the same thing, and is the denominator the same? |
 | a source | the passage it is cited for |
-| the data | their smallest unit. For tables, `scripts/odd_places.py` goes through every series |
+| the data | their smallest unit. For tables, the lines in `SKILL.md` that put every series side by side |
 | the conclusion | the results, and whatever in the piece speaks against it |
 | what is missing | the results that should be there if the piece did what it says |
 | leftovers | notes to self, traces of an earlier version, "TODO", a sentence that explains a change nobody outside knows about |

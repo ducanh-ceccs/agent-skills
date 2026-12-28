@@ -1,60 +1,39 @@
 #!/usr/bin/env python3
-"""What did the drawing do to the data? Reads a matplotlib figure and lists what a viewer cannot see.
+"""What did the drawing do to the data? Reads a matplotlib figure and lists what nobody can see by looking at it.
 
-    python3 figure_check.py plot.py                      run a plotting script, report on every figure it saves
-    python3 figure_check.py plot.py --width-mm 85        and judge the text at the width it will be printed
-    python3 figure_check.py plot.py --png seen/          and put a picture of each figure in seen/ to look at
+    python3 figure_check.py plot.py --png seen/          run a plotting script; report on each figure, and put a picture of it in seen/
+    python3 figure_check.py plot.py --width-mm 85        and judge line and letter size at the width it will be printed
     python3 figure_check.py plot.py -- --year 2024       arguments after -- go to the script
 
-or, inside your own code, before saving:
+or, inside your own code, before saving:   from figure_check import report; report(fig)
 
-    from figure_check import report
-    report(fig, width_mm=85, data=df)
-
-It looks for
   colour   values beyond the ends of a colour scale, all painted alike; blank cells that look like the lowest value
-  cut      points outside the axes; bars whose foot is cut off
+  cut      points outside the axes; bars whose foot or top is cut off
   gap      missing values, single values that vanish between two gaps, a line drawn straight across missing steps
   zero     exact zeros far below everything else (none, or not measured?); values a log axis has no place for
-  scale    panels with the same label and different ranges; one name in two colours
-  marks    how many rows were read for how many marks drawn; bands and whiskers nobody explains
-  text     text on text, off the page, too small at the final width; a font that was replaced, letters it lacks
+  scale    panels with the same label and different ranges
+  gate     colours some readers cannot tell apart, letter size, text on text, labels on data, pies, 3D, two scales in one frame: from
+           figure-gate (MIT, `pip install figure-gate`), when it is installed in the same Python
 
 LOOK  the figure hides or changes something and does not say so.
 ASK   may well be intended. Be able to answer, or tell the reader.
 NOTE  a fact to have in mind.
-Lines marked "gate" come from figure-gate (MIT, `pip install figure-gate`) when it is installed in the same Python.
 
-It cannot tell whether the figure answers its question, whether the numbers are right, or whether anyone
-understands it. It sees only what is in the figure: rows dropped before plotting show up at most as a gap, and
-images that are already coloured (RGB), 3D axes and other plotting libraries are not read. So look at the picture
-as well.
+It sees only what is in the figure: rows dropped before plotting show up at most as a gap, and images that are already coloured (RGB),
+3D axes and other plotting libraries are not read. It cannot tell whether the figure answers its question or whether the numbers are
+right. So look at the picture as well: names that overlap, a band nobody explains and an odd shape are seen there at once.
 
-Running a script: it runs as usual, but figures are not saved, and files it writes with Python go to a scratch
-folder that is deleted at the end (the script itself can read them again). Moving and deleting files does nothing.
-So its outputs stay as they are, and the only files written are those of --png. NOT held back: programs it starts,
-compiled writers (Parquet, NetCDF, HDF5, SQLite), and what it sends over the network. Run only a script you wrote or
-read, and one with such writers on a copy. --allow-writes lets everything through. Needs matplotlib and numpy.
-
-Status 0: no LOOK. 1: at least one. 2: the script failed or drew nothing, or a figure could not be read.
+The script runs as it always does, except that its figures are not saved. Other files it writes are written, so run only a script you
+wrote or read. Needs matplotlib and numpy. Status 0: no LOOK. 1: at least one. 2: the script failed or drew nothing.
 """
-# The way of running a script with savefig replaced, and the comparison of text boxes, follow
-# figure_layout_probe.py in WUBING2023/PaperSpine (MIT, (c) 2026 PaperSpine contributors).
 from __future__ import annotations
 
 import argparse
-import builtins
-import bz2
-import io
 import logging
 import os
-import pathlib
 import re
 import runpy
-import shutil
 import sys
-import tempfile
-import warnings
 import weakref
 from collections import defaultdict
 from typing import NamedTuple
@@ -67,9 +46,6 @@ except ImportError as e:
     raise SystemExit(2)
 
 LEVELS = ("LOOK", "ASK", "NOTE")
-BAND_WORDS = re.compile(
-    r"\b(s\.?d\.?|s\.?e\.?m?\.?|std|c\.?i\.?|iqr|intervals?|ranges?|min|max|percentiles?|quantiles?|quartiles?|errors?|spread"
-    r"|deviations?|p\d{1,2}|between|across|khoảng|lệch|phân vị|sai số|dao động)\b|±|\d ?%", re.I)
 
 
 class Finding(NamedTuple):
@@ -381,222 +357,33 @@ def check_scales(fig, name):
                           f"{num(tops[0][2])} in {tops[0][0]} and for {num(tops[-1][1])} to {num(tops[-1][2])} in {tops[-1][0]}")
 
 
-def handle_colour(h):
-    for get in ("get_facecolor", "get_color", "get_edgecolor"):
-        try:
-            c = np.atleast_2d(matplotlib.colors.to_rgba_array(getattr(h, get)()))
-            if len(c) and c[0][3] > 0:
-                return matplotlib.colors.to_hex(c[0][:3])
-        except (AttributeError, ValueError, TypeError):
-            continue
-    return None
-
-
-def colours(name):
-    out = defaultdict(dict)
-    for ax in name:
-        for h, label in zip(*ax.get_legend_handles_labels()):
-            h = h[0] if isinstance(h, tuple) and len(h) else h
-            c = handle_colour(h)
-            if c and not (getattr(h, "get_array", lambda: None)() is not None):
-                out[label].setdefault(c, name[ax])
-    return out
-
-
-def check_names(name):
-    for label, seen in colours(name).items():
-        if len(seen) > 1 and len(set(seen.values())) > 1:
-            yield Finding("ASK", "scale", "between panels", f"the name '{label[:40]}' is " + " and ".join(f"{c} in {w}" for c, w in list(seen.items())[:3]))
-
-
 # ---------------------------------------------------------------- marks and bands
-
-def count_marks(ax) -> dict:
-    n = defaultdict(int)
-    if is_drawing(ax):
-        return n
-    for ln in ax.lines:
-        if ln.get_visible() and ln.get_transform().contains_branch(ax.transData) and len(ln.get_xdata()) >= 3:
-            n["points on lines"] += len(ln.get_xdata())
-    n["bars"] = sum(1 for _ in bars_of(ax))
-    for c in ax.collections:
-        if type(c).__name__ == "PathCollection":
-            n["points"] += len(c.get_offsets())
-    for _, arr in mappables(ax):
-        if arr.ndim == 2 or arr.size > 50:
-            n["coloured cells"] += arr.size if arr.ndim == 2 else 0
-    return {k: v for k, v in n.items() if v}
-
-
-def bands(ax) -> list:
-    found = []
-    for c in ax.containers:
-        if type(c).__name__ == "ErrorbarContainer" and (c.has_xerr or c.has_yerr):
-            found.append("whiskers")
-    has_bars = any(True for _ in bars_of(ax))
-    for ln in ax.lines:
-        x = floats(ln.get_xdata(orig=False))
-        if has_bars and "whiskers" not in found and x.size in (2, 3) and np.ptp(x) == 0 and ln.get_transform().contains_branch(ax.transData):
-            found.append("whiskers")
-    for c in ax.collections:
-        if type(c).__name__ not in ("FillBetweenPolyCollection", "PolyCollection") or c.get_array() is not None:
-            continue
-        rgba, paths = c.get_facecolor(), [p.vertices for p in c.get_paths() if len(p.vertices) > 8]
-        foot = [np.isclose(v[:, 1], v[:, 1].min()).mean() > 0.4 for v in paths]       # filled down to a level: an area, not a band
-        if len(rgba) and rgba[0][3] < 0.75 and paths and not all(foot) and ax.lines:
-            found.append("a band")
-    return found
-
-
-def figure_text(fig) -> str:
-    return "\n".join(t.get_text() for t in fig.findobj(matplotlib.text.Text) if t.get_visible())
-
-
-def check_marks(fig, name, rows):
-    total = defaultdict(int)
-    for ax in name:
-        for k, v in count_marks(ax).items():
-            total[k] += v
-    drawn = ", ".join(f"{v:,} {k}" for k, v in total.items())
-    if rows and drawn:
-        big = max(rows.values())
-        marks = sum(v for k, v in total.items())
-        read = "; ".join(f"{k} {v:,} rows" for k, v in list(rows.items())[:3]) + (f"; {len(rows) - 3} more" if len(rows) > 3 else "")
-        many = f". About {big / marks:,.0f} rows stand behind one mark: could the answer lie in what was put together?" if big >= 5 * marks else ""
-        yield Finding("NOTE", "marks", "the figure", f"read {read}; drawn {drawn}{many}")
-    elif drawn:
-        yield Finding("NOTE", "marks", "the figure", f"drawn {drawn}")
-    kinds = [b for ax in name for b in bands(ax)]
-    if kinds and not BAND_WORDS.search(figure_text(fig)):
-        yield Finding("ASK", "marks", "the figure", f"{' and '.join(sorted(set(kinds)))}, and no word on the figure says how much varies between what")
 
 
 # ---------------------------------------------------------------- text
 
-def texts(fig):
-    """Text that is really drawn, with its panel. Matplotlib keeps labels of ticks outside the axes, which never reach the page."""
-    hidden, home = set(), {}
-    for ax in panels(fig):
-        for axis in (getattr(ax, f"{k}axis", None) for k in "xyz"):
-            if axis is None:
-                continue
-            shown = {id(t) for t in axis._update_ticks()} if ax.get_visible() and ax.axison and axis.get_visible() else set()
-            home[id(axis.label)] = ax
-            for tick in [*axis.majorTicks, *axis.minorTicks]:
-                home[id(tick.label1)] = home[id(tick.label2)] = ax
-                if id(tick) not in shown:
-                    hidden.update((id(tick.label1), id(tick.label2)))
-            if not (ax.get_visible() and ax.axison and axis.get_visible()):
-                hidden.update((id(axis.label), id(axis.offsetText)))
-    for t in fig.findobj(matplotlib.text.Text):
-        if t.get_visible() and t.get_text().strip() and id(t) not in hidden and (t.axes is None or t.axes.get_visible()):
-            yield t, t.axes or home.get(id(t))
-
-
-def ink(t, renderer_class, w, h, dpi):
-    r = renderer_class(w, h, dpi)
-    t.draw(r)
-    return np.asarray(r.buffer_rgba())[..., 3] > 0
-
-
-def check_text(fig, name, width_mm, min_pt, tight):
-    from matplotlib.backends.backend_agg import FigureCanvasAgg, RendererAgg
-    FigureCanvasAgg(fig) if not hasattr(fig.canvas, "get_renderer") else None
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always")
-        fig.canvas.draw()
-    lost = sorted({m.group(1) for w in caught for m in [re.search(r"\(\\N\{(.+?)\}\) missing from", str(w.message))] if m})
-    if lost:
-        yield Finding("LOOK", "text", "the figure", f"the font lacks {len(lost)} letters, drawn as boxes: {', '.join(lost[:3])}")
-    r = fig.canvas.get_renderer()
-    W, H = fig.bbox.width, fig.bbox.height
-    width_in = fig.get_tightbbox(r).width if tight else fig.get_figwidth()
-    scale = width_mm / 25.4 / width_in if width_mm else 1.0
-    boxes, small, swapped = [], [], {}
-    fm = matplotlib.font_manager
-    for t, panel in texts(fig):
-        s = " ".join(t.get_text().split())[:40]
-        try:
-            b = t.get_window_extent(r)
-        except (ValueError, RuntimeError):
-            continue
-        if b.width <= 0 or b.height <= 0:
-            continue
-        boxes.append((b, s, t, panel))
-        small.append((t.get_fontsize() * scale, s))
-        wanted = t.get_fontproperties().get_family()[0]
-        if wanted in fm.font_family_aliases:
-            wanted = (matplotlib.rcParams.get(f"font.{'sans-serif' if wanted in ('sans', 'sans serif', 'sans-serif') else wanted}") or [wanted])[0]
-        if wanted not in swapped and wanted not in fm.font_family_aliases:
-            got = fm.get_font(fm.findfont(t.get_fontproperties())).family_name
-            swapped[wanted] = got if got.lower() != wanted.lower() else None
-    for wanted, got in swapped.items():
-        if got:
-            yield Finding("LOOK", "text", "the figure", f"asked for the font {wanted}, drawn in {got}")
-    if not tight:
-        off = [s for b, s, _, _ in boxes if b.x0 < -1 or b.y0 < -1 or b.x1 > W + 1 or b.y1 > H + 1]
-        if off:
-            yield Finding("LOOK", "text", "the figure", f"{some(len(off), 'text')} off the page: {'; '.join(repr(s) for s in off[:4])}")
-    across = defaultdict(list)                  # labels of one panel that lie over the data of another
-    for b, s, t, panel in boxes:
-        for ax in panels(fig):
-            if panel is None or ax is panel or not ax.get_visible() or ax.bbox.bounds == panel.bbox.bounds or not ax.has_data():
-                continue
-            if ax in panel.child_axes or panel in ax.child_axes or ax.bbox.fully_contains(*panel.bbox.get_points().mean(0)):
-                continue                        # an inset lies there on purpose
-            dx, dy = min(ax.bbox.x1, b.x1) - max(ax.bbox.x0, b.x0), min(ax.bbox.y1, b.y1) - max(ax.bbox.y0, b.y0)
-            if dx > 0.25 * b.width and dy > 0.5 * b.height:
-                across[(name.get(panel, "a colour bar"), name.get(ax, "a colour bar"))].append(s)
-    for (of, over), what in across.items():
-        yield Finding("LOOK", "text", over, f"covered by {some(len(what), 'label')} of {of}: {'; '.join(repr(w) for w in what[:3])}")
-    hits, budget = [], 400
-    cls, w, h = RendererAgg, int(W) + 1, int(H) + 1
-    for i, (a, sa, ta, _) in enumerate(boxes):
-        for b, sb, tb, _ in boxes[i + 1:]:
-            dx, dy = min(a.x1, b.x1) - max(a.x0, b.x0), min(a.y1, b.y1) - max(a.y0, b.y0)
-            if dx <= 1 or dy <= 1 or budget <= 0:
-                continue
-            budget -= 1                    # boxes of slanted labels cross without the letters touching, so compare the ink
-            if (ink(ta, cls, w, h, fig.dpi) & ink(tb, cls, w, h, fig.dpi)).sum() > 2:
-                hits.append(f"{sa!r} and {sb!r}" + (" (the same text twice)" if sa == sb else ""))
-    if hits:
-        yield Finding("LOOK", "text", "the figure", f"{some(len(hits), 'pair')} of texts overlap: {'; '.join(hits[:4])}")
-    if small:
-        low = sorted(small)
-        tiny = [s for p, s in low if p < min_pt - 0.05]
-        size = f"at {width_mm:.0f} mm wide" if width_mm else f"as drawn, {width_in * 25.4:.0f} mm wide"
-        if tiny:
-            yield Finding("LOOK", "text", "the figure", f"{some(len(tiny), 'text')} below {min_pt:g} pt {size}, the smallest {low[0][0]:.1f} pt: "
-                                                        + "; ".join(repr(s) for s in dict.fromkeys(tiny[:12]))[:110])
-        else:
-            yield Finding("NOTE", "text", "the figure", f"smallest text {low[0][0]:.1f} pt {size}" + ("" if width_mm else ". Give --width-mm if it will be printed smaller"))
-
 
 # ---------------------------------------------------------------- the whole
 
-def check(fig, data=None, width_mm=None, min_pt=6.0, tight=False) -> list:
-    """List of findings. `data`: the table behind the figure (anything with len), or {name: number of rows}."""
-    rows = data if isinstance(data, dict) else {"the table given": len(data)} if data is not None else {}
+def check(fig, width_mm=None) -> list:
+    """List of findings."""
     fig.canvas.draw()
     name, out = names(fig), []
     for ax, where in name.items():
         if hasattr(ax, "get_zlim"):
-            out.append(Finding("NOTE", "marks", where, "3D panel, not read"))
+            out.append(Finding("NOTE", "scale", where, "3D panel, not read"))
             continue
         for part in (check_colour, check_points, check_lines, check_bars):
             out.extend(part(ax, where))
     out.extend(check_scales(fig, name))
-    out.extend(check_names(name))
-    out.extend(check_marks(fig, name, rows))
-    out.extend(check_text(fig, name, width_mm, min_pt, tight))
-    return sorted(gather(out), key=lambda f: LEVELS.index(f.level))
+    return sorted(gather(out) + gate(fig, width_mm), key=lambda f: LEVELS.index(f.level))
 
 
 def gather(found) -> list:
     """The same remark about ten lines or eight panels is one remark."""
     alike = defaultdict(list)
     for f in dict.fromkeys(found):
-        alike[(f.level, f.kind, re.sub(r"'[^']*'|[-\d.,]+", "#", f.text), f.where if f.kind in ("scale", "text") else "")].append(f)
+        alike[(f.level, f.kind, re.sub(r"'[^']*'|[-\d.,]+", "#", f.text), f.where if f.kind == "scale" else "")].append(f)
     out = []
     for group in alike.values():
         first, panels = group[0], list(dict.fromkeys(f.where for f in group))
@@ -608,12 +395,11 @@ def gather(found) -> list:
     return out
 
 
-def show(found, title="", quiet=False) -> int:
+def show(found, title="") -> int:
     n = {k: sum(f.level == k for f in found) for k in LEVELS}
     print(f"{title or 'figure'}: {n['LOOK']} to look at, {n['ASK']} to answer")
     for f in found:
-        if not (quiet and f.level == "NOTE"):
-            print(f"  {f.level:4}  {f.kind:6}  {f.where}: {f.text}")
+        print(f"  {f.level:4}  {f.kind:6}  {f.where}: {f.text}")
     return n["LOOK"]
 
 
@@ -622,15 +408,15 @@ def gate(fig, width_mm=None) -> list:
     try:
         from figure_gate.check_figure import audit
     except ImportError:
-        return [Finding("NOTE", "gate", "the figure", "figure-gate is not installed, so colour-blind safety, contrast, line weight and labels on data were not checked")]
-    skip = {"Style sheet", "Alt text", "Ink coverage", "Fonts", "Banking", "Type size", "Text collision", "Clipping", "Axis redundancy"}
+        return [Finding("NOTE", "gate", "the figure", "figure-gate is not installed, so colour-blind safety, letter size, text on text and labels on data were not checked")]
+    skip = {"Style sheet", "Alt text", "Ink coverage", "Fonts", "Banking", "Axis redundancy"}
     scale = width_mm / 25.4 / fig.get_figwidth() if width_mm else None
     try:
         rows = audit(fig, scale)[1]
         return [Finding("LOOK" if state is False else "ASK", "gate", str(name).lower(), str(text).replace("\n", " ")[:200])
                 for name, state, text in rows if state is not True and name not in skip]
     except Exception as e:                  # another version may answer in another form; our own remarks must not be lost with it
-        return [Finding("NOTE", "gate", "the figure", f"figure-gate stopped ({type(e).__name__}), so colour-blind safety, contrast, line weight and labels on data were not checked")]
+        return [Finding("NOTE", "gate", "the figure", f"figure-gate stopped ({type(e).__name__}), so colour-blind safety, letter size, text on text and labels on data were not checked")]
 
 
 def report(fig, **kw) -> list:
@@ -641,171 +427,54 @@ def report(fig, **kw) -> list:
 
 # ---------------------------------------------------------------- running a script
 
-READERS = {"pandas": ("read_csv", "read_table", "read_excel", "read_parquet", "read_feather", "read_json", "read_pickle", "read_hdf", "read_stata", "read_fwf"),
-           "polars": ("read_csv", "read_parquet", "read_excel", "read_json", "read_ipc"),
-           "numpy": ("loadtxt", "genfromtxt")}
-
-
-def watch_readers(source: str, rows: dict):
-    """Note how many rows each table had that the script reads through pandas, polars or numpy."""
-    for lib, functions in READERS.items():
-        if lib != "numpy" and lib not in source and "import" in source and not re.search(r"\b(seaborn|geopandas)\b", source):
-            continue
-        try:
-            module = __import__(lib)
-        except ImportError:
-            continue
-        for fn in functions:
-            original = getattr(module, fn, None)
-            if original is None:
-                continue
-
-            def wrapped(*a, _original=original, **k):
-                got = _original(*a, **k)
-                try:
-                    if len(got) > 1:
-                        src = str(a[0]) if a and isinstance(a[0], (str, os.PathLike)) else "a table"
-                        rows[os.path.basename(src)[:40]] = max(len(got), rows.get(os.path.basename(src)[:40], 0))
-                except TypeError:
-                    pass
-                return got
-            setattr(module, fn, wrapped)
-
-
-class HELD:
-    off = False             # lifted for a moment while a picture for --png is written
-
-
-def hold_writes(scratch):
-    """Send what Python writes to the scratch folder, and let moving and deleting do nothing. Gives the way back."""
-    real, real_low, made = builtins.open, os.open, {}
-
-    def away(file, keep):
-        """The file in the scratch folder that stands for one the script writes."""
-        name = os.path.abspath(os.fsdecode(file))
-        if name not in made:
-            made[name] = os.path.join(scratch, str(len(made)))
-            if keep and os.path.isfile(name):
-                with real(name, "rb") as f, real(made[name], "wb") as g:
-                    shutil.copyfileobj(f, g)
-        return made[name]
-
-    def opened(file, mode="r", *a, **k):
-        if not HELD.off and isinstance(file, (str, bytes, os.PathLike)):
-            if any(c in str(mode) for c in "wax+"):
-                file, mode = away(file, "a" in mode or "+" in mode), mode.replace("x", "w")
-                k.pop("opener", None)                       # pathlib of Python 3.9 would open the real file with it
-            elif os.path.abspath(os.fsdecode(file)) in made:
-                file = away(file, False)
-                k.pop("opener", None)
-        return real(file, mode, *a, **k)
-
-    def opened_low(file, flags, mode=0o777, **k):
-        if not HELD.off and flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC):
-            return real_low(away(file, True), (flags | os.O_CREAT) & ~os.O_EXCL, 0o600)
-        return real_low(file, flags, mode, **k)
-
-    nothing = lambda *a, **k: None
-    swaps = [(builtins, "open", opened), (io, "open", opened), (bz2, "_builtin_open", opened), (os, "open", opened_low)]
-    swaps += [(os, fn, nothing) for fn in ("makedirs", "mkdir", "remove", "unlink", "rename", "replace", "rmdir", "truncate", "symlink", "link", "chmod", "utime")]
-    old = getattr(pathlib, "_NormalAccessor", None)         # Python 3.9 and 3.10 keep their own copies of these functions there
-    swaps += [(old, fn, staticmethod(nothing)) for fn in ("mkdir", "unlink", "rename", "replace", "rmdir", "chmod", "utime", "symlink", "link", "touch") if hasattr(old, fn)]
-    if old:
-        swaps.append((old, "open", staticmethod(opened if old.open is io.open else opened_low)))
-    before = [(where, fn, vars(where)[fn]) for where, fn, _ in swaps if fn in vars(where)]
-    for where, fn, new in swaps:
-        setattr(where, fn, new)
-
-    def back():
-        for where, fn, was in before:
-            setattr(where, fn, was)
-    return back
-
-
-def run(script, args, width_mm, min_pt, allow_writes, quiet, png=None) -> int:
+def run(script, args, width_mm=None, png=None) -> int:
     matplotlib.use("Agg", force=True)
-    logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)      # a missing font is reported below, once
+    logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
     import matplotlib.pyplot as plt
     from matplotlib.figure import Figure
-    with open(script, encoding="utf-8", errors="replace") as f:
-        source = f.read()
-    rows, looks, count, unread, all_colours = {}, 0, 0, 0, defaultdict(dict)
-    seen = weakref.WeakKeyDictionary()              # figure -> its number of parts, the name it was saved under, what was found
-    watch_readers(source, rows)
-    save = Figure.savefig
+    save, seen, looks, unread = Figure.savefig, weakref.WeakKeyDictionary(), 0, 0
 
-    def look(fig, title, tight, saved=True):
-        nonlocal looks, count, unread
-        parts, stem = len(fig.findobj()), title.rsplit(".", 1)[0]
-        last = seen.get(fig)
+    def look(fig, title, saved=True, **k):
+        nonlocal looks, unread
+        parts, stem, last = len(fig.findobj()), title.rsplit(".", 1)[0], seen.get(fig)
         if last and last[0] == parts and (last[1] == stem or not saved):
             return                                  # saved again in another format, or shown after it was saved
-        count += 1
+        seen[fig] = parts, stem
         try:
-            found = check(fig, data=dict(rows), width_mm=width_mm, min_pt=min_pt, tight=tight)
-            found = sorted(found + gate(fig, width_mm), key=lambda f: LEVELS.index(f.level))
-        except Exception as e:          # a figure this program cannot read must not stop the script
-            print(f"{title}: could not be read ({type(e).__name__}: {e})")
-            found = None
-        seen[fig] = parts, stem, found
-        if found is None:
+            looks += show(check(fig, width_mm), title)
+        except Exception as e:                      # a figure this program cannot read must not stop the script
             unread += 1
-            return
-        if last and last[2] == found:
-            print(f"{title}: the same remarks as {last[1]}")
-            return
-        looks += show(found, title, quiet)
+            print(f"{title}: could not be read ({type(e).__name__}: {e})")
         if png:
-            HELD.off = True
-            try:
-                save(fig, os.path.join(png, f"{count}_{stem}.png"), dpi=min(fig.dpi, 150), **({"bbox_inches": "tight"} if tight else {}))
-            finally:
-                HELD.off = False
-        for label, cs in colours(names(fig)).items():
-            for c in cs:
-                all_colours[label].setdefault(c, title)
+            os.makedirs(png, exist_ok=True)
+            save(fig, os.path.join(png, f"{stem}.png"), dpi=min(fig.dpi, 150), **k)
 
     def savefig(fig, fname, *a, **k):
-        tight = (k.get("bbox_inches") or matplotlib.rcParams["savefig.bbox"]) == "tight"
-        look(fig, os.path.basename(str(fname)) if isinstance(fname, (str, os.PathLike)) else "figure", tight)
-        if allow_writes:
-            return save(fig, fname, *a, **k)
+        look(fig, os.path.basename(str(fname)) if isinstance(fname, (str, os.PathLike)) else "figure", bbox_inches=k.get("bbox_inches"))
 
     def shown(*a, **k):
         for n in plt.get_fignums():
-            look(plt.figure(n), f"figure {n}", False, saved=False)
+            look(plt.figure(n), f"figure {n}", saved=False)
 
+    png = os.path.abspath(png) if png else None
     Figure.savefig, plt.show = savefig, shown
-    if png:
-        png = os.path.abspath(png)
-        os.makedirs(png, exist_ok=True)
-    scratch = tempfile.mkdtemp(prefix="figure_check_")
-    release = (lambda: None) if allow_writes else hold_writes(scratch)
-    old, sys.argv = sys.argv, [script, *args]
+    sys.argv = [script, *args]
     sys.path.insert(0, os.path.dirname(os.path.abspath(script)))
-    failed = None
+    failed = ""
     try:
         runpy.run_path(script, run_name="__main__")
     except SystemExit as e:
-        failed = None if e.code in (0, None) else f"it ended with status {e.code}"
+        failed = "" if e.code in (0, None) else f"it ended with status {e.code}"
     except Exception as e:
         failed = f"{type(e).__name__}: {e}"
-    finally:
-        sys.argv = old
-    if not count:
+    if not seen:
         shown()
-    release()
-    shutil.rmtree(scratch, ignore_errors=True)
-    for label, cs in all_colours.items():
-        if len(set(cs.values())) > 1:
-            print(f"  ASK   scale   between figures: '{label[:40]}' is " + " and ".join(f"{c} in {w}" for c, w in list(cs.items())[:3]))
     if failed:
-        hint = "" if allow_writes or "FileNotFound" not in failed else "\nIf it needs a file it had just written, try --allow-writes on a copy."
-        print(f"The script stopped before its end, so later figures were not seen. {failed}{hint}")
-    elif not count:
+        print(f"The script stopped before its end, so later figures were not seen. {failed}")
+    elif not seen:
         print("The script drew no matplotlib figure.")
     print("Not checked: whether the figure answers its question, and whether the numbers are right. Look at the picture.")
-    return 2 if failed or unread or not count else int(bool(looks))
+    return 2 if failed or unread or not seen else int(bool(looks))
 
 
 def main() -> int:
@@ -813,16 +482,13 @@ def main() -> int:
                                 usage="figure_check.py script.py [options] [-- arguments of the script]")
     p.add_argument("script", help="a Python script that draws with matplotlib (or seaborn, pandas)")
     p.add_argument("--width-mm", type=float, help="width of the figure on the printed page")
-    p.add_argument("--min-pt", type=float, default=6.0, help="smallest letter size accepted (default 6)")
-    p.add_argument("--png", metavar="DIR", help="write a picture of each figure into this folder, to look at")
-    p.add_argument("--allow-writes", action="store_true", help="let the script save its figures and files")
-    p.add_argument("--quiet", action="store_true", help="leave out the NOTE lines")
+    p.add_argument("--png", metavar="DIR", help="put a picture of each figure into this folder, to look at")
     given = sys.argv[1:]                            # split by hand: older versions of argparse lose what follows --
     at = given.index("--") if "--" in given else len(given)
     a = p.parse_args(given[:at])
     if not os.path.isfile(a.script):
         p.error(f"no such file: {a.script}")
-    return run(a.script, given[at + 1:], a.width_mm, a.min_pt, a.allow_writes, a.quiet, a.png)
+    return run(a.script, given[at + 1:], a.width_mm, a.png)
 
 
 if __name__ == "__main__":

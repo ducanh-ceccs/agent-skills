@@ -121,16 +121,7 @@ Where nothing can be shown, such as how to choose or when to stop, give the less
 
 The last one does the work. If the obvious reading of their words leads to the same, choose another case, since a yes would tell you nothing. The "because" is worth more than the yes.
 
-Whether a whole set of lessons is worth having shows in the work done with it and without it, on tasks the lessons were not drawn from. For a skill or a plugin, Claude Code runs that comparison itself (`claude plugin eval`; it spends the person's quota, so ask first). Foretelling how one person will react is not what lessons are for. But past reactions are a good place to look for lessons that are too wide or missing: hide the reaction, let a fresh session say what is wrong with the piece, once with the lessons and once without, and read the misses. `references/check-understanding.md` says how, and what a poor result does not mean. The script does the parts that go wrong by hand:
-
-```
-python3 scripts/blind_test.py find ~/.claude/projects/my-project --out moments.json   # moments where the person reacted, from session logs
-python3 scripts/blind_test.py pack moments.json --lessons lessons.md --out trial      # hides the reactions, writes one folder per arm
-python3 scripts/blind_test.py sheet trial                                             # predictions in random order, arm not shown
-python3 scripts/blind_test.py result trial                                            # which hits the lessons earned, and which misses to look at
-```
-
-It refuses a moment whose reaction shows through in the visible part or whose key was not written beforehand, and it keeps you from scoring in the knowledge of which arm you are reading. It cannot tell whether a prediction means the same as the reaction. That stays with a reader.
+Whether a whole set of lessons is worth having shows in the work done with it and without it, on tasks the lessons were not drawn from. For a skill or a plugin, Claude Code runs that comparison itself (`claude plugin eval`; it spends the person's quota, so ask first). Foretelling how one person will react is not what lessons are for. But past reactions are a good place to look for lessons that are too wide or missing: hide the reaction, let a fresh session say what is wrong with the piece, once with the lessons and once without, and read the misses. `references/check-understanding.md` says how, and what a poor result does not mean. Two things go wrong when it is done by hand: the key is written after the predictions, and the scorer knows which arm a prediction came from. So write the key first, and have the predictions of both arms numbered in mixed order before anyone reads them.
 
 ## Before you call it learned
 

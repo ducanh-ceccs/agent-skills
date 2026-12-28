@@ -9,20 +9,25 @@ The costly faults are quiet. Nothing crashes, the tests pass, the figures look p
 
 What follows is what usually helps, with the reason. A small change to a model you know needs one or two of these. Rules in the user's own environment about runs and permissions take precedence. `references/examples.md` has worked cases. `examples/rain-tanks/` is a small model that runs, with eight such faults in it, and `WALK.md` there shows how each comes to light.
 
-Paths such as `scripts/...` and `examples/...` start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
+Paths such as `examples/...` start at the folder that holds this file, not at the folder you are working in.
 
 ## Begin with the saved tables
 
 If there is any saved output or input as a table, let a program look at every series before you have a theory. A person draws the series they are thinking of, and the fault sits in another one.
 
-```bash
-python3 scripts/model_checks.py sweep   daily.csv --unit garden --time day      # or --wide when each column is one series
-python3 scripts/model_checks.py balance daily.csv --unit garden --time day --balance "rain_in = used + overflow + change(store)"
-python3 scripts/model_checks.py arrived base.csv changed.csv --unit garden --time day --from 152
-python3 scripts/model_checks.py winner  results.csv --per garden --option tank --by cost --job dry_days
+```python
+import pandas as pd
+d = pd.read_csv("daily.csv")
+for column in d.select_dtypes("number").columns.drop("day"):
+    w = d.pivot(index="day", columns="garden", values=column)                                # one column for each series
+    held = w.apply(lambda s: s.groupby((s != s.shift()).cumsum()).transform("size").max())   # the longest stretch of one value
+    look = pd.DataFrame({"blank": w.isna().sum(), "zero": (w == 0).sum(), "longest_same": held, "distinct": w.nunique(), "median": w.median(), "max": w.max()})
+    print(column, look.sort_values("longest_same", ascending=False).head(8), sep="\n")
 ```
 
-`sweep` needs to be told nothing: it holds every series against the others and names the one that is zero all year, stands still for months, or is a copy of its neighbour. On an input table of a real model with some hundred measuring stations it listed, in a second, the few whose zeros came from missing data, among them one that had been in use for weeks. Run it on the inputs the model reads as well as on what it writes. The other three belong to the sections below. What they print are places to open. Most turn out to be harmless, such as a store that really is empty in the dry season, and faults that all series share do not show.
+Hold each series against the others and not against a rule: the one that is zero all year, stands still for months, or has the same figures as its neighbour is the one to open. On an input table of a real model with some hundred measuring stations, a look of this kind named the few whose zeros came from missing data, among them one that had been in use for weeks. Do it on the inputs the model reads as well as on what it writes. Then draw all series small, one above the other, and look: a step or a level that never comes back is seen there at once.
+
+`examples/rain-tanks/checks.py` has these lines and those for the three questions of the sections below (does what goes in come out, did a change arrive, does the winner do the job), 50 lines in all, to copy and fit to your columns. What such looks show are places to open. Most turn out to be harmless, such as a store that really is empty in the dry season, and faults that all series share do not show.
 
 ## Know what the tool does with what you give it
 
@@ -46,7 +51,7 @@ The code looks right, the tests pass, the scenarios have different names. None o
 
 - Open the input that the model actually read, not the one you meant to give it.
 - Put in one event you can recognise, and find it in the log at the right time and place.
-- Run with it and without it, and look first close to where it should act, in single rows and not in the total. `model_checks.py arrived` lists which series and columns moved, which stayed the same to the last digit, and whether anything moved before the change begins.
+- Run with it and without it, and look first close to where it should act, in single rows and not in the total. Join the two outputs on unit and time, and count for each column in how many series it moved, which series stayed the same to the last digit, and whether anything moved before the change begins (part 3 of `examples/rain-tanks/checks.py`).
 - If nothing moves there either, it may not have arrived, or it never comes into play: a ban on driving during storms does nothing if nobody drives at that hour anyway, and a new curve for light damage does nothing if an earlier step has already dropped the light cases. If something moves there and the result does not, two effects may cancel, the measure may not register it, the average may run mostly over places it never touches, or a limit holds the result where it is. Where a budget is always spent to the last euro, a new rule changes what is bought and not what is spent. So ask which limits were at their end in that run before you call a result odd, and look for the change in what the limit leaves free. Several of these can hold at once, so repairing one can still leave the numbers unchanged. Where the model draws random numbers, something always moves. Use the same draws in both runs, which takes more than the same seed once the change adds or removes a draw (a separate stream for each source of chance helps), or first see how far two runs without the change lie apart.
 - At the other end, open what was saved. Does it still have the time step, the units and the cases that the next step needs?
 
@@ -62,13 +67,13 @@ What people already know about the real system is a good test, and often the fir
 
 If it does not, find out why before you touch a value. It can be a fault, an input, a mechanism that is missing or represented wrongly, the way the outcome is measured or added up, or an expectation that belongs to other conditions. The first of these that fits is not yet the answer. A match that came after adjusting a price or switching the measure says little more about that behaviour. The model has been calibrated to it, and should be described that way. Repairing a mechanism or a measure is different when the reason would stand without the match. Either way, say before the rerun which cases should get better. If the average improves and those do not, the explanation was probably wrong. And test the repaired model on something you did not use.
 
-Balances are different. What goes in must come out, be kept or be lost, and checking that finds errors even where the equation was written in, because the saved numbers may come from another place than the equation. `model_checks.py balance` checks each step of each series and, where it fails, says on which rows and which column the gap resembles.
+Balances are different. What goes in must come out, be kept or be lost, and checking that finds errors even where the equation was written in, because the saved numbers may come from another place than the equation. Check each step of each series: `gap = d.rain_in - d.used - d.overflow - d.groupby("garden").store.diff()`. Where it is larger than the rounding in the file, ask on which rows, with which label, and whether it equals one of the columns, which often names the cause (part 2 there).
 
 Estimate from the inputs roughly how large the result should be, if you can before you open it: a part's share times its change, or the most that a limit lets through. For physical quantities the skill `uncertainty-and-units`, if you have it, checks units and orders of magnitude. When you cannot run the model but its rules are simple, recompute a few saved rows from the description, chosen so that they use different rules. If they match, the arithmetic is fine for cases like these, and what remains is the inputs, the way the winner is chosen and whatever was left out. Extremes help where the answer is known: no demand, no storage, far more crews than there is work.
 
 ## Look at who wins
 
-When the model ranks or chooses, ask whether the winner does the job. A repair crew that never arrives is cheap. If the measure does not charge for failing, an option that fails can come out best, and the measure is what needs attention. `model_checks.py winner` puts the two side by side and shows at which level of the job the choice turns. Removing the embarrassing cases with a cut-off of your own hides the trouble, and if the winner changes with the cut-off, the cut-off is your result. A level of service that a law, a contract or the people responsible require is something else. Use it, say where it comes from, and show at which level the choice would turn. Doing nothing can really be the best option. Then it should be possible to say why.
+When the model ranks or chooses, ask whether the winner does the job. A repair crew that never arrives is cheap. If the measure does not charge for failing, an option that fails can come out best, and the measure is what needs attention. Put the two side by side, and see at which level of the job the choice turns (part 4 there). Removing the embarrassing cases with a cut-off of your own hides the trouble, and if the winner changes with the cut-off, the cut-off is your result. A level of service that a law, a contract or the people responsible require is something else. Use it, say where it comes from, and show at which level the choice would turn. Doing nothing can really be the best option. Then it should be possible to say why.
 
 Where options tie, see what the program does. Often it takes the first in the list, and the map then shows a preference that nobody has.
 

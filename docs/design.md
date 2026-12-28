@@ -21,7 +21,7 @@ Three consequences follow, and the trials in [verification.md](verification.md) 
 
 ## How a skill is written here
 
-- **It works alone, and does not do alone what others do well.** It works where none of our rules exist and can be installed by itself. That is no reason to write again what a published skill or an ordinary program already does. Where one does the job, `SKILL.md` calls it **at the step where it is needed**, with the exact command or the name of the skill, says what to keep from this page when the two differ, and says what remains undone when it is not there. A script of ours that covers part of the same ground calls it itself (`figure_check.py` calls figure-gate, `compare_decks.py` calls slidediff) and goes on without it.
+- **It works alone, and does not do alone what others do well.** It works where none of our rules exist and can be installed by itself. That is no reason to write again what a published skill or an ordinary program already does. Where one does the job, `SKILL.md` calls it **at the step where it is needed**, with the exact command or the name of the skill, says what to keep from this page when the two differ, and says what remains undone when it is not there. A script of ours that covers part of the same ground calls it itself (`figure_check.py` calls figure-gate) and goes on without it.
 - **Judgement with its reason.** A step says what it is for and when it applies. Words such as "always" and "never" are kept for the few things without exception, because an assistant follows an absolute into the cases where it is wrong.
 - **Short by default.** `SKILL.md` is read whole every time the skill opens, so it holds the moves that change the outcome and stays near 200 lines. This is a default with a reason and not a limit: what is needed at one step goes into `references/` and is named at that step, and a skill is not cut below what the work needs. When one skill was shortened by a third, each removed idea was traced back to the experience it came from, and those that carried real experience were put back. One published collection reports in its own notes that it grew a rule for every fault it met, nearly doubled in six weeks and had to be rolled back, which is the other way to get it wrong.
 - **The description decides whether it opens.** It names the situations and the words people use ("why did this change?", "is it finished?"), and says what the skill is not for, in at most 300 characters, because both tools cut what stands after that when many skills are installed.
@@ -39,13 +39,22 @@ What was going wrong decides the form, an idea taken from `writing-skills` in ob
 
 ## When a script belongs in a skill
 
-A script was added when three things held: the assistant had written the same small program many times (a scan of three months of sessions on one machine counted this: exact replacements with a count check in 155 sessions, finding a phrase in a PDF in 131, checking quotations and numbers against a source in 53), a wrong result would look like a right one, and no installed tool already did it. The last condition was checked too lightly at first: on 28 December 2026 each script was run against outside programs on the same input ([verification.md](verification.md), section 2). Most stayed, five got repairs that the comparison brought to light, two now call an outside program, and the claim of one was wrong.
+At first a script was added when the assistant had written the same small program many times, a wrong result would look like a right one, and no installed tool did the job. A scan of three months of sessions counted exact replacements with a count check in 155 of them, finding a phrase in a PDF in 131, checking quotations and numbers against a source in 53. So there were 28 scripts in December 2026, 13,700 lines and 5,400 lines of tests, kept by one person.
 
-A script is worth having even where the assistant usually gets the same answer without it. It does the same thing every time, its output can be shown to someone else, and it can run where no one is reading.
+Then their use was counted. In the first four days 21 of them were never called in real work, also in sessions that had opened the skill: ten sessions opened `findings-from-results`, and none ran its script. The assistants wrote their own few lines, fitted to the table at hand, and those gave the same figures. Run on the same input, ten to thirty lines of pandas, shell or PyMuPDF, a mature tool, or a fresh reader with one question did as well as nearly all of them, and in two cases better.
+
+A script stays or is added now when all of these hold:
+
+- a dozen lines that an assistant writes or copies from `SKILL.md` do not do it, shown on the same input;
+- no tool with users, tests and releases does it, looked for again and not from memory;
+- it is called in real work. What nobody has called after some weeks goes;
+- what it finds cannot be seen by looking, or it has to act safely where no one is watching (a restart after a crash).
+
+What it leaves out is said, and what it once knew about where faults hide goes into the text, since that outlives the program.
 
 What stays out of a skill: code for one project's data formats (it belongs in that project), checks that should run on every file whether or not anyone asks (a hook or a test in the project), and anything a mature tool already does (`SKILL.md` calls it).
 
-Each script here uses the standard library by default, so that it runs on any machine without set-up. It may call an installed program or library when that is clearly better (`pdftotext` for PDFs is one), and then says plainly what is missing when it is not there. Each starts with a docstring that ends by saying what it cannot tell you, returns a status code that means something, and has a `test_<name>.py` beside it with invented inputs.
+A script here rests on a mature library where that makes it short (PyMuPDF, python-pptx), with the dependency named in its first lines so that `uv run` fetches it, and says plainly what is missing when it is not there. Everything else is the standard library. Each starts with a docstring that ends by saying what it cannot tell you, returns a status code that means something, and has a `test_<name>.py` beside it with invented inputs.
 
 ## Five ways to deal with what exists
 
@@ -55,7 +64,7 @@ Asked for each ability inside a skill, and not for the skill as a whole:
 |---|---|---|
 | Use it as it is | it does the job, and nothing of ours changes how it is used | equivalence tests, sample size, units, Word and PowerPoint files, tracked changes, replies to reviewers |
 | Use it and add to it | it does the mechanical half, and the judgement is ours | how many repeats (theirs), whether the comparison can carry the claim (ours); how to draw (theirs), what to compare with what (ours) |
-| Join several | the job has steps that different tools do best | a revision: `kept_facts.py` for what changed, an outside program for what the change broke elsewhere, `docx` to show it |
+| Join several | the job has steps that different tools do best | a revision: `git diff --word-diff` for what changed, an outside program for what the change broke elsewhere, `docx` to show it |
 | Take over an idea, and say so | the idea is right, and the thing around it does not fit (forced steps, a second provider, a private format) | the fresh reader who gets only the text and the raw files |
 | Build | nobody has it, or what exists fails on our inputs | what still stands after a rerun; an old number that survives elsewhere in the deck; the person's own words told from those of other agents |
 

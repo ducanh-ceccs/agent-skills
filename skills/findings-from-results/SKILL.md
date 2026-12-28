@@ -106,13 +106,24 @@ A finding is robust when the sentence stays true under the other choices a reaso
 - A pass rate hides which choice breaks it, and means little across checks that measure different things.
 - When the thing you study depends on its surroundings, say whose property the sentence describes. "Night buses are used by shift workers" may be true of the bus or only of the one town with a hospital on the line.
 
-For a table of results the trying-out can be done in one command, which is worth it because by hand one or two choices get tried, and seldom the one that hurts:
+For a table of results the trying-out is a short loop. It is worth it because by hand one or two choices get tried, and seldom the one that hurts:
 
-```
-python3 scripts/claim_holds.py results.csv --case rule --value late,late/calls --claim "new < old" --unit year,site --within season --cut "calls>=5,10,20" --event "late>0"
+```python
+import pandas as pd
+d = pd.read_csv("results.csv")
+def said(t, what="late"):                                         # the comparison that the sentence makes: new against old
+    s = t.groupby("rule")[what].sum()
+    return f"{s['new']:.4g} against {s['old']:.4g}"
+print("all", said(d), "| of all calls", said(d.assign(late=d.late / d.calls.sum())))
+for by in ["season", "year", "site"]:
+    for v, t in d.groupby(by):
+        print(by, v, "alone:", said(t), "| without it:", said(d[d[by] != v]))
+for n in (5, 10, 20):
+    t = d[d.calls >= n]
+    print("calls >=", n, said(t), "| rows with the event:", (t.late > 0).sum(), "of", (d.late > 0).sum())
 ```
 
-It makes the comparison again under every measure, way of summing and cut-off you name, in each season, and with each year or site left out, and lists the ones that change the answer. It keeps breaks that come from the measuring apart from those that come from the place or the time. It also says whether the rows a cut-off picks contain the event at all, and when two equal totals hide parts that moved in opposite directions. `--help` has the other kinds of claim ("A highest", "A = B" with a margin, "peak month same"). It tries only what you name and cannot tell whether a choice is defensible, so naming the choice most able to break the sentence remains your part.
+Read which choice breaks it. A break that comes from the measuring is about your counting, one that comes from the place or the time is about the world. When the total holds and the parts do not, the total hides a move, and that is often the finding. Look also whether the rows a cut-off picks contain the event at all. The loop tries only what you name and cannot tell whether a choice is defensible, so naming the choice most able to break the sentence remains your part.
 
 ## Write it for someone outside the project
 
@@ -141,7 +152,7 @@ A new version of the model, a corrected input or another year of data raises the
 - For each sentence say which it is: stands; stands under a narrower condition; only its size, place or time moved; turned round; cannot be decided from what there is. "No longer true" by itself leaves the reader asking what fell.
 - Do not set out to save the old list. Where the new results say something else, that may be the better finding.
 
-With the sentences in a file, `python3 scripts/claim_holds.py old.csv new.csv --case rule --value late --claims claims.txt` goes through all of them on both tables and ends with a line for each.
+Write each sentence as a line of code that is true or false (`s['new'] < s['old']`), and run the list on the old and on the new table. Then no sentence is forgotten.
 
 ## Beside earlier work, and what follows
 

@@ -23,13 +23,17 @@ If the author has given you the points, write from those, and look further only 
 
 If something already sums up the day, such as a running log or session summaries, start from it. Check that it reaches the end of the day, covers every line of work and was written from what came out, not from what was planned. Then open the original records only where it is thin or contradicts itself, and for the results you are going to report.
 
-Where there is no such summary and the work was done with Claude Code or Codex, one command lays out the day:
+Where there is no such summary and the work was done with Claude Code or Codex, a few lines lay out the day:
 
-```
-python3 scripts/gather_day.py --since today --out /tmp/day.md
+```bash
+python3 scripts/said.py today --answers > day.md                                    # what the author asked, in every session, and the last words that came back
+for r in ~/work/*/; do                                                              # commits of all branches, and what is changed and not committed
+    git -C "$r" log --all --no-merges --since="$(date +%F) 00:00" --date=format:%H:%M --format="$(basename "$r") %ad %h %s"
+    git -C "$r" status --short | sed "s|^|$(basename "$r") not committed: |"
+done >> day.md 2> /dev/null
 ```
 
-It lists, over all projects, what the author asked, what came back at the end of each request, which files were written, the commits, and the files changed and not committed. `--since 2021-03-01 --until 2021-03-05` does the same for days that were skipped or for the time since the last meeting, and `--project`, `--repo` and `--folder` narrow or widen it. Looking session by session, the late one and the commit made by hand are the ones that get missed. The sheet is a map and not the update: open the session or the file behind every result you report. `python3 scripts/sessions.py messages --since today --full` gives the author's messages whole when their own words matter.
+For days that were skipped, give the first of them in place of `today`. The clock time in `--since` matters: with the date alone git starts at the present time of that day and drops the commits of the morning. Looking session by session, the late one and the commit made by hand are the ones that get missed. The sheet is a map and not the update: open the session or the file behind every result you report, since what an assistant said at the end of a turn may be wrong or overtaken. It holds private messages, so it stays with you.
 
 Whichever way, note four things:
 

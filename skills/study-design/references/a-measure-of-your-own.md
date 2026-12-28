@@ -50,34 +50,17 @@ Take the tests that can say something about your measure. A measure of a texture
 | What else it could be | Does it order the cases as something trivial would, such as size, count or level? | the number of callers |
 | Something outside it | Does it go with what it should foretell or reflect, and that was not used to build it? | callers who complain or hang up |
 
-`python3 scripts/try_measure.py my_measure.py` does all but the last. Copy `templates/measure_to_try.py`, which holds this case, put your functions in it and run it. It tries each change on two thousand random cases, or on your own, and prints the simplest case on which the measure goes the wrong way. That case is easily missed by thinking alone. For three candidates it says:
+Copy `templates/measure_to_try.py`, which holds this case as rules for the library [Hypothesis](https://hypothesis.readthedocs.io), and put your functions in it. `uvx --with hypothesis pytest -q measure_to_try.py` does the first three rows (it fetches the library the first time, so ask before): it searches two thousand cases for each rule and shrinks what it finds to the simplest one. `python3 measure_to_try.py` does the next three. For the first of three candidates it says:
 
 ```
-   a caller beyond the promise is served sooner: must go down
-     mean excess        fails in 154 of 1732  <--
-                        [53, 25] gives 19, [53, 17] gives 33
-     excess per caller  holds in all 1732
-     excess minutes     holds in all 1732
+E       assert 2.0 <= 1.5
+E       Failing test case: test_one_late_caller_served_sooner_must_not_raise_it(
+E           waits=[21, 22], ...
 ```
 
 "Mean excess", the average lateness of those who were late, sounds best of the three, and it gets worse when somebody is helped, because the least late caller leaves the average. The other two each break one of the other wishes: "excess per caller" falls to less than a third when five quick questions are added to a day of two calls, and "excess minutes" doubles with the size of the helpline.
 
-*Rare corners.* Random cases seldom reach a day on which everybody waits equally long, or one with more than ten late callers. In a trial with faults hidden in such corners our script missed two of them however long it ran, and the library [Hypothesis](https://hypothesis.readthedocs.io), which searches for them and shrinks what it finds, had both every time. Before a measure carries a claim, describe the case in its terms and let it look (`pip install hypothesis`, when the person agrees to an installation):
-
-```python
-from hypothesis import given, settings, assume, strategies as st
-
-@settings(max_examples=2000, deadline=None, database=None)
-@given(st.lists(st.integers(0, 60), min_size=1, max_size=12), st.integers(0, 11), st.integers(1, 10))
-def served_sooner_must_lower_it(waits, i, minutes):
-    assume(i < len(waits) and waits[i] > 20)
-    sooner = waits[:i] + [waits[i] - minutes] + waits[i + 1:]
-    assert measure(sooner) < measure(waits), (waits, sooner)
-
-served_sooner_must_lower_it()
-```
-
-One such function for each wish. It does not compare your measure with the established ones, which the script does, so the two go together. Without the library, say that rare corners were not searched.
+*Rare corners.* Random cases of your own making seldom reach a day on which everybody waits equally long, or one with more than ten late callers. In a trial with faults hidden in such corners a loop over random cases missed two of them however long it ran, and Hypothesis, which searches for them, had both every time. It can only do so when the case is described in its own terms (`st.lists(st.integers(0, 60), ...)`), so do not feed it days from a random generator. Without the library, say that rare corners were not searched.
 
 *The choice.* One helpline, before and after a new rota, with about as many calls: take the excess minutes of the day, and print the number of calls beside it. To compare a small helpline with a large one it would be the wrong choice; there take the excess per caller and count only those who asked for a person. Neither says whether one caller 24 minutes late is worse than 24 callers one minute late. Both call that equal, and this has to be said, since many readers would not agree.
 
