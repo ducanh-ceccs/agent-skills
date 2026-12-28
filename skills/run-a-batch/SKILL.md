@@ -42,6 +42,8 @@ For the trial job of a program that starts several processes, `uvx --from con-du
 
 **Try one job first, on each kind of machine, and open what it wrote.** It gives time and memory as measured numbers and catches the fault that would kill every job in the same way: a path that does not exist over there, a missing package, an input that was linked and not copied. If jobs differ much in size, try a large one, since the small ones say nothing about memory.
 
+**A size that never ran is not known to run.** When the real job is much larger than any trial, measure three growing sizes, the last as large as you can afford, and judge time and memory by how they grow. Say how far you extrapolate; beyond about ten times the largest measured size it is a hope. Hold the answer at each size against a case with a known result, since a program can report that it converged while its error grows. Set off each limit once on purpose, such as the one on time, because a limit that never stopped anything may not work.
+
 **Say the size before launching:** how many jobs, how long each, how many at once, when it should end. If the number has grown far beyond what the person expects, they should hear it now and not find out from the wait. Ask also what they will want to look at afterwards, and save that. Running sixty jobs again because one column was not kept is the dearest kind of rerun.
 
 **Freeze what the jobs read.** If you or somebody else goes on working in the folder, half the results come from one version of the code and half from another, and nothing fails. Run from a copy or a commit. `--uses FILE` notes a checksum per job, and `status` says when they differ.

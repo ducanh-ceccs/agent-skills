@@ -73,7 +73,7 @@
     },
     {
       "name": "companions-k-dense",
-      "description": "Skills by K-Dense-AI, fetched from their own repository at a fixed commit. Ours call them at a step: statistical-analysis, statistical-power, experimental-design, hypothesis-generation, uncertainty-and-units, paper-lookup, literature-review, citation-management, scientific-visualization",
+      "description": "Skills by K-Dense-AI, fetched from their own repository at a fixed commit. Ours call them at a step: statistical-analysis, statistical-power, experimental-design, hypothesis-generation, uncertainty-and-units, paper-lookup, literature-review, citation-management, peer-review, scientific-visualization",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
@@ -92,17 +92,18 @@
         "./paper-lookup",
         "./literature-review",
         "./citation-management",
+        "./peer-review",
         "./scientific-visualization"
       ]
     },
     {
       "name": "companions-nature",
-      "description": "Skills by Yuan1z0825, fetched from their own repository at a fixed commit. Ours call them at a step: nature-figure, nature-paper-xray, nature-response, nature-shared",
+      "description": "Skills by Yuan1z0825, fetched from their own repository at a fixed commit. Ours call them at a step: nature-figure, nature-paper-xray, nature-response, nature-shared, nature-writing",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/Yuan1z0825/nature-skills.git",
         "path": "skills",
-        "sha": "6ea4342e58661a1947bf598a93a4076214a8d8e8"
+        "sha": "ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca"
       },
       "strict": false,
       "license": "Apache-2.0",
@@ -111,8 +112,16 @@
         "./nature-figure",
         "./nature-paper-xray",
         "./nature-response",
-        "./nature-shared"
+        "./nature-shared",
+        "./nature-writing"
       ]
+    },
+    {
+      "name": "research-everything",
+      "description": "Holds nothing itself. Installs the three parts above and the two sets of companions in one step",
+      "source": "./.claude-plugin/research-everything",
+      "license": "MIT",
+      "homepage": "https://github.com/ducanh-ceccs/agent-skills"
     }
   ]
 }

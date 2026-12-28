@@ -53,6 +53,8 @@ Unless you were asked for more, keep the author's point, order, grouping and emp
 
 Small does not mean timid. If a paragraph rests on a wrong premise, changing one word in it is not a repair.
 
+When you translate, go sentence by sentence first and smooth afterwards. Terms, numbers, units, citations, conditions and the degree of certainty stay. Compare the two texts by hand at the end, since `kept_facts.py` compares one language with itself. When a text lives in two languages, look up every later change in the other one.
+
 In a proposal, an application or a contract, a verb is a promise. Ask who will deliver it, whether they can, and to whom the product belongs. Wording it down until nothing is promised is a mistake as well, because then the product is worth nothing to the reader.
 
 Then read the whole paragraph, and any text that must agree with it, such as the form that goes with the proposal. Added words often repeat what stood two lines below, and a corrected term often survives somewhere else. After a pass against overclaiming, go once from the original to your version and ask what was cut too far.
@@ -67,13 +69,13 @@ What needs your attention is the word next to the number. "A slight increase" wa
 
 ## Show it so that the owner can decide
 
-Let the owner see where something changed, from what, to what and why. Tracked changes do this, and so does a short table. For a Word file the skill `docx`, if you have it, writes real tracked changes and checks that none went in unmarked. For plain text, `git diff --no-index --word-diff old new` shows it word by word, and `latexdiff` does it for LaTeX. Changes of wording can be grouped, changes of meaning have to be seen one by one. Keep apart what you changed, what you propose, and what you noticed and left alone. Say what you deleted. Do not present something as new that was already there. When the text you check is itself a revision, say of each remark whether the sentence is new, changed or old, since the old ones may have been through review already.
+Let the owner see where something changed, from what, to what and why. Tracked changes do this, and so does a short table. For a Word file the skill `docx`, if you have it, writes real tracked changes and checks that none went in unmarked. For plain text, `git diff --no-index --word-diff old new` shows it word by word, and `latexdiff` does it for LaTeX. Changes of wording can be grouped, changes of meaning have to be seen one by one. Keep apart what you changed, what you propose, and what you noticed and left alone. Say what you deleted. When an edit leaves text elsewhere out of date, give the place, the words there now and the words you propose, and bring what is still open into the next round. Do not present something as new that was already there. When the text you check is itself a revision, say of each remark whether the sentence is new, changed or old, since the old ones may have been through review already.
 
 When the owner turns a change down, drop it everywhere it occurs, including the places that followed from it, and drop only that. "You changed my column headings" asks for the headings back and not for the whole table as it was. If you cannot tell how far an objection reaches, name what you will restore and what you will keep.
 
 ## Answer questions and comments about the text
 
-A full reply to the reviewers of a paper, with a letter and a marked manuscript, is a job of its own: open the skill `nature-response` for it, if you have it.
+A full reply to the reviewers of a paper, with a letter and a marked manuscript, is a job of its own: open the skill `nature-response` for it, if you have it. The journal decides how many files the reply has. For a few comments leave out the tracker, the statuses and the cover letter, and mark in the letter every change that is not in the manuscript yet.
 
 For a single comment, be able to say what is being asked, what is wrong if anything is, and in which version: the one submitted, the proof, or your own reply. A comment can rest on a wrong premise that the text itself invited; then make the text clearer. Do not add questions or corrections of your own to a reply that goes out in someone else's name. Tell the owner separately, and let them choose whether to raise it.
 

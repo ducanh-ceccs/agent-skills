@@ -20,6 +20,8 @@ Paths such as `scripts/...` and `references/...` start at the folder that holds 
 
 Try to write the answer of the paper in a sentence or two, and beside it the results that carry it, each with the figure or table that shows it. Everything in the main text then has a task: it leads to one of these, supports it, speaks against it, or says how far it reaches. If the sentences will not come, polishing paragraphs will not help. Go back to the results.
 
+The answer may be a phenomenon, a regularity, the condition where something stops holding, a size, a method, or a cause. A paper on any of these is complete without the others. A tested cause usually makes it stronger; one that was only made up to round it off makes it weaker, since that is the sentence a reviewer will ask about.
+
 The results can be drafted before the last runs are in, and that is a good way to see which figure or run is still missing. Give each part its question, analyse what exists, mark every open place, and word the text around it so that an unwelcome result would fit as well. A story written early pulls the numbers towards it. A figure borrowed to hold a place is not evidence, so remove it before anyone outside reads the text.
 
 Before building a whole paper or section, read a few recent papers from the target journal that do a similar job. Look for what each paragraph does for the argument, how much is explained and what the figures carry. What you want is how they reason. Copying the shape gives a text that has every part and no thread.
@@ -38,6 +40,8 @@ Come back to the contributions once the discussion is written, since what was le
 
 **The methods have to be believed on a first pass.** A competent reader goes from top to bottom and wants to feel that each step follows, before giving an hour to the equations. For the choices that matter, say what was chosen, what else was possible and on what grounds. When somebody asks "is this a standard method?", there are two good answers: a source, or a definition with what a high and a low value mean, what the measure could be mistaken for, and a word that it is yours. Separate what was tested from what was only considered. The laborious step on which the conclusion rests deserves its space, and routine conversions do not. Models go on changing after the methods were written, so hold equations, thresholds and data versions against what was actually run. Where they differ, find out which of the two departed from what was decided. It is not always the text.
 
+For each value or rule that matters, three things: where it comes from (measured, estimated, calibrated, taken from a study, a default, assumed), what using it here takes for granted, and what was done to check it. A source for the reason behind a value is no source for its size. A model is not validated by having been calibrated, and the range tried in a sensitivity test is no confidence interval. If your field has a list of what a model study should report, go through it once, such as Cao et al. (2016) for energy scenarios.
+
 **The results say what is the case.** A paragraph usually reads best when it opens with that and then gives the observations that show it, because the reader then knows what each number is for. A closing sentence that says it again helps only in a long one, and a small point is one sentence. "Figure 4 shows the distribution of" delays the result; state it and put the figure in brackets. Order the findings so that each can be pictured from what came before. From the whole to the place where there is enough data to go deep is often right, with the tests of firmness last, unless the conclusion hangs on one assumption, and then that test comes early. A term or a measure that a result depends on has to be explained before the result, and drafts that grew piece by piece often have it three paragraphs later.
 
 A reason that the study itself tested is a result. An untested one belongs to the discussion, unless the journal joins the two.
@@ -46,7 +50,7 @@ A reason that the study itself tested is a result. An untested one belongs to th
 
 **Limits tell the reader what not to conclude,** and what would lift the limit. If an unfinished check could change a result, do it before submission. If that is impossible, lower the claim and tell the reader why. Unfinished work that changes nothing for the reader stays in your notes.
 
-**The abstract is read alone,** without the terms that only the paper explains, and it is the part most often left behind when the numbers change.
+**The abstract is read alone,** without the terms that only the paper explains, and it is the part most often left behind when the numbers change. From it a reader learns what is not known and why that matters, what the study asks, what the method does to answer it, on which system and period, the main answer with what it was compared to, and the condition without which that answer would be false. These are things to cover and not sentences in a fixed order. A condition that belongs to a number in the text goes with it into the abstract. When there is a word limit, count with a program, since a guess tends to come out a few words over. The title names the system and what was found or asked, in words people would search for, and claims no more than the abstract.
 
 ## Read it as a stranger
 
@@ -95,6 +99,8 @@ What it does not look at: whether each figure was drawn from the same run as the
 ## What goes where
 
 The main text holds what the conclusion rests on and what speaks against it. The supplement holds what someone needs to check or repeat the work, and does not retell the paper. For a model that means what differs from the default, what varies between cases and what is held fixed, in words and not in variable names. How the settings were found, checked and filtered stays in the project's own files.
+
+Highlights, cover letter, the statement on data and code, the roles of the authors and the statement on the use of AI: the journal's guide says which of them exist and how long they are. For how to write each, open the file `submission-package.md` among the references of the skill `nature-writing`, if you have it, and nothing else of that skill.
 
 When the text has to get shorter, look first at the long passages that were added along the way, and at how the data were processed, which can move to the supplement and leave one sentence behind. The equations and the explanation the conclusion rests on stay.
 

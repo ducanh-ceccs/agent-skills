@@ -126,7 +126,7 @@ A parallel session or a helper starts with nothing but what you write. It cannot
 
 Some things must not travel as settled: a proposal nobody approved, your guess at the cause, a result nobody checked. Give each with its state or leave it out. A helper sent to search is told what needs explaining and not which cause you suspect, since a search aimed at one cause mostly finds support for it.
 
-Ask which of two notes is wanted. One gives context, so that the other side can think and the person can work out the details with it: the aim, the state, what is fixed, where to read, and no list of steps. The other hands over a bounded task: what to produce, what it may touch, what counts as done. Steps written into the first kind settle what the person meant to settle themselves ("Context, not instructions" in the examples).
+Ask which of two notes is wanted. One gives context, so that the other side can think and the person can work out the details with it: the aim, the state, what is fixed, where to read, and no list of steps. The other hands over a bounded task: what to produce, what it may touch, what counts as done, with the exact names, units and values the other side cannot know, and for each check the command and the output that means it passed. "Handle missing data suitably" decides nothing. Steps written into the first kind settle what the person meant to settle themselves ("Context, not instructions" in the examples).
 
 ## Let it change the work
 

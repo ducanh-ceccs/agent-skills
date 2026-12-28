@@ -1,6 +1,6 @@
 # Independent review brief
 
-Two briefs to hand to a reviewer (a colleague or a fresh assistant session). A finds out whether someone else arrives at the same reading, B has a stated claim attacked. When you want both, send A first, since a reviewer who has seen the claim can no longer work blind. Fill the brackets, delete the lines that do not apply, and send the brief with the material and nothing else: the reviewer has none of your conversation.
+Two briefs to hand to a reviewer (a colleague or a fresh assistant session). A finds out whether someone else arrives at the same reading, B has a stated claim attacked. When you want both, send A first, since a reviewer who has seen the claim can no longer work blind. Fill the brackets, delete the lines that do not apply, and send the brief with the material and nothing else: the reviewer has none of your conversation. Do not tell them what to leave alone or how serious a point is. If you expect a wrong objection, let it come and answer it.
 
 Part B is adapted from K-Dense-AI/science-superpowers, reviewer prompt of `requesting-red-team-review` (MIT, (c) 2026 K-Dense, Inc.). Part A is ours.
 

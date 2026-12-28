@@ -84,6 +84,8 @@ Then walk back link by link until you reach a measurement, a computation you can
 
 Let a machine write down what a machine can: the command, the inputs with their checksums, the state of the code, the time. Write by hand only what nobody could work out later from the files: what was set, removed or repaired and why, why this version was chosen, what it replaces, and what it must not be used for. A line each will do, beside the result.
 
+Keep what came from outside in a folder of its own, read-only, with where and when it was fetched, and write every change to a new file. Keep the environment beside the result as the lock file of the tool the project uses (`uv.lock`, `Manifest.toml`, `renv.lock`), and note the seed. Months later the packages are as likely a cause of a difference as the data.
+
 ```bash
 python3 scripts/stamp.py write fig.png fig.csv --input survey.csv --script plot.py --note "two sites removed by hand"
 python3 scripts/stamp.py check results/            # what has changed since?
