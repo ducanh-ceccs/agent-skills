@@ -99,7 +99,7 @@ SOFTWARE.
 
 Source: https://github.com/WUBING2023/PaperSpine
 
-- `skills/scientific-figures/scripts/figure_check.py` takes its way of running a plotting script, and the comparison of text boxes, from `figure_layout_probe.py`.
+- `skills/scientific-figures/scripts/figure_check.py` takes its way of running a plotting script from `figure_layout_probe.py`.
 
 ```
 MIT License
