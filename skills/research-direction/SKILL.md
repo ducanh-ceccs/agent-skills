@@ -31,7 +31,7 @@ People who ask for a direction have usually been carrying several. Look for them
 
 When their files do not show what caught their eye or why they want this, one open question is worth more than a list of options, because a list steers: "What in the results surprised you?" Put it first and alone. Below it give the direction you would take, so that a yes is enough and nobody has to wait for an answer.
 
-For an idea worth developing, say what is not known about it, why that is still so, how it could be answered, and what the different answers would mean. An idea can be changed, joined with another or dropped, with the reason. Then add ideas of your own where you see something they have not, and mark them as yours.
+For an idea worth developing, say what is not known about it, why that is still so, how it could be answered, what the different answers would mean, and what each would leave open. An outcome often fits a second explanation as well, and a case that rests on one remark is not shown to be an exception because the others differ. An idea can be changed, joined with another or dropped, with the reason. Then add ideas of your own where you see something they have not, and mark them as yours.
 
 ## Keep what was learned and question the frame
 

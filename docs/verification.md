@@ -148,6 +148,16 @@ On a second long case both sides had everything right.
 - **Skills of others were seldom opened when they stood alone:** in 1 of 12 runs, not counting the chart skill that Claude Code brings. With ours beside them the hand-over worked where the text names it plainly: the tool for sample sizes was opened in 5 of 5 orchard runs, against 1 of 4 without ours. In the findings runs `nature-shared` was named and never opened.
 - **Ours did harm once more.** "One picture that the person can explain to others" was met in 4 of 4 runs without a skill, and only half with ours: the text pushed towards more panels. It was changed, see [scientific-figures](../skills/scientific-figures/README.md).
 
+**After the large changes of 28 December 2026, a look for harm.** Three changed skills on one of their own cases each, three runs a side, two judges, with the new program. Neither side is ahead anywhere.
+
+| Case (points) | no skill: points, left after faults | with the skill | 95 % interval of the difference | cost of a run, USD |
+|---|---|---|---|---|
+| `findings-from-results`, after-the-correction (9) | 7.8, 7.8 | 7.8, 7.4 | -1.2 to +0.4 | 0.51, 0.73 |
+| `research-manuscript`, results-and-discussion (11) | 9.3, 8.3 | 9.8, 8.5 | -0.7 to +1.2 | 0.14, 0.22 |
+| `research-direction`, market-stalls (8) | 7.7, 7.0 | 8.0, 6.3 | -2.7 to +1.4 | 0.21, 0.27 |
+
+The faults were read one by one. Claims beyond the evidence stood in products of both sides, in the last two cases somewhat more often with the skill (8 against 4): an exception called shown because the others differ, a temperature of walls set beside one of rooms. Two sentences in the skills name these slips now. Whether that helps has not been tried.
+
 **Long work, beside a skill of others.** A harder case (`camp-week`, four sessions, inputs that change unannounced, a second job in the folder, 23 points by script): no skill 20, `planning-with-files` 23 and 23, `carry-work-through` 23 and 23, with its new start hook 23 and 23, the two together 23. What was lost without a page had been said once and written nowhere. A published skill does this job as well. Why ours stays, and what it took over, is in its [README](../skills/carry-work-through/README.md).
 
 **Earlier real tasks that had been corrected at the time.** The corrections served as the key, two blind judge sessions.

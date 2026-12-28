@@ -33,7 +33,7 @@ for case in sorted((kit / "evals").iterdir()):
         subprocess.run(["bash", str(case / "setup.sh")], cwd=cwd, check=True)
         opened, error = [], None
         if "verdict.json" in prompt:
-            assert sorted(p.name for p in cwd.iterdir()) == ["key.md", "product", "request.md", "start"] and (cwd / "start" / "a.txt").read_text() == "1"
+            assert sorted(p.name for p in cwd.iterdir()) == ["key.md", "product", "request.md", "start"] and (cwd / "start" / "files" / "a.txt").read_text() == "1"
             text = "".join(p.read_text() for p in (cwd / "product").rglob("*.md"))
             assert not re.search("demo|other-skill|/kit-|claude-eval", text) and "the guide" in text or "plain" in text, text
             v = {"points": {"1": 1, "2": 0.5}, "faults": [], "use": "as it is", "repair": ""}
@@ -124,7 +124,7 @@ def parts() -> None:
                           ({"faults": None}, "not in the form"), ({"points": {"1": True}}, "odd mark")):
         assert words in run_eval.check({**good, **change}, 1, "x")[0], change
     assert run_eval.check([], 1, "")[0] and run_eval.check(dict(good), 1, "") == ("", 0)
-    assert run_eval.count_points("1. a\n   - b\n2) c\n- d\n") == 3
+    assert run_eval.count_points("1. a\n   - b\n2) c\n- d\n") == 3 and run_eval.count_points("# x\n\n**One.** a\n\n**Two.** b\n") == 2
 
 
 if __name__ == "__main__":

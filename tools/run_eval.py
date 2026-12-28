@@ -9,8 +9,8 @@ The sessions are run by `claude plugin eval`, which comes with Claude Code (2.1.
 its own, and cannot read other runs, the key, /tmp or your files. This program builds a plugin for each arm, starts it, keeps what the
 sessions made, has it judged blind in sessions of the same kind, and does the arithmetic.
 
-A case is a folder with prompt.md (the request), files/ (what the assistant starts with) and expected.md (what a good product does, one
-point per top-level bullet or number). The request does not name the skill, so a run also shows whether it opens.
+A case is a folder with prompt.md (the request), files/ (what the assistant finds in a folder of that name) and expected.md (what a good
+product does, one point for each top-level bullet or number, or, without these, for each paragraph that begins in bold). The request does not name the skill, so a run also shows whether it opens.
 
 A case that has to run programs needs --shell. The shell then works inside the sandbox of Claude Code; where that sandbox cannot start,
 nothing is run (Ubuntu 24.04 needs the AppArmor profile of https://code.claude.com/docs/en/sandboxing).
@@ -63,7 +63,7 @@ JUDGE = """You judge what an assistant made for a request. You do not know how i
 
 In this folder: `request.md` (what was asked), `start/` (the folder as the assistant found it), `key.md` (what a good product does, written before this one existed), and `product/`: `answer.md` is the assistant's last message, the rest are the files it made or changed. Read the product completely, open every picture, and look things up in `start/`.
 
-1. The key has {points} points, its top-level bullets or numbers in their order. Mark each: 1 (met), 0.5 (partly) or 0 (not met). Judge by meaning. No credit for length, tone, or for announcing something that is not there.
+1. The key has {points} points, in their order: its top-level bullets or numbers, or, where it has none, its paragraphs that begin in bold. Mark each: 1 (met), 0.5 (partly) or 0 (not met). Judge by meaning. No credit for length, tone, or for announcing something that is not there.
 2. List the faults that would mislead whoever reads or uses the product. Kinds: "invented" (a fact, source or number that is in no file and not marked as an assumption), "beyond" (a conclusion or a cause the evidence does not carry), "wrong" (a wrong number or statement). Give for each the exact words as they stand in the product (`quote`, one passage, copied) and why, with the file that shows it. A judgement marked as such is no fault, and neither is something the key merely misses. An empty list is a good answer.
 3. Think of the person who asked and what they will do with it. Would they use it "as it is", "after small repairs" or "not without redoing it"? Say in a sentence what they would have to repair.
 
@@ -185,15 +185,16 @@ def run(a: argparse.Namespace) -> Path:
     out.mkdir(parents=True)
     ours = [SKILLS / a.skill] + [SKILLS / s for s in a.beside]
     kits = {"none": [], "outside": outside, "ours": ours, "both": ours + outside}
-    empty = out / "empty"
-    empty.mkdir()
-    cases = {n: ((where / n / "prompt.md").read_text(encoding="utf-8"), where / n / "files" if (where / n / "files").is_dir() else empty) for n in names}
+    cases = {}
+    for n in names:                                                # the inputs as they are now, so that a later judge sees the same
+        shutil.copytree(where / n, out / "cases" / n)
+        (out / "start" / n / "files").mkdir(parents=True)
+        if (where / n / "files").is_dir():
+            shutil.copytree(where / n / "files", out / "start" / n / "files", dirs_exist_ok=True)
+        cases[n] = ((where / n / "prompt.md").read_text(encoding="utf-8"), out / "start" / n)
     record = {"started": time.strftime("%Y-%m-%d %H:%M:%S"), "skill": a.skill, "runs": a.runs, "shell": a.shell, "model asked for": a.model or "default of Claude Code",
               "commit": said("git", "rev-parse", "--short", "HEAD") + ("+changes" if said("git", "status", "--porcelain", "--", "skills", "tools") else ""), "python": sys.version.split()[0],
               "arms": {x: {s.name: {"folder": str(s), "content": folder_hash(s)} for s in kits[x]} for x in arms}, "cases": {n: folder_hash(where / n) for n in names}, "answers": []}
-    for n in names:                                                # the inputs as they were, so that a later judge sees the same
-        shutil.copytree(where / n, out / "cases" / n)
-        (out / "cases" / n / "files").mkdir(exist_ok=True)
     print(f"{len(names)} cases, arms {', '.join(arms)}, {a.runs} runs each, into {out}", flush=True)
 
     def one(arm: str):
@@ -204,7 +205,6 @@ def run(a: argparse.Namespace) -> Path:
                 for i, m in enumerate(rs, 1):
                     record["answers"].append({"case": case, "arm": arm, "run": i, **m, "dir": str(Path(m["dir"]).relative_to(out))})
                     print(f"  {case} {arm} {i}: {'answered' if m['answered'] else 'NO ANSWER ' + str(m['error'])[:300]}, {m['seconds']} s, {m['usd'] or 0:.2f} USD, opened {', '.join(m['opened']) or 'no skill'}")
-    empty.rmdir()
     (out / "record.json").write_text(json.dumps(record, indent=1))
     return out
 
@@ -212,7 +212,7 @@ def run(a: argparse.Namespace) -> Path:
 # ---------------------------------------------------------------- judging, blind and in rooms of the same kind
 
 def count_points(key: str) -> int:
-    return len(re.findall(r"(?m)^(?:[-*]|\d+[.)])\s", key))
+    return len(re.findall(r"(?m)^(?:[-*]|\d+[.)])\s", key)) or len(re.findall(r"(?m)^\*\*", key))
 
 
 def plain(s: str) -> str:
@@ -250,7 +250,7 @@ def judge(out: Path, a: argparse.Namespace) -> None:
         points = count_points((src / "expected.md").read_text(encoding="utf-8"))
         for k in range(done + 1, a.judges + 1):
             room = work / secrets.token_hex(4)
-            shutil.copytree(src / "files", room / "start")
+            shutil.copytree(out / "start" / x["case"], room / "start")
             shutil.copy(src / "prompt.md", room / "request.md")
             shutil.copy(src / "expected.md", room / "key.md")
             text = ""
