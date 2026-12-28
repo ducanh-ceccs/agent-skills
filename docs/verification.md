@@ -25,7 +25,7 @@ The three plugins were installed, updated and removed from a copy on one machine
 
 What stays true: programs see characters and numbers, not sense. The real material came mostly from one project and two languages.
 
-**What went on 28 December 2026.** There had been 28 scripts (one of them in two skills), 13,700 lines and 5,400 of tests. Each had been tested and read by reviewers who had not written it (182 faults repaired), and none had been asked whether it was needed. So their calls were counted in the session records of the first four days, leaving out every session that built or tested the skills: 7 had been called at all (22 calls in 7 sessions) and 21 never, among them the script of a skill that had been opened in ten sessions. Four days are a short time, so a missing call alone removed nothing. Then each was run beside an outside program, a few lines written for the purpose, or a fresh reader, on the same input.
+**What went on 28 December 2026.** There had been 28 scripts (one of them in two skills), 13,700 lines and 5,400 of tests. Each had been tested and read by reviewers who had not written it (182 faults repaired), and none had been asked whether it was needed. So their calls were counted in the session records of the first four days, leaving out every session that built or tested the skills: 7 had been called at all (22 calls in 7 sessions) and 21 never, among them the script of a skill that had been opened in four sessions. Four days are a short time, so a missing call alone removed nothing. Then each was run beside an outside program, a few lines written for the purpose, or a fresh reader, on the same input.
 
 | Went | What stands in its place | On the same input |
 |---|---|---|

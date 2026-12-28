@@ -87,7 +87,7 @@ Nothing for the text. The lines of code need pandas.
 
 The method was drawn from several months of one research team's work with simulation results: what was corrected when findings were presented, and which looks turned a figure round. Tables and ideas from published skills are named in the files and in the repository's `docs/sources.md`.
 
-- **A script that went.** Until 28 December 2026 a script of 538 lines tried the choices. Its numbers agreed with pandas in 766 of 768 comparisons on five real tables. The skill was opened in ten real sessions and the script in none; assistants wrote their own few lines, which give the same figures.
+- **A script that went.** Until 28 December 2026 a script of 538 lines tried the choices. Its numbers agreed with pandas in 766 of 768 comparisons on five real tables. The skill was opened in four real sessions and the script in none; assistants wrote their own few lines, which give the same figures.
 - **On an assistant.** In a trial of an earlier version on two real tasks the answers with the skill met 11.0 of 17 points of the corrections made at the time, and without it 10.5. In one run each of the case above, the answers with and without the skill both met all its main points (read by the person who wrote the case, not blind). So a gain is not shown on single, well-posed requests, which a strong model handles unaided. In the run with the skill the assistant opened the script's help and then wrote its own calculation.
 - **Never tried:** results with a strong tree structure (people in wards in hospitals) , and use by people outside the team it comes from.
 

@@ -103,11 +103,11 @@ Let a machine write down what a machine can: the command, the inputs with their 
 Keep what came from outside in a folder of its own, read-only, with where and when it was fetched, and write every change to a new file. Keep the environment beside the result as the lock file of the tool the project uses (`uv.lock`, `Manifest.toml`, `renv.lock`), and note the seed. Months later the packages are as likely a cause of a difference as the data.
 
 ```bash
-{ echo "# $(date '+%F %T') commit $(git rev-parse --short HEAD) | two sites removed by hand"; sha256sum survey.csv plot.py fig.png; } > fig.png.sha256
+{ echo "# $(date '+%F %T') commit $(git rev-parse --short HEAD) | two sites removed by hand"; sha256sum survey.csv plot.py results/fig.png; } > results/fig.png.sha256
 for f in results/*.sha256; do sha256sum -c --quiet "$f" || echo "   see $f"; done      # what has changed since? silent when nothing has
 ```
 
-The file beside the result names its inputs, the script and the result with their checksums. `sha256sum`, which every Linux has (`shasum -a 256` on a Mac), skips the line with `#`, tells a file that was only touched from one that changed, and also notices a result that was edited by hand. Its status is 1 when something differs, so the loop can stand in front of a step that should not run on stale inputs. Check the whole folder: when a figure is made from a table that is itself out of date, only the table's file says so. If the project already has a way of recording this, use that.
+Run both from the same folder, since the file beside the result names its inputs, the script and the result by their paths from there, with their checksums. `sha256sum`, which every Linux has (`shasum -a 256` on a Mac), skips the line with `#`, tells a file that was only touched from one that changed, and also notices a result that was edited by hand. Its status is 1 when something differs, so the loop can stand in front of a step that should not run on stale inputs. Check the whole folder: when a figure is made from a table that is itself out of date, only the table's file says so. If the project already has a way of recording this, use that.
 
 When stages are rerun often, use Snakemake or DVC: `snakemake -n` names everything that follows from a changed input, with the reason. It does not notice a result that was edited by hand, which a checksum does. In Julia, DrWatson's `produce_or_load(f, params, dir; tag=true)` stores the commit in the result, but it looks at the parameters only and returns the old result when an input file has changed.
 
