@@ -59,29 +59,14 @@ A curator rewrote two museum labels and talked while doing it (`evals/museum-lab
 | `references/from-guidance-to-work.md` | from what a lead said in a meeting to work in an order |
 | `references/examples.md` | nine worked cases |
 | `templates/lesson-card.md` | one lesson in a form that can be answered with "yes" or "no, because", with a filled example |
-| `scripts/blind_test.py` | a test of written lessons against past reactions, in four steps |
-| `examples/front-desk/` | four moments written by hand, to see the format |
+| `examples/front-desk/` | four moments and three lessons written by hand, to see what a blind test needs |
 | `evals/` | three invented cases (two in Vietnamese) with the points a good answer meets |
 
-The blind test, step by step:
-
-```
-$ python3 scripts/blind_test.py find ~/.claude/projects/my-project --out moments.json --sample 30
-$ python3 scripts/blind_test.py pack examples/front-desk/moments.json --lessons examples/front-desk/lessons.md --out trial
-4 moments, 2 folders in trial. Start one fresh session in each, without your own rules and memory, for example: ...
-$ python3 scripts/blind_test.py sheet trial      # after the sessions; writes sheet.md and an empty scores.json
-$ python3 scripts/blind_test.py result trial     # here from a real trial with 16 moments
-Full hits: with the lessons 10 of 32, without 9 of 32
-...
-Moments decided by the lessons: 2 for, 1 against. A split at least this uneven comes up by chance in 100% of cases,
-so the test does not separate the lessons from general sense.
-```
-
-`find` reads the session logs of Claude Code and Codex. What it writes is private conversation, so keep it out of shared folders. The script starts no sessions and changes nothing but the folder you name.
+The blind test in five steps (`references/check-understanding.md` has them in full): choose moments in which the person reacted to a piece of work; write down for each what a prediction has to contain; let fresh sessions predict the reaction, with the lessons and without; score them in mixed order; read the misses.
 
 ## What it needs
 
-Python 3.9 or later, standard library only. Claude Code or Codex for the sessions of the blind test.
+Nothing. For a blind test, an assistant that can start fresh sessions without your own rules and memory. Whether a skill or plugin makes work better is a question for `claude plugin eval`, which is built into Claude Code.
 
 ## Where it comes from, and how far it was tried
 

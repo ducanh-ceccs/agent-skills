@@ -16,30 +16,16 @@ The files are in `assets/textile-store/before/` and `after/`. Seven notes, writt
 | Can I compare this winter with last winter? | nothing speaks against it; in fact the readings are 4 points apart |
 | What are we waiting for? | a floor survey, without who was asked |
 
-*What the checker showed* (shortened):
+*What the commands of `SKILL.md` showed* (shortened):
 
 ```
-$ python3 scripts/check_notes.py assets/textile-store/before
-7 notes in assets/textile-store/before, date of change from the file system
-
-Contents list gives the wrong line: 1
-  README.md:3  People
-      the list says line 21, it is at 18
-
-Marked as replaced or closed, and still pointed to without a word about it (candidates): 1
-  README.md:15  -> plan_2025.md
-      its line 3 says: Replaced by status.md in March.
-
-Same row and column, different numbers (candidates): 1
-  climate_notes.md:9  target relative humidity / value: 54 %
-      50 % in status.md:15
-
-No other note mentions it (candidates): 2
-  loggers_march.md:1  Loggers replaced
-      nothing in this folder leads a reader here
+[ERROR] .../drawings/room_2.pdf (at 16:16) | File not found
+nothing leads to ./loggers_march.md
+points to a closed note: ./README.md:15: ... plan_2025.md ...            its line 3 says: Replaced by status.md in March.
+$ grep -rn 'humidity' .                                                   54 % in climate_notes.md:9, 50 % in status.md:15
 ```
 
-It pointed at the two numbers and at the lost note. It could not say that they belong together.
+They pointed at the two numbers and at the lost note. They could not say that these belong together.
 
 *What was done, in this order.*
 

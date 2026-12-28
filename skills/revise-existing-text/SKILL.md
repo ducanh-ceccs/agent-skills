@@ -63,7 +63,7 @@ Results are computed again, and the text has to follow. The author has settled t
 
 What needs your attention is the word next to the number. "A slight increase" was written for 4 % and now stands beside 19 %. "The largest share" may belong to another town. "All four", "twice", "remained below", an order of names, a figure mentioned for what it no longer shows: these do not change by themselves, and the sentence with the right number and the old word is the hardest error to see. Where the meaning did change, say so to the owner before the wording, since a conclusion further on may rest on it.
 
-`python3 scripts/kept_facts.py before.docx after.docx` lists exactly these places after the update: new numbers beside unchanged words of size or order. The abstract, the conclusion, captions and any second document that repeats the number need the same update.
+`git diff --no-index --word-diff -U0 before.md after.md` shows each new number in its sentence, so read the words around it: slightly, most, twice, largest, below. The abstract, the conclusion, captions and any second document that repeats the number need the same update.
 
 ## Show it so that the owner can decide
 
@@ -84,18 +84,25 @@ For a single comment, be able to say what is being asked, what is wrong if anyth
 - Would the author still recognise their own argument and arrangement?
 - Did you say plainly what is wrong, also where the author is senior?
 
-Two commands do what rereading does badly:
+Two looks do what rereading does badly:
 
+```bash
+git diff --no-index --word-diff -U0 before.md after.md                      # every changed word in its sentence; Word files first through markitdown
 ```
-python3 scripts/kept_facts.py before after
-python3 scripts/apply_edits.py text.md edits.json --dry-run
+
+```python
+import re, sys                                                              # python3 gone.py before.md after.md
+from collections import Counter
+WATCH = r"\d[\d.,]*\d\s?%?|\d\s?%?|\[@[^\]]+\]|\\cite\w*\{[^}]+\}|\b(?:not|no|never|without|cannot|\w+n't|may|might|could|likely|suggests?|shows?|only|all|most|always|some|about|caused?)\b"
+old, new = (Counter(m.strip().lower() for m in re.findall(WATCH, open(f, encoding="utf-8").read(), re.I)) for f in sys.argv[1:3])
+print("gone:", dict((old - new).most_common()), "\nnew: ", dict((new - old).most_common()))
 ```
 
-`kept_facts.py` sets the two versions side by side (Markdown, LaTeX, text, .docx) and lists numbers and citations that are gone or new, a "not" that disappeared, sentences where "may", "some" or "suggests" gave way to something firmer or the other way round, and new numbers beside old words. It shows where to look first. A clean result does not show that the meaning survived.
+The first shows what you changed. The second counts, over the whole text, the numbers, citations, "not" and words of strength that are gone or new; a sentence that only moved does not show, and a "not" that disappeared does, however well the new sentence reads. Look up each entry in the first. Add the words of your language. A clean result does not show that the meaning survived.
 
-`apply_edits.py` is for many replacements at once. It takes them as a list and writes nothing unless each one fits exactly as often as expected, which catches the replacement that matched nothing and the one that also hit a place nobody looked at.
+Many replacements at once go wrong in two quiet ways: one matches nothing, and one also hits a place nobody looked at. The edit tools of Claude Code and Codex refuse both, one edit at a time. In a script of your own, count first and write only when every old text stands there exactly as often as expected (`assert all(text.count(old) == n for old, new, n in edits)`).
 
-For a LaTeX paper in several files, run `latexpand main.tex > whole.tex` on both versions first, since the scripts read one file.
+For a LaTeX paper in several files, run `latexpand main.tex > whole.tex` on both versions first.
 
 Neither looks at the sentences you did not touch, and there an old number or a "for this reason" whose reason was cut stays behind. A program from another project (`academic-writing-skills`, MIT) does, if it has been fetched:
 
@@ -103,6 +110,6 @@ Neither looks at the sentences you did not touch, and there an old number or a "
 python3 ~/.local/share/research-companions/academic-writing-skills/skills/academic-writing-skills/scripts/audit_revision_coherence.py compare before after
 ```
 
-Read the lines marked COHER first, then its list of passages to reread. On two versions of a well-known published paper its first line was a result that the last version still gives with the old number. Without it, take each number that `kept_facts.py` shows with fewer places than before, and search the new text for the place that is left.
+Read the lines marked COHER first, then its list of passages to reread. On two versions of a well-known published paper its first line was a result that the last version still gives with the old number. Without it, take each number that is gone or fewer than before, and search the new text for the place that is left.
 
 These questions are for you. In your reply, say which of these checks you ran and what they returned, and give the number and kind of changes, the few that affect meaning first, and what you saw and did not touch.

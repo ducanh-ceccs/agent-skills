@@ -37,22 +37,13 @@ An invented team of three looks after shared bikes. Ines leads, Omar and Lan do 
 The notes in file 7 look complete. The check against the transcript says otherwise:
 
 ```
-$ python3 ../../scripts/transcript_gaps.py 7_notes_with_places.md 6_transcript.txt --show 1
-19 places in the notes, counted by lines, cover 58 % of the 830 words of the transcript
+covered: 480 of 825 words
 
-2 stretches of 80 words or more that no place falls in, 35 % of the words, longest first:
-  lines 44-49  152 words  Speaker 1: Good, I think that is everything. Thank you both. Speaker 2: Thanks. I will stop the, ah, how do I  ...
-  lines 31-38  142 words  Speaker 1: Sorry, someone is at the door. One moment. Speaker 2: Did you see the match yesterday? Speaker 2: O ...
+150 words, lines 44-49: Speaker 2: Okay. Speaker 1: Good, I think that is everything. Thank you both. Speaker 2: Thanks. I will stop the, ah, how do I stop this. Speaker 1: The red button. Oh, before you go, one more thing. The council leaflet goes to print on Friday and they asked me for a sentence about the trial. Please do not give them thirty-one to twenty-two. ...
 
---- lines 44-49
-44  Speaker 2: Okay.
-45  Speaker 1: Good, I think that is everything. Thank you both.
-46  Speaker 2: Thanks. I will stop the, ah, how do I stop this.
-47  Speaker 1: The red button. Oh, before you go, one more thing. The council leaflet goes to print on Friday and they asked me for a sentence about the trial. Please do not give them thirty-one to twenty-two. (line shortened here)
-48  Speaker 2: I can write that.
-49  Speaker 1: Perfect. Now the red button.
-
-Read each one again and decide: nothing for the minutes, already noted under another place, or missing.
+142 words, lines 31-38: Speaker 1: Sorry, someone is at the door. One moment. Speaker 2: Did you see the match yesterday? ...
 ```
+
+(The lines of code stand in `references/long-recordings.md`.)
 
 One of the two stretches is about soup and a kitchen. The other is the request for the leaflet, made after "I think that is everything", with a deadline on the next day and a clear wish about what not to print.

@@ -1,6 +1,6 @@
 # Sheet for the hour
 
-Copy what stands below the line. Spoken text begins with `>`, so that `scripts/talk_time.py` can count it. Minutes stand in the heading, first those of the speaker, then `room` for the time in which the others talk. Delete what stays empty.
+Copy what stands below the line. Spoken text begins with `>`, so that it can be counted (the line stands in `SKILL.md`). Minutes stand in the heading, first those of the speaker, then `room` for the time in which the others talk. Delete what stays empty.
 
 ---
 

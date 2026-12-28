@@ -43,16 +43,12 @@ It opens by itself on requests such as "put what matters from today into our not
 `assets/textile-store/` holds a small invented set of notes about a museum store, before and after. One note says the humidity is held at 54 %, another says 50 %. From the folder of this skill:
 
 ```
-$ python3 scripts/check_notes.py assets/textile-store/before
-7 notes in assets/textile-store/before, date of change from the file system
-...
-Same row and column, different numbers (candidates): 1
-  climate_notes.md:9  target relative humidity / value: 54 %
-      50 % in status.md:15
-
-No other note mentions it (candidates): 2
-  loggers_march.md:1  Loggers replaced
-      nothing in this folder leads a reader here
+$ cd assets/textile-store/before && lychee --offline --include-fragments --root-dir / --no-progress './**/*.md'
+[ERROR] .../drawings/room_2.pdf (at 16:16) | File not found. Check if file exists and path is correct
+$ grep -rn 'humidity' .
+./climate_notes.md: ... 54 %       ./status.md: ... 50 %
+nothing leads to ./loggers_march.md
+points to a closed note: ./README.md:15: ... plan_2025.md ...
 ```
 
 (shortened) The lost note explains the two numbers: the old loggers read 4 points too high, so it is the same air. In `after/` that is one sentence in `climate.md`, and the target is no longer thought to have been lowered. `references/examples.md` tells the whole way.
@@ -62,12 +58,11 @@ No other note mentions it (candidates): 2
 | Part | What it gives you |
 |---|---|
 | `SKILL.md` | the judgement, about four pages |
-| `scripts/check_notes.py FOLDER` | seven checks: dead links and paths, contents lists with wrong line numbers, stated dates older than the content, closed notes that others still point to, the same passage in two notes, table values that differ, notes nothing leads to. `--base DIR` tells it where paths in the notes start, `--only` picks checks, `--json` is for other programs. It never writes |
 | `templates/entries.md` | forms for a finding, a decision, a trap and a closed note, each filled in |
 | `references/examples.md`, `evals/` | five worked cases; one exercise (in Vietnamese) |
 | `assets/textile-store/` | the example folder, before and after |
 
-It needs Python 3.8 or later and nothing else. Git is used for dates when the folder is under git. Notes have to be Markdown. The words that mark a note as closed are known in English and Vietnamese; give others with `--retired-words`.
+Nothing is needed for the judgement. For a folder with many links get [`lychee`](https://github.com/lycheeverse/lychee) (Apache-2.0, one file of 8 MB, since 2020); [`jscpd`](https://github.com/kucherenko/jscpd) (MIT, needs Node) finds passages that stand twice. Notes have to be Markdown.
 
 ## Where it comes from
 
@@ -75,7 +70,7 @@ The core is the experience of one researcher and an assistant with several hundr
 
 ## How far it was tested
 
-- **The checker on copies of two real folders** (about 400 and 40 notes), every finding looked at by hand. Wrong line numbers 10 of 10 right, stale dates 5 of 5, missing files 11 of 17 (most others were in another repository or branch). Of the candidates, 5 of 8 closed notes, 10 of 18 shared passages and 3 of 3 differing values were worth acting on. In a third folder it named 32 notes nothing led to, and 22 of them were not named in the four other indexes we searched either.
+- **A script that went.** Until 28 December 2026 a script of 604 lines looked for seven kinds of fault. On 2,246 real notes `lychee` took 3 seconds and it 41, and `lychee` had found 43 dead links that it missed. Of its other findings on two real folders, 5 of 8 closed notes, 10 of 18 shared passages and 3 of 3 differing values were worth acting on. In real work it was never called. What went with it: contents lists with wrong line numbers (17 in those notes), and table cells with the same row and column and two values.
 - **The skill in one invented case over two sessions**, once with and once without. The first session had to put a day's notes into a messy folder, the second had only the folder. Both arms kept all the facts, and both second sessions answered 8 of 8 questions. The difference was one point of 12: without the skill the correction was added under the old, wrong paragraph; with it the page was rewritten. The model did most of this unaided.
 - **Not tried:** large folders over weeks, several people writing at once, smaller models, Codex. Those are the cases it was made for, so the evidence for them is experience and not a trial.
 

@@ -21,18 +21,14 @@ An invented case. Nadia speaks for a repair café before a town committee, with 
 
 ## The minutes
 
+With the lines from `SKILL.md`:
+
 ```
-$ python3 ../../scripts/talk_time.py 4_run_sheet.md --slot 5
-110 to 150 words a minute (a usual range, not measured on you), English
-
-starts  words     speaking  planned   room  step
-  0:00     97    0:39-0:53     1:00         1 Who we are, 1 min
-  1:00     95    0:38-0:52     1:30         2 What came of it, 1:30 min
-  2:30     72    0:29-0:39     1:00         3 What became of the things, Tom, 1 min
-  3:30     56    0:22-0:31     0:45         4 What we ask, 0:45 min
-  4:15    320    2:08-2:55     4:15         all
-
-- 0:45 of the slot belong to no step
+  97 words  0.6 to 0.9 min  ## 1 Who we are, 1 min
+  89 words  0.6 to 0.8 min  ## 2 What came of it, 1:30 min
+  63 words  0.4 to 0.6 min  ## 3 What became of the things, Tom, 1 min
+  48 words  0.3 to 0.4 min  ## 4 What we ask, 0:45 min
+ 297 words  2.0 to 2.7 min  all
 ```
 
 There is air in every step, for pointing and for somebody who breaks in.

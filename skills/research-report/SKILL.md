@@ -100,11 +100,25 @@ When you rebuild a document, its earlier version is one of the sources. Note wha
 
 The usual check runs the other way, from the draft to the sources, to see whether each number and claim is right. It is needed as well, and it cannot find what is absent.
 
-```
-python3 scripts/in_source.py report.docx --source results.xlsx --source notes.md --source paper.pdf
+The mechanical part of it is short enough to write down here. It takes Markdown, text, Word, Excel, PDF and CSV; `markitdown` turns them into text (`uvx 'markitdown[all]'` when it is not installed):
+
+```python
+import re, subprocess, sys, unicodedata                            # python3 in_sources.py report.docx results.xlsx notes.md paper.pdf
+def text(f): return open(f, encoding="utf-8").read() if f.endswith((".md", ".txt", ".csv", ".tex")) else subprocess.run(["markitdown", f], capture_output=True, text=True).stdout
+def plain(s): return re.sub(r"(?<!\d)[.,]|[.,](?!\d)|[^\w.,]|_", "", unicodedata.normalize("NFKC", s).lower())
+NUMBER = r"\d[\d.,]*\d|\d"
+sources = {f: text(f) for f in sys.argv[2:]}
+flat = {f: plain(t) for f, t in sources.items()}
+numbers = {n.replace(",", "") for t in sources.values() for n in re.findall(NUMBER, t)}      # decimal commas in one of them: replace them first
+for i, line in enumerate(text(sys.argv[1]).splitlines(), 1):
+    for q in re.findall(r'["\u201c\u00ab]([^"\u201d\u00bb]{20,})["\u201d\u00bb]', line):
+        print(i, "quotation", next((f for f in flat if plain(q) in flat[f]), "NOT FOUND"), q[:80])
+    for n in re.findall(NUMBER, line):
+        if n.replace(",", "") not in numbers:
+            print(i, "number NOT FOUND", n, "|", line.strip()[:80])
 ```
 
-does the mechanical part of it, for Word, Markdown and LaTeX drafts against Word, Excel, CSV, PDF and text sources. For each quotation and number it says in which file, page or sheet it stands as written, whether it does so only after a named adjustment (line breaks, quote style, rounding), or that it stands nowhere. Reading does not do this reliably over a hundred numbers. A number listed as not found is either computed by you, in which case say from what, or wrong. When the draft writes decimals with a comma and the source with a point, add `--decimal-comma document`. Small numbers and years are found almost anywhere, and the output marks such matches as weak. A number that is found may still be the wrong number for its sentence, so read the ones that matter in place.
+A number listed as not found is either computed by you, in which case say from what, or wrong. The reverse proves little: small numbers and years stand almost anywhere, and a number that is there may be the wrong one for its sentence, so read the ones that matter in place.
 
 Where a decision rests on the text, give it and the raw files, and nothing else, to a reader who did not write it: a fresh session or a sub-agent. Ask of each number that carries a claim: from which file and cell is it, is it a mean or the best case, do the compared cases share their settings, is the stated difference what the two values give, does the caption fit, does the wording reach further than the cases that were run? A program finds none of these. (After `paper-claim-audit` in ARIS, which sends the text to a second provider; here it stays on the machine.)
 
@@ -112,7 +126,7 @@ Where a decision rests on the text, give it and the raw files, and nothing else,
 
 Write as a colleague who knows the work: the judgement, the reason, the condition, then stop. Explain by the mechanism and not by a label. "Suits the evening rush" says little. The property that makes it suit, such as when it peaks or what it moves with, says why. Do not argue against an option nobody holds. Keep out of the text the instructions you were given and your reasons for the layout. For readers outside the project, replace internal names of runs, files, versions and findings with what they stand for.
 
-A request to sound less like a machine is about how the text reads, and is no request for less content or fewer tables. The skill `humanizer`, if you have it, knows the patterns; compare the numbers, the "not" and the "may" of the two versions afterwards, because a smoother sentence loses them easily (`kept_facts.py` in the skill `revise-existing-text` does this). If you are unsure of the tone, rewrite one passage and show it before you redo the rest.
+A request to sound less like a machine is about how the text reads, and is no request for less content or fewer tables. The skill `humanizer`, if you have it, knows the patterns; compare the numbers, the "not" and the "may" of the two versions afterwards, because a smoother sentence loses them easily (`git diff --no-index --word-diff before.md after.md` shows every changed word). If you are unsure of the tone, rewrite one passage and show it before you redo the rest.
 
 A public version is not a thinner one. Taking out the working history leaves the method, the evidence, the comparison of options and the limits in place, since those are what an outsider needs to check and use the work. And a stiff formal frame, with set phrases announcing the aim and the structure, hides the reasoning as well as a diary does. Drafts often go from the one straight into the other.
 
@@ -125,6 +139,14 @@ A public version is not a thinner one. Taking out the working history leaves the
 - For a choice: was the result judged against the requirements stated at the start, also where it falls short, and does each option that was passed over appear with its best argument?
 - Which conclusions in the sources are not in the text, and did you decide that for each?
 
-`python3 scripts/prose_check.py report.md` finds what reading skips in a Markdown file: placeholders left behind, table rows with a missing cell, links to files that are not there, a section that outgrew the rest. It takes your own list of unwanted characters and phrases.
+What reading skips in a Markdown file, two programs and a search find:
+
+```bash
+npx markdownlint-cli2 --config rules.markdownlint-cli2.jsonc report.md      # rows with a missing cell, headings that jump or repeat
+lychee --offline --include-fragments report.md                              # links to files and headings that are not there
+grep -nE 'TBD|TODO|XXX|\?\?\?|lorem ipsum|citation needed' report.md         # what was left behind; add your own unwanted words
+```
+
+`rules.markdownlint-cli2.jsonc` holds `{"config": {"default": false, "MD001": true, "MD024": true, "MD051": true, "MD056": true}}`, without which it also judges line length and spacing. `lychee` is one file from its [release page](https://github.com/lycheeverse/lychee/releases). Neither is a reason to install anything for one report: without them, render the file and look at its tables and links.
 
 These questions are for you. In your reply, say which checks you ran and what they returned, and mention what the reader of the report would not see and the person who asked should know: a conclusion you left out, a step that is yours, something you could not check.
