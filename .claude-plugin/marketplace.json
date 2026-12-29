@@ -78,7 +78,7 @@
     },
     {
       "name": "companions-k-dense",
-      "description": "Skills by K-Dense-AI, fetched from their own repository at a fixed commit. Ours call them at a step: statistical-analysis, statistical-power, experimental-design, hypothesis-generation, uncertainty-and-units, paper-lookup, literature-review, citation-management, peer-review, scientific-visualization",
+      "description": "Four skills by K-Dense-AI, fetched from their own repository at a fixed commit. Ours call them at a step: tests and intervals, how many units, how to assign them, finding papers",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/K-Dense-AI/scientific-agent-skills.git",
@@ -92,18 +92,12 @@
         "./statistical-analysis",
         "./statistical-power",
         "./experimental-design",
-        "./hypothesis-generation",
-        "./uncertainty-and-units",
-        "./paper-lookup",
-        "./literature-review",
-        "./citation-management",
-        "./peer-review",
-        "./scientific-visualization"
+        "./paper-lookup"
       ]
     },
     {
       "name": "companions-nature",
-      "description": "Skills by Yuan1z0825, fetched from their own repository at a fixed commit. Ours call them at a step: nature-figure, nature-paper-xray, nature-response, nature-shared, nature-writing",
+      "description": "Four skills by Yuan1z0825, fetched from their own repository at a fixed commit. Ours call them at a step: drawing for a journal, reading one paper closely, the reply to reviewers; nature-shared holds files that the others read",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/Yuan1z0825/nature-skills.git",
@@ -117,14 +111,12 @@
         "./nature-figure",
         "./nature-paper-xray",
         "./nature-response",
-        "./nature-shared",
-        "./nature-writing",
-        "./nature-data"
+        "./nature-shared"
       ]
     },
     {
       "name": "research-everything",
-      "description": "Holds nothing itself. Installs the three parts above and the two sets of companions in one step",
+      "description": "Holds nothing itself. In Claude Code it installs the three parts above and the two sets of companions in one step; Codex does not follow dependencies, so there install the parts by name",
       "source": "./.claude-plugin/research-everything",
       "license": "MIT",
       "homepage": "https://github.com/ducanh-ceccs/agent-skills"

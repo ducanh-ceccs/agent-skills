@@ -6,7 +6,7 @@ Three files go further than an idea and follow a published source closely: `rese
 
 The parts used are under the MIT licence unless the table says otherwise. The licence of each source was read in its licence file, except where a row says how it is known. "Idea only" marks a source with no licence, or with one that does not fit this repository.
 
-Skills and programs that ours call, and that are not restated here, stand in [companions.json](../companions.json).
+Skills and programs that ours call, and that are not restated here, stand in [companions.md](companions.md).
 
 ## Published skills and tools
 

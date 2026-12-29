@@ -1,0 +1,157 @@
+{
+  "skills": {
+    "docx": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "20881307726dc87b9a1b0b2f9770ae869c2753081faedb5f89249d89a94e30a2",
+      "ref": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "skillPath": "skills/docx/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "econ-slides": {
+      "commit": "d7ca46962205951e0801802cd8a322439a6f580c",
+      "computedHash": "e3d21cad130e7fdbbcf3bda0aaafa1f830a850b3bf85cfd96071cb39960e5ad9",
+      "ref": "d7ca46962205951e0801802cd8a322439a6f580c",
+      "skillPath": "skills/econ-slides/SKILL.md",
+      "source": "hanlulong/econ-slides-skill",
+      "sourceType": "github"
+    },
+    "experimental-design": {
+      "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "computedHash": "6d55e9719ccbd50d642e1d49f6fe1683e9edaa31b88d1078a8ce36da1dfe71f9",
+      "ref": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "skillPath": "skills/experimental-design/SKILL.md",
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "sourceType": "github"
+    },
+    "humanizer": {
+      "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "computedHash": "5ecbacbfa039a4549479be8cf2e9c52ad051d6d8b615be862aa706e3d9c5c380",
+      "ref": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github"
+    },
+    "literature-review": {
+      "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "computedHash": "0bb3bac7e11a08edf1b9deb29db7eca3e33c61b00b9394e0f9b383b9bc55b5c3",
+      "ref": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "skillPath": "skills/literature-review/SKILL.md",
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "sourceType": "github"
+    },
+    "nature-data": {
+      "commit": "ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca",
+      "computedHash": "9b39a5b9f09aa3f851c00d523a74597f81c59de9f0c4561879d571f18a610c59",
+      "ref": "ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca",
+      "skillPath": "skills/nature-data/SKILL.md",
+      "source": "Yuan1z0825/nature-skills",
+      "sourceType": "github"
+    },
+    "nature-figure": {
+      "commit": "ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca",
+      "computedHash": "2cb7962e6bd5630219935b3fddc5821f6fb2e07014e59024261817e21a544265",
+      "ref": "ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca",
+      "skillPath": "skills/nature-figure/SKILL.md",
+      "source": "Yuan1z0825/nature-skills",
+      "sourceType": "github"
+    },
+    "nature-paper-xray": {
+      "commit": "ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca",
+      "computedHash": "2dac68d93f6c15c1093d3aef227a3dedf12e31c1e27739d68953e877e4ef6b28",
+      "ref": "ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca",
+      "skillPath": "skills/nature-paper-xray/SKILL.md",
+      "source": "Yuan1z0825/nature-skills",
+      "sourceType": "github"
+    },
+    "nature-response": {
+      "commit": "ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca",
+      "computedHash": "67534348ce789b79ff9e7943be575f592a6cd92fb30d960b758f965439321b5d",
+      "ref": "ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca",
+      "skillPath": "skills/nature-response/SKILL.md",
+      "source": "Yuan1z0825/nature-skills",
+      "sourceType": "github"
+    },
+    "nature-shared": {
+      "commit": "ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca",
+      "computedHash": "fc24bdfe7adbc24b82203bfc352e58a9cbb4d28e75f0f0d662ead7ee5d55e6a5",
+      "ref": "ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca",
+      "skillPath": "skills/nature-shared/SKILL.md",
+      "source": "Yuan1z0825/nature-skills",
+      "sourceType": "github"
+    },
+    "nature-writing": {
+      "commit": "ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca",
+      "computedHash": "89351aeb8e0448029046b9ff31e86b3de8450fae9307c27433c3a0680427ef73",
+      "ref": "ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca",
+      "skillPath": "skills/nature-writing/SKILL.md",
+      "source": "Yuan1z0825/nature-skills",
+      "sourceType": "github"
+    },
+    "paper-lookup": {
+      "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "computedHash": "b7fc6d2707e85a8f5673923c9bee3c25e6a8a5bc51433b79a09b5bd9f39d8008",
+      "ref": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "skillPath": "skills/paper-lookup/SKILL.md",
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "sourceType": "github"
+    },
+    "peer-review": {
+      "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "computedHash": "b626fbbbb2de1eabc016c9426481a7abfb87d76753fd41fd5b143a26d8059ca1",
+      "ref": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "skillPath": "skills/peer-review/SKILL.md",
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "sourceType": "github"
+    },
+    "pptx": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "e3c37c284de3a271a7e135d0cea5ead7cfaf002b83719d72e958963ccc5dd52f",
+      "ref": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "skillPath": "skills/pptx/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "statistical-analysis": {
+      "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "computedHash": "7428d347cfe2f52324cba1aaf30031fc480d47a65dfb932879ec25ca5c7eac7f",
+      "ref": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "skillPath": "skills/statistical-analysis/SKILL.md",
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "sourceType": "github"
+    },
+    "statistical-power": {
+      "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "computedHash": "00ea894caf662fb80b00504f8e5a60e97e973812ef9e4fa36b95d531e245b5af",
+      "ref": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "skillPath": "skills/statistical-power/SKILL.md",
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "sourceType": "github"
+    },
+    "thesis-viva": {
+      "commit": "ed4e3d962ba7d9bc3d97f8e8d05cd73085dce4f8",
+      "computedHash": "d1891e31922ee4c461de9a046b8b2db26707978561da4f530794c22ca60873b7",
+      "ref": "ed4e3d962ba7d9bc3d97f8e8d05cd73085dce4f8",
+      "skillPath": "thesis-viva/SKILL.md",
+      "source": "NoNightWatch/EZ-PhD-Mock-Viva",
+      "sourceType": "github"
+    },
+    "uncertainty-and-units": {
+      "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "computedHash": "bc34d1208291bd1dd6f107f95a1764886e321eb565e30148c10528b39ffb826f",
+      "ref": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+      "skillPath": "skills/uncertainty-and-units/SKILL.md",
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "sourceType": "github"
+    },
+    "viet-nhu-nguoi": {
+      "commit": "4d543f4652fdcf75fb46d12742aba2b596b9574e",
+      "computedHash": "bb750b0d6b0f87e8687388cee2a070ba39abd80516a0702db39d30dff0afdd74",
+      "ref": "4d543f4652fdcf75fb46d12742aba2b596b9574e",
+      "skillPath": "skills/viet-nhu-nguoi/SKILL.md",
+      "source": "anhnx000/viet-nhu-nguoi",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

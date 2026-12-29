@@ -11,7 +11,8 @@ repository says that a skill can be installed by itself:
 - no file names another skill's folder as a path it needs;
 - every test_*.py passes in the copy.
 For the repository: scripts that exist in two skills are byte-identical,
-companions.json, the skills and marketplace.json agree on the parts made by others, README.md names every skill, no long dashes, the
+the texts, the READMEs and the marketplace file name the skills of others as skills-lock.json has them and the programs in the
+version that docs/companions.md lists, README.md names every skill, no long dashes, the
 tests of tools/ pass, and a note says which sections of a long SKILL.md are lost when a session is summarized.
 
 Status 0 when everything holds, 1 otherwise, 2 for a skill that is not there. It checks form only. Whether a skill helps is a question for tools/run_eval.py
@@ -99,59 +100,98 @@ def look(name: str, d: Path, names: list[str]) -> tuple[list[str], list[str]]:
     return bad, notes
 
 
-def pins(d: dict) -> list[str]:
-    """A call that fetches a program by itself names the version that companions.json says was tried, so that no session runs one that nobody here has seen."""
-    checked, out = {c.get("package", c["name"]).lower(): c.get("version") for c in d["programs"]}, []
-    for f in [REPO / "README.md", *(REPO / "docs").glob("*.md"), *(x for x in (REPO / "skills").rglob("*") if x.suffix in (".md", ".py", ".sh") and "evals" not in x.parts)]:
-        text = f.read_text(encoding="utf-8")
+def fetched(text: str) -> list[tuple[str, str]]:
+    """Every program that a call in the text fetches by itself (uvx, npx, uv run, the dependency lines of a script), with the version it names."""
+    calls = []
+    for line in re.findall(r"\b(?:uvx|npx|uv run|uv tool run|pipx run)((?: +(?:-[\w-]+(?:=\S+)?|'[^'\n]*'|\"[^\"\n]*\"|[^\s`'\"|;&()]+))+)", text):
+        words = [w.strip("'\"") for w in re.findall(r"'[^']*'|\"[^\"]*\"|\S+", line)]
         # options that take a value of their own go first; what is fetched is the first word that is none, and every --from and --with
-        calls = []
-        for line in re.findall(r"\b(?:uvx|npx|uv run|uv tool run|pipx run)((?: +(?:-[\w-]+(?:=\S+)?|'[^'\n]*'|\"[^\"\n]*\"|[^\s`'\"|;&()]+))+)", text):
-            words = [w.strip("'\"") for w in re.findall(r"'[^']*'|\"[^\"]*\"|\S+", line)]
-            named = [words[i + 1] for i, w in enumerate(words[:-1]) if w in ("--from", "--with", "-p", "--package", "--spec") and not re.match(r"\d", words[i + 1])]
-            skip = {i + 1 for i, w in enumerate(words) if w in ("--from", "--with", "-p", "--package", "--spec", "--python", "--index-url")}
-            first = next((w for i, w in enumerate(words) if i not in skip and not w.startswith("-")), "")
-            calls += named + ([] if {"--from", "-p", "--package", "--spec"} & set(words) and named else [first])
-        for body in re.findall(r"(?ms)^# dependencies = \[(.*?)\]\s*$", text):
-            calls += re.findall(r"[\"']([^\"']+)[\"']", body)
-        calls = [m.groups() for c in calls if (m := re.match(r"(@[\w.-]+/[\w.-]+|[A-Za-z][\w.-]*)(?![\w.-]*/)(?:\[[^\]]*\])?(?:(?:==|@)([\d.]+\d)$)?", c))]
-        for name, version in calls:
-            if name.lower() in checked and version != checked[name.lower()]:
-                out.append(f"{f.relative_to(REPO)}: {name} is called {'in version ' + version if version else 'without a version'}, companions.json says {checked[name.lower()]} was tried")
-            # pandas and numpy: the version is that of the project whose code is being tried
-            elif name.lower() not in checked and not name.endswith((".py", ".sh")) and name not in ("scripts", "templates", "fetches", "that", "python", "pandas", "numpy"):
-                out.append(f"{f.relative_to(REPO)}: {name} is fetched and is not in companions.json")
-    for s in d["skills"]:
-        if set(s["trees"]) != set(s["take"]):
-            out.append(f"companions.json: trees and take differ for {s['from']}")
-        if s["from"] in (REPO / "README.md").read_text(encoding="utf-8") and f"npx skills@" in (REPO / "README.md").read_text(encoding="utf-8") and s["plugin"].startswith("companions-") and f"{s['from']}#{s['commit']}" not in (REPO / "README.md").read_text(encoding="utf-8"):
-            out.append(f"README.md installs {s['from']} at another commit than companions.json")
-    return out
+        named = [words[i + 1] for i, w in enumerate(words[:-1]) if w in ("--from", "--with", "-p", "--package", "--spec") and not re.match(r"\d", words[i + 1])]
+        skip = {i + 1 for i, w in enumerate(words) if w in ("--from", "--with", "-p", "--package", "--spec", "--python", "--index-url")}
+        first = next((w for i, w in enumerate(words) if i not in skip and not w.startswith("-")), "")
+        calls += named + ([] if {"--from", "-p", "--package", "--spec"} & set(words) and named else [first])
+    for body in re.findall(r"(?ms)^# dependencies = \[(.*?)\]\s*$", text):
+        calls += re.findall(r"[\"']([^\"']+)[\"']", body)
+    found = [m.groups() for c in calls if (m := re.match(r"(@[\w.-]+/[\w.-]+|[A-Za-z][\w.-]*)(?![\w.-]*/)(?:\[[^\]]*\])?(?:(?:==|@)([\d.]+\d)$)?", c))]
+    # pandas and numpy: the version is that of the project whose code is being tried
+    return [(n.lower(), v or "") for n, v in found if not n.endswith((".py", ".sh")) and n not in ("scripts", "templates", "fetches", "that", "python", "pandas", "numpy")]
 
 
 def outside() -> list[str]:
-    """Do companions.json, the skills and the marketplace file say the same about what comes from others?"""
-    d, out = json.loads((REPO / "companions.json").read_text(encoding="utf-8")), []
-    ours = {p.parent.name for p in (REPO / "skills").glob("*/SKILL.md")}
-    text = {n: "\n".join(f.read_text(encoding="utf-8") for f in [REPO / "skills" / n / "SKILL.md", *(REPO / "skills" / n / "references").glob("*.md")]) for n in ours}
-    calls = {**{n: u for s in d["skills"] for n, u in s["take"].items()}, **{c["name"]: c["for"] for c in d["programs"]}}
-    for name, users in calls.items():
-        for u in users:
-            if u not in ours:
-                out.append(f"companions.json: {name} is for {u}, which is no skill here")
-            elif not re.search(rf"(?i)(?<![\w-]){re.escape(name)}(?![\w-])", text[u]):
-                out.append(f"companions.json says that {u} calls {name}, and neither its SKILL.md nor its references name it")
-    for n in ours:
-        for said in re.findall(r"\bskills? `([a-z0-9-]+)`", text[n]):
-            if said not in ours and said not in calls:
-                out.append(f"{n} names the skill {said}, which is not in companions.json")
-    out += pins(d)
-    shop = {p["name"]: p for p in json.loads((REPO / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))["plugins"]}
-    for s in d["skills"]:
-        if s["plugin"].startswith("companions-"):
-            p = shop.get(s["plugin"])
-            if not p or p["source"].get("sha") != s["commit"] or sorted(p["skills"]) != sorted(f"./{n}" for n in s["take"]):
-                out.append(f"marketplace.json and companions.json differ on {s['plugin']}")
+    """Do all places that name a skill or program of others name the same one?
+
+    skills-lock.json is written by the installer `skills` itself and is the one list of skills, commits and checksums; the table in
+    docs/companions.md is the one list of programs. The texts, the READMEs and the marketplace file are held against these two."""
+    out: list[str] = []
+    read = lambda f: f.read_text(encoding="utf-8")                                                                                 # noqa: E731
+    lock, page = json.loads(read(REPO / "skills-lock.json"))["skills"], read(REPO / "docs/companions.md")
+    ours = {p.parent.name for p in SKILLS.glob("*/SKILL.md")}
+    text = {n: "\n".join(read(f) for f in [SKILLS / n / "SKILL.md", *(SKILLS / n / "references").rglob("*.md")]) for n in ours}
+    says = {f"{f.relative_to(REPO)}": read(f) for f in [REPO / "README.md", *(REPO / "docs").glob("*.md"), *(x for x in SKILLS.rglob("*") if x.suffix in (".md", ".py", ".sh") and "evals" not in x.parts)]}
+    rows = [[c.strip() for c in line.strip("|\n").split("|")] for line in page.splitlines() if line.startswith("| ")]
+    skills = {r[0].strip("`"): r for r in rows if len(r) == 6 and r[3] in ("often", "on occasion")}
+    programs = {r[0].lower(): r for r in rows if not r[0].startswith("`") and re.match(r"[\d.]+$|[0-9a-f]{40}$", r[1])}
+
+    # who calls what
+    for n in sorted(ours):
+        for said in {s for m in re.findall(r"\bskills? (`[a-z0-9-]+`(?:(?:, | and | or )`[a-z0-9-]+`)*)", text[n]) for s in re.findall(r"`([^`]+)`", m)} - ours - set(lock):
+            out.append(f"{n} names the skill {said}, which is not in skills-lock.json")
+    if set(skills) != set(lock):
+        out.append(f"docs/companions.md and skills-lock.json differ on {sorted(set(skills) ^ set(lock))}")
+    for name, row in [*skills.items(), *programs.items()]:
+        there = {n for n in ours if (re.search(rf"`{name}[`/]", text[n]) if name in skills else re.search(rf"(?i)(?<![\w-]){re.escape(name)}(?![\w-])", text[n]))}
+        users = set(re.findall(r"`([a-z-]+)`", row[2])) & ours
+        if not there and name != "skills":
+            out.append(f"docs/companions.md lists {name}, and no skill here calls it")
+        elif name != "skills" and (users - there or (name in skills and there - users)):
+            out.append(f"docs/companions.md says that {name} is called by {sorted(users)}, the texts of {sorted(there)} name it")
+        for n in users if name in skills else ():
+            if name not in says[f"skills/{n}/README.md"]:
+                out.append(f"skills/{n}/README.md does not say that the skill calls {name}")
+
+    # which version is fetched
+    for f, t in says.items():
+        for name, version in fetched(t):
+            if name not in programs:
+                out.append(f"{f}: {name} is fetched and is not in docs/companions.md")
+            elif version != programs[name][1]:
+                out.append(f"{f}: {name} is called {'in version ' + version if version else 'without a version'}, docs/companions.md says {programs[name][1]} was tried")
+        for name in re.findall(r"git clone [^\n]*?github\.com/[\w.-]+/([\w.-]+)", t):
+            if name.lower() in programs and not re.search(rf"git clone [^\n]*/{re.escape(name)}\b[^\n]*checkout[^\n]*{programs[name.lower()][1]}", t):
+                out.append(f"{f}: {name} is cloned at another commit than docs/companions.md says was tried")
+    # which skills are installed, from where, at which commit
+    told: dict[str, set[str]] = defaultdict(set)
+    for f, t in says.items():
+        for source, commit, rest in re.findall(r"skills@[\d.]+ add ([\w.-]+/[\w.-]+)(?:#(\w+))?((?:\\\n|[^\n`])*)", t):
+            if source == "ducanh-ceccs/agent-skills":
+                out += [f"{f}: installs {n}, which is no skill here" for n in re.findall(r"-s ([\w-]+)", rest) if n not in ours]
+                continue
+            theirs = {n for n, s in lock.items() if s["source"] == source}
+            names = set(re.findall(r"-s ([\w-]+)", rest)) or theirs
+            told[f] |= names
+            if not theirs or {commit} != {lock[n]["commit"] for n in theirs} or names - theirs:
+                out.append(f"{f}: installs {sorted(names)} from {source}#{commit}, skills-lock.json says otherwise")
+    shop = {p["name"]: p for p in json.loads(read(REPO / ".claude-plugin/marketplace.json"))["plugins"]}
+    parts = [s.split("/")[-1] for p in shop.values() if p["source"] == "./" for s in p["skills"]]
+    if sorted(parts) != sorted(ours):
+        out.append(f"marketplace.json: a skill of ours is in no plugin or in two: {sorted(set(parts) ^ ours) or sorted({n for n in parts if parts.count(n) > 1})}")
+    in_plugins = set()
+    for p in shop.values():
+        if isinstance(p["source"], dict):
+            for n in (s.split("/")[-1] for s in p["skills"]):
+                in_plugins.add(n)
+                s = lock.get(n, {})
+                if p["source"].get("url") != f"https://github.com/{s.get('source')}.git" or p["source"].get("sha") != s.get("commit") or f"{p['source']['path']}/{n}/SKILL.md" != s.get("skillPath"):
+                    out.append(f"marketplace.json: {p['name']} takes {n} from another place or commit than skills-lock.json")
+    if in_plugins != {n for n, r in skills.items() if r[3] == "often"}:
+        out.append(f"docs/companions.md and marketplace.json differ on what is used often: {sorted(in_plugins ^ {n for n, r in skills.items() if r[3] == 'often'})}")
+    if told["README.md"] != in_plugins:
+        out.append(f"README.md and marketplace.json install different skills of others: {sorted(told['README.md'] ^ in_plugins)}")
+    if told["docs/companions.md"] | told["README.md"] != set(lock):
+        out.append(f"no command in README.md or docs/companions.md installs {sorted(set(lock) - told['docs/companions.md'] - told['README.md'])}")
+    whole = json.loads(read(REPO / ".claude-plugin/research-everything/.claude-plugin/plugin.json"))["dependencies"]
+    if sorted(whole) != sorted(set(shop) - {"research-everything"}):
+        out.append(f"research-everything does not bring {sorted((set(shop) - {'research-everything'}) ^ set(whole))}")
     return out
 
 
