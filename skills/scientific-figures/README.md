@@ -24,18 +24,23 @@ Use it for "what should I plot?", "what does this figure say?", "this looks odd"
 | `scientific-visualization` ([K-Dense](https://github.com/K-Dense-AI/scientific-agent-skills), MIT), `nature-figure` ([nature-skills](https://github.com/Yuan1z0825/nature-skills), Apache-2.0) | plot code, styles, export, journal rules |
 | [figure-gate](https://github.com/narenp12/figure-gate) (MIT, `pip install figure-gate`) | colour-blind safety, contrast, line weight, embedded fonts of a figure going to print |
 
-## Install and call
-
-From the folder of the repository, for this skill alone:
+## Install
 
 ```bash
-mkdir -p ~/.claude/skills && cp -r skills/scientific-figures ~/.claude/skills/      # Claude Code
-mkdir -p ~/.codex/skills && cp -r skills/scientific-figures ~/.codex/skills/        # Codex
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s scientific-figures -g -a claude-code -a codex
 ```
 
-The commands on this page start in the folder of the skill. It opens by itself when a request fits. By name: `/scientific-figures` in Claude Code, `$scientific-figures` in Codex. For example:
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
+
+By name: `/scientific-figures` in Claude Code, `$scientific-figures` in Codex. It opens by itself when a request fits. For example:
 
 > Everyone who sees this bar chart says the three fertilisers are the same. The data are in yields.csv. Can you draw it so that one sees what is there?
+
+**Needs:** nothing for the text. The checker and the gallery need Python 3.9 or later with matplotlib and numpy (tried with 3.6 and 3.10).
+
+**Uses when they are there:** `dataviz`, which comes with Claude Code, or `nature-figure` (the drawing itself), [figure-gate](https://github.com/narenp12/figure-gate) (`pip install figure-gate==0.10.0`: colours some readers cannot tell apart, letters, chart form). [docs/companions.md](https://github.com/ducanh-ceccs/agent-skills/blob/main/docs/companions.md) has the command for each, what to mind, and what happens without it.
+
+The commands on this page start in the folder of the skill.
 
 ## What is in the folder
 
@@ -56,7 +61,7 @@ The commands on this page start in the folder of the skill. It opens by itself w
 python3 scripts/figure_check.py plot.py --width-mm 170 --png seen/
 ```
 
-It runs a matplotlib script, holds back the files the script would write, puts a picture of each figure into `seen/`, and compares what is on the axes with the data behind it. Run on `assets/gallery/make_gallery.py`, shortened:
+It runs a matplotlib script, writes the figures of the script into `seen/` and not where the script would, puts a picture of each figure into `seen/`, and compares what is on the axes with the data behind it. Run on `assets/gallery/make_gallery.py`, shortened:
 
 ```
 drawing.png: 2 to look at, 1 to answer
@@ -67,21 +72,14 @@ drawing.png: 2 to look at, 1 to answer
 
 LOOK is something hidden or changed without a word. ASK may well be intended. NOTE is a fact, such as "read 1,419 rows; drawn 40 points". Every save is looked at. A figure saved again under the same name counts as it was left, and the status (1 when there is a LOOK, 2 when the script failed or a figure could not be read) speaks of the files as they are at the end. Until 29 December 2026 a second save was passed over when the figure had as many parts as before, so an axis that cut the data after the first save went unseen; an outside review found it. `--help` lists every check and what the program cannot see: whether the figure answers its question, whether the numbers are right, rows dropped before plotting (unless they leave a gap), pictures already coloured, 3D panels and other plotting libraries.
 
-## Needs
-
-The text needs nothing. The checker and the gallery need Python 3.9 or later with matplotlib and numpy. Tried with Python 3.13 and matplotlib 3.10, and with Python 3.12 and matplotlib 3.6.
-
 ## Where it comes from, and how far it was tested
 
-- **The judgement** comes mostly from one researcher's corrections over nine months of drawing model results, checked against the original wording. Published skills gave single ideas: drawing to see and not to present, and taking out the dominant pattern (SNL-UCSB viz), drawing the place where two explanations part and noting what must stay (iris), when two lines may share a frame (daymade). The repository lists them in `docs/sources.md`.
-- **The checker** takes the way of running a script from `figure_layout_probe.py` in [PaperSpine](https://github.com/WUBING2023/PaperSpine) (MIT, (c) 2026 PaperSpine contributors). The checks of data against drawing are our own. The code of nine published checkers was searched first. Some look at the foot of bars, one counts points of a scatter plot outside the axes, and none at the ends of a colour scale, missing steps, bars cut at the top, zeros or ranges that differ between panels. On one real figure `figure-gate`, the most complete of them, found thin lines and labels lying on data, which ours does not look for, and did not report a density map whose peak lay far beyond the end of its colours.
-- **The checker on real work:** run on copies of 74 plotting scripts of one project, it read 85 figures. In 16 of them it found something to look at, 28 remarks in all. Each was compared with the picture or the plotted values, and all 28 were true. About 16 were worth a change, among them a bar cut off at the top of its axis, a map scale that painted a large part of the cells alike, and row names lying over the neighbouring panel. The other 12 were harmless, mostly a few values at the pale end of a logarithmic scale. Four rounds on the same figures were used to remove false alarms before this count, so expect more of them on figures of another kind. In the same pictures it missed what it does not look for, such as text lying on data.
-- **With and without the skill:** on two real earlier tasks, before the gallery and the checker existed, 8.5 of 14 points with it and 6.25 without, one session each, with chance differences up to 1.75. On the new case `bakery-mornings` two sessions with it scored 9 and 9 of 9, two without it 9 and 8, so no difference to speak of, at nearly twice the time. On `town-noise`, one session with the skill ran the checker and reported all four planted faults. That case was not run without it.
-- **Not tried:** the checker on scripts of other people or fields, R, Plotly, Windows; whether the gallery by itself changes what gets drawn.
-
-Beside programs of others, on the same input (28 December 2026, more in [docs/verification.md](../../docs/verification.md)): on 226 figures of the matplotlib gallery, drawn by other people, `figure_check.py` made 18 LOOK remarks on 16 figures; of 11 held against the picture 9 were true, 7 worth a change. The two false ones, a crash on colour scales with classes and blindness for inset panels are repaired. No other program of five saw cut scales, cut bars or missing steps. On twelve published kinds of misleading chart it finds one, figure-gate four, and seven are found by neither, so looking stays necessary. figure-gate is called when it is installed. The same day the script was cut from 830 to 496 lines: what the picture shows by itself (overlapping text, unexplained bands, one name in two colours) and what figure-gate looks for went, and so did the holding back of other files a script writes. On 70 gallery scripts and the eleven planted figures the remarks of the kept kinds are the same. Within three days it was used on two real figures.
-
-A blind trial on 28 December 2026 showed a fault of the text. Asked "can you plot that?", runs with this skill drew sheets of four and five panels where one picture was wanted, and like all other runs they drew worked-out margins and not the limit the person had asked about. Two paragraphs were added ("Asked to see a thing, draw the thing", "One request, one picture first"). On the same case the three things the person had asked for in three rounds (the limit itself, by kind of source, by region) rose from 1.4 to 2.8 of 3, and the overview of all days went. On a new case, a swimming pool closed on a Sunday, the first wording made the pictures fuller than they needed to be; with the condition that is there now all four runs drew two plain panels. One judge, four runs each.
+- **The judgement** comes mostly from one researcher's corrections over nine months of drawing model results. Published skills gave single ideas: drawing to see and not to present, and taking out the dominant pattern (SNL-UCSB viz), drawing the place where two explanations part (iris), when two lines may share a frame (daymade).
+- **The checker** takes the way of running a script from `figure_layout_probe.py` in [PaperSpine](https://github.com/WUBING2023/PaperSpine) (MIT, (c) 2026 PaperSpine contributors). The checks of data against drawing are our own; no other program of five that were tried saw cut colour scales, cut bars or missing steps.
+- **The checker on real work:** 74 plotting scripts of one project, 85 figures, 28 remarks, all true, about 16 worth a change. On 226 figures of the matplotlib gallery, drawn by other people, 18 remarks on 16 figures; of 11 held against the picture 9 were true. Of twelve published kinds of misleading chart it finds one, figure-gate four, and seven are found by neither, so looking stays necessary.
+- **With and without the skill:** two real earlier tasks, 8.5 of 14 points against 6.25, one session each; a new case, 9 and 9 of 9 against 9 and 8.
+- **It did harm once.** Asked "can you plot that?", sessions with it drew sheets of four and five panels where one picture was wanted. Two paragraphs were added; on the same case the three things the person had asked for rose from 1.4 to 2.8 of 3.
+- **Not tried:** R, Plotly, Windows; whether the gallery by itself changes what gets drawn.
 
 ## Adapt it
 

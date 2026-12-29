@@ -18,9 +18,21 @@ With the skill, the assistant starts from what the reader asked and has to decid
 
 The holidays came from one line in the diary, "no idea why", that the draft had left out. In the folder, `sources/` has the request (`message.md`), the diary, the reading notes (`reading.md`), the data (`trial.csv`), the script that made them (`make_trial.py`) and what it prints (`summary.txt`).
 
-## Install and call
+## Install
 
-Copy or link this folder to `~/.claude/skills/research-report` (Claude Code) or `~/.codex/skills/research-report` (Codex). It opens by itself on requests such as "turn these notes into a report for the head office" or "this reads like a diary". To call it by name, type `/research-report` in Claude Code or `$research-report` in Codex.
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s research-report -g -a claude-code -a codex
+```
+
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
+
+It opens by itself on requests such as "turn these notes into a report for the head office" or "this reads like a diary". By name: `/research-report` in Claude Code, `$research-report` in Codex.
+
+**Needs:** nothing.
+
+**Uses when they are there:** `humanizer` for English and `viet-nhu-nguoi` for Vietnamese (a text that sounds like a machine), `markitdown` (Word, Excel, PowerPoint and PDF sources as text), `check_against.py` of `learn-from-literature` (numbers and quotations against the sources). [docs/companions.md](https://github.com/ducanh-ceccs/agent-skills/blob/main/docs/companions.md) has the command for each, what to mind, and what happens without it.
+
+The commands on this page start in the folder of the skill.
 
 ## What is in it
 
@@ -35,10 +47,6 @@ Copy or link this folder to `~/.claude/skills/research-report` (Claude Code) or 
 
 To look up the numbers and quotations of a long report in its sources, `SKILL.md` points to `check_against.py` of the skill `learn-from-literature`. It compares characters and cannot tell whether a number belongs to its sentence, so for a few pages opening the sources is quicker and finds more. Twenty lines of Python that stood here for a day are gone: they took 12.5 for 125, said nothing about a report they could not read, and in three trials no session used them.
 
-## What it needs
-
-Nothing for the text. The check against sources uses [`markitdown`](https://github.com/microsoft/markitdown) (Microsoft, MIT) for anything that is no plain text. For Markdown reports, [`markdownlint-cli2`](https://github.com/DavidAnson/markdownlint-cli2) (MIT, needs Node) and [`lychee`](https://github.com/lycheeverse/lychee) (Apache-2.0) are worth having.
-
 ## When something else fits better
 
 - A journal paper: `research-manuscript` in this repository. For the layout and file work of a Word document: a docx skill.
@@ -49,11 +57,11 @@ Nothing for the text. The check against sources uses [`markitdown`](https://gith
 
 ## Where it comes from, and how far it was tested
 
-It was drawn from the corrections one researcher and their lead made to reports written with AI over about nine months, and from comparing those with published writing skills. Those had the check of numbers and the style of sentences. What was missing, and is the centre here, is building the argument from many sources, making the case for a change, and noticing what got lost.
+From the corrections one researcher and their lead made to reports written with AI over about nine months, compared with published writing skills. Those had the check of numbers and the style of sentences. What was missing, and is the centre here, is building the argument from many sources, making the case for a change, and noticing what got lost.
 
-- **Two scripts that went.** Until 28 December 2026 a script of 887 lines checked numbers and quotations against sources, and one of 264 lines looked for leftovers, table rows, links and headings. On a real report against two sources the lines above and the script name the same 13 items; both refuse a quotation that has lost its "not". On a file with planted leftovers `markdownlint-cli2`, `lychee` and `grep` name what the second script named, except a heading that comes back at another level. What went with them: the page on which a number stands, the nearest passage for a quotation that is not found, `.docx` read without another program, and words counted by section.
-- Whether the skill makes reports better has not been measured. An early pilot on one small clean case, two runs on each side, found no difference against the same model without it.
-- Not tried: languages other than English and Vietnamese, scanned sources.
+- **Whether it makes reports better has not been measured.** An early pilot on one small clean case, two runs a side, found no difference.
+- **The worked report** promised more than its 84 days could show until 29 December 2026. An outside reading found that, and it was put right.
+- **Not tried:** languages other than English and Vietnamese, scanned sources.
 
 ## Make it yours
 

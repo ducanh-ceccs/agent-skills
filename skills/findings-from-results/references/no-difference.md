@@ -50,7 +50,7 @@ Before counting what the runs show, count the runs. One line per planned case:
 | | not run / still running / failed / valid result | |
 
 - Not run and still running say nothing yet.
-- Failed means the run did not produce a number that can be read: it crashed, hit its time limit, or broke a quality check. A failed run is no evidence of "no effect". Note why it failed, because failures are seldom spread evenly. If the hardest cases are the ones that time out, the cases that finished are a selected group.
+- Failed means the run did not produce a number that can be read: it crashed, hit its time limit, or broke a quality check. A failed run is no evidence of "no effect". Note why it failed, because failures are seldom spread evenly.
 - A run that reports "no feasible solution" may be a result about the case or a fault in the set-up. Find out which before it is put in either column.
 - A valid result includes a valid "no difference", if it meets the conditions the skill gives for saying so.
 

@@ -92,21 +92,23 @@ Two looks at the differences do what rereading does badly:
 
 ```bash
 git diff --no-index --word-diff -U0 before.md after.md                              # every changed word in its sentence; Word files first through markitdown
-git diff --no-index --word-diff=porcelain -U0 before.md after.md | grep '^-[^-]'    # only what is gone
+git diff --no-index --word-diff=porcelain -U0 before.md after.md | grep '^-' | tail -n +2    # only what is gone; its first line is the file name
 ```
 
 Go through the second list for each "not", "may", "only", "about", number and citation that is gone, and find where it went: a "not" disappears easily, however well the new sentence reads. A paragraph that moved shows as gone and new. A clean result does not show that the meaning survived.
 
-Many replacements at once go wrong in two quiet ways: one matches nothing, and one also hits a place nobody looked at. The edit tools of Claude Code and Codex refuse both, one edit at a time. In a script of your own, count first and write only when every old text stands there exactly as often as expected (`assert all(text.count(old) == n for old, new, n in edits)`).
+Many replacements at once go wrong in two quiet ways: one matches nothing, and one also hits a place nobody looked at. Claude Code's edit tool refuses both. Codex refuses only a text that is missing; of several matches it takes the first, so give it the lines around the place. In a script of your own, count first and write only when every old text stands there exactly as often as expected (`assert all(text.count(old) == n for old, new, n in edits)`).
 
 For a LaTeX paper in several files, run `latexpand main.tex > whole.tex` on both versions first; it leaves `\subfile` as it stands, so look for that word in `whole.tex`.
 
-Neither looks at the sentences you did not touch, and there an old number or a "for this reason" whose reason was cut stays behind. A program from another project does (`academic-writing-skills`, MIT; fetch it once with `git clone --depth 1 https://github.com/WenyuChiou/academic-writing-skills ~/.local/share/research-companions/academic-writing-skills`):
+Neither looks at the sentences you did not touch, and there an old number or a "for this reason" whose reason was cut stays behind. A program from another project does (`academic-writing-skills`, MIT). Ask before fetching it the first time, and take the version that was tried:
 
-```
-python3 ~/.local/share/research-companions/academic-writing-skills/skills/academic-writing-skills/scripts/audit_revision_coherence.py compare before after
+```bash
+d=~/.local/share/academic-writing-skills
+[ -d "$d" ] || { git clone -q https://github.com/WenyuChiou/academic-writing-skills "$d" && git -C "$d" checkout -q 1878310b5fa51afabdcd1757154852a4f3e8b8cd; }
+python3 "$d/skills/academic-writing-skills/scripts/audit_revision_coherence.py" compare before.md after.md
 ```
 
-Read the lines marked COHER first, then its list of passages to reread. On two versions of a well-known published paper its first line was a result that the last version still gives with the old number. Without it, take each number that is gone or fewer than before, and search the new text for the place that is left.
+Read the lines marked COHER first, and then its list of passages to reread as well, since a stale number may stand only there. On two versions of a well-known published paper its first line was a result that the last version still gives with the old number. Without it, take each number that is gone or fewer than before, and search the new text for the place that is left.
 
 These questions are for you. In your reply, say which of these checks you ran and what they returned, and give the number and kind of changes, the few that affect meaning first, and what you saw and did not touch.

@@ -40,7 +40,7 @@ The notes in file 7 look complete. The check against the transcript says otherwi
 $ python3 ../../scripts/transcript_gaps.py 7_notes_with_places.md 6_transcript.txt --show 1
 19 places in the notes, counted by lines, cover 58 % of the 830 words of the transcript
 
-2 stretches of 80 words or more that no place falls in, 35 % of the words, longest first:
+2 stretches of 20 words or more that no place falls in, 35 % of the words, longest first:
   lines 44-49  152 words  Speaker 1: Good, I think that is everything. Thank you both. Speaker 2: Thanks. I will stop the, ah, how do I  ...
   lines 31-38  142 words  Speaker 1: Sorry, someone is at the door. One moment. Speaker 2: Did you see the match yesterday? Speaker 2: O ...
 

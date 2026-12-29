@@ -20,10 +20,21 @@ through what was said from the old version and says for each statement whether i
 A model that nobody has looked into yet, or a scenario that should have an effect and shows none: `check-a-model`. Why two
 scenarios that were meant to differ do so: `findings-from-results`. A program that crashes: a debugger.
 
-## Install and call
+## Install
 
-Copy or link this folder alone to `~/.claude/skills/trace-a-difference` or `~/.codex/skills/trace-a-difference`. It opens by itself, or with
-`/trace-a-difference` in Claude Code and `$trace-a-difference` in Codex.
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s trace-a-difference -g -a claude-code -a codex
+```
+
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
+
+It opens by itself on requests such as "why did this change?" or "where is this from?". By name: `/trace-a-difference` in Claude Code, `$trace-a-difference` in Codex.
+
+**Needs:** nothing for the text. The lines of code need pandas, and `sha256sum` (`shasum -a 256` on a Mac).
+
+**Uses when they are there:** datacompy (large tables; it fetches 457 MB, so the assistant asks first), Snakemake or DVC (chains that are rerun), `strace`, `nature-data` (the statement on data in a paper), pooch, reuse and frictionless (data from outside, licences, describing a table). [docs/companions.md](https://github.com/ducanh-ceccs/agent-skills/blob/main/docs/companions.md) has the command for each, what to mind, and what happens without it.
+
+The commands on this page start in the folder of the skill.
 
 ## What is in it
 
@@ -52,13 +63,10 @@ Snakemake or DVC keep track better than checksum files do.
 
 - The join on two published versions of a table with 23,000 rows and 130 columns: the same 65 changed columns as `datacompy`, in 1.6 against 2.0 seconds.
 - The checksum lines on a chain of three files: silent when an input was only touched, right when an input, the script or the figure was changed.
-- Two scripts that went. Until 28 December 2026 one of 728 lines compared tables and one of 483 kept stamps. The first found the key by itself, read
-  decimal commas and units, and recognised months as columns; you now have to look at the header and say these things. The second followed a chain of
-  stamps to its end. In real work neither was called.
-- In an earlier trial an assistant (Codex) read the skill and then compared the two tables with code of its own. It named the causes all the same.
-
-- `references/data-from-outside.md`, on three invented cases (a repository that goes public, a paragraph on data whose version the article does not describe, a script that fetches from a portal), judged blind against keys written before the page. Sonnet 5.6 met 20.5 of 24 points without the skill and 22 with it, one run each, which tells nothing. Haiku 5.5 met 65 % without, 87 % when told to read the page (three runs each). On two of the cases the skill as it was before brought 80 % and the page 86 %, a difference that chance can make. What only the page moved: a map may carry another licence than its table, the fetched file has to be kept, a correction that nobody described is named as such. Haiku also filled the form with things nobody had recorded; a sentence against that was added and did not cure it.
-- Left to themselves, 16 Sonnet sessions on eight requests of both kinds opened none of the skills, and Haiku, with the skill named, opened the page in 2 of 32. Name the page if you want it used.
+- An assistant that had read the skill (Codex) compared the two tables with code of its own, and named the causes all the same.
+- **The page on data of others,** three invented cases, marked blind: the larger model met 20.5 of 24 points without the skill and 22 with it, one run each, which tells nothing. The smaller one met 65 % without and 87 % when told to read the page. What only the page moved: a map may carry another licence than its table, and the fetched file has to be kept.
+- **The page is hardly opened unless named:** 16 sessions of the larger model on requests of this kind opened none of the skills. Name it when you want it used.
+- **The join read a blank as a fall to zero** until 29 December 2026, which is right for amounts and wrong for a temperature or a price. An outside reading found that.
 
 Not tried: comparing model fields on grids, databases, more than two versions at once.
 

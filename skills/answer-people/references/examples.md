@@ -22,7 +22,7 @@ The sugar question goes to the user, apart from the message.
 
 She will ask again. The records hold the line, the stop and the minute for every trip, and the roadworks touched four of twenty lines. An hour of work gives this: the four lines fell by 21 points, the other sixteen by 6.
 
-*Better:* "Roughly a third. The four lines through the roadworks fell by 21 points, the other sixteen by 6. So about 6 points happened everywhere, and those are not the roadworks. What they are I cannot say from these records; the new timetable began in the same week. The figures by line are in the attached sheet, second tab."
+*Better:* "Roughly a third. The four lines through the roadworks fell by 21 points, the other sixteen by 6. So about 6 points happened everywhere. If the works did not slow those lines as well, by pushing cars into their streets, they are not the roadworks. What they are I cannot say from these records; the new timetable began in the same week. The figures by line are in the attached sheet, second tab."
 
 *For the user:* the third is 3 of 9 points, because those four lines carry a fifth of the trips. If the 6 points turn out to be the timetable, it is the planning team's subject. You may want to warn them before she calls.
 
@@ -73,15 +73,15 @@ All four come in the thread of a small team whose members know the matter.
 
 **"Are forty answers enough?"**
 
-- *Draft:* four sentences on sampling, a link to a calculator, a remark on the people who never answer, and the offer to ask twenty more.
-- *Sent:* "For how many of our 160 members want the early hours, yes, to about 13 points either way. For comparing young and old, no."
+- *Draft:* four sentences on sampling, a link to a calculator that gives "13 points either way", and the offer to ask twenty more. That the forty are those who chose to reply stands in the third sentence.
+- *Sent:* "Not to say how many of our 160 members want the early hours: those who want them are likelier to have replied. Ask twenty drawn by lot, and ring the ones who stay silent."
 
 **"Do the visitor numbers include school classes?"**
 
 - *Draft:* "The numbers come from the sensor at the main entrance, which was installed in 2019 and counts everyone who passes. Classes use the side door, for reasons of safety. There has been some discussion about a second sensor. The bookings would allow an estimate, which has not been made so far."
 - *Sent:* "No. Classes come in by the side door, which has no counter. By the bookings, May is about 900 too low."
 
-Each reply is the yes or no and the half sentence without which it would be misread: the wrong file beside the right one, the question for which forty are too few, how much is missing. For the third, the estimate was made before answering, because "not made so far" would have brought the next question. How the sensor works and why the export was repeated goes to nobody. That a wrong plan is still in the folder is something the sender may want to clear up, so it stands in the note to them.
+Each reply is the yes or no and the half sentence without which it would be misread: the wrong file beside the right one, who the forty are, how much is missing. The calculator was right for forty names drawn by lot, and these were not; a margin that does not fit the case is worse than none. For the third, the estimate was made before answering, because "not made so far" would have brought the next question. How the sensor works and why the export was repeated goes to nobody. That a wrong plan is still in the folder is something the sender may want to clear up, so it stands in the note to them.
 
 **"Can the gala move to the small pool on the 14th?"**
 

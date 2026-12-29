@@ -17,16 +17,21 @@ Above, what usually comes back for "make slides of this report". Below, the same
 
 Something else fits better for one figure (`scientific-figures`), for a written report (`research-report`), for working out what the findings are (`findings-from-results`), and for a wording fix, which needs no skill.
 
-## Install and call
+## Install
 
-From the folder of the repository, for this skill alone:
-
-```
-mkdir -p ~/.claude/skills && cp -r skills/research-slides ~/.claude/skills/      # Claude Code
-mkdir -p ~/.codex/skills && cp -r skills/research-slides ~/.codex/skills/        # Codex
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s research-slides -g -a claude-code -a codex
 ```
 
-The commands on this page start in the folder of the skill. It opens by itself when a request is about a talk or a deck. By name: `/research-slides` in Claude Code, `$research-slides` in Codex.
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
+
+It opens by itself when a request is about a talk or a deck. By name: `/research-slides` in Claude Code, `$research-slides` in Codex.
+
+**Needs:** nothing for the text. `decks.py` needs python-pptx, which `uv run` fetches; the contact sheets of the sample decks need LibreOffice and `pdftoppm`.
+
+**Uses when they are there:** `pptx` (making and changing the file), `econ-slides` (a talk in LaTeX Beamer), `scientific-figures` for a single figure. [docs/companions.md](https://github.com/ducanh-ceccs/agent-skills/blob/main/docs/companions.md) has the command for each, what to mind, and what happens without it.
+
+The commands on this page start in the folder of the skill.
 
 ## What a request and an answer look like
 
@@ -63,25 +68,14 @@ The titles alone read smoothly in the new order, which is why such things are fo
 
 It changes nothing. When 3,400 became 3,900 on one slide, it shows both and names every other slide and note that still says 3,400. Words inside pictures, colours and positions are not seen.
 
-## What it needs
-
-Python 3.9 or later and python-pptx (MIT) for the script and the sample decks (`uv run` fetches it), and LibreOffice with `pdftoppm` for the contact sheets.
-
-It goes well with a tool that makes the file: the `pptx` skill of Anthropic's document skills for building and checking .pptx files, or a Beamer skill for LaTeX. The published `academic-pptx` skill (Gabberflast, MIT) has compact rules for type sizes, citations and timing. It gives one fixed order of sections, which this skill does not.
-
 ## Where it comes from, and how far it was tested
 
-The advice comes from about eight months of one research group's decks: progress talks, a university seminar, conference talks and a class, with what the lead and the presenter said about them. It was compared with published advice on talks (Simon Peyton Jones on research talks, Jonathan Shewchuk on academic talks, Naegle's ten simple rules for slides), and narrowed where that advice, or a second deck of the same group, said something else.
+From about eight months of one research group's decks: progress talks, a university seminar, conference talks and a class, with what the lead and the presenter said about them. Compared with published advice (Simon Peyton Jones on research talks, Jonathan Shewchuk on academic talks, Naegle's ten simple rules for slides), and narrowed where that advice, or a second deck of the same group, said something else.
 
-What was tried in December 2026:
-
-- `decks.py` on two versions of a real deck of 145 and 173 slides without title placeholders, in 2.5 seconds: the same slides gone, new and moved as the two scripts of 856 lines that stood here until 28 December 2026, but for four of 38. On a pair of ten slides with twelve planted changes it reports ten; the old pair reported seven by itself. The old scripts also read Beamer sources, named the words first met on a dropped slide and listed the new neighbours. In three real sessions that opened this skill neither was run.
-- Three real requests, each answered once with the skill and once without, by the same model, scored by hand against a list written before the answers: is this background slide needed, 5.5 against 4 of 7; I moved two slides, is the story still fine, 7.5 against 7 of 9; is the flow fine now, 6.5 against 6.5 of 8. The person scoring knew which was which, one run each, and the advice for the first two had been written with these requests in view. So: no harm, perhaps a little help, and a strong model does much of this unaided. In the last case both answers proposed a new order for the whole deck where a few merges had been enough; a paragraph on that was added afterwards and not tested.
-- The sample decks pass a schema check and were looked at slide by slide in LibreOffice, not in PowerPoint or Google Slides.
-
-Not tested: decks in languages written without spaces, talks of an hour or more, posters, and whether listeners understand more. The advice comes from one group in one field, with mostly technical listeners.
-
-
+- **`decks.py`** on two versions of a real deck of 145 and 173 slides: which slides went, came and moved, in 2.5 seconds. On a pair of ten slides with twelve planted changes it reports ten.
+- **Three real requests,** once with and once without, scored by hand by somebody who knew which was which: 5.5 against 4 of 7, 7.5 against 7 of 9, 6.5 against 6.5 of 8. The advice for the first two had been written with these requests in view. So: no harm, perhaps a little help.
+- **The sample decks** were looked at in LibreOffice, not in PowerPoint or Google Slides.
+- **Not tried:** talks of an hour or more, posters, and whether listeners understand more.
 
 ## Making it yours
 

@@ -89,11 +89,11 @@ Failing to find a difference is not finding that there is none.
 | includes zero and also differences big enough to matter | the data cannot tell |
 | excludes a benefit of the size claimed, but not harm | no benefit of that size |
 | lies wholly inside a range too small to matter, set with a reason | no difference that matters |
-| excludes zero | a difference exists; whether it matters depends on where the whole interval lies |
+| excludes zero | the data speak for a difference, unless it was picked from many; whether it matters depends on where the whole interval lies |
 
 Most rows are adapted from Light0305/Light-Science, `light-analysis` (MIT, (c) 2026 Light0305).
 
-The table is for results with chance in them. The interval and the test are the business of a statistics tool (the skill `statistical-analysis`, if you have it; for "no difference" ask it for an equivalence test). A run that failed, is still going or has not been looked at fits no row: call it not assessed, and do not count it among the cases without an effect. When the model gives the same answer each time, give the size of the difference and hold it against a size that matters and against what the calculation itself leaves open. `references/no-difference.md` says how, and what to do when one effect is significant and another is not.
+The table is for results with chance in them. The interval and the test are the business of a statistics tool (the skill `statistical-analysis`, if you have it; for "no difference" ask it for an equivalence test). Take the interval and the test from it, and leave its order of work and its form of report, which are made for one planned test. Without it compute the interval yourself, say how, and do not write "no difference" without one. A run that failed, is still going or has not been looked at fits no row: call it not assessed, and do not count it among the cases without an effect. If the hardest cases are the ones that did not finish, those that did are a selected group, whatever the comparison shows. When the model gives the same answer each time, give the size of the difference and hold it against a size that matters and against what the calculation itself leaves open. `references/no-difference.md` says how, and what to do when one effect is significant and another is not.
 
 Where many people plan as if an effect were there, its absence can be the most useful thing you found. Then say first how large an effect you would have seen.
 
@@ -111,7 +111,7 @@ A finding is robust when the sentence stays true under the other choices a reaso
 - A pass rate hides which choice breaks it, and means little across checks that measure different things.
 - When the thing you study depends on its surroundings, say whose property the sentence describes. "Night buses are used by shift workers" may be true of the bus or only of the one town with a hospital on the line.
 
-For a table of results the trying-out is a short loop, ready to copy in `references/exploring.md` (last part). It is worth it because by hand one or two choices get tried, and seldom the one that hurts. A break that comes from the measuring is about your counting, one that comes from the place or the time is about the world. When the total holds and the parts do not, the total hides a move, and that is often the finding.
+For a table of results the trying-out is a short loop, ready to copy in `references/exploring.md` (last part). It is worth it because by hand one or two choices get tried, and seldom the one that hurts.
 
 ## Write it for someone outside the project
 
@@ -142,8 +142,6 @@ Many analyses usually hold a few findings. Merge results that say the same thing
 When you start from someone else's list or draft, know what became of every item, including the comparisons, explanations and limits inside it, which are easily lost in a rewrite. Tell its author which ones you merged, corrected or dropped, and why, in your reply unless the text itself is meant to carry it. If readers may already have heard something wrong, correct it in the text.
 
 Work from the team's own list where there is one. When you see something new, offer it beside the list as a proposal with its basis, since readers take every line of the list for agreed.
-
-When a new version of the model, a corrected input or another year replaces the results, go through the sentences and not through the numbers, since every number will have moved. For each say whether it stands, stands under a narrower condition, moved only in size, place or time, turned round, or cannot be decided from what there is. `references/after-a-rerun.md` has the rest.
 
 ## Beside earlier work, and what follows
 

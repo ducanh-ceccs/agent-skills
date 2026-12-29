@@ -20,10 +20,21 @@ dead?", stopping, starting again. For five jobs of two minutes a loop will do. I
 that depend on each other, use Slurm or Snakemake for handing out the work. The parts here still tell you what those do not: a
 result that is too short, a job that has gone quiet, results made with another version of the code. Which runs are worth doing is a question for `study-design`.
 
-## Install and call
+## Install
 
-Copy or link this folder alone to `~/.claude/skills/run-a-batch` or `~/.codex/skills/run-a-batch`. It opens by itself, or with
-`/run-a-batch` in Claude Code and `$run-a-batch` in Codex.
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s run-a-batch -g -a claude-code -a codex
+```
+
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
+
+By name: `/run-a-batch` in Claude Code, `$run-a-batch` in Codex.
+
+**Needs:** `bash`, `flock`, `timeout` and GNU `xargs`, which every Linux has (macOS: `brew install bash flock coreutils findutils`, not tried). One machine, and one result file for each job.
+
+**Uses when they are there:** GNU parallel or pueue (handing out jobs, one queue for several batches), Snakemake, con-duct (memory of a job with several processes), `strace`. [docs/companions.md](https://github.com/ducanh-ceccs/agent-skills/blob/main/docs/companions.md) has the command for each, what to mind, and what happens without it.
+
+The commands on this page start in the folder of the skill.
 
 ## A batch in five lines
 
@@ -61,21 +72,15 @@ The job has to write to the place it is given. For a program with a fixed output
 
 Needs bash, `flock`, `timeout` and GNU `xargs`, which every Linux has. On a Mac they come with `brew install flock coreutils findutils`; not tried there.
 
-## How far it was tested
+## Where it comes from, and how far it was tested
 
-`templates/test_batch.py` runs eight short jobs, three at once: one fails, one hangs, one is killed, and the launcher is killed with signal 9 while three jobs run and started again beside them. No job ran twice at the same time or was done again, never more ran at once than allowed, no cut result got its real name, and each failure had its cause in the status.
+From batches of model runs on a few shared machines over some months.
 
-A second part changes things behind the back of a finished batch. A changed input, another command, a result altered by hand: each is shown as out of date with the name of the file and made again. A file that was only touched is not. A job that failed and left half a file, and then ended well without writing, has no result. An input replaced while a job reads it makes the job fail. The first version of `batch.sh` (28 December 2026) got the first and the fourth of these wrong and called the batch done; an outside review found it.
-
-A second attack the same day, 100 rounds of random kills, stops, double starts and changed inputs, left no torn and no stale result. It did find that a job whose first step failed could still count as done, that a changed variable went unseen and that `places 0` opened the gate. So `job()` now stops at its first failing step: a `grep` that finds nothing fails the job, unless you write `|| true` behind it. A result made with an older copy of this file shows as old when `job()` uses a variable.
-
-Until 28 December 2026 this folder held a wrapper, a status program and a launcher, about 960 lines. In the same trial they and the 60 lines ended alike, and in four days of real use they were not called. What went with them and has not come back: processor time, an estimate of the end, records of batches on other machines.
-
-In model sessions on a new case (24 jobs, one failing, one that hangs, one that ends well with a cut file) the assistant took the older template, named the three with their causes and left nothing running. Without the skill it gave the same answer, with a launcher of 81 lines written for the occasion. On a batch of a few minutes, then, the gain is a launcher that has been tested by breaking it, and not a better answer.
-
-Not tried: Slurm, locks on a network drive, batches over days, a Mac.
-
-Beside programs of others, on the same input (28 December 2026): with the launcher killed in the middle, GNU parallel, pueue, rush and Snakemake started living jobs a second time. With the lock inside the job none did.
+- **`batch.sh` was broken on purpose.** Eight short jobs, three at once: one fails, one hangs, one is killed, the launcher is killed and started again beside three living jobs. No job ran twice, never more than allowed, no cut result got its real name, each failure had its cause in the status. Then inputs, command and results were changed behind its back: each result that no longer fits is shown as old with the name of the file and made again. 100 rounds of random kills and restarts left no torn and no stale result.
+- **It had faults that nobody saw at first:** a job whose first step failed could count as done, a folder in place of a file mixed the leavings of two attempts. Three outside looks found them.
+- **Beside others:** with the launcher killed in the middle, GNU parallel, pueue, rush and Snakemake started living jobs a second time. With the lock inside the job none did.
+- **In a model session** on 24 invented jobs the answer with and without the skill was the same. The gain is a launcher that was tested by breaking it, and not a better answer.
+- **Not tried:** Slurm, locks on a network drive, batches over days, a Mac.
 
 ## Make it yours
 

@@ -64,7 +64,7 @@ Settle this order before you work on the wording. A sentence polished in a secti
 
 ## Keep the reasons, drop the diary
 
-An earlier attempt belongs in the text when its weakness is a reason for what you do now, or when a reader is bound to ask why you did not do it. One sentence is often enough. The order in which things happened, version names, and trials that led nowhere do not belong. A mistake that was made and repaired belongs only if the reader has seen the wrong numbers.
+An earlier attempt belongs in the text when its weakness is a reason for what you do now, or when a reader is bound to ask why you did not do it. One sentence is often enough. The order in which things happened, version names, and trials that led nowhere do not belong, unless the reader might try the same next; then one line says why it failed. A mistake that was made and repaired belongs only if the reader has seen the wrong numbers.
 
 The opposite mistake is as common. "We use method C" with no word on what else was considered leaves a reviewer unable to judge the choice.
 
@@ -100,7 +100,7 @@ When you rebuild a document, its earlier version is one of the sources. Note wha
 
 The usual check runs the other way, from the draft to the sources, to see whether each number and claim is right. It is needed as well, and it cannot find what is absent.
 
-For a text of a few pages, open each source and look the numbers up: that is quick, and it also shows whether the number belongs to the sentence. For a long report, or many notes, the program `check_against.py` of the skill `learn-from-literature`, if you have it, does the mechanical part: `uv run .../check_against.py report.md results.csv paper.pdf` lists the numbers and quotations that stand in no source, stand on another page than the one named, are only a rounding, or lost a "not" at the front. Word and Excel files go through `markitdown` first (`uvx 'markitdown[all]==0.1.10' results.xlsx > results.md`); look whether text came out at all. A number it does not find was computed by you, in which case say from what, or is wrong. The reverse proves little, since small numbers and years stand almost anywhere.
+For a text of a few pages, open each source and look the numbers up: that is quick, and it also shows whether the number belongs to the sentence. For a long report, or many notes, the program `check_against.py` of the skill `learn-from-literature`, if you have it, does the mechanical part: `uv run .../check_against.py report.md results.csv paper.pdf` lists the numbers and quotations that stand in no source, stand on another page than the one named, are only a rounding, or lost a "not" at the front. Word and Excel files go through `markitdown` first (`uvx 'markitdown[all]==0.1.10' results.xlsx > results.md`); look whether text came out at all. A number it does not find was computed by you, in which case say from what, stands there in another form (converted, rounded, as a word, in a picture), or is wrong. The reverse proves little, since small numbers and years stand almost anywhere.
 
 Where a decision rests on the text, give it and the raw files, and nothing else, to a reader who did not write it: a fresh session or a sub-agent. Ask of each number that carries a claim: from which file and cell is it, is it a mean or the best case, do the compared cases share their settings, is the stated difference what the two values give, does the caption fit, does the wording reach further than the cases that were run? A program finds none of these. (After `paper-claim-audit` in ARIS, which sends the text to a second provider; here it stays on the machine.)
 
@@ -108,7 +108,7 @@ Where a decision rests on the text, give it and the raw files, and nothing else,
 
 Write as a colleague who knows the work: the judgement, the reason, the condition, then stop. Explain by the mechanism and not by a label. "Suits the evening rush" says little. The property that makes it suit, such as when it peaks or what it moves with, says why. Do not argue against an option nobody holds. Keep out of the text the instructions you were given and your reasons for the layout. For readers outside the project, replace internal names of runs, files, versions and findings with what they stand for.
 
-A request to sound less like a machine is about how the text reads, and is no request for less content or fewer tables. The skill `humanizer`, if you have it, knows the patterns. Use it for form only: a "may" that marks something untested stays, and so does a contrast that corrects what readers believe. Compare the numbers, the "not" and the "may" of the two versions afterwards, because a smoother sentence loses them easily (`git diff --no-index --word-diff before.md after.md` shows every changed word). If you are unsure of the tone, rewrite one passage and show it before you redo the rest.
+A request to sound less like a machine is about how the text reads, and is no request for less content or fewer tables. The skill `humanizer` for English and `viet-nhu-nguoi` for Vietnamese, if you have them, know the patterns. Use them for form only. Tell `humanizer` to add no fact and to keep the order, since its own text allows both. A "may" that marks something untested stays, and so does a contrast that corrects what readers believe. Afterwards compare the two versions word by word (`git diff --no-index --word-diff before.md after.md`): numbers, "not" and "may" that are gone, and facts that have come in. If you are unsure of the tone, rewrite one passage and show it before you redo the rest.
 
 A public version is not a thinner one. Taking out the working history leaves the method, the evidence, the comparison of options and the limits in place, since those are what an outsider needs to check and use the work. And a stiff formal frame, with set phrases announcing the aim and the structure, hides the reasoning as well as a diary does. Drafts often go from the one straight into the other.
 
@@ -121,14 +121,6 @@ A public version is not a thinner one. Taking out the working history leaves the
 - For a choice: was the result judged against the requirements stated at the start, also where it falls short, and does each option that was passed over appear with its best argument?
 - Which conclusions in the sources are not in the text, and did you decide that for each?
 
-What reading skips in a Markdown file, two programs and a search find:
-
-```bash
-npx markdownlint-cli2@0.25.0 --config rules.markdownlint-cli2.jsonc :report.md     # rows with a missing cell, headings that jump or repeat
-lychee --offline --include-fragments report.md                              # links to files and headings that are not there
-grep -niE 'TBD|TODO|XXX|\?\?\?|lorem ipsum|citation needed' report.md         # what was left behind; add your own unwanted words
-```
-
-`rules.markdownlint-cli2.jsonc` holds `{"config": {"default": false, "MD001": true, "MD024": true, "MD051": true, "MD056": true}}`, without which it also judges line length and spacing. Keep the colon before the name: without it, a name with a typing error or with round brackets gives "0 issues in 0 files". `lychee` is one file from its [release page](https://github.com/lycheeverse/lychee/releases). Neither is a reason to install anything for one report: without them, render the file and look at its tables and links.
+Two looks that reading skips: render the file and look at its tables and links, and search it for what was left behind (`grep -niE 'TBD|TODO|XXX|\?\?\?|lorem ipsum|citation needed' report.md`; add your own unwanted words).
 
 These questions are for you. In your reply, say which checks you ran and what they returned, and mention what the reader of the report would not see and the person who asked should know: a conclusion you left out, a step that is yours, something you could not check.

@@ -1,6 +1,6 @@
 # How many lunches to cook: leave yesterday's count, and treat public holidays apart
 
-**In short.** Cook the mean of the last four same weekdays plus 5 %, and leave public holidays out of that mean. Over the twelve weeks of the trial this would have thrown away 24 lunches a day instead of 42, and run short on 3 days of 84, which is within your limit. For the New Year holidays themselves we have no rule that we can stand behind.
+**In short.** Cook the mean of the last four same weekdays plus 5 %, and leave public holidays out of that mean. Over the twelve weeks of the trial this would have thrown away 24 lunches a day instead of 42, and run short on 3 days of 84. That is within your limit, but the part about holidays was added after looking at these same weeks, so it has still to prove itself. For the New Year holidays themselves we have no rule that we can stand behind.
 
 ## Yesterday's count is wrong twice every week, for the same reason
 
@@ -39,4 +39,4 @@ On the two holidays about 120 fewer lunches were eaten than on a usual Wednesday
 
 - From next week, use the four-week mean with public holidays left out. The sheet needs one more line: "Was one of these four days a public holiday? Then go back one more week."
 - For the New Year holidays and the first working day after them, ask the wards for their admission numbers by phone at 2 pm, and cook more for the first day back.
-- Count short days for eight weeks. More than three would mean that 5 % is too little. In the trial, 8 % instead of 5 % would have cut the short days of the plain four-week rule from 7 to 3, for 11 more lunches thrown away a day.
+- Count short days for eight weeks. More than three would be a reason to look at the 5 % again, and no proof: a rule that is just good enough has that many in three such stretches of ten. In the trial, 8 % instead of 5 % would have cut the short days of the plain four-week rule from 7 to 3, for 11 more lunches thrown away a day.

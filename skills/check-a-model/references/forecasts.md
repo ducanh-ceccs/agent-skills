@@ -4,7 +4,7 @@ For anything that says what will be, or what was where nobody measured: visitors
 
 ## 1. Write down the moment of use
 
-When is the number made, for how far ahead, for which places, what is known by then, and who does what with it? Then go through the inputs one by one and ask when each is known. A forecast made at six in the evening cannot contain tomorrow's highest temperature, today's count if the desk closes at eight, a figure that the office corrects a month later, or anything that exists only because the thing happened, such as a bed number for a patient who was admitted. The commonest slip is a running mean that includes the day it helps to forecast: `rolling(7).mean()` has to come after a `shift(1)`.
+When is the number made, for how far ahead, for which places, what is known by then, and who does what with it? Then go through the inputs one by one and ask when each is known. A forecast made at six in the evening cannot contain tomorrow's highest temperature, today's count if the desk closes at eight, a figure that the office corrects a month later, or anything that exists only because the thing happened, such as a bed number for a patient who was admitted. The commonest slip is a running mean that includes the day it helps to forecast: `rolling(7).mean()` has to come after a `shift` that reaches back to the last day known at that moment. For tomorrow, asked this evening before today is counted, that is `shift(2)`; `shift(1)` still holds today.
 
 Testing with the measured weather is legitimate when the question is how well the model turns weather into visitors. It is then a test of that step and not of the forecast (Hyndman and Athanasopoulos call the two *ex-post* and *ex-ante*). For the forecast, use the weather forecasts of those evenings.
 
@@ -28,7 +28,7 @@ Leaving out one year at a time has two traps of its own. The mean of the other y
 
 ## 3. Give it an honest opponent
 
-Compare with what a sensible person would do without the model: the same weekday of last week, the mean of the last four, last year's value, the neighbouring station as it is. The mean of the whole past is not an opponent. In Python `StatsForecast(models=[SeasonalNaive(7), SeasonalWindowAverage(7, 4)], freq="D").cross_validation(df=v, h=1, n_windows=120)` gives the first two for every series (columns `unique_id`, `ds`, `y`).
+Compare with what a sensible person would do without the model: the same weekday of last week, the mean of the last four, last year's value, the neighbouring station as it is. The mean of the whole past is a weak opponent where weekday, season or trend matter, and a strong one where nothing repeats. In Python `StatsForecast(models=[SeasonalNaive(7), SeasonalWindowAverage(7, 4)], freq="D").cross_validation(df=v, h=1, n_windows=120)` gives the first two for every series (columns `unique_id`, `ds`, `y`).
 
 Score all on the same days. If one run leaves out the days on which it had no input, its mean is over easier days.
 
@@ -63,7 +63,7 @@ Compare the range of each input in the use with the range in training, and combi
 ## 7. When the numbers go into another model
 
 - Keep a column that says measured, filled or forecast, and carry it to the result. "Dry in 3 of 12 years" with four filled years is "3 of 8 measured years", and what the filled ones say comes separately.
-- Compare no years across that border. Filled years are usually calmer, because of how they were made, and when the gaps lie at one end, that makes a trend.
+- Count no extremes, spells or spread across that border. Filled years are usually calmer, because of how they were made, and when the gaps lie at one end, that makes a trend in them. A mean may use both, and is often the better for it; its uncertainty comes from the measured years and from how far off the filling was in the test.
 - What went into the filling cannot be found as a result. If the rain filled the river, the river does not confirm the rain.
 - Things that happen together have to come from the same day: demand, wind and temperature of one real day, not each from its own best model.
 - Run the next model with each filling that can be defended. If the conclusion moves, that is the uncertainty to report, and it is worth more than another decimal of the score.

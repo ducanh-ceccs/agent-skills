@@ -21,16 +21,19 @@ Something else fits better when you want
 - **a document for a meeting**: `meeting-minutes` in this repository
 - **a report on results**: `research-report`
 
-## Install and call
+## Install
 
-From the folder of the repository, for this skill alone:
-
-```
-mkdir -p ~/.claude/skills && cp -r skills/daily-report ~/.claude/skills/      # Claude Code
-mkdir -p ~/.codex/skills && cp -r skills/daily-report ~/.codex/skills/        # Codex
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s daily-report -g -a claude-code -a codex
 ```
 
-The commands on this page start in the folder of the skill. It opens by itself when you ask for a daily or a catch-up. To call it yourself, type `/daily-report` in Claude Code or `$daily-report` in Codex. Point it once to two or three updates that you or your colleagues sent, since the form is taken from those.
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
+
+It opens by itself when you ask for a daily or a catch-up. Point it once to two or three updates that you or your colleagues sent, since the form is taken from those. By name: `/daily-report` in Claude Code, `$daily-report` in Codex.
+
+**Needs:** Python 3.9 or later for `said.py`, and `git`. The text needs nothing.
+
+The commands on this page start in the folder of the skill.
 
 ## One day, start to finish
 
@@ -62,15 +65,13 @@ That is the invented day (times are those of your machine). For your own, `today
 
 Python 3.9 or later, nothing to install. Three days with 600 session files took seven seconds.
 
-## Where it comes from, and how far it was tried
+## Where it comes from, and how far it was tested
 
 From one researcher's updates to a lead between August and December 2026: several dozen messages asking for them or correcting them, eight rounds in which both the rejected and the accepted version are known, and a comparison with 183 updates sent by the same team.
 
-Until 28 December 2026 a script of 374 lines put sessions, commits and changed files on one sheet. It had worked on one real day (110 requests, 36 commits) and was never called in real work, also not in the session that opened this skill twice for a daily. `said.py` and two git commands give the same material.
-
-The skill was compared twice with the same model without it. On the invented day `seed-bank`, one run each, both updates were good and we could not prefer one: both took the evening result over the morning one, answered the lead's question and left the private session out. In an earlier round, on tasks that had once been corrected by their author, two blind judges gave 7.5 points with the skill and 6.75 without, of 12, which is within what two runs of the same thing can differ by. So do not expect better sentences on a small, clean day. The use lies in days that are neither.
-
-What nobody has tried: updates for readers outside research, teams that write in the third person, and session files of other assistants.
+- **On a clean day it gave nothing that showed.** On the invented day `seed-bank`, one run each, both updates were good, and we could not prefer one. On older real tasks two blind judges gave 7.5 of 12 points with it and 6.75 without, which is within what two runs of the same thing differ by.
+- **So the use to expect** is on days that are not clean: work spread over several sessions, a correction to yesterday's figure, a result nobody can read yet.
+- **Not tried:** updates for readers outside research, teams that write in the third person, session files of other assistants.
 
 ## Making it yours
 

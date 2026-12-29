@@ -23,7 +23,7 @@ What comes with this file, each named again where it helps:
 
 These paths start at the folder that holds this file. Run the script as `uv run <that folder>/scripts/decks.py`, which fetches the library python-pptx the first time, or with `python3` when that is installed.
 
-This page decides what the talk says. For the file itself open the skill that handles it: `pptx` for .pptx (build, edit, check that it opens), and for a single figure `scientific-figures` or a plotting skill. For a talk in LaTeX Beamer, `econ-slides` (also outside economics) has better tools than the two scripts here. Where the fixed frame of another skill, such as a set order of sections or a last slide of a certain kind, differs from what this room needs, the room decides.
+This page decides what the talk says. For the file itself open the skill that handles it: `pptx` for .pptx (build, edit, check that it opens), and for a single figure `scientific-figures` or a plotting skill. For a talk in LaTeX Beamer, `econ-slides` (also outside economics) has better tools than the script here. Where the fixed frame of another skill, such as a set order of sections, a picture on every slide or a size of type, differs from what this room needs, the room decides.
 
 ## What is the meeting for?
 
@@ -97,7 +97,7 @@ Everything shown at the same volume means nothing stands out. Pick the few findi
 
 A number of slides is a ceiling that forces the choice. It is not a quota to fill, and it is no reason to throw out work that people have settled.
 
-Before adding a slide, finish this sentence: "after it, they also know that ...". If you cannot, it replaces an existing slide or it is not needed. The same numbers in another chart are the same result. When someone says there is nothing new or that it is not insightful, find out which of two things is missing. The view may hide what is in the data; then go back to the single cases and draw those. Or there is no finding yet; then look for the question a listener would still have, and for a comparison that answers it with the data at hand. If there is none by this afternoon, say so, and go deeper into one result you already have.
+Before adding a slide, finish this sentence: "after it, they also know that ...". If you cannot, it replaces an existing slide or it is not needed. The same numbers in another chart are the same result. When someone says there is nothing new or that it is not insightful, find out which of two things is missing. The view may hide what is in the data; then go back to the single cases and draw those. Or there is no finding yet; then look for the question a listener would still have, and for a comparison that answers it with the data at hand; where a test hangs on it, say that it was looked for afterwards. If there is none by this afternoon, say so, and go deeper into one result you already have.
 
 A deck in which you collect every result so as to see what the finding is, or several versions of a figure side by side, is a workbench. Keep it apart, and take into the talk only what was chosen from it.
 
@@ -126,7 +126,7 @@ Hedges sprinkled over a deck cost trust and explain nothing. Hiding something th
 3. Would showing something else avoid the misreading? If amounts will be taken for real prices, show the ranking.
 4. Does it still change how the result is read? Say it in a few concrete words beside the result: "plots near the river are also larger".
 
-General modesty, such as "preliminary" or "to be interpreted with care", can go. A conference talk often gains from one place that says what the work does and does not show. Whatever you take off a slide, tell the presenter, who will be asked about it.
+General modesty, such as "to be interpreted with care", can go. "Preliminary" stays when it states a fact, such as data still coming in, and then says which. A conference talk often gains from one place that says what the work does and does not show. Whatever you take off a slide, tell the presenter, who will be asked about it.
 
 ## The spoken part
 
@@ -145,6 +145,7 @@ These are for you, not for the reply. In the reply, say what you opened or ran a
 
 A deck that has gone through many rounds holds decisions that are written nowhere. Before changing a part, find out who has touched it and why it looks as it does. Then make the smallest change that does the job. Tidying usually means merging, hiding and moving. Building a cleaner deck from the start throws away what others have settled. It is right when the results underneath have been replaced or the person asks for a new structure, and then go through the old deck to see what has to come along.
 
+- A file uploaded over a shared deck deletes its comments, and nobody can bring them back. Edit in place, or hand over the changes.
 - If you remove or replace a slide, see what only that slide gave: a definition, a condition, comments attached to it.
 - After any move, follow what pointed to it: lead-in sentences, numbers, the outline, the conclusion, the script.
 - Find the slide by its content. The number printed on it and its position can differ when slides are hidden.
@@ -155,7 +156,7 @@ The first two are hard to do by reading, because in the new version nothing show
 
 `uv run scripts/decks.py before.pptx after.pptx`
 
-It prints what moved, went, came or was hidden, titles before and after, numbers and pictures that changed on a slide, also inside charts and tables, where an old number still stands on other slides or in the notes, slides whose notes stayed as they were, and the sentences that point to another slide. It also answers "what did they change since last week?" for a deck that someone else worked on. Then look yourself at two things: what only the slides that went had explained and later slides still use, and the new pairs of neighbours, which you say aloud. The list is a draft of your report on the changes. It does not say whether the new order is better. For LaTeX Beamer compare the sources (`git diff --word-diff`) and pull out the titles with `grep -nE 'frametitle|begin\{frame\}' talk.tex`; the skill `econ-slides`, if you have it, brings programs for such decks.
+It prints what moved, went, came or was hidden, titles before and after, numbers and pictures that changed on a slide, also inside charts and tables, where an old number still stands on other slides or in the notes, slides whose notes stayed as they were, and the sentences that point to another slide. It also answers "what did they change since last week?" for a deck that someone else worked on. Then look yourself at two things: what only the slides that went had explained and later slides still use, and the new pairs of neighbours, which you say aloud. The list is a draft of your report on the changes. It does not say whether the new order is better. For LaTeX Beamer the skill `econ-slides`, if you have it, compares two PDFs (`compare_decks.py before.pdf after.pdf`); without it compare the sources (`git diff --word-diff`) and pull out the titles with `grep -nE 'frametitle|begin\{frame\}' talk.tex`.
 
 Asked "is the flow fine now?", answer that first, then name the places where it breaks and the fewest moves that mend them. A new order for the whole deck is seldom what was asked, and it makes everybody judge everything again. If you believe the deck needs one, say so in two sentences and offer it.
 

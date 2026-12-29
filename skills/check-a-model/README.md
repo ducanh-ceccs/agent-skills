@@ -27,10 +27,21 @@ Two numbers that should agree and do not: `trace-a-difference`. Choosing the met
 rules: a schema tool such as pandera or frictionless. Statistics of repeated random runs (warm-up, intervals): a textbook on
 simulation, or the `simpy` skill of K-Dense.
 
-## Install and call
+## Install
 
-Copy or link this folder alone to `~/.claude/skills/check-a-model` (Claude Code) or `~/.codex/skills/check-a-model` (Codex). It opens
-by itself when a request fits, or call it with `/check-a-model` in Claude Code and `$check-a-model` in Codex.
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s check-a-model -g -a claude-code -a codex
+```
+
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
+
+It opens by itself in few cases (6 of 24 requests that did not name it), so name it. By name: `/check-a-model` in Claude Code, `$check-a-model` in Codex.
+
+**Needs:** nothing for the text. The lines of code need pandas.
+
+**Uses when they are there:** `uncertainty-and-units` (converting physical units), pandera (rules for input tables), Hypothesis, pytest-regressions, statsforecast and scoringrules (the pages on forecasts and on changing code). [docs/companions.md](https://github.com/ducanh-ceccs/agent-skills/blob/main/docs/companions.md) has the command for each, what to mind, and what happens without it.
+
+The commands on this page start in the folder of the skill.
 
 ## What is in it
 
@@ -63,29 +74,16 @@ The model took water out of the tank while the pump was broken, and delivered no
 
 For rules you can write down beforehand (never blank, never negative, a name from a list), use [`pandera`](https://github.com/unionai-oss/pandera) on the inputs; `SKILL.md` has the line.
 
-## How far it was tested
+## Where it comes from, and how far it was tested
 
-- `checks.py` on the example model with its faults and after the repairs. Seven of the eight faults show in the
-  saved tables. The eighth, a repair time that already contains the wait, shows only when one breakdown is followed by hand.
-- Until 28 December 2026 a script of 666 lines did these four looks. On one real input table with 327 series it named first the station
-  whose zeros a person had noticed by eye weeks after it went into use. In real work it was never called. On the example and on
-  17 invented series with ten planted faults the pandas lines and one picture show the same, so the lines took its place.
-- One pair of model sessions on a new invented case (24 bike stations, 90 days, one harmless oddity). With the skill the assistant ran
-  that script in its first step. Without it, the assistant wrote five scripts of its own. Both found the same faults, one of
-  which the author of the case had not known about. So on small tables with a direct question a strong model does this alone, and
-  a benefit of the skill was not shown. Larger inputs where nobody has asked yet were tried with the script only.
+From one team's work with a power system model and its inputs. The pages on forecasts and on changing code were written in December 2026 from literature and trials, and hold less experience.
 
-- The two pages on forecasts and on changing code, on 29 December 2026: six invented cases, 138 sessions, 82 of them marked blind by one
-  judge each. **No gain was shown.** The larger model (Sonnet 5.6) reached 0.89 to 1.00 of the points without any skill. The smaller one (Haiku 5.5)
-  reached 0.82 with no skill open, 0.86 with this skill as it was, 0.88 with the two paragraphs on its main page and 0.84 when it was told to
-  read the page; the differences are smaller than those between two runs. In all 21 sessions scored that made a slow script fast the numbers stayed the same.
-- One sentence did harm and was changed. "Report the fault and do not repair it on the way" led one session to make a new table with a fault
-  it had just found. Now the repair comes before any new result; after that six of six were right. `evals/clinic-table` is that case.
-- The pages are mostly not opened by themselves: the skill opened in 6 of 24 requests that did not name it (before the new description in none of 17).
-  Name it when you want it. They are kept because a person can look things up in them, and not because a trial showed a benefit.
+- **The example model** has eight planted faults. Seven show in the saved tables with the lines given here. The eighth, a repair time that already contains the wait, shows only when one breakdown is followed by hand.
+- **With and without the skill,** one session each on an invented bicycle scheme: both found the same faults, one of which its author had not known about. On a small table with a direct question a strong model does this alone.
+- **The two pages,** six invented cases, 82 answers marked blind: **no gain was shown.** Sonnet 5.6 reached 0.89 to 1.00 of the points without any skill, Haiku 5.5 0.82 without and 0.84 to 0.88 with. They are kept because a person can look things up in them.
+- **Sentences that did harm, found and changed:** "report the fault and do not repair it on the way" led a session to make a new table with a fault it had just found; the advice against leakage in a forecast itself let today's unfinished count in.
 
-What it does not see: faults that all series share, a wrong meaning of an input, steps of the real job that are missing in the model.
-Not tried: event logs without a fixed step, tables larger than memory.
+It does not see faults that all series share, a wrong meaning of an input, or steps of the real job that the model leaves out. Not tried: event logs without a fixed step, tables larger than memory.
 
 ## Use it in your field
 

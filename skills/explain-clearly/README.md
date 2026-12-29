@@ -25,14 +25,17 @@ A quick fact needs none of this.
 
 ## Install
 
-From the folder of the repository, for this skill alone:
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s explain-clearly -g -a claude-code -a codex
+```
 
-```
-mkdir -p ~/.claude/skills && cp -r skills/explain-clearly ~/.claude/skills/      # Claude Code
-mkdir -p ~/.codex/skills && cp -r skills/explain-clearly ~/.codex/skills/        # Codex
-```
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
 
 By name: `/explain-clearly` in Claude Code, `$explain-clearly` in Codex.
+
+**Needs:** nothing for the text. Matplotlib to make the drawings of the examples again.
+
+The commands on this page start in the folder of the skill.
 
 ## An example
 
@@ -58,16 +61,12 @@ From `examples/a-proposal.md`, invented. First attempt: "For KPI 4 I propose to 
 
 There is no checker. Whether somebody has understood shows when they say it back, and no script can see that.
 
-## What it needs
-
-Nothing for the text. Matplotlib for the drawings.
-
-## Where it comes from, and how far it was tried
+## Where it comes from, and how far it was tested
 
 From several months of one researcher's questions to AI assistants, and from the points at which an explanation finally worked: usually after the original problem had been stated again, with a small example and the real numbers.
 
-- **An earlier comparison on one case** gave the same score with this skill and without it (7.0 and 7.0). A strong model explains well when it is asked a clear question. The skill is of most use after an explanation has failed, or before a decision, and that has not been measured.
-- **A look at real reactions** led to the rows on "Why is this in here?" and "How do the others do it?" in the first table. In both cases assistants had answered a different question from the one that was meant.
+- **One case, with and without:** the same score (7.0 and 7.0). A strong model explains well when it is asked a clear question.
+- **Where it should help and nobody has measured it:** after an explanation has failed, and before a decision.
 - The two long examples and their pictures were made for this folder and have not been shown to outsiders.
 
 ## Adapting it

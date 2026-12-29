@@ -91,7 +91,7 @@ Promising and adding a rule are the first impulses. Ask what happened instead, b
 
 Remedies differ in strength. Strongest is making the mistake impossible (the field cannot be left empty). Next, the mistake announces itself (a check that fails loudly). Then it is found afterwards by someone else. Weakest is telling people to be careful. For a mechanical mistake that keeps coming back, aim as high as the cost allows, and put the check where the work happens.
 
-If you can, let the same task run once without the new words. When the fault does not appear, they may not be needed. If added words did not help, take them out again before adding others. And that somebody repeats a thing often does not prove that it was broken often.
+If you can, let the same task run a few times without the new words. When the fault does not appear, they may not be needed; one good run says little, since a fault that comes in three runs of ten is missed by a single one seven times in ten. If added words did not help, take them out again before adding others. And that somebody repeats a thing often does not prove that it was broken often.
 
 ## Write something down, or not
 
@@ -121,7 +121,7 @@ Where nothing can be shown, such as how to choose or when to stop, give the less
 
 The last one does the work. If the obvious reading of their words leads to the same, choose another case, since a yes would tell you nothing. The "because" is worth more than the yes.
 
-Whether a whole set of lessons is worth having shows in the work done with it and without it, on tasks the lessons were not drawn from. For a skill or a plugin, Claude Code runs that comparison itself (`claude plugin eval`; it spends the person's quota, so ask first). Foretelling how one person will react is not what lessons are for. But past reactions are a good place to look for lessons that are too wide or missing: hide the reaction, let a fresh session say what is wrong with the piece, once with the lessons and once without, and read the misses. `references/check-understanding.md` says how, and what a poor result does not mean. Two things go wrong when it is done by hand: the key is written after the predictions, and the scorer knows which arm a prediction came from. So write the key first, and have the predictions of both arms numbered in mixed order before anyone reads them.
+Whether a whole set of lessons is worth having shows in the work done with it and without it, on tasks the lessons were not drawn from. For a skill or a plugin, Claude Code runs that comparison itself (`claude plugin eval`; it spends the person's quota, so ask first). Foretelling how one person will react is not what lessons are for. But past reactions are a good place to look for lessons that are too wide or missing: hide the reaction, let a fresh session say what is wrong with the piece, once with the lessons and once without, and read the misses. `references/check-understanding.md` says how.
 
 ## Before you call it learned
 

@@ -20,6 +20,8 @@ Nothing stops the team from running the survey. It is a task.
 
 "We lean to the two-day observation, because the layout cannot be changed cheaply after printing. The room 3 text panels depend on this."
 
+What needs the room is the week's delay; without it the two days of counting would be a to-do.
+
 "We lean" is right here because the team said so when it compared the two sources. Without such a record, an assistant writes "Proposal, not yet discussed by the team:" and gives the same reason.
 
 ## A result put on the agenda without saying why

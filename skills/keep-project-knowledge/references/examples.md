@@ -22,10 +22,11 @@ The files are in `assets/textile-store/before/` and `after/`. Seven notes, writt
 [ERROR] .../drawings/room_2.pdf (at 16:16) | File not found
 nothing leads to ./loggers_march.md
 points to a closed note: ./README.md:15: ... plan_2025.md ...            its line 3 says: Replaced by status.md in March.
-$ grep -rn 'humidity' .                                                   54 % in climate_notes.md:9, 50 % in status.md:15
+$ python3 <skill folder>/scripts/same_cell.py .
+target relative humidity / value: 54% (climate_notes.md:9), 50% (status.md:15)
 ```
 
-They pointed at the two numbers and at the lost note. They could not say that these belong together.
+They pointed at the two numbers and at the lost note. They could not say that the note explains the numbers.
 
 *What was done, in this order.*
 

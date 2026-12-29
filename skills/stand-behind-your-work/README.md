@@ -27,14 +27,19 @@ A routine check-in needs none of this, and neither does an hour with people who 
 
 ## Install
 
-From the folder of the repository, for this skill alone:
-
-```
-mkdir -p ~/.claude/skills && cp -r skills/stand-behind-your-work ~/.claude/skills/      # Claude Code
-mkdir -p ~/.codex/skills && cp -r skills/stand-behind-your-work ~/.codex/skills/        # Codex
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s stand-behind-your-work -g -a claude-code -a codex
 ```
 
-It opens by itself on requests like the ones above, or with `/stand-behind-your-work` in Claude Code and `$stand-behind-your-work` in Codex. It needs you in the conversation. The commands on this page start in the folder of the skill.
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
+
+It opens by itself on requests like the ones above. It needs you in the conversation. By name: `/stand-behind-your-work` in Claude Code, `$stand-behind-your-work` in Codex.
+
+**Needs:** nothing. Two lines of `awk` count the words.
+
+**Uses when they are there:** `thesis-viva` (questions for the defence of a thesis). [docs/companions.md](https://github.com/ducanh-ceccs/agent-skills/blob/main/docs/companions.md) has the command for each, what to mind, and what happens without it.
+
+The commands on this page start in the folder of the skill.
 
 ## An example
 
@@ -57,7 +62,7 @@ Nothing had been weighed, and what stayed broken was counted in. The page now sa
 | `examples/repair-cafe/` | the material, four lines before and after, the rehearsal, the sheet, the note of the same evening with a correction to send |
 | `templates/four-lines.md` | for each thing that will be seen: what was done, what others do, why this way, what is not known |
 | `templates/run-sheet.md` | the hour step by step, "if asked" beside the step, what not to say, and the few lines for the same day |
-| `evals/watering-bags/` | an exercise in Vietnamese, held as a conversation: a script plays a presenter who is vague on three things |
+| `evals/watering-bags/` | an exercise in Vietnamese to be held as a conversation with a presenter who is vague on three things; its first message starts it, and you or a second session play the presenter |
 
 Two lines of `awk` in `SKILL.md` count the words of each step against its minutes. They cannot tell whether the words are worth saying. Nothing has to be installed.
 
@@ -74,8 +79,7 @@ The idea of three rehearsals with different jobs is in `academic-slides` of EvoS
 
 ## Adapting it
 
-- Your own speed: say one step aloud with a clock and give the text with `--sample said.txt --sample-minutes 2`.
-- Another language: the script counts words between spaces and needs `--rate`. It does not work for languages written without spaces.
+- Your own speed, or another language: say one step aloud with a clock and put your words per minute in place of 150 and 110 in the command. It counts words between spaces, so it does not work for languages written without them.
 - A group with fixed rules for its reviews (who speaks, what must be shown) puts them into its own instructions, and they win over this page.
 - How hard the questioning is, you say in the first message: "go easy" and "be the toughest member of the panel" are both fine.
 

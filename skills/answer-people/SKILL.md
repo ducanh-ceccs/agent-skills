@@ -61,7 +61,7 @@ If they are mistaken, look for what led them there. It can be your own table hea
 
 What they said, what they gave as the reason, and what you concluded are three things. In anything that will be passed on, do not turn the third into the first. "She wants the cheaper one because of the budget" is your sentence if she only asked for the price.
 
-A suggestion offers an idea, which you may take in your own way or leave with a word on why. An example shows what they mean: "replies came late, like the one about the roof" speaks of replies, and does not ask you to finish the roof first. Adding conditions they never set is as wrong as dropping one they did. A task that was given stays until the person who gave it changes it. If you think it is wrong, say so and do not let it silently drop.
+A suggestion offers an idea, which you may take in your own way or leave with a word on why. From somebody who decides about the work, such as an editor or an examiner, "perhaps" is often politeness: do it, or ask. An example shows what they mean: "replies came late, like the one about the roof" speaks of replies, and does not ask you to finish the roof first. Adding conditions they never set is as wrong as dropping one they did. A task that was given stays until the person who gave it changes it. If you think it is wrong, say so and do not let it silently drop.
 
 ## Write it
 
@@ -92,9 +92,9 @@ names() { grep -ohE '[[:alnum:].,_-]*[0-9][[:alnum:].,_-]*' "$@" | sed 's/[.,]*$
 comm -23 <(names message.md) <(names their_mail.txt last_week.txt)                                             # codes and numbers they have not had from you or used themselves
 ```
 
-A code they use every day is no fault, so give all you have of their messages. A number that is new to them is either news, and then the message says so, or it differs from what they were told before.
+A code they use every day is no fault, so give all you have of their messages. A number that is not listed may have stood there for something else. A number that is new to them is either news, and then the message says so, or it differs from what they were told before.
 
-Then read the draft once for each sentence that promises something (we will, by Friday, already done, checked, never again). Is it true, and is it yours to promise? If they asked for a line or a few sentences, count yours. Whether the message answers the question is the rest:
+If they asked for a line or a few sentences, count yours. Whether the message answers the question is the rest:
 
 - After reading this, can they go on with their work?
 - Is something in it because it worries you and not them?

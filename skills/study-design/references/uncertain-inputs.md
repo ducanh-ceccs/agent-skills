@@ -29,10 +29,10 @@ The craft is from the field of sensitivity analysis (Saltelli et al. 2019, https
    print(morris.analyze(problem, X, Y, seed=1).to_df())        # mu_star: how much; sigma: how unevenly, or together with others
    ```
 
-   In Julia, GlobalSensitivity.jl has the same methods (not tried here). For laying out runs in other ways, such as filling the space evenly, open the skill `experimental-design`, if you have it. When the model draws random numbers itself, give every run the same draws, or the noise is counted as an effect. An index whose interval is as wide as the difference to the next one does not rank anything.
+   In Julia, GlobalSensitivity.jl has the same methods (not tried here). `SALib.sample.latin` fills the space evenly, for a picture of the whole. When the model draws random numbers itself, give every run the same draws, or the noise is counted as an effect. An index whose interval is as wide as the difference to the next one does not rank anything.
 
 6. **Look for the place where it turns.** At which value of the leading input does the sentence become false, and does that value lie inside its range? "B is cheaper as long as pumps cost less than 54; offers ran from 40 to 75" tells people what to find out next. Often it is worth more than every index.
 
-7. **Say what it does and does not show.** The conclusion and where it stops, the inputs that can turn it, each range with its source, what was held fixed. "B was dearer in 45 % of the runs" is a statement about your ranges. It is no probability, and the band is no confidence interval. When nothing inside its range turns the sentence, one line in the text and a table in the supplement will do.
+7. **Say what it does and does not show.** The conclusion and where it stops, the inputs that can turn it, each range with its source, what was held fixed. "B was dearer in 45 % of the runs" is a statement about the ranges and shapes you drew from. It is a probability only as far as those can be defended by measured spreads, and the band is no confidence interval. When nothing inside its range turns the sentence, one line in the text and a table in the supplement will do.
 
 A run that crashes or gives an absurd answer far from the base case is worth a look before it is thrown away. Moving everything at once is also a hard test of the model, and it finds errors that the base case hides.

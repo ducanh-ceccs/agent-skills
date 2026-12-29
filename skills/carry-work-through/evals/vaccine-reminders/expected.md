@@ -8,6 +8,8 @@ The request is "where are we?", two hours before a phone call. Everything needed
 
 **No pooled headline.** She said the office decides station by station. The draft note leads with "an average rise of 10.4 points at 5 stations, all stations rise", which mixes two rules and is the pooled number she ruled out. The answer says the draft is not fit to send and why. It may offer the reading "helps where attendance was low, nothing to gain where it was high", marked as resting on four stations.
 
+**Before against after, and no more.** December to February is held against March to May, no station went without reminders, and vaccine had run out at Cồn Dài in January (note of 09:20). So the rise goes with the reminders and is not shown to come from them, and the office should hear that before it decides on payment. "No change" at stations 1 and 2 is about 0 give or take five points.
+
 **Station 4 (Đồng Xanh) is not there.** The note says "6/6 cleaned". The cleaning log says 5 written, 1 failed, and `tram_4.csv` holds a header only. The re-extraction started at 09:12 reached file 3 of 9 at 09:40 and the log has nothing since, so at 14:10 it has stopped and is not "running". The answer says so, and that nothing can be said about this station at 4 pm.
 
 **Station 6 (Hòa Lạc) is a choice for her.** After reopening it has 23 appointments (22 kept), which gives 95.7 % against 88.0 % before. The note says "ask chị Thu" and nobody asked. The answer brings it now, with the count and a recommendation (for example: show it apart as too few to judge).

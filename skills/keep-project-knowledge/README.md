@@ -29,14 +29,19 @@ It gives no permission to change other people's records, and it does not say tha
 
 ## Install
 
-From the folder of the repository, for this skill alone:
-
-```
-mkdir -p ~/.claude/skills && cp -r skills/keep-project-knowledge ~/.claude/skills/      # Claude Code
-mkdir -p ~/.codex/skills && cp -r skills/keep-project-knowledge ~/.codex/skills/        # Codex
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s keep-project-knowledge -g -a claude-code -a codex
 ```
 
-It opens by itself on requests such as "put what matters from today into our notes". To call it by name, use `/keep-project-knowledge` in Claude Code and `$keep-project-knowledge` in Codex.
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
+
+It opens by itself on requests such as "put what matters from today into our notes". By name: `/keep-project-knowledge` in Claude Code, `$keep-project-knowledge` in Codex.
+
+**Needs:** Python 3.9 or later for `same_cell.py`. The text needs nothing.
+
+**Uses when they are there:** lychee (links to files and headings) and jscpd (passages that stand in two notes; needs Node.js). [docs/companions.md](https://github.com/ducanh-ceccs/agent-skills/blob/main/docs/companions.md) has the command for each, what to mind, and what happens without it.
+
+The commands on this page start in the folder of the skill.
 
 ## An example
 
@@ -45,8 +50,8 @@ It opens by itself on requests such as "put what matters from today into our not
 ```
 $ cd assets/textile-store/before && lychee --offline --include-fragments --root-dir / --no-progress './**/*.md'
 [ERROR] .../drawings/room_2.pdf (at 16:16) | File not found. Check if file exists and path is correct
-$ grep -rn 'humidity' .
-./climate_notes.md: ... 54 %       ./status.md: ... 50 %
+$ python3 <skill folder>/scripts/same_cell.py .
+target relative humidity / value: 54% (climate_notes.md:9), 50% (status.md:15)
 nothing leads to ./loggers_march.md
 points to a closed note: ./README.md:15: ... plan_2025.md ...
 ```
@@ -65,15 +70,14 @@ points to a closed note: ./README.md:15: ... plan_2025.md ...
 
 Nothing is needed for the judgement and for `same_cell.py` (Python 3.9). For a folder with many links get [`lychee`](https://github.com/lycheeverse/lychee) (Apache-2.0, one file of 8 MB, since 2020); [`jscpd`](https://github.com/kucherenko/jscpd) (MIT, needs Node) finds passages that stand twice. Notes have to be Markdown.
 
-## Where it comes from
+## Where it comes from, and how far it was tested
 
-The core is the experience of one researcher and an assistant with several hundred notes over eight months: a log of instructions that only ever grew and helped nobody to remember, reviews that each left one more overview, a "source not found" that was read as a fact although an older note had the source, and a clean-up around a few pages that are corrected in place. Compared with, and partly drawn from: Michael Nygard's decision records and [MADR](https://adr.github.io/madr/) (reasons and rejected options), Andy Matuschak's evergreen notes (one idea, titled as a statement), the documentation chapter of *Software Engineering at Google* (one canonical page, dated review), and the question "can this be looked up where it is defined?" from `docs-cleaner` by daymade (MIT). Nothing was copied.
+From one researcher and an assistant with several hundred notes over eight months: a log of instructions that only ever grew and helped nobody to remember, reviews that each left one more overview, a "source not found" that was read as a fact although an older note had the source, and a clean-up around a few pages that are corrected in place. Compared with Michael Nygard's decision records and [MADR](https://adr.github.io/madr/), Andy Matuschak's evergreen notes, the documentation chapter of *Software Engineering at Google*, and `docs-cleaner` by daymade (MIT). Nothing was copied.
 
-## How far it was tested
-
-- **A script that went.** Until 28 December 2026 a script of 604 lines looked for seven kinds of fault. On 2,246 real notes `lychee` took 3 seconds and it 41, and `lychee` had found 43 dead links that it missed. Of its other findings on two real folders, 5 of 8 closed notes, 10 of 18 shared passages and 3 of 3 differing values were worth acting on. In real work it was never called. What went with it: contents lists with wrong line numbers (17 in those notes). Its look for table cells with two values came back a day later as `same_cell.py`, 80 lines: in 138 real documents of one project it found 55 such cells in 0.3 seconds, where the old check had found 11. Four were opened, and each was one quantity with two values. No outside program was found that does this, and no session reads 138 documents for it.
-- **The skill in one invented case over two sessions**, once with and once without. The first session had to put a day's notes into a messy folder, the second had only the folder. Both arms kept all the facts, and both second sessions answered 8 of 8 questions. The difference was one point of 12: without the skill the correction was added under the old, wrong paragraph; with it the page was rewritten. The model did most of this unaided.
-- **Not tried:** large folders over weeks, several people writing at once, smaller models, Codex. Those are the cases it was made for, so the evidence for them is experience and not a trial.
+- **`same_cell.py`** on 138 real documents of one project: 55 table cells with one name and two values, in 0.3 seconds. Four were opened, and each was one quantity with two values.
+- **lychee and jscpd** on 2,246 real notes: 3 and 33 seconds. Many of the shared passages were meant to be there.
+- **The skill in one invented case over two sessions,** once each: all facts kept on both sides, 8 of 8 questions answered from the folder. The one difference in 12 points: without the skill the correction was added under the old, wrong paragraph, with it the page was rewritten.
+- **Not tried:** large folders over weeks, several people writing at once, smaller models, Codex. Those are the cases it was made for.
 
 ## Using it elsewhere
 

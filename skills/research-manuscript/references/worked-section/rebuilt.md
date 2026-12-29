@@ -1,8 +1,8 @@
-# Repair stands at railway stations help where no shop is near
+# Repair stands at railway stations: more cycling in the one of three towns without a shop nearby
 
 ## Abstract
 
-One in six days on which commuters mean to cycle to the station and do not is lost to a flat tyre or another breakdown. We tested whether a public repair stand wins such days back. At stations in three towns, 497 commuters kept a diary for three months before and after a stand was installed, as did 402 commuters at stations without one. In Arden, where the nearest bicycle shop is 4 km away, cycling rose by 1.9 days a month (95 % CI 1.2 to 2.6). In Belmont and Corrie, with a shop within walking distance, it rose by 0.3 days, which cannot be told apart from the 0.1 at stations without a stand. Three towns cannot settle the reason, but the pattern suggests that a stand is worth its cost where a breakdown otherwise ends the ride.
+In an earlier survey, one in six of the days on which commuters meant to cycle to the station and did not was lost to a flat tyre or another breakdown. We tested whether a public repair stand wins such days back. At stations in three towns, 497 commuters kept a diary for three months before and after a stand was installed, as did 402 commuters at stations without one. In Arden, where the nearest bicycle shop is 4 km away, cycling rose by 1.9 days a month (95 % CI 1.2 to 2.6). In Belmont and Corrie, with a shop within walking distance, it rose by 0.3 days, which cannot be told apart from the 0.1 at stations without a stand. Three towns cannot settle the reason, but the pattern suggests that a stand is worth its cost where a breakdown otherwise ends the ride.
 
 ## 1. Introduction
 

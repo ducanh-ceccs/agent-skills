@@ -19,7 +19,7 @@ What ties it together is section 2. Take it away and section 3 is a catalogue an
 
 *Case: a city's school-travel survey comes out in a new edition. In the old one 41 % of pupils cycled, in the new one 35 %. The planning office has quoted the old figure in two public documents.*
 
-1. *Two of your three statements stand, and one has to be reworded.* The reader has conclusions in mind and not cells. So a table comes first, one row for each statement made from the old edition: it holds, it changed and why, or it cannot be told yet and what would tell.
+1. *One of your three statements stands, one no longer does, and one cannot be told yet.* The reader has conclusions in mind and not cells. So a table comes first, one row for each statement made from the old edition: it holds, it changed and why, or it cannot be told yet and what would tell.
 
    | Said from the old edition | With the new one | Why |
    |---|---|---|
@@ -28,7 +28,7 @@ What ties it together is section 2. Take it away and section 3 is a catalogue an
    | Cycling rises after a lane is built | cannot be told | only one of the four schools with a new lane is in both editions |
 
 2. *Three things changed at once.* The sample (private schools are in now), the question ("usually" became "yesterday"), the weights. In three short lists: what went in, how it was processed, what came out.
-3. *Four of the six points come from the sample.* Found by taking the private schools out of the new edition. The other two are the wording, the weather on the day or a real decline, and nothing in the data can part them. It says so, and gives no shares it cannot support.
+3. *Four of the six points come from the sample.* Found by taking the private schools out of the new edition. The other two are the wording, the weights, the weather on the day or a real decline, and nothing in the data can part them. It says so, and gives no shares it cannot support.
 4. *Which figure is closer to the street?* Neither edition is the truth because it is older or newer. Counts at six school gates serve as the outside measure, and they lie nearer to the new figure.
 5. *What to do with the two documents.* Which sentence to change, to what, and that the first one can stay.
 

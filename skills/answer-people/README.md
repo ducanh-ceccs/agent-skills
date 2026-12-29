@@ -29,14 +29,19 @@ The line to `explain-clearly`: there the other person is in the conversation and
 
 ## Install
 
-From the folder of the repository, for this skill alone:
-
-```
-mkdir -p ~/.claude/skills && cp -r skills/answer-people ~/.claude/skills/      # Claude Code
-mkdir -p ~/.codex/skills && cp -r skills/answer-people ~/.codex/skills/        # Codex
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s answer-people -g -a claude-code -a codex
 ```
 
-The commands on this page start in the folder of the skill. By name: `/answer-people` in Claude Code, `$answer-people` in Codex.
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
+
+Give it the messages you got, not only your summary of them. By name: `/answer-people` in Claude Code, `$answer-people` in Codex.
+
+**Needs:** nothing but `grep` and `comm`, which every Linux and macOS has.
+
+**Uses when they are there:** `nature-response` for the whole reply to the reviewers of a paper. [docs/companions.md](https://github.com/ducanh-ceccs/agent-skills/blob/main/docs/companions.md) has the command for each, what to mind, and what happens without it.
+
+The commands on this page start in the folder of the skill.
 
 ## An example
 
@@ -65,19 +70,13 @@ G6A
 | `templates/two-layers.md` | the note for the sender, and a table for several comments at once |
 | `evals/` | three exercises (two in Vietnamese, one in English), with a list of what a good answer does |
 
-## What it needs
-
-Nothing but `grep` and `comm`, which every Linux and macOS has.
-
-`humanizer` ([blader/humanizer](https://github.com/blader/humanizer)) goes well with it for the last pass over the wording.
-
-## Where it comes from, and how far it was tried
+## Where it comes from, and how far it was tested
 
 From one researcher's exchanges with an AI assistant about messages to a lead, colleagues, an editor and an administrator, over several months. The split into a part to send and a part for the sender is also found in `draft-response` (Anthropic, Apache-2.0); here it came from use, and no text was taken.
 
-- **A script that went.** Until 28 December 2026 a checker of 147 lines stood here. In four days of real use it ran five times on messages and three times found nothing; one of its two remarks was a false alarm. The two searches find the paths and codes, and the promises need a reader anyway.
-- **A reply that got longer with the skill.** In a long trial with an invented project, a lead asked for "a few sentences" before a meeting. Both replies written with the skill were longer (227 and 189 words) than both without (140 and 155), with a table or a list, because several sentences here each invited one more thing. The text was changed and tried on another case, `bridge-monday`, three sessions each, two blind judgings: without the skill 6.0 to 6.5 of 7 points, with the old text 5.5 to 6.0, with the present one 6.0 to 7.0. The words went from about 150 to about 118; without the skill they were 94, and there the reader was not told that the limit is calculated and not measured.
-- **The two older cases,** two sessions each with the old and the present text: no difference (4.0 to 4.5 of 5, 4.5 to 5.0 of 6). In three of the four hospital-beds replies the error still came before the number to plan with. One clause was added about that afterwards and has not been tried.
+- **Replies got longer with it, and that was repaired.** Asked for "a few sentences", both replies with an earlier text were longer (227 and 189 words) than both without (140 and 155), because several sentences each invited one more thing. On another case, three sessions each, two blind markings: without the skill 6.0 to 6.5 of 7 points in 94 words, with the old text 5.5 to 6.0 in 150, with the present one 6.0 to 7.0 in 118. What the shorter replies left out was that the limit is calculated and not measured.
+- **On two other cases** the old and the present text came out level.
+- **Two of its worked cases taught a mistake** until 29 December 2026: a margin of error for people who had chosen to reply, and roadworks said to be without effect on other lines. An outside reading found both.
 - **Not tried:** whether the recipients were better served. Nobody asked them.
 
 ## Adapting it

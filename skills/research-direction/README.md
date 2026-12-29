@@ -25,18 +25,21 @@ Ask an assistant for a research question while your results lie on the table, an
 | decide what to compare and how, once the question stands | `study-design` in this repository |
 | turn finished results into findings | `findings-from-results` in this repository |
 
-## Install and call
+## Install
 
-From the folder of the repository, for this skill alone:
-
-```
-mkdir -p ~/.claude/skills && cp -r skills/research-direction ~/.claude/skills/      # Claude Code
-mkdir -p ~/.codex/skills && cp -r skills/research-direction ~/.codex/skills/        # Codex
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s research-direction -g -a claude-code -a codex
 ```
 
-It opens by itself on requests such as "what should I study next?", "is this new?" or "which framing should the paper take?". By name: `/research-direction` in Claude Code, `$research-direction` in Codex.
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
 
-It works best when it can see your notes. The ideas you had before are its first material, so say where they are.
+It opens by itself on requests such as "what should I study next?", "is this new?" or "which framing should the paper take?". It works best when it can see your notes. The ideas you had before are its first material, so say where they are. By name: `/research-direction` in Claude Code, `$research-direction` in Codex.
+
+**Needs:** nothing.
+
+**Uses when they are there:** `paper-lookup` (searching for earlier work). [docs/companions.md](https://github.com/ducanh-ceccs/agent-skills/blob/main/docs/companions.md) has the command for each, what to mind, and what happens without it.
+
+The commands on this page start in the folder of the skill.
 
 ## An example
 
@@ -66,15 +69,13 @@ There is no script: a program that scored ideas would hide the reasons, which ar
 
 The card for an idea that is set aside is small and earns its keep: without it a new session proposes the same idea again as new. It holds the strongest objection and what would bring the idea back.
 
-## What it needs
+## Where it comes from, and how far it was tested
 
-Nothing. To check whether an idea is new, the assistant needs some way to search, and the skill makes it say how far it searched.
+Mostly from what one researcher told an assistant over two months of shaping a paper: that proposals kept circling around finished runs, that ideas mentioned weeks before were forgotten, that leaving a measure behind was taken for leaving the subject. Corrections that had been carried too far are part of it, in both directions. The search routes, the four statements and the card are adapted from `light-idea` in Light0305/Light-Science (MIT); that strong work nearby shows that a problem matters was learned from `idea-creator` (wanshuiyin/Auto-claude-code-research-in-sleep).
 
-## Where it comes from, and how far it was tried
-
-Most of it was drawn from what one researcher told an assistant over two months of shaping a paper: that proposals kept circling around finished runs, that ideas mentioned weeks before were forgotten, that leaving a measure behind was taken for leaving the subject. Corrections that had been carried too far are part of it, in both directions. The search routes, the four statements and the card are adapted from `light-idea` in Light0305/Light-Science (MIT licence). The remark that strong work nearby shows that a problem matters was learned from `idea-creator` (wanshuiyin/Auto-claude-code-research-in-sleep).
-
-It has been run once on the invented case above, where it found the question in the notebook that the answer key had been written for, before any answer existed. There is no comparison without the skill. Whether it leads to better questions over months has not been tested, and would be hard to test.
+- **On the invented case above** it found the question in the notebook that the key had been written for.
+- **On `market-stalls`,** three runs a side, two judges: 8.0 of 8 points with it and 7.7 without, and after the price of faults 6.3 and 7.0. Neither side is ahead.
+- **Not tried, and hard to try:** whether it leads to better questions over months.
 
 ## Adapting it
 

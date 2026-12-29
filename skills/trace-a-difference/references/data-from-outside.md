@@ -2,7 +2,7 @@
 
 For when a dataset comes in, when a paper or a repository goes out with it, or when somebody asks "may we use this?" or "will anyone get the same file later?". It goes wrong quietly at both ends. The file is not the one the article describes, or it goes out under a licence that nobody had the right to give.
 
-Others do the technical side. The skill `nature-data`, if you have it, words the data availability statement and helps to choose the archive, for other publishers too. DataLad handles large data under version control, and K-Dense has a skill for it. This page has what they take for granted. It is a researcher's reading of the licence texts and no legal advice: where people's data, a contract or money is involved, the library or the legal office decides.
+Others do the technical side. The skill `nature-data`, if you have it, words the data availability statement and helps to choose the archive, for other publishers too. DataLad handles large data under version control. This page has what they take for granted. It is a researcher's reading of the licence texts and no legal advice: where people's data, a contract or money is involved, the library or the legal office decides.
 
 ## Which file do you hold?
 

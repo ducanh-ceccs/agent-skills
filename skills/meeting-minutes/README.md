@@ -27,16 +27,19 @@ Something else fits better when you want
 - **the lessons behind what a lead keeps saying**: `learn-from-feedback`
 - **a very detailed record from a transcript, in Chinese or with diagrams**: `meeting-minutes-taker` in daymade/claude-code-skills
 
-## Install and call
+## Install
 
-From the folder of the repository, for this skill alone:
-
-```
-mkdir -p ~/.claude/skills && cp -r skills/meeting-minutes ~/.claude/skills/      # Claude Code
-mkdir -p ~/.codex/skills && cp -r skills/meeting-minutes ~/.codex/skills/        # Codex
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s meeting-minutes -g -a claude-code -a codex
 ```
 
-The commands on this page start in the folder of the skill. It opens by itself on requests such as "draft tomorrow's agenda" or when you hand over a transcript. To call it yourself, type `/meeting-minutes` in Claude Code or `$meeting-minutes` in Codex. Give it the previous minutes, everyone's points and, afterwards, your own handwritten notes. A photo of the page will do.
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
+
+It opens by itself on requests such as "draft tomorrow's agenda" or when you hand over a transcript. Give it the previous minutes, everyone's points and, afterwards, your own handwritten notes. A photo of the page will do. By name: `/meeting-minutes` in Claude Code, `$meeting-minutes` in Codex.
+
+**Needs:** Python 3.9 or later for `transcript_gaps.py`. The text needs nothing.
+
+The commands on this page start in the folder of the skill.
 
 ## One meeting, start to finish
 
@@ -67,7 +70,7 @@ note at the start of a six-minute turn does not hide a decision at its end.
 $ cd examples/bike-share && python3 ../../scripts/transcript_gaps.py 7_notes_with_places.md 6_transcript.txt --show 1
 19 places in the notes, counted by lines, cover 58 % of the 830 words of the transcript
 
-2 stretches of 80 words or more that no place falls in, 35 % of the words, longest first:
+2 stretches of 20 words or more that no place falls in, 35 % of the words, longest first:
   lines 44-49  152 words  Speaker 1: Good, I think that is everything. Thank you both. ...
   lines 31-38  142 words  Speaker 1: Sorry, someone is at the door. One moment. ...
 ```
@@ -76,18 +79,14 @@ $ cd examples/bike-share && python3 ../../scripts/transcript_gaps.py 7_notes_wit
 
 Python 3.9 or later (run on 3.12 and 3.13), nothing to install. The tests run with `python3 scripts/test_transcript_gaps.py`.
 
-## Where it comes from, and how far it was tried
+## Where it comes from, and how far it was tested
 
-The judgement comes from one research team: about forty transcribed meetings between August and December 2026, the drafts that were sent back, and what the lead asked for. The question "what will someone look up in a month?" is an idea of daymade's `meeting-minutes-taker` (MIT).
+From one research team: about forty transcribed meetings between August and December 2026, the drafts that were sent back, and what the lead asked for. The question "what will someone look up in a month?" is an idea of daymade's `meeting-minutes-taker` (MIT).
 
-What we did with it:
-
-- **The script on ten real meetings** whose notes carried line numbers. It listed between none and 24 stretches, eight on average. In the two meetings whose stretches we read by hand, 5 of 34 held something the notes lacked. The rest was small talk or noted under another place.
-- **The whole skill on a real transcript of 70 minutes**, three runs of a strong model, two with the skill and one without. We had listed 16 requests of the lead. All three runs kept at least 15, and only one, with the skill, had the sixteenth. For a meeting of this length the skill does not find more. What still has to be looked up, such as a figure with an impossible unit, stood in the minutes themselves with the skill and only in the reply without it. In one of the two runs the model skipped the script, and in the other the test set-up blocked it, so ask for the check by name when it matters.
-- **Preparing a meeting, one invented case, one run**: it met nine of the ten points we had written down beforehand. No comparison was made this time.
-
-What nobody has tried: meetings of more than about eight people, transcripts in languages other than Vietnamese and English, and notes with times taken in a real meeting. How far a time reaches
-was checked on ten real recordings with places drawn at random: the share covered came out within 2 points of the captions on average.
+- **`transcript_gaps.py` on ten real meetings:** none to 24 stretches that no note covers, eight on average. In the two read by hand, 5 of 34 held something the notes lacked. In later real use it raised the share of a meeting covered by notes from 71 to 93 %.
+- **A real transcript of 70 minutes,** two runs with the skill and one without: all kept at least 15 of the lead's 16 requests, one, with the skill, all 16. For a meeting of this length a strong model does as well alone. In both runs with the skill the script was not run, so ask for the check by name when it matters.
+- **Preparing a meeting,** one invented case, one run: nine of ten points. No comparison was made.
+- **Not tried:** more than about eight people, languages other than Vietnamese and English, minutes that a law prescribes.
 
 ## Making it yours
 

@@ -2,7 +2,7 @@
 
 For when the same result stands in a report, slides, a paper, an abstract, a second language, on a shared drive and on your own disk. It fails in two ways. The number is repaired in one place and lives on in the others. Or a stale copy is overwritten, and with it goes the one correction that somebody had made only there.
 
-Contradictions inside one manuscript have a tool of their own: the question to a fresh reader in `research-manuscript`, or `core/consistency-sweep.md` of the skill `nature-shared`. For two versions of a deck there is the program `decks.py` of the skill `research-slides`. This page is about what lies between documents.
+Contradictions inside one manuscript have a tool of their own: the question to a fresh reader in `research-manuscript`. For two versions of a deck there is the program `decks.py` of the skill `research-slides`. This page is about what lies between documents.
 
 ## Which one leads?
 

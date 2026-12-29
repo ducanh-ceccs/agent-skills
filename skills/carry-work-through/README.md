@@ -23,7 +23,11 @@ Use it for "do all of it, I am away until tonight", for "carry on" after a break
 
 ## Install and call
 
-Copy or link this folder alone to `~/.claude/skills/carry-work-through` (Claude Code) or `~/.codex/skills/carry-work-through` (Codex). It opens by itself on requests like the ones above, or call it with `/carry-work-through` in Claude Code and `$carry-work-through` in Codex. With many other skills installed it did not open by itself on a long job with files (0 of 9 tries), because the content of such a request points elsewhere. So call it by name, or put one line into your instruction file, which made it open in 6 of 6: "Before the first step of long or many-part work (parts that depend on each other, work left to run while the user is away, or going on after a context summary), open `carry-work-through`."
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s carry-work-through -g -a claude-code -a codex
+```
+
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install). By name: `/carry-work-through` in Claude Code, `$carry-work-through` in Codex. It needs Python 3.9 or later for its script and hook, and nothing else. With many other skills installed it did not open by itself on a long job with files (0 of 9 tries), because the content of such a request points elsewhere. So call it by name, or put one line into your instruction file, which made it open in 6 of 6: "Before the first step of long or many-part work (parts that depend on each other, work left to run while the user is away, or going on after a context summary), open `carry-work-through`."
 
 ### The start hook
 
@@ -62,7 +66,7 @@ The next session, told only "the session broke off, please carry on", finished t
 | File | What it is for |
 |---|---|
 | `SKILL.md` | the method, read when the skill opens |
-| `references/obstacles.md` | ten kinds of obstacle: first look, other routes, when to leave or park |
+| `references/obstacles.md` | six kinds of obstacle: first look, other routes, when to leave or park |
 | `references/examples.md` | eight worked cases, all invented |
 | `templates/work_state.md` | the page: request, wishes, parts, waiting, decided, set aside |
 | `scripts/work_state.py` | writes, stamps and checks that page. A page in your own layout works too, only without the check. Tests: `scripts/test_work_state.py` |
@@ -114,13 +118,13 @@ What the run without a skill lost was all said once and written nowhere. So a pa
 
 An earlier, easier case over three sessions gave 40 of 40 parts right with and without, and 20 against 14 of 20 wishes kept. In a second case (`booklet-half-done`: notes that say "done" where it is not, one session each) both answers were right on all 44 facts.
 
-`work_state.py` is finished and will not grow. In four days of real work its `done` was never called, and most real pages had a layout of their own, which it cannot check. On changed inputs it flagged 7 of 7 parts and the checker of `planning-with-files` 5 of 7; in the trial the assistant mostly saw the changes without either.
+`work_state.py` is finished and will not grow. In real work from 24 to 29 December four sessions of two projects called it, mostly `resume` and `check` after a break; `done` was used in one. Many real pages have a layout of their own, which it cannot check. On changed inputs it flagged 7 of 7 parts and the checker of `planning-with-files` 5 of 7; in the trial the assistant mostly saw the changes without either.
 
 A longer trial, five parts over six sessions with other skills beside this one, showed where the page matters and where the skill alone does not help. In the third session the person said in passing how a later talk should open and in which language a paper should be. One run had the page since the second session; the wishes went onto it, and both were met two sessions later. The other run with the skill had opened it three times and never written a page. There, and in both runs without the skill, the opening and the language were lost.
 
 With a small model (Haiku 5.5) the hook got a late wish onto the page in 4 of 4 tries against 0 of 4, and did not raise the score. Until 29 December 2026 it put a single page before every new session whole. With one line in its place (640 characters against 4,500) the wish reached the page in 4 of 4 tries again, the skill was opened in 4 of 4 against 0 of 4, and a small unrelated job was done without touching the page in both forms. On a project with eight pages by several sessions it names the right one after a summary (looked at on five real sessions); its first version stopped searching after 1.5 seconds there without a word. All these folders are small enough to be read whole.
 
-Never tried: work that really lasts for days, several sessions on the same page at once, weaker models, Codex.
+Never tried: whether it helps over weeks, several sessions on the same page at once, Codex.
 
 ## Adapting it
 

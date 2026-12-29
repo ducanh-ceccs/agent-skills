@@ -7,13 +7,13 @@ description: Start, watch, stop and restart many long computations so that their
 
 A batch of long runs fails quietly. A job dies without an error line, a worker stops and its queue waits, a result is written half, and nothing looks wrong until someone asks. Two mistakes then cost more than the failure itself: taking a living job for dead and starting it a second time into the same files, and taking a dead batch for a slow one and waiting another night.
 
-What follows is what usually helps, with the reason. Five jobs of two minutes need almost none of it. Rules in the user's own environment about machines and permissions take precedence. `references/examples.md` has four worked cases, `references/launchers.md` the command lines for xargs, GNU parallel, Slurm and several machines.
+What follows is what usually helps, with the reason. Five jobs of two minutes need almost none of it. Rules in the user's own environment about machines and permissions take precedence. `references/examples.md` has five worked cases, `references/launchers.md` the command lines for xargs, GNU parallel, Slurm and several machines.
 
 Paths such as `templates/...` and `references/...` start at the folder that holds this file, not at the folder you are working in.
 
 ## Start it so that it can be watched
 
-Whether a batch can be watched is decided at launch, and is hard to add once sixty jobs are running. `templates/batch.sh` does it for one machine with what every Linux has. Copy it beside a list of job names and fill in the block at the top: what one job does, which files it reads, how many at once, a time limit. Then
+Whether a batch can be watched is decided at launch, and is hard to add once sixty jobs are running. `templates/batch.sh` does it for one machine with what every Linux has. Copy it beside a list of job names and fill in the block at the top: what one job does, which files it reads, how many at once, a time limit. One job writes one file; pack several with `tar`. Then
 
 ```bash
 ./batch.sh try       # the first job, alone: does it work, how long, how much memory, does it read a file you did not name?
@@ -23,15 +23,15 @@ Whether a batch can be watched is decided at launch, and is hard to add once six
 ./batch.sh stop      # nothing new starts; start again later with the same command
 ```
 
-Two things about a result are easy to get wrong, and a file that is there says nothing about either. **Is it whole?** A job that fails leaves half a file, and the next attempt may end well without writing. **Is it made from what is there now?** After an input or the program has changed, "exists already, skip" hands you the old answer. The template removes leftovers before a job, gives a result its name only when it is whole, writes beside it (`from/`) the command and the checksums of everything it was made from, and makes it again when one of them differs; the older one goes to `old/`. It knows only the files that `made_from` names, so name the settings, the shared table and your own modules too. `try` lists what the job opened and you did not name, where `strace` is installed.
+Two things about a result are easy to get wrong, and a file that is there says nothing about either. **Is it whole?** A job that fails leaves half a file, and the next attempt may end well without writing. **Is it made from what is there now?** After an input or the program has changed, "exists already, skip" hands you the old answer. The template removes leftovers before a job, gives a result its name only when the job ended without an error and wrote something, writes beside it (`from/`) the command and the checksums of everything it was made from, and makes it again when one of them differs; the older one goes to `old/`. It knows only the files that `made_from` names, so name the settings, the shared table and your own modules too. `try` lists what the job opened and you did not name, where `strace` is installed.
 
-Under another launcher (GNU parallel, pueue, Slurm, Snakemake) let that call `./batch.sh one NAME` for each job. A launcher alone does not keep a living job from being started twice: after GNU parallel was killed and started again with `--resume`, it ran three living jobs a second time, and so did pueue, rush and Snakemake. A program that can end well with a cut file needs a check of the result inside the job, such as a count of the rows.
+Under another launcher on one machine (GNU parallel, pueue, Snakemake) let that call `./batch.sh one NAME` for each job, after `./batch.sh places N` with the number it runs at once, or the rest waits for a place. On a cluster leave limits and states to its scheduler: there `one` would hold most of an array back, and its locks were not tried on a network drive. A launcher alone does not keep a living job from being started twice: after GNU parallel was killed and started again with `--resume`, it ran three living jobs a second time, and so did pueue, rush and Snakemake. A program that can end well with a cut file needs a check of the result inside the job, such as a count of the rows.
 
 One queue for several batches and sessions is the business of [pueue](https://github.com/Nukesor/pueue) (one program and its daemon, no root needed): `pueue parallel 4`, `pueue add -- ./batch.sh one scan07`, `pueue status`, `pueue log`, `pueue restart --all-failed`. After its daemon was killed it called living jobs killed, so give it `./batch.sh one scan07`.
 
 For the trial job of a program that starts several processes, `uvx con-duct@0.23.0 run -p logs/try_ -- COMMAND` measures the memory of all of them together; what `batch.sh` writes into the log is that of the largest single process.
 
-**Try one job first, on each kind of machine, and open what it wrote.** It gives time and memory as measured numbers and catches the fault that would kill every job in the same way: a path that does not exist over there, a missing package, an input that was linked and not copied. If jobs differ much in size, try a large one, since the small ones say nothing about memory.
+**Try one job first, on each kind of machine, and open what it wrote.** It gives time and memory as measured numbers and catches the fault that would kill every job in the same way: a path that does not exist over there, a missing package, an input that was linked and not copied. If jobs differ much in size, try a large one, since the small ones say nothing about memory; `try` takes the first name of the list, so put it there.
 
 **A size that never ran is not known to run.** When the real job is much larger than any trial, measure three growing sizes, the last as large as you can afford, and judge time and memory by how they grow. Say how far you extrapolate; beyond about ten times the largest measured size it is a hope. Hold the answer at each size against a case with a known result, since a program can report that it converged while its error grows. Set off each limit once on purpose, such as the one on time, because a limit that never stopped anything may not work.
 
@@ -58,12 +58,12 @@ Read it now, from what the batch leaves behind. Yesterday's note, your memory of
 `./batch.sh status` sorts every job into done, running, failed, died, waiting and old (made from something that has changed since, with the name of the file), with the last words of the failed ones, and shows the smallest results and how many ended in the last hour. For a batch that was started in another way, the same comes from what it left:
 
 ```bash
-while read -r j || [ -n "$j" ]; do [ -s "out/$j.csv" ] && echo "done $j" || echo "open $j  $(date -r "logs/$j.log" '+%F %T' 2> /dev/null)  $(tail -n 1 "logs/$j.log" 2> /dev/null | cut -c 1-80)"; done < jobs.txt | sort | less
+while read -r j || [ -n "$j" ]; do [ -s "out/$j.csv" ] && s="file is there" || s="no file yet"; echo "$s  $j  $(date -r "logs/$j.log" '+%F %T' 2> /dev/null)  $(tail -n 1 "logs/$j.log" 2> /dev/null | cut -c 1-80)"; done < jobs.txt | sort | less
 wc -c out/* | sort -n | head                              # results far smaller than the others
 find out -type f ! -name '.*' -mmin -60 | wc -l           # how many in the last hour
 ```
 
-If a scheduler, a queue or a workflow tool runs the batch, ask that first and use these lines for what it does not tell: a result that is too short, a job that is quiet for too long.
+A file that is there may still be growing, so read it with the time and the last line of its log. If a scheduler, a queue or a workflow tool runs the batch, ask that first and use these lines for what it does not tell: a result that is too short, a job that is quiet for too long.
 
 Every single sign of life or death can mislead, so take two before you act on one:
 

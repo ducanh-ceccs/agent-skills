@@ -26,16 +26,21 @@ An assistant that reads papers tends to come back with one of two things. Either
 | choose between methods for your own question when the reading is done | `study-design` in this repository |
 | check the quotations and numbers of a finished text against its sources | `research-report` in this repository |
 
-## Install and call
+## Install
 
-From the folder of the repository, for this skill alone:
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s learn-from-literature -g -a claude-code -a codex
+```
 
-```
-mkdir -p ~/.claude/skills && cp -r skills/learn-from-literature ~/.claude/skills/      # Claude Code
-mkdir -p ~/.codex/skills && cp -r skills/learn-from-literature ~/.codex/skills/        # Codex
-```
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
 
 It opens by itself on requests such as "how do others do this?", "is there a precedent?" or "show me where the paper says that". By name: `/learn-from-literature` in Claude Code, `$learn-from-literature` in Codex.
+
+**Needs:** nothing for the text. The scripts need Python and [PyMuPDF](https://pymupdf.readthedocs.io) (AGPL-3.0, up to 90 MB; its present version asks for Python 3.11). `uv run` fetches both by itself, otherwise `pip install pymupdf`. A scan needs OCR first.
+
+**Uses when they are there:** `paper-lookup` (finding papers), `nature-paper-xray` (one paper closely), `literature-review` (a systematic review). [docs/companions.md](https://github.com/ducanh-ceccs/agent-skills/blob/main/docs/companions.md) has the command for each, what to mind, and what happens without it.
+
+The commands on this page start in the folder of the skill.
 
 ## An example
 
@@ -85,20 +90,14 @@ It also names a number that is only a rounding, a quotation that begins inside a
 | `assets/` | the invented paper `petrov_2016.pdf` and `make_sample.py`, which writes it; `table_with_faults.md`; the picture above |
 | `evals/` | two exercises (in Vietnamese), with a list in English of what a good answer does |
 
-## What it needs
+## Where it comes from, and how far it was tested
 
-Python and the library [PyMuPDF](https://pymupdf.readthedocs.io) (AGPL-3.0, up to 90 MB; its present version asks for Python 3.11). `uv run` fetches both by itself, otherwise `pip install pymupdf`. No scan can be searched before OCR.
+From the corrections one researcher gave to an assistant over some months of reading for a simulation study, and from guidance of the project's lead. The tables on theory, interpretation and description were added by the assistant.
 
-## Where it comes from, and how far it was tried
-
-The method was drawn from the corrections one researcher gave to an assistant over some months of reading for a simulation study, and from guidance of the project's lead. The tables on theory, interpretation and description were added by the assistant so that the skill does not measure every paper by an experiment.
-
-- `pdf_passage.py`: 160 sentences taken from the LaTeX sources of four published papers were all found in their PDFs, and none of 48 sentences with one word changed. Of 137 pieces of ten words drawn at random from 12 real papers and reports it found 135, 130 of them on the right page. All ten small PDFs with a known difficulty came out right (columns, page number and footnote between two pages, two ways of writing a Vietnamese tone mark).
-- Until 28 December 2026 two scripts of 877 lines did this. On the same input they found 156 and 157 of the 160 sentences, 99 of the 137 pieces, and one of them failed on a sentence that runs into the next column.
-- `check_against.py` on 44 real reading notes with 7,026 numbers, in which 305 digits on lines that name a page had been changed: it noticed 208. The script of 887 lines that did this until 28 December 2026 noticed 118, and the twenty lines that took its place for a day 114. On the untouched notes it asks to look at 854 numbers, many of them computed or converted by the writer. It misses a third because a wrong short number often stands on the same page too. For one text a session does better by reading: two sessions with the paper found ten of ten slips where the program found seven. So it is for many notes, or for a long table.
-- The assistant opened the skill by itself in the exercise above, used the script and looked at the pictures. That is one run. Whether the reading itself gets better with the skill has not been shown: in earlier blind comparisons on small invented cases answers with and without it were close.
-
-Not tried: papers in right-to-left scripts, and tables of several hundred studies.
+- **`pdf_passage.py`:** 160 of 160 sentences from four published papers found, none of 48 with one word changed; 135 of 137 pieces drawn at random from 12 real papers and reports, 130 on the right page.
+- **`check_against.py`:** 44 real reading notes with 7,026 numbers, 305 digits changed on lines that name a page: it noticed 208. It misses a third because a wrong short number often stands on the same page too, and on the untouched notes it asks to look at 854. For one text a session does better by reading (ten of ten slips against seven), so it is for many notes or a long table.
+- **Whether the reading itself gets better** has not been shown. In blind comparisons on small invented cases answers with and without the skill were close.
+- **Not tried:** papers in right-to-left scripts, tables of several hundred studies.
 
 ## Adapting it
 

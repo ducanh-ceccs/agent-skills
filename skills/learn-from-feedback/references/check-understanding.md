@@ -52,7 +52,7 @@ Ask for one line back: "yes", or "no, because ...". The "because" is worth more 
 
 The method was tried on one person's messages from about four months, on lessons that had been drawn from the same person's remarks and written up as skills.
 
-- 16 moments, two sessions per arm: 10 full hits of 32 with the lessons, 9 of 32 without. The lessons did not help to predict.
+- 16 moments, two sessions per arm: 10 full hits of 32 with the lessons, 9 of 32 without. No help could be seen in so few.
 - 10 further moments drawn in random order, chosen less strictly: no full hit in either arm. Most of the messages were about things only the person knew. This is where the advice on choosing comes from.
 - 12 of the 16 as a choice among three: 10 right without any lesson, 9 with. This is where the advice against options comes from.
 

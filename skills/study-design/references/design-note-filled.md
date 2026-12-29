@@ -28,7 +28,7 @@ Many people start swimming in January anyway.
 
 *Better:* "The change from February to June of last year to the same months of this year, in the two warm pools, against the same change in four pools of similar size that stayed at 26. The unit is the pool: two against four. Nine hundred swimmers in two pools are two cases of a warm pool and not nine hundred.
 
-What a pool does by itself: over the last three years the yearly change differed between pools with a standard deviation of about 0.4 visits a month. For two pools against four this gives 0.4 x sqrt(1/2 + 1/4) = 0.35, so a difference below about 0.7 cannot be told from an ordinary year. The city needs to know about 1. The design can just do that, and it cannot say anything about half a visit."
+What a pool does by itself: over the last three years the yearly change differed between pools with a standard deviation of about 0.4 visits a month. For two pools against four this gives 0.4 x sqrt(1/2 + 1/4) = 0.35, so an estimate below about 0.7 cannot be told from an ordinary year, and a true effect of 1, which is what the city asks about, is seen in about eight cases of ten. Whether it is more or less than 1, or anything about half a visit, the design cannot say."
 
 ## What each case changes, and how each measure is computed
 
@@ -38,7 +38,7 @@ What a pool does by itself: over the last three years the yearly change differed
 | North | 28 degrees since 8 January, and new changing rooms since 1 March | hours, prices |
 | Mill, Park, East, Station | nothing | all; but Park has had a warm hour on Tuesdays for years |
 
-Two rows gave themselves away while the table was written. North changes two things from March on, so only its February counts, and what it adds after that has two sources. From March there is one warm pool against four, 0.4 x sqrt(1 + 1/4) = 0.45, and the smallest difference that can be told from an ordinary year goes up from 0.7 to 0.9. That is still below one visit, and only just. Park already contains the effect one day a week, so its Tuesdays are left out.
+Two rows gave themselves away while the table was written. North changes two things from March on, so only its February counts, and what it adds after that has two sources. From March there is one warm pool against four, 0.4 x sqrt(1 + 1/4) = 0.45, and the smallest difference that can be told from an ordinary year goes up from 0.7 to 0.9. And that is what an estimate has to reach. A true effect has to be about 1.25 to be seen eight times in ten, so from March on the one visit the city asks about is out of reach, and a third warm pool is needed if February does not settle it. Park already contains the effect one day a week, so its Tuesdays are left out.
 
 | Measure | How it is computed | Over which cases, units or periods | What it leaves out |
 |---|---|---|---|
@@ -74,7 +74,7 @@ By hand on three cards with 4, 0 and 5 visits: 9 / 3 = 3.0. The card with no vis
 
 - As expected: "In one pool over five months, and in a second over one month, older regulars came about N times a month more than elsewhere. Most of it was by people who already swam there."
 - The other way: "They did not come more often by as much as a visit a month. Warm water may still be kinder; it does not fill the pool."
-- Cannot decide: the difference lies between 0.5 and 1.5, or the two warm pools go opposite ways in February. Then a third warm pool in autumn is worth more than further months of the same two.
+- Cannot decide: the interval holds both zero and 1, or the two warm pools go opposite ways in February. Then a third warm pool in autumn is worth more than further months of the same two.
 - A check fails: gate counts and hand counts differ by more than one visit in ten in the week when both are taken.
 
 ## Fixed now, and still open

@@ -1,6 +1,6 @@
 # research-manuscript
 
-A skill for Claude Code and Codex for writing or rebuilding a paper, a thesis chapter or one section of it, with a checker that finds where a long draft no longer agrees with itself.
+A skill for Claude Code and Codex for writing or rebuilding a paper, a thesis chapter or one section of it, with a question for a fresh reader that finds where a long draft no longer agrees with itself.
 
 ## What it is for
 
@@ -16,9 +16,21 @@ The skill makes the assistant work out first what the paper says, give each part
 
 > *After.* "Commuters cycled more after the stand was installed in one of the three towns. In Arden the number of cycling days rose from 11.2 to 13.1 a month, by 1.9 days (95 % CI 1.2 to 2.6; Table 2). In Belmont and Corrie it rose by 0.3 days, with intervals that reach from a small loss to a gain of a day or more."
 
-## Install and call
+## Install
 
-Copy or link this folder to `~/.claude/skills/research-manuscript` (Claude Code) or `~/.codex/skills/research-manuscript` (Codex). It needs nothing else from this repository. It opens by itself on requests such as "our co-author finds the results confusing" or "does the paper still agree with itself?". By name: `/research-manuscript` or `$research-manuscript`.
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s research-manuscript -g -a claude-code -a codex
+```
+
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
+
+It opens by itself on requests such as "our co-author finds the results confusing" or "does the paper still agree with itself?". By name: `/research-manuscript` in Claude Code, `$research-manuscript` in Codex.
+
+**Needs:** nothing. For a paper in several LaTeX files `latexpand` (part of TeX Live), for a Word file `uvx 'markitdown[docx]==0.1.10' paper.docx`.
+
+**Uses when they are there:** `bibtex-check` (does each reference exist, and is it the right one), files of `nature-shared` and `nature-writing` (the discussion, main text or supplement, the cover letter), `nature-data` (the statement on data). [docs/companions.md](https://github.com/ducanh-ceccs/agent-skills/blob/main/docs/companions.md) has the command for each, what to mind, and what happens without it.
+
+The commands on this page start in the folder of the skill.
 
 ## Does the paper agree with itself?
 
@@ -56,17 +68,15 @@ Nothing has to be installed. `latexpand` (part of TeX Live) or `markitdown` (`uv
 
 ## Where it comes from, and how far it was tested
 
-From the rebuilding of one journal paper over a week, with some 230 different margin comments by the senior author and the replies of the author who worked on it, checked against other papers and drafts of the same group. Most of the judgement therefore rests on one paper in one field, read by two people.
+From the rebuilding of one journal paper over a week, with some 230 margin comments by the senior author and the replies of the author who worked on it, checked against other papers and drafts of the same group. Most of the judgement therefore rests on one paper in one field, read by two people.
 
-- **A script that went.** Until 28 December 2026 a checker of 862 lines compared numbers, names, abbreviations and figures. On the same faulty paper (eleven planted slips) it listed 7. A fresh session of each of two models, asked the question above, listed all ten that were contradictions or leftovers and dozens more, for 0.30 and 0.65 USD. In real work the skill was opened once and the script not run.
-- **With and without the skill, one session each, scored by us and not blind.** On a one-page paper with twelve points to meet: 12 without, 11.5 with. On a real paper of 18,000 words with twelve planted faults, four of them of kinds that script could not see: 8 found without, 10 with, for about a fifth more cost. One run each shows what can happen and not what usually does.
-- **An earlier trial** on two real tasks: 9.75 of 15 key points with the skill, 8.0 without, 8.5 with `nature-writing`. That was an older text of this skill, and differences of this size also occurred between two runs of the same set-up.
-- Not tried: papers outside engineering, a PDF as input (convert it first).
-
-
+- **The question to a fresh reader:** on a paper with eleven planted slips a new session of each of two models listed all ten that were contradictions or leftovers, for 0.30 and 0.65 USD. A program of 862 lines had listed 7.
+- **With and without the skill,** one session each, scored by us: a one-page paper, 12 of 12 without and 11.5 with; a real paper of 18,000 words with twelve planted faults, 8 found without and 10 with, for a fifth more cost.
+- **Its model paper claimed too much in the title** until 29 December 2026, against its own advice. An outside reading found that.
+- **Not tried:** papers outside engineering, trials with registered outcomes, a PDF as input (convert it first).
 
 ## Make it yours
 
-Journal style, spelling and glossary belong in your own instruction file. If your field divides papers differently, the section "What each part has to do" is the one to rewrite. The names your group tends to mix up can go into a one-line command in your build: `--names "..." "..."`, one group for each thing.
+Journal style, spelling and glossary belong in your own instruction file. If your field divides papers differently, the section "What each part has to do" is the one to rewrite.
 
 MIT licence, (c) 2026 ducanh-ceccs. If you copy this folder alone, keep this line; the full text and the notices of adapted parts are at https://github.com/ducanh-ceccs/agent-skills.

@@ -26,18 +26,21 @@ It was made for studies that work with models, simulations and data that already
 | find the question itself | `research-direction` in this repository |
 | know whether the model does what you think | `check-a-model` in this repository |
 
-## Install and call
+## Install
 
-From the folder of the repository, for this skill alone:
-
-```
-mkdir -p ~/.claude/skills && cp -r skills/study-design ~/.claude/skills/      # Claude Code
-mkdir -p ~/.codex/skills && cp -r skills/study-design ~/.codex/skills/        # Codex
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s study-design -g -a claude-code -a codex
 ```
 
-The commands on this page start in the folder of the skill.
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
 
 It opens by itself on requests such as "which value do I use here?", "do we need more runs?" or "can this comparison show it?". By name: `/study-design` in Claude Code, `$study-design` in Codex.
+
+**Needs:** nothing for the text. Trying a measure needs [Hypothesis](https://hypothesis.readthedocs.io) (MPL-2.0) with pytest, which `uvx --with hypothesis==6.179.0 pytest@9.2.0 ...` fetches for one run.
+
+**Uses when they are there:** `statistical-power` and `experimental-design` (units that are drawn or assigned), `uncertainty-and-units` (physical values with an uncertainty), SALib (many uncertain inputs). [docs/companions.md](https://github.com/ducanh-ceccs/agent-skills/blob/main/docs/companions.md) has the command for each, what to mind, and what happens without it.
+
+The commands on this page start in the folder of the skill.
 
 ## An example
 
@@ -78,19 +81,15 @@ E           waits=[21, 22], ...
 
 "Average lateness of the late" sounds best of three candidates. With waits of 21 and 22 minutes it is 1.5; serve the first caller one minute sooner and it rises to 2. Each of the three breaks one wish, and the reference shows in four lines that no measure can keep all of them. Run as a program, the same file tells how often the measure orders cases as those in use do, as the mere number of rows does, and as it would with other settings of yours.
 
-## What it needs
+## Where it comes from, and how far it was tested
 
-Nothing for the text. Trying a measure needs Python and [Hypothesis](https://hypothesis.readthedocs.io) (MPL-2.0) with pytest: `uvx --with hypothesis==6.179.0 pytest@9.2.0 ...` fetches both without installing them for good.
+Mostly from the corrections one researcher gave to an assistant while planning model studies, in both directions: too many runs and too much detail one day, too little care the next. Some rows and tests were added by the assistant and hold no such experience: the table on when a simple version will do, the advice to take the cheaper of two sound options. The page on measures rests on literature from testing in psychology, the economics of poverty, finance and machine learning, named at its end.
 
-## Where it comes from, and how far it was tried
-
-Most of it was drawn from the corrections one researcher gave to an assistant while planning model studies, in both directions: too many runs and too much detail one day, too little care the next. Some rows and tests were added by the assistant and hold no such experience: the table on when a simple version will do, the advice to take the cheaper of two sound options, the rule of thumb for repeats. The page on measures rests on literature from testing in psychology, the economics of poverty, finance and machine learning, named at its end.
-
-- The tests were first a script of our own, 296 lines, which showed on 56 real cases of one simulation study that the average length of an event goes up when the mildest event is taken away. In three real sessions that opened the skill it was never called. Two faults of a measure that show only in a rare corner it missed in five tries of five, and Hypothesis found them in ten of ten. So on 28 December 2026 the template was rewritten for Hypothesis and the script went.
-- With and without the skill, two runs each on the playground exercise: 7.0 and 7.0 of 8 points with it, 5.5 and 6.5 without. The scorer counted one misleading statement in each answer with the skill and none in those without. Both kinds chose the same three items. Two runs cannot tell this from chance.
-- In an earlier trial on two real tasks, with a full set of team rules loaded in every run, answers with and without the skill were about as far apart as two runs of the same kind.
-
-Not tried: studies with people or animals, for which the tools named above are made.
+- **With and without the skill,** two runs each on the playground case: 7.0 and 7.0 of 8 points against 5.5 and 6.5. The scorer counted one misleading statement in each answer with it and none in those without. Both kinds chose the same three items. Two runs cannot tell this from chance.
+- **On two real tasks,** answers with and without it were about as far apart as two runs of the same kind.
+- **Its hand-over works:** `statistical-power` was opened in 5 of 5 sessions with this skill beside it, and in 1 of 4 without.
+- **The filled-in design note took "can be told from noise" for "will be seen"** until 29 December 2026. An outside reading found that.
+- **Not tried:** studies with people or animals, for which the tools named above are made.
 
 ## Adapting it
 

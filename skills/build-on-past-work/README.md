@@ -26,16 +26,17 @@ What changes when it is used: proposals are held against the record before you s
 
 ## Install
 
-From the folder of the repository, for this skill alone:
-
-```
-mkdir -p ~/.claude/skills && cp -r skills/build-on-past-work ~/.claude/skills/      # Claude Code
-mkdir -p ~/.codex/skills && cp -r skills/build-on-past-work ~/.codex/skills/        # Codex
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s build-on-past-work -g -a claude-code -a codex
 ```
 
-The commands on this page start in the folder of the skill.
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
 
 It opens by itself on requests like those above. By name: `/build-on-past-work` in Claude Code, `$build-on-past-work` in Codex.
+
+**Needs:** Python 3.9 or later for `said.py`, which reads the session files of Claude Code and Codex on this machine. The text needs nothing.
+
+The commands on this page start in the folder of the skill.
 
 ## An example
 
@@ -74,12 +75,12 @@ The other parts are `SKILL.md` with the judgement, `references/examples.md` with
 
 ## Where it comes from, and how far it was tested
 
-The judgement comes from about eight months of one researcher's work with assistants on several projects, mostly from the moments when they had to correct the assistant: an idea offered again a day after it was dropped, a plan built around old decisions although they had asked to leave them out, a finished matter listed as an open question. Published skills on the same subject were read for comparison. Most of them store and retrieve, and two turn a past failure into a ban, which this one argues against.
+From about eight months of one researcher's work with assistants on several projects, mostly from the moments when they had to correct the assistant: an idea offered again a day after it was dropped, a plan built around old decisions although they had asked to leave them out, a finished matter listed as an open question. Published skills on the subject mostly store and retrieve, and two turn a past failure into a ban, which this one argues against.
 
-- On two invented cases of an earlier round, twice each: 10.0 and 9.5 of 11 with the skill against 8.5 and 9.0 without, and 9.0 and 9.0 of 9 against 8.5 and 8.5.
-- On two real tasks in an earlier trial an older version scored below no skill at all. The text was rewritten because of that. On one of the two it now does better than no skill, on the other about the same.
-- The library case above, once each: 11.5 of 12 with the skill and 11 without, scored by the author, who knew which was which. The skill opened by itself, which it had failed to do on this kind of request in 7 of 9 earlier sessions in which it was on offer. In this trial it was the only skill on offer, so that is a hint and no more.
-- Not tried: Codex, smaller models, projects with several people over weeks.
+- **Two invented cases,** twice each: 10.0 and 9.5 of 11 points with the skill against 8.5 and 9.0 without; 9.0 and 9.0 of 9 against 8.5 and 8.5.
+- **Two real tasks:** an older version scored below no skill at all, and the text was rewritten because of that. Now it does better on one and about the same on the other.
+- **The library case above,** once each, scored by its author: 11.5 of 12 with, 11 without.
+- **Not tried:** Codex, smaller models, projects of several people over weeks.
 
 A strong model does much of this unaided. The gain to expect is in long projects, where the past is spread over many places.
 

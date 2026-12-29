@@ -16,7 +16,7 @@ Changing the unit halfway is the usual reason a table stops adding up: one row c
 
 ## Columns for filtering, columns for reading
 
-A category column is there to be filtered. It works when its values are short, few and closed, that is taken from a fixed list. Where a row belongs to several groups, put them in the one cell, separated by commas, so that a filter still finds each.
+A category column is there to be filtered. It works when its values are short, few and closed, that is taken from a fixed list. Where a row belongs to several groups, put them in the one cell, separated by commas, when people read and search the table. When it will be counted, use one yes/no column for each group, because a combination counts as a value of its own.
 
 A category cannot carry a judgement. When a category column holds an important decision, such as "kept" or "dropped", give it a column beside it with the grounds. Without them the next reader can only trust the word or start again.
 

@@ -27,16 +27,17 @@ It does not store anything and has no authority over your rule files. Who may ch
 
 ## Install
 
-From the folder of the repository, for this skill alone:
-
-```
-mkdir -p ~/.claude/skills && cp -r skills/learn-from-feedback ~/.claude/skills/      # Claude Code
-mkdir -p ~/.codex/skills && cp -r skills/learn-from-feedback ~/.codex/skills/        # Codex
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s learn-from-feedback -g -a claude-code -a codex
 ```
 
-The commands on this page start in the folder of the skill.
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
 
 It opens on requests such as "apply this everywhere" or "should this become a rule?". By name: `/learn-from-feedback` in Claude Code, `$learn-from-feedback` in Codex.
+
+**Needs:** nothing.
+
+The commands on this page start in the folder of the skill.
 
 ## An example
 
@@ -64,17 +65,13 @@ A curator rewrote two museum labels and talked while doing it (`evals/museum-lab
 
 The blind test in five steps (`references/check-understanding.md` has them in full): choose moments in which the person reacted to a piece of work; write down for each what a prediction has to contain; let fresh sessions predict the reaction, with the lessons and without; score them in mixed order; read the misses.
 
-## What it needs
+## Where it comes from, and how far it was tested
 
-Nothing. For a blind test, an assistant that can start fresh sessions without your own rules and memory. Whether a skill or plugin makes work better is a question for `claude plugin eval`, which is built into Claude Code.
+From several months of one researcher's corrections to AI assistants and from the meetings of a research group, read in their context. The order of remedies, from making a mistake impossible down to asking for care, is an old idea of quality engineering (poka-yoke).
 
-## Where it comes from, and how far it was tried
-
-The judgement comes from several months of one researcher's corrections to AI assistants and from the meetings of a research group, read in their context. The order of remedies, from making a mistake impossible down to asking for care, is an old idea of quality engineering (poka-yoke).
-
-- **The blind test on real reactions** was run once. The lessons written up in these skills did not predict the person better than no lessons (10 against 9 full hits of 32). `references/check-understanding.md` says what was learned from that, and which mistakes in setting up such a test to avoid.
-- **The museum labels:** one session with the skill met all 11 points of the key, one without met about 9. Read by one person who knew which was which, one run each. A strong model does most of this unaided.
-- **Not tried:** whether a set of lessons corrected after a blind test predicts better, and whether people answer cards as frankly as they correct work.
+- **It does not make an assistant foresee the person.** Sixteen real moments with the reaction hidden: 10 full hits of 32 with the lessons, 9 of 32 without. What the misses taught stands in `references/check-understanding.md`.
+- **The museum labels above,** one session each: 11 of 11 points with it, about 9 without. A strong model does most of this unaided.
+- **Not tried:** whether lessons corrected in this way do better, and whether people answer the cards as frankly as they correct work.
 
 ## Adapting it
 

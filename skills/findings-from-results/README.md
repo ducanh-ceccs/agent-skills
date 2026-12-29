@@ -26,18 +26,21 @@ Use it when results have come in, when many charts have brought no insight, when
 | find out whether the model behind the results is right | `check-a-model` in this repository |
 | find out why two numbers that should agree do not | `trace-a-difference` in this repository |
 
-## Install and call
+## Install
 
-From the folder of the repository, for this skill alone:
+```bash
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -s findings-from-results -g -a claude-code -a codex
+```
 
-```
-mkdir -p ~/.claude/skills && cp -r skills/findings-from-results ~/.claude/skills/      # Claude Code
-mkdir -p ~/.codex/skills && cp -r skills/findings-from-results ~/.codex/skills/        # Codex
-```
+Without Node.js, copy this folder into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex). Updating, removing and whole groups: [front page](https://github.com/ducanh-ceccs/agent-skills#install).
+
+It opens by itself when a request fits ("results are in, what do they say?"). By name: `/findings-from-results` in Claude Code, `$findings-from-results` in Codex.
+
+**Needs:** nothing for the text. The lines of code need pandas and numpy.
+
+**Uses when they are there:** `statistical-analysis` (an interval, an equivalence test). [docs/companions.md](https://github.com/ducanh-ceccs/agent-skills/blob/main/docs/companions.md) has the command for each, what to mind, and what happens without it.
 
 The commands on this page start in the folder of the skill.
-
-It opens by itself when a request fits ("results are in, what do they say?"). To call it by name, type `/findings-from-results` in Claude Code or `$findings-from-results` in Codex.
 
 ## An example
 
@@ -69,7 +72,7 @@ From the answer (a real run, shortened):
 | `examples/canteens/` | one invented study from the table to the final text: `setup.md`, `results.csv`, `from_table_to_findings.md`, `findings.md`. `make_data.py` writes the table, `draw_figure.py` the figure above (needs matplotlib) |
 | `evals/` | four cases with data (two in Vietnamese) and a description of a good answer |
 
-`SKILL.md` has a loop of a dozen lines that makes the comparison of a sentence again in each part of the data, without each part, and under other cut-offs. On the canteens, for "sign-up leaves as many pupils without a meal as last week's count":
+`references/exploring.md` has a loop of a dozen lines that makes the comparison of a sentence again in each part of the data, without each part, and under other cut-offs. On the canteens, for "sign-up leaves as many pupils without a meal as last week's count":
 
 ```
 all            8743 against 8819
@@ -80,17 +83,15 @@ day Fri alone: 243 against 1688 | without it: 8500 against 7131
 
 The total holds and no day does.
 
-## What it needs
-
-Nothing for the text. The lines of code need pandas.
-
 ## Where it comes from, and how far it was tested
 
-The method was drawn from several months of one research team's work with simulation results: what was corrected when findings were presented, and which looks turned a figure round. Tables and ideas from published skills are named in the files and in the repository's `docs/sources.md`.
+From several months of one research team's work with simulation results: what was corrected when findings were presented, and which looks turned a figure round. Ideas from published skills are named in the files and in `docs/sources.md`.
 
-- **A script that went.** Until 28 December 2026 a script of 538 lines tried the choices. Its numbers agreed with pandas in 766 of 768 comparisons on five real tables. The skill was opened in four real sessions and the script in none; assistants wrote their own few lines, which give the same figures.
-- **On an assistant.** In a trial of an earlier version on two real tasks the answers with the skill met 11.0 of 17 points of the corrections made at the time, and without it 10.5. In one run each of the case above, the answers with and without the skill both met all its main points (read by the person who wrote the case, not blind). So a gain is not shown on single, well-posed requests, which a strong model handles unaided. In the run with the skill the assistant opened the script's help and then wrote its own calculation.
-- **Never tried:** results with a strong tree structure (people in wards in hospitals) , and use by people outside the team it comes from.
+- **Two real tasks, an earlier version:** 11.0 of 17 points of the corrections made at the time with it, 10.5 without.
+- **The case above, once each:** both answers met all its main points. So a gain on single, well-put requests has not been shown; a strong model handles those unaided.
+- **Beside skills of others,** four runs each on one real task: nothing 10.25 of 12, others 9.5, ours 10.4, both 9.9. The spread inside an arm is as large.
+- **Two blocks of code misled** until 29 December 2026: one counted a blank as zero, one named a place for a change that was the same everywhere. An outside reading found both.
+- **Not tried:** results with people in wards in hospitals, use by people outside the team it comes from.
 
 ## Adapting it
 

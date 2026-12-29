@@ -81,7 +81,7 @@ An aim for several years, a question for one study and a way of answering it are
 
 ## Imagine each answer
 
-For a serious candidate, write the sentence you could say under each likely outcome, the unwelcome ones included, and who would think or do something differently after hearing it. If they all lead to the same place, ask what the study would still add: confirmation of something others build on, a size, a limit, a check of a method. An expected answer can be well worth having for one of these. When the question is open and its answers cannot be listed, say what people would know afterwards and what they could do with it. If you find nothing either way, let the question go. If every outcome could be called a success, the question is not ready: say first what would speak against the idea.
+For a serious candidate, write the sentence you could say under each likely outcome, the unwelcome ones included, and who would think or do something differently after hearing it. If they all lead to the same place, ask what the study would still add: confirmation of something others build on, a size, a limit, a check of a method. An expected answer can be well worth having for one of these. When the question is open and its answers cannot be listed, say what people would know afterwards and what they could do with it. If you find nothing either way, let the question go. If every outcome would be read as support for the idea, the question is not ready: say first what would speak against it. That a study is worth having whichever way it comes out is something else, and good.
 
 An implication should follow from this question. One that would follow from any study in the field shows that the question has not yet said what is particular about it.
 
