@@ -45,9 +45,9 @@ Each name leads to the skill's own page, with an example, its parts, how far it 
 ## How the parts fit
 
 - `SKILL.md` is read by the assistant when the task calls for it. It holds judgement: what to ask, when, and why.
-- `references/` are opened at one step. `templates/` are filled in. `examples/` and `assets/` show one case whole.
-- `scripts/` hold the few programs that nothing published replaced: eight in the whole repository. Each says in its first lines what it cannot tell, and has a test beside it. Where some lines of pandas or shell do the job, they stand in `SKILL.md`.
-- `evals/` are invented cases, each with a list of what a good answer does. Of the 54 requests 39 are in Vietnamese, the team's language; the lists are in English. `tools/run_eval.py` runs them with and without the skill, in sealed rooms, and has the products judged blind.
+- `references/` are opened on one occasion, which a table at the top of `SKILL.md` names. `templates/` are filled in. `examples/` and `assets/` show one case whole.
+- `scripts/` hold the few programs that nothing published replaced: ten in the whole repository. Each says in its first lines what it cannot tell, and has a test beside it. Where some lines of pandas or shell do the job, they stand in the text, and are tested as well.
+- `evals/` are invented cases, each with a list of what a good answer does. Of the 63 requests 40 are in Vietnamese, the team's language; the lists are in English. `tools/run_eval.py` runs them with and without the skill, in sealed rooms, and has the products judged blind.
 
 The skills do not depend on an instruction file of yours. If you keep one, let it hold what applies everywhere (what the assistant may do, how sure a claim has to be) and leave the how-to here, where it costs context only when it is used. [docs/design.md](docs/design.md) says how the skills are written and how to change them.
 
@@ -62,6 +62,7 @@ The technical side is done well by others, and these skills call it at the step 
 | rare corners in which a new measure goes wrong | `study-design` | Hypothesis |
 | units, uncertain values | `check-a-model`, `study-design` | `uncertainty-and-units` (K-Dense) |
 | rules for the input tables of a model | `check-a-model` | pandera |
+| rival forecasts, scores for distributions, a stored table as reference, a search for the input on which two versions part | `check-a-model` | statsforecast, scoringrules, pytest-regressions, Hypothesis |
 | finding papers, one paper closely, a systematic review | `learn-from-literature`, `research-direction` | `paper-lookup`, `literature-review` (K-Dense), `nature-paper-xray` ([nature-skills](https://github.com/Yuan1z0825/nature-skills)) |
 | drawing, colours, export | `scientific-figures` | `dataviz` (in Claude Code), `nature-figure`, `scientific-visualization` (K-Dense) |
 | colours some readers cannot tell apart, chart form | `figure_check.py` calls it | [figure-gate](https://github.com/narenp12/figure-gate) |
@@ -76,11 +77,14 @@ The technical side is done well by others, and these skills call it at the step 
 | large tables; chains that are rerun; what a result was made from; which files were read | `trace-a-difference` | datacompy, Snakemake or DVC, `sha256sum`, `strace` |
 | no double run, handing out jobs, one queue, memory of a job | `run-a-batch` | `flock`, GNU parallel, pueue, con-duct |
 | links and doubled passages in many notes | `keep-project-knowledge` | lychee, jscpd |
+| the statement on data in a paper, the archive for it | `trace-a-difference`, `research-manuscript` | `nature-data` |
+| fetching data so that a change at the source is noticed; files without a licence; describing a table | `trace-a-difference` | pooch, DVC or DataLad, `reuse`, frictionless |
+| one file of numbers for a report and its slides | `revise-existing-text` | Quarto, pandoc |
 | the sources of a report as text; faults in Markdown | `research-report` | markitdown, markdownlint-cli2, lychee |
 | finding and marking a passage in a PDF | `learn-from-literature` | PyMuPDF |
 | what a revision changed | `revise-existing-text` | `git diff --word-diff` |
 
-`companions.json` says at which commit each was looked at and what to mind. `npx skills check -g` tells which of the installed ones have moved since.
+`companions.json` says at which commit each was looked at and what to mind.
 
 The K-Dense skills tell the assistant to add the publisher's own paper to your references. Cite it only if you want to.
 
@@ -91,12 +95,16 @@ For five skills there are close alternatives, worth a look if they fit your work
 **Claude Code and Codex together,** with the installer [`skills`](https://github.com/vercel-labs/skills). It keeps one copy in `~/.agents/skills`, which both read, and updates it:
 
 ```bash
-npx skills add ducanh-ceccs/agent-skills -g -a claude-code -a codex                    # pick from a list, or name them: -s study-design -s research-report
-npx skills add K-Dense-AI/scientific-agent-skills -g -a claude-code -a codex -s statistical-analysis -s statistical-power -s experimental-design -s hypothesis-generation \
-    -s uncertainty-and-units -s paper-lookup -s literature-review -s citation-management -s peer-review -s scientific-visualization
-npx skills add Yuan1z0825/nature-skills -g -a claude-code -a codex -s nature-figure -s nature-paper-xray -s nature-response -s nature-shared -s nature-writing
-npx skills check -g && npx skills update -g
+npx skills@1.12.2 add ducanh-ceccs/agent-skills -g -a claude-code -a codex             # pick from a list, or name them: -s study-design -s research-report
+npx skills@1.12.2 add K-Dense-AI/scientific-agent-skills#e4e38c16181e688f379e7fbe287a9fae882b447d -g -a claude-code -a codex \
+    -s statistical-analysis -s statistical-power -s experimental-design -s hypothesis-generation -s uncertainty-and-units -s paper-lookup \
+    -s literature-review -s citation-management -s peer-review -s scientific-visualization
+npx skills@1.12.2 add Yuan1z0825/nature-skills#ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca -g -a claude-code -a codex \
+    -s nature-figure -s nature-paper-xray -s nature-response -s nature-shared -s nature-writing -s nature-data
+npx skills@1.12.2 remove study-design -g                                                # one skill; nothing else is touched
 ```
+
+**The version we checked and the newest one are two things.** The commands above, the plugins and the calls in our texts (`npx jscpd@5.4.4`) name the version that was read or run; `companions.json` lists them with the date. A skill put in at a commit stays there. `npx skills@1.12.2 update -g` fetches the newest of those put in without one, and nobody here has read that. `python3 tools/what_is_installed.py` shows where your machine differs from the list, `--online` also where a publisher has moved on. To take a newer version: read what changed, try it, then change the number in `companions.json`, the marketplace file and the text; `tools/check_repo.py` refuses when the three disagree. A weekly run of the tests on GitHub uses the newest libraries, so that a break shows there and not in a session.
 
 **Claude Code alone, everything in one step,** ours and the companions at the commits we looked at:
 

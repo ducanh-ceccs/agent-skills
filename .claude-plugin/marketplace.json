@@ -40,7 +40,7 @@
       "hooks": {
         "SessionStart": [
           {
-            "matcher": "startup|resume|clear|compact",
+            "matcher": "startup|resume|clear|compact|fork",
             "hooks": [
               {
                 "type": "command",
@@ -118,7 +118,8 @@
         "./nature-paper-xray",
         "./nature-response",
         "./nature-shared",
-        "./nature-writing"
+        "./nature-writing",
+        "./nature-data"
       ]
     },
     {
