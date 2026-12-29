@@ -8,7 +8,7 @@
 or, inside your own code, before saving:   from figure_check import report; report(fig)
 
   colour   values beyond the ends of a colour scale, all painted alike; blank cells that look like the lowest value
-  cut      points outside the axes; bars whose foot or top is cut off
+  cut      points outside the axes; bars whose foot or top is cut off; error bars, bands and step histograms that run off
   gap      missing values, single values that vanish between two gaps, a line drawn straight across missing steps
   zero     exact zeros far below everything else (none, or not measured?); values a log axis has no place for
   scale    panels with the same label and different ranges
@@ -23,7 +23,8 @@ It sees only what is in the figure: rows dropped before plotting show up at most
 3D axes and other plotting libraries are not read. It cannot tell whether the figure answers its question or whether the numbers are
 right. So look at the picture as well: names that overlap, a band nobody explains and an odd shape are seen there at once.
 
-The script runs as it always does, except that its figures are not saved. Other files it writes are written, so run only a script you
+The script runs as it always does, except that its figures are not saved; films, buffers and files it opened itself are. plt.show() closes
+the figures, as a window does. Figures drawn in processes that the script starts anew (subprocess, joblib) are not seen. Other files it writes are written, so run only a script you
 wrote or read. Needs matplotlib and numpy. Status, by how each file was left at the end, 0: no LOOK. 1: at least one. 2: the script failed
 or drew nothing, or a figure could not be read.
 """
@@ -36,6 +37,7 @@ import os
 import re
 import runpy
 import sys
+import tempfile
 import weakref
 from collections import defaultdict
 from typing import NamedTuple
@@ -91,8 +93,10 @@ def is_colorbar(ax) -> bool:
 
 
 def is_drawing(ax) -> bool:
-    """Maps and diagrams: lines there are outlines, and running off the frame is normal."""
-    return not isinstance(ax.get_aspect(), str) or type(ax).__name__ == "GeoAxes"
+    """Maps and diagrams: lines there are outlines, and running off the frame is normal. Two named axes of one unit (observed and modelled) are neither."""
+    named = [s.strip() for s in (ax.get_xlabel(), ax.get_ylabel())]
+    plot = all(named) and not re.search(r"(?i)\b(lon|lat|east|north)", " ".join(named))
+    return type(ax).__name__ == "GeoAxes" or not isinstance(ax.get_aspect(), str) and not plot
 
 
 def names(fig) -> dict:
@@ -118,7 +122,28 @@ def mappables(ax):
                 yield art, arr
 
 
+def bar_of(art, ax):
+    """The colour bar that speaks for this map: its own, or one of another map with the same colours and ends."""
+    if getattr(art, "colorbar", None) is not None:
+        return art.colorbar
+    for other in panels(getattr(ax.figure, "figure", None) or ax.figure):
+        bar = getattr(other, "_colorbar", None)
+        if bar is not None and bar.cmap.name == art.cmap.name and (bar.norm is art.norm or type(bar.norm) is type(art.norm) and (bar.norm.vmin, bar.norm.vmax) == (art.norm.vmin, art.norm.vmax)):
+            return bar
+    return None
+
+
+def check_contours(ax, where):
+    """Filled contours leave what lies beyond the first and the last level unpainted."""
+    for cs in ax.collections:
+        if cs.get_visible() and getattr(cs, "filled", False) and hasattr(cs, "zmax"):
+            for side, past, end, reach in (("max", cs.zmax > max(cs.levels), max(cs.levels), cs.zmax), ("min", cs.zmin < min(cs.levels), min(cs.levels), cs.zmin)):
+                if past and cs.extend not in ("both", side):
+                    yield Finding("LOOK", "colour", where, f"the filled contours end at {num(end)} and the data go to {num(reach)}: what lies beyond is left blank")
+
+
 def check_colour(ax, where):
+    yield from check_contours(ax, where)
     for art, arr in mappables(ax):
         good, n = arr.compressed().astype(float), arr.size
         lo, hi = art.norm.vmin, art.norm.vmax
@@ -132,7 +157,7 @@ def check_colour(ax, where):
             good = good[good > 0]
             if not good.size:
                 continue
-        bar = getattr(art, "colorbar", None)
+        bar = bar_of(art, ax)
         extend = getattr(bar, "extend", "neither") if bar is not None else "neither"
         for side, k, limit, reach in (("top", int((good > hi + tol).sum()), hi, good.max()),
                                       ("bottom", int((good < lo - tol).sum()), lo, good.min())):
@@ -225,10 +250,10 @@ def check_lines(ax, where):
         if not ln.get_visible() or not ln.get_transform().contains_branch(ax.transData):
             continue
         x, y = floats(ln.get_xdata(orig=False)), floats(ln.get_ydata(orig=False))
-        if x.size != y.size or x.size < 3:
+        marked = ln.get_marker() not in (None, "None", "", " ")
+        if x.size != y.size or x.size < (3 if str(ln.get_label()).startswith("_") and not marked else 1):
             continue
         name = label_of(ln, i, "line")
-        marked = ln.get_marker() not in (None, "None", "", " ")
         joined = ln.get_linestyle() not in ("None", "none", "", " ")
         ok = np.isfinite(x) & np.isfinite(y)
         k = int((~ok).sum())
@@ -251,6 +276,22 @@ def check_lines(ax, where):
             if holes.any() and (np.abs(d - step) < 0.15 * step).mean() > 0.75:
                 yield Finding("ASK", "gap", where, f"{name}: about {int(round((d[holes] / step - 1).sum()))} steps are missing "
                                                    f"in {some(int(holes.sum()), 'place')} and the line runs straight across")
+
+
+def check_areas(ax, where):
+    """Error bars, bands and step histograms that run off the axis. An area that leaves it at both ends is a background."""
+    whiskers = [c for box in ax.containers if type(box).__name__ == "ErrorbarContainer" for c in box[2]]
+    areas = [c for c in ax.collections if type(c).__name__ in ("PolyCollection", "FillBetweenPolyCollection") and c.get_array() is None]
+    areas += [p for p in ax.patches if type(p).__name__ == "Polygon"]
+    lo, hi = sorted(ax.get_ylim())
+    for noun, arts in (("error bar", whiskers), ("band or area", areas)):
+        ends = [(np.nanmin(y), np.nanmax(y)) for a in arts if a.get_visible() and (a.get_transform() if noun == "error bar" or hasattr(a, "get_paths") else a.get_data_transform()).contains_branch(ax.transData)
+                for path in (a.get_paths() if hasattr(a, "get_paths") else [a.get_path()]) for y in [floats(path.vertices[:, 1])] if np.isfinite(y).any()]
+        past = [(a < lo - 0.02 * (hi - lo), b > hi + 0.02 * (hi - lo)) for a, b in ends]
+        off = [e for e, (under, over) in zip(ends, past) if (under or over if noun == "error bar" else under != over)]
+        if off and not is_drawing(ax):
+            yield Finding("ASK", "cut", where, f"{some(len(off), noun)} of {len(ends)} run{'s' * (len(off) == 1)} beyond the y axis ({num(lo)} to {num(hi)}), as far as "
+                                               f"{num(max((v for e in off for v in e), key=lambda v: abs(v - (lo + hi) / 2)))}. Does the reader see that it goes on?")
 
 
 def check_points(ax, where):
@@ -296,6 +337,8 @@ def check_bars(ax, where):
     if not foot.size:
         return
     log = (ax.yaxis if axis == "y" else ax.xaxis).get_scale() in ("log", "symlog")
+    if (ax.yaxis if axis == "y" else ax.xaxis).get_scale() == "log" and (end <= 0).any():
+        yield Finding("LOOK", "zero", where, f"{some(int((end <= 0).sum()), 'bar')} of 0 or less, for which a log axis has no place")
     if log:
         yield Finding("ASK", "cut", where, "bars on a log axis: their length depends on where the axis starts, not on the value")
     elif np.minimum(foot, end).min() < lo - 0.01 * (hi - lo):
@@ -364,12 +407,14 @@ def check_scales(fig, name):
 def check(fig, width_mm=None) -> list:
     """List of findings."""
     fig.canvas.draw()
+    if not panels(fig) and len(fig.get_children()) < 2:
+        return [Finding("LOOK", "gap", "the figure", "nothing is drawn in it. Was it saved after plt.show(), which closes the one that was drawn?")]
     name, out = names(fig), []
     for ax, where in name.items():
         if hasattr(ax, "get_zlim"):
             out.append(Finding("NOTE", "scale", where, "3D panel, not read"))
             continue
-        for part in (check_colour, check_points, check_lines, check_bars):
+        for part in (check_colour, check_points, check_lines, check_bars, check_areas):
             out.extend(part(ax, where))
     out.extend(check_scales(fig, name))
     return sorted(gather(out) + gate(fig, width_mm), key=lambda f: LEVELS.index(f.level))
@@ -384,7 +429,7 @@ def gather(found) -> list:
     for group in alike.values():
         first, panels = group[0], list(dict.fromkeys(f.where for f in group))
         if len(panels) > 1:
-            first = first._replace(where=f"{len(panels)} panels, the first {panels[0]}")
+            first = first._replace(where=f"{len(panels)} panels ({', '.join(panels[:4])}{', ...' if len(panels) > 4 else ''}), with the numbers of the first")
         elif len(group) > 1:
             first = first._replace(text=first.text + f" (and {len(group) - 1} more like this)")
         out.append(first)
@@ -428,14 +473,19 @@ def run(script, args, width_mm=None, png=None) -> int:
     logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
     import matplotlib.pyplot as plt
     from matplotlib.figure import Figure
+    from matplotlib.backend_bases import FigureCanvasBase
     from matplotlib.backends.backend_pdf import PdfPages
-    save, nameless = Figure.savefig, 0
+    save, nameless, busy, me = Figure.savefig, 0, False, os.getpid()
+    elsewhere = tempfile.TemporaryFile("a+")        # what a process that the script forks off found
+    numbered = weakref.WeakKeyDictionary()          # the name of a figure that has no file
     left, last = {}, weakref.WeakKeyDictionary()    # what the last look at each file, and at each figure, found; None when it could not be read
     said, pictures = {}, {}                         # by path without its ending: the remarks printed last, and the picture
 
     def look(fig, path, **k):
         """Every save is looked at, so a file saved again counts as it was left. The same remarks about the same file are not printed twice."""
-        stem, title = os.path.splitext(os.path.abspath(path))[0], os.path.basename(path)
+        nonlocal busy
+        stem, ending = os.path.splitext(os.path.abspath(path))
+        stem, title = stem if ending[1:].lower() in fig.canvas.get_supported_filetypes() else stem + ending, min(path, os.path.relpath(path), key=len)      # "alpha=0.5" has no ending
         try:
             found = check(fig, width_mm)
             if stem not in said or said[stem] != found:
@@ -445,34 +495,65 @@ def run(script, args, width_mm=None, png=None) -> int:
             found = None
             print(f"{title}: could not be read ({type(e).__name__}: {e})")
         left[os.path.abspath(path)] = last[fig] = found
+        if os.getpid() != me:
+            elsewhere.write("unread\n" if found is None else "LOOK\n" if any(f.level == "LOOK" for f in found) else "")
+            elsewhere.flush()
+            sys.stdout.flush()                      # a pool ends its processes without asking
         if png:
             name = os.path.basename(stem)
             while pictures.setdefault(name, stem) != stem:                        # another file of this name in another folder
                 name += "_"
             os.makedirs(png, exist_ok=True)
-            save(fig, os.path.join(png, f"{name}.png"), dpi=min(fig.dpi, 150), **k)
+            busy = True
+            try:
+                save(fig, os.path.join(png, f"{name}.png"), dpi=min(fig.dpi, 150), **k)
+            finally:
+                busy = False
+
+    def known(fig):
+        """Was it looked at as it is now?"""
+        try:
+            return fig in last and last[fig] == check(fig, width_mm)
+        except Exception:
+            return last.get(fig, 0) is None
 
     def savefig(fig, fname, *a, **k):
-        nonlocal nameless
-        if not isinstance(fname, (str, os.PathLike)):                             # a page of a PDF, a buffer: each time a figure of its own
+        nonlocal nameless, busy
+        if isinstance(fname, (str, os.PathLike)):
+            return look(fig, os.fspath(fname), bbox_inches=k.get("bbox_inches"))
+        if isinstance(fname, PdfPages) or not known(fig):                         # a page of a PDF, a buffer, a frame that brings something new: a figure of its own
             nameless += 1
-            fname = f"figure without a file name {nameless}"
-        look(fig, os.fspath(fname), bbox_inches=k.get("bbox_inches"))
+            look(fig, f"figure without a file name {nameless}", bbox_inches=k.get("bbox_inches"))
+        if not isinstance(fname, PdfPages):                                       # a buffer, a film or a file the script holds open: it goes on with what is in it
+            busy = True
+            try:
+                return save(fig, fname, *a, **k)
+            finally:
+                busy = False
+
+    def print_figure(canvas, filename, *a, **k):
+        """Below savefig, and called by itself in some scripts."""
+        return printed(canvas, filename, *a, **k) if busy else savefig(canvas.figure, filename, *a, **k)
+
+    def by_number(n, fig):
+        if fig not in numbered:                                                   # the number is given again once a figure is closed
+            same = sum(x.split(",")[0] == f"figure {n}" for x in names_given)
+            names_given.append(f"figure {n}" + (f", number {same + 1} of this name" if same else ""))
+            numbered[fig] = names_given[-1]
+        look(fig, numbered[fig])
 
     def shown(*a, **k):
         for n in plt.get_fignums():
-            fig = plt.figure(n)
-            try:
-                same = fig in last and last[fig] == check(fig, width_mm)          # shown as it was saved
-            except Exception:
-                same = last.get(fig, 0) is None
-            if not same:
-                look(fig, f"figure {n}")
+            if not known(plt.figure(n)):
+                by_number(n, plt.figure(n))
+        if k.get("block", a[0] if a else None) is not False:
+            plt.close("all")                                                      # as a window does that the reader has closed: what is drawn next is a new figure
 
     pages = PdfPages.__init__
     PdfPages.__init__ = lambda self, filename, *a, **k: pages(self, io.BytesIO(), *a, **k)      # older versions empty the file when they open it
     png = os.path.abspath(png) if png else None
-    Figure.savefig, plt.show = savefig, shown
+    names_given, printed = [], FigureCanvasBase.print_figure
+    Figure.savefig, FigureCanvasBase.print_figure, plt.show = savefig, print_figure, shown
     sys.argv = [script, *args]
     sys.path.insert(0, os.path.dirname(os.path.abspath(script)))
     failed = ""
@@ -482,14 +563,18 @@ def run(script, args, width_mm=None, png=None) -> int:
         failed = "" if e.code in (0, None) else f"it ended with status {e.code}"
     except Exception as e:
         failed = f"{type(e).__name__}: {e}"
-    if not left:
-        shown()
+    for n in plt.get_fignums():                     # never saved nor shown in a way this program sees
+        if plt.figure(n) not in last:
+            print(f"figure {n} was left open, neither shown nor saved by savefig:")
+            by_number(n, plt.figure(n))
+    elsewhere.seek(0)
+    others = elsewhere.read().split()
     if failed:
         print(f"The script stopped before its end, so later figures were not seen. {failed}")
-    elif not left:
+    elif not left and not others:
         print("The script drew no matplotlib figure.")
     print("Not checked: whether the figure answers its question, and whether the numbers are right. Look at the picture.")
-    return 2 if failed or not left or None in left.values() else int(any(f.level == "LOOK" for found in left.values() for f in found))
+    return 2 if failed or not left and not others or None in left.values() or "unread" in others else int("LOOK" in others or any(f.level == "LOOK" for found in left.values() for f in found))
 
 
 def main() -> int:

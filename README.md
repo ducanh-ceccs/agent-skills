@@ -28,7 +28,7 @@ Each name leads to the skill's own page, with an example, its parts, how far it 
 | [`learn-from-feedback`](skills/learn-from-feedback/README.md) | A correction is applied to one line, or grows into a rule nobody follows | a card to check that a lesson was understood, and how to test a whole set |
 | **Long work** | | |
 | [`carry-work-through`](skills/carry-work-through/README.md) | Many parts that hang together, over hours or several sessions | one page that survives a crash or a context summary, a hook that shows it at the start of a session, `work_state.py` to hold it against the files |
-| [`run-a-batch`](skills/run-a-batch/README.md) | A batch of long computations whose true state nobody can tell: finished, dead, stuck, or run twice | `batch.sh`, 110 lines that start, show, stop and restart it without running a job twice |
+| [`run-a-batch`](skills/run-a-batch/README.md) | A batch of long computations whose true state nobody can tell: finished, dead, stuck, or run twice | `batch.sh`, 137 lines that start, show, stop and restart it without running a job twice |
 | **Showing and telling** | | |
 | [`scientific-figures`](skills/scientific-figures/README.md) | A figure is drawn to look finished before anyone has looked at the data with it | a gallery of the same data drawn badly and well, `figure_check.py` for what the drawing hid |
 | [`research-slides`](skills/research-slides/README.md) | Slides that are a report cut into pages | a sample deck as first draft and reworked, `decks.py`: the titles in order, or what changed between two versions |

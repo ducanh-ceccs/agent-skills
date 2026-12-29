@@ -51,7 +51,7 @@ finished in the last hour: 5. Smallest results, are they whole?
 
 | Part | What it does |
 |---|---|
-| `templates/batch.sh` | the whole batch on one machine, 110 lines of bash: try, start, status, places, stop, start again, and `one` for other launchers. Never two copies of a job at once, a whole result or none, a result made again when an input, a setting or the command changed, a time limit, never more at once than you said, also after a crash. `test_batch.py` beside it breaks small batches and looks what is left |
+| `templates/batch.sh` | the whole batch on one machine, 137 lines of bash: try, start, status, places, stop, start again, and `one` for other launchers. Never two copies of a job at once, a whole result or none, a result made again when an input, a setting or the command changed, a time limit, never more at once than you said, also after a crash. `test_batch.py` beside it breaks small batches and looks what is left |
 | `references/launchers.md` | the same under GNU parallel, Slurm, several machines |
 | `references/examples.md` | five worked cases: the honest estimate, the empty results, the idle machine, the morning after a crash, the slow search |
 | `SKILL.md` | the judgement around it: memory, shared machines, dead or alive, why slow, what to tell the person |
@@ -66,6 +66,8 @@ Needs bash, `flock`, `timeout` and GNU `xargs`, which every Linux has. On a Mac 
 `templates/test_batch.py` runs eight short jobs, three at once: one fails, one hangs, one is killed, and the launcher is killed with signal 9 while three jobs run and started again beside them. No job ran twice at the same time or was done again, never more ran at once than allowed, no cut result got its real name, and each failure had its cause in the status.
 
 A second part changes things behind the back of a finished batch. A changed input, another command, a result altered by hand: each is shown as out of date with the name of the file and made again. A file that was only touched is not. A job that failed and left half a file, and then ended well without writing, has no result. An input replaced while a job reads it makes the job fail. The first version of `batch.sh` (28 December 2026) got the first and the fourth of these wrong and called the batch done; an outside review found it.
+
+A second attack the same day, 100 rounds of random kills, stops, double starts and changed inputs, left no torn and no stale result. It did find that a job whose first step failed could still count as done, that a changed variable went unseen and that `places 0` opened the gate. So `job()` now stops at its first failing step: a `grep` that finds nothing fails the job, unless you write `|| true` behind it. A result made with an older copy of this file shows as old when `job()` uses a variable.
 
 Until 28 December 2026 this folder held a wrapper, a status program and a launcher, about 960 lines. In the same trial they and the 60 lines ended alike, and in four days of real use they were not called. What went with them and has not come back: processor time, an estimate of the end, records of batches on other machines.
 

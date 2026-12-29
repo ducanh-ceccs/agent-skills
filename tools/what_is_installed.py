@@ -6,12 +6,14 @@
 
 companions.json holds the version we read or ran. `npx skills@... update`, `pip install -U` and a plugin update bring the newest one, which
 nobody here has checked. For a skill the two are compared by the git tree of its folder, which the installer `skills` writes down
-(~/.agents/.skill-lock.json); for a program by its version number. It changes nothing. Status 1 when something differs from what was checked.
+(~/.agents/.skill-lock.json); the folder itself is then held against that, since it may have been changed or taken away since. For a program by its version number. It changes nothing. Status 1 when something differs from what was checked.
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.metadata
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -38,6 +40,31 @@ def trees(repo: str, ref: str, path: str) -> dict[str, str]:
         return {}
 
 
+def tree_of(d: Path) -> str:
+    """The git tree of a folder as it lies there, reckoned without git."""
+    def sha(kind: str, body: bytes) -> bytes:
+        return hashlib.sha1(f"{kind} {len(body)}\0".encode() + body).digest()
+    rows = []
+    for f in d.iterdir():
+        if f.is_symlink():
+            rows.append((f.name, "120000", sha("blob", os.readlink(f).encode())))
+        elif f.is_dir():
+            if f.name not in (".git", "__pycache__") and (inner := tree_of(f)):
+                rows.append((f.name + "/", "40000", bytes.fromhex(inner)))
+        else:
+            rows.append((f.name, "100755" if os.access(f, os.X_OK) else "100644", sha("blob", f.read_bytes())))
+    return sha("tree", b"".join(f"{mode} {name.rstrip('/')}\0".encode() + h for name, mode, h in sorted(rows, key=lambda r: r[0].encode()))).hex() if rows else ""
+
+
+def as_installed(name: str, mine: dict) -> str:
+    """Nothing when the folder is what the installer wrote down."""
+    folder = Path.home() / ".agents" / "skills" / name
+    if not folder.is_dir():
+        return "GONE, only on the list"
+    # a skill that is a whole repository is installed without its .git, tests and the like, so its tree says nothing
+    return "CHANGED here since" if "/" in mine.get("skillPath", "/") and tree_of(folder) != mine.get("skillFolderHash") else ""
+
+
 def version_here(p: dict) -> str:
     """The version of a program on this machine, '' when it is not there, '?' when it does not say."""
     if p.get("module"):
@@ -62,8 +89,8 @@ def main() -> int:
         for name in s["take"]:
             checked, mine = s["trees"].get(name, ""), here.get(name, {})
             state = "not installed by `skills`" if not mine else "from another source" if mine.get("source", "").lower() != s["from"].lower() else \
-                "as checked" if mine.get("skillFolderHash") == checked else "ANOTHER VERSION than checked"
-            other += state.startswith("ANOTHER")
+                "ANOTHER VERSION than checked" if mine.get("skillFolderHash") != checked else as_installed(name, mine) or "as checked"
+            other += state not in ("as checked", "not installed by `skills`")
             new = now.get(name if s["path"] else "")
             print(f"{name:28}{state:34}" + ("" if not online else "not reachable" if not new else "as checked" if new == checked else "has moved on"))
     print(f"\n{'program':28}{'checked':12}here")

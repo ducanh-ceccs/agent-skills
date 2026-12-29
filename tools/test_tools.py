@@ -156,16 +156,34 @@ def parts() -> None:
 
 
 def installed(d: Path) -> None:
-    """what_is_installed.py: the same tree is as checked, another one is named, and neither is an error of ours."""
-    skill = next(s for s in json.loads((TOOLS.parent / "companions.json").read_text())["skills"] if s["plugin"] == "companions-nature")
-    names = list(skill["take"])
-    (d / ".agents").mkdir()
-    lock = {n: {"source": skill["from"], "skillFolderHash": skill["trees"][n]} for n in names[:2]}
-    lock[names[1]]["skillFolderHash"] = "0" * 40
+    """what_is_installed.py: a folder as it was checked, one changed here since, one gone, another version, another publisher, one not there."""
+    import what_is_installed
+    git = lambda *a, at: subprocess.run(["git", *a], cwd=at, capture_output=True, text=True, check=True).stdout.strip()             # noqa: E731
+    names, trees = ("same", "changed", "gone", "newer", "fork", "absent"), {}
+    for n in names:
+        s = d / ".agents" / "skills" / n
+        (s / "scripts").mkdir(parents=True)
+        (s / "SKILL.md").write_text(f"# {n}\n")
+        (s / "scripts" / "a.py").write_text("1\n")
+        (s / "scripts" / "a.py").chmod(0o755)
+        (s / "scripts-old.md").write_text("sorted before scripts/\n")
+        git("init", "-q", at=s)
+        git("add", "-A", at=s)
+        trees[n] = git("write-tree", at=s)
+        assert what_is_installed.tree_of(s) == trees[n], n                                     # as git reckons it
+    (d / ".agents/skills/changed/SKILL.md").write_text("# other words\n")
+    shutil.rmtree(d / ".agents/skills/gone")
+    lock = {n: {"source": "them/fork" if n == "fork" else "them/skills", "skillPath": f"skills/{n}/SKILL.md", "skillFolderHash": trees[n]} for n in names[:5]}
+    lock["newer"]["skillFolderHash"] = "0" * 40
     (d / ".agents" / ".skill-lock.json").write_text(json.dumps({"skills": lock}))
-    r = subprocess.run([sys.executable, str(TOOLS / "what_is_installed.py")], capture_output=True, text=True, env={**os.environ, "HOME": str(d)})
+    (d / "tools").mkdir()
+    shutil.copy(TOOLS / "what_is_installed.py", d / "tools")
+    (d / "companions.json").write_text(json.dumps({"skills": [{"from": "them/skills", "path": "skills", "take": {n: [] for n in names}, "trees": trees}], "programs": []}))
+    r = subprocess.run([sys.executable, str(d / "tools" / "what_is_installed.py")], capture_output=True, text=True, env={**os.environ, "HOME": str(d)})
     line = {x.split()[0]: x for x in r.stdout.splitlines() if x.strip()}
-    assert r.returncode == 1 and "as checked" in line[names[0]] and "ANOTHER VERSION" in line[names[1]] and "not installed" in line[names[2]], r.stdout + r.stderr
+    for n, words in zip(names, ("as checked", "CHANGED here", "GONE", "ANOTHER VERSION", "another source", "not installed")):
+        assert words in line[n], (n, r.stdout + r.stderr)
+    assert r.returncode == 1 and "4 differ" in r.stdout, r.stdout + r.stderr
 
 
 if __name__ == "__main__":

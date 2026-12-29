@@ -49,6 +49,7 @@ except ImportError:      # Windows
 TEMPLATE = Path(__file__).resolve().parent.parent / "templates" / "work_state.md"
 STATUS = ("open", "doing", "done", "waiting", "dropped")
 READ = ("status", "inputs", "needs", "done when", "evidence", "checked", "seen", "note")
+OTHER = {"depends on": "needs", "rests on": "needs", "requires": "needs", "after": "needs", "output": "evidence", "outputs": "evidence", "result": "evidence", "results": "evidence"}      # what people write instead
 BIG = 50_000_000
 
 
@@ -137,7 +138,7 @@ class State:
                 self.parts[m.group(1)] = part
             elif part is not None and (m := re.match(r"\s*[-*]\s*\**([a-z ]+?)\**\s*:\**\s*(.*)", line, re.I)):
                 key, listed = m.group(1).strip().lower(), False
-                near = difflib.get_close_matches(key, READ[:5], 1, 0.75)
+                near = [OTHER[key]] if key in OTHER else difflib.get_close_matches(key, READ[:5], 1, 0.75)
                 if near and key not in READ:
                     raise Fault(f"line {n + 1}: '{key}:' is not read; did you mean '{near[0]}:'?")
                 if key in part["at"]:

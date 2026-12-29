@@ -104,12 +104,22 @@ def pins(d: dict) -> list[str]:
     checked, out = {c.get("package", c["name"]).lower(): c.get("version") for c in d["programs"]}, []
     for f in [REPO / "README.md", *(REPO / "docs").glob("*.md"), *(x for x in (REPO / "skills").rglob("*") if x.suffix in (".md", ".py", ".sh") and "evals" not in x.parts)]:
         text = f.read_text(encoding="utf-8")
-        calls = re.findall(r"\b(?:uvx|npx|uv run)(?: -y| --from| --with)* '?([A-Za-z][\w.-]*)(?![\w.-]*/)(?:\[\w+\])?(?:(?:==|@)([\d.]+\d))?", text)
-        calls += [m for line in re.findall(r"(?m)^# dependencies = \[(.*)\]", text) for m in re.findall(r'"([\w.-]+)(?:==([\d.]+\d))?"', line)]
+        # options that take a value of their own go first; what is fetched is the first word that is none, and every --from and --with
+        calls = []
+        for line in re.findall(r"\b(?:uvx|npx|uv run|uv tool run|pipx run)((?: +(?:-[\w-]+(?:=\S+)?|'[^'\n]*'|\"[^\"\n]*\"|[^\s`'\"|;&()]+))+)", text):
+            words = [w.strip("'\"") for w in re.findall(r"'[^']*'|\"[^\"]*\"|\S+", line)]
+            named = [words[i + 1] for i, w in enumerate(words[:-1]) if w in ("--from", "--with", "-p", "--package", "--spec") and not re.match(r"\d", words[i + 1])]
+            skip = {i + 1 for i, w in enumerate(words) if w in ("--from", "--with", "-p", "--package", "--spec", "--python", "--index-url")}
+            first = next((w for i, w in enumerate(words) if i not in skip and not w.startswith("-")), "")
+            calls += named + ([] if {"--from", "-p", "--package", "--spec"} & set(words) and named else [first])
+        for body in re.findall(r"(?ms)^# dependencies = \[(.*?)\]\s*$", text):
+            calls += re.findall(r"[\"']([^\"']+)[\"']", body)
+        calls = [m.groups() for c in calls if (m := re.match(r"(@[\w.-]+/[\w.-]+|[A-Za-z][\w.-]*)(?![\w.-]*/)(?:\[[^\]]*\])?(?:(?:==|@)([\d.]+\d)$)?", c))]
         for name, version in calls:
             if name.lower() in checked and version != checked[name.lower()]:
                 out.append(f"{f.relative_to(REPO)}: {name} is called {'in version ' + version if version else 'without a version'}, companions.json says {checked[name.lower()]} was tried")
-            elif name.lower() not in checked and not name.endswith((".py", ".sh")) and name not in ("scripts", "templates", "fetches", "that", "python"):
+            # pandas and numpy: the version is that of the project whose code is being tried
+            elif name.lower() not in checked and not name.endswith((".py", ".sh")) and name not in ("scripts", "templates", "fetches", "that", "python", "pandas", "numpy"):
                 out.append(f"{f.relative_to(REPO)}: {name} is fetched and is not in companions.json")
     for s in d["skills"]:
         if set(s["trees"]) != set(s["take"]):

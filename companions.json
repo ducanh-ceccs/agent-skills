@@ -80,6 +80,7 @@
   {"name": "pytest-regressions", "version": "3.1.1", "get": "pip install pytest-regressions", "module": "pytest_regressions", "licence": "MIT", "for": ["check-a-model"], "why": "a stored table as reference, compared with a tolerance", "tried": "ran on an example; without a tolerance a relative change of 5e-6 passed and 2e-5 failed"},
   {"name": "scoringrules", "version": "0.12.0", "get": "pip install scoringrules", "module": "scoringrules", "licence": "Apache-2.0", "for": ["check-a-model"], "why": "scores for whole distributions, also for several places together", "tried": "ran on invented forecasts that were too narrow, right and too wide"},
   {"name": "statsforecast", "version": "2.0.1", "get": "pip install statsforecast", "module": "statsforecast", "licence": "Apache-2.0", "for": ["check-a-model"], "why": "simple rival forecasts, tested by moving the date forward", "tried": "ran on three invented daily series; the first start takes a minute"},
+  {"name": "pytest", "version": "9.2.0", "get": "uvx --with hypothesis==6.179.0 pytest@9.2.0", "command": "pytest", "licence": "MIT", "for": ["study-design", "check-a-model"], "why": "runs the rules written for Hypothesis", "tried": "ran the template measure_to_try.py"},
   {"name": "skills", "version": "1.12.2", "get": "npx skills@1.12.2", "licence": "MIT", "for": [], "why": "installs skills for Claude Code and Codex, one copy for both", "tried": "installed at a commit, twice, checked, updated and removed in an empty home folder: no double entry, nothing left behind"}
  ]
 }

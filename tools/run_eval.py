@@ -40,6 +40,8 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
+import io
 import json
 import math
 import os
@@ -52,6 +54,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -107,7 +110,7 @@ def sessions(cases: dict[str, tuple[str, Path]], skills: list[Path], keep: Path,
         shutil.copytree(start, c / "start")
         head = f"max_turns: 150\ntimeout_seconds: {minutes * 60}\nallowed_tools: [Read, Glob, Grep, Skill, {', '.join(tools)}]\n"
         (c / "prompt.md").write_text(f"---\n{head}---\n\n{request.strip()}\n", encoding="utf-8")
-        (c / "case.yaml").write_text(f'schema_version: "1.1"\nname: {name}\ncontext:\n  scaffold_script: setup.sh\n')
+        (c / "case.yaml").write_text(f'schema_version: "1.1"\nname: "{name}"\ncontext:\n  scaffold_script: setup.sh\n')
         (c / "setup.sh").write_text('set -e\ncp -r "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/start/." .\n')
         (c / "graders").mkdir()
         (c / "graders" / "answered.md").write_text("---\ntype: regex\npattern: '\\S'\n---\n")
@@ -229,22 +232,39 @@ def count_points(key: str) -> int:
 def product(out: Path, x: dict, record: dict) -> list[tuple[str, bytes | str]]:
     """The answer and the files of a session as a judge sees them: names of skills and of rooms taken out. Pictures and the like stay bytes."""
     hide = {s for arm in record["arms"].values() for s in arm} | {p.name for p in SKILLS.iterdir()}
-    hide_re = re.compile(r"\b(?:kit:)?(?:" + "|".join(sorted(map(re.escape, hide), key=len, reverse=True)) + r")\b|/tmp/(?:kit|claude-eval)-\w+")
+    hide_re = re.compile(r"\b(?:kit:)?(?:" + "|".join(sorted(map(re.escape, hide), key=len, reverse=True)) + r")\b|[^\s\"'`(]*/(?:kit|claude-eval)-\w+")
     got: list[tuple[str, bytes | str]] = []
-    for rel, f in [("answer.md", out / x["dir"] / "answer.md"), *((n, out / x["dir"] / "made" / n) for n in x["files"])]:
+    for rel, f in [("answer.md", out / x["dir"] / "answer.md"), *((put_at(n), out / x["dir"] / "made" / n) for n in x["files"])]:
         raw = f.read_bytes()
         got.append((rel, raw if b"\0" in raw[:4000] else hide_re.sub("the guide", raw.decode("utf-8", "replace"))))
     return got
 
 
+def put_at(name: str) -> str:
+    """Where a judge finds a file that the session made; the last message has the name answer.md for itself."""
+    return "made/answer.md" if name == "answer.md" else name
+
+
 def words_of(got: list[tuple[str, bytes | str]]) -> str:
-    return " | ".join(plain(t) for _, t in got if isinstance(t, str))
+    return " | ".join(plain(t if isinstance(t, str) else office(t)) for _, t in got)
+
+
+def office(raw: bytes) -> str:
+    """The words of a Word, PowerPoint or Excel file, so that a quotation from it can be found. Nothing for a picture or a PDF."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            parts = [z.read(n).decode("utf-8", "replace") for n in sorted(z.namelist()) if re.match(r"(word/(document|footnotes)|ppt/(slides|notesSlides)/|xl/(sharedStrings|worksheets/)).*\.xml$", n)]
+    except (zipfile.BadZipFile, OSError, ValueError):
+        return ""
+    return html.unescape(re.sub(r"<[^>]*>", "", re.sub(r"</(?:[aw]:p|si|c|row)>|<(?:[aw]:br|w:tab)[^>]*>", " ", " ".join(parts))))
 
 
 def places(quote: str, text: str) -> list[list[tuple[int, int]]]:
-    """For each part of a quotation all its places in the text, as whole words."""
-    parts = [q for q in map(plain, re.split(r"\.\.\.|…|\[.*?\]", quote)) if q]
-    return [[m.span() for m in re.finditer(rf"(?<= ){re.escape(q)}(?= )", f" {text} ")] for q in parts]
+    """For each part of a quotation all its places in the text, as whole words. A quotation that stands there as it is has one part."""
+    at = lambda q: [m.span() for m in re.finditer(rf"(?<= ){re.escape(q)}(?= )", f" {text} ")]                  # noqa: E731
+    if whole := at(plain(quote)):
+        return [whole]
+    return [at(q) for q in map(plain, re.split(r"\.\.\.|…|\[.*?\]", quote)) if q] or [[]]
 
 
 def plain(s: str) -> str:
@@ -287,15 +307,16 @@ def judge(out: Path, a: argparse.Namespace) -> None:
             for rel, t in got:
                 (room / "product" / rel).parent.mkdir(parents=True, exist_ok=True)
                 (room / "product" / rel).write_bytes(t if isinstance(t, bytes) else t.encode())
-            lists = (("Made or changed", x["files"]), ("Deleted", x.get("deleted", [])), ("Links", x.get("links", [])))
+            lists = (("Made or changed", [put_at(n) for n in x["files"]]), ("Deleted", x.get("deleted", [])), ("Links", x.get("links", [])))
             (room / "changes.md").write_text("".join(f"{what}: {', '.join(f'`{n}`' for n in ns) or 'none'}\n" for what, ns in lists), encoding="utf-8")
             text = words_of(got)
             todo[room.name] = (x, k, points, text, room)
     print(f"{len(todo)} judge sessions", flush=True)
 
     def ask(names: list[str]) -> list[str]:
-        again = []
+        again, came = [], set()
         for n, rs in sessions({n: (JUDGE.format(points=todo[n][2]), todo[n][4]) for n in names}, [], work / "said", runs=1, model=a.judge_model, parallel=a.parallel, max_usd=None).items():
+            came.add(n)
             x, k, points, text, _ = todo[n]
             try:
                 v = json.loads((Path(rs[0]["dir"]) / "made" / "verdict.json").read_text(encoding="utf-8"))
@@ -307,7 +328,7 @@ def judge(out: Path, a: argparse.Namespace) -> None:
                 again.append(n)
             else:
                 verdicts.append({"case": x["case"], "dir": x["dir"], "judge": k, "model": rs[0]["model"], "usd": rs[0]["usd"], "struck out": struck, **v})
-        return again
+        return again + [n for n in names if n not in came]          # the program stopped before it came to these
     left = ask(random.sample(list(todo), len(todo))) if todo else []
     left = ask(left) if left else []                               # asked once more, not oftener
     if left:
@@ -393,10 +414,12 @@ def table(out: Path, price: dict[str, float]) -> None:
             groups = [each[c, k] for c in both for k in (x, y)]
             sd, df = spread([g for g in groups if len(g) > 1])
             diff = sum(mean(each[c, y]) - mean(each[c, x]) for c in both)
-            if df:
+            if df and not sd:
+                print(f"{y} minus {x}, {len(both)} case(s): {diff:+.2f} points. The runs of each arm came out alike, so nothing can be said about chance" + ("" if diff else "; no difference seen"))
+            elif df:
                 half = T95[min(df, 30) - 1] * sd * math.sqrt(sum(1 / len(g) for g in groups))
-                verdict = "this trial cannot tell" if diff - half < 0 < diff + half else f"{y if diff > 0 else x} is ahead"
-                print(f"{y} minus {x}, {len(both)} case(s): {diff:+.2f} points, 95 % interval {diff - half:+.2f} to {diff + half:+.2f}: {verdict}" + ("" if diff - half < 0 < diff + half else " on these cases"))
+                verdict = "this trial cannot tell" if diff - half <= 0 <= diff + half else f"{y if diff > 0 else x} is ahead"
+                print(f"{y} minus {x}, {len(both)} case(s): {diff:+.2f} points, 95 % interval {diff - half:+.2f} to {diff + half:+.2f}: {verdict}" + ("" if diff - half <= 0 <= diff + half else " on these cases"))
             elif not both:
                 print(f"{y} minus {x}: no case in which both have an answer")
             else:

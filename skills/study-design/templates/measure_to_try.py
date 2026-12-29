@@ -1,6 +1,6 @@
 """Try a measure before you trust it, with Hypothesis (pip install hypothesis pytest), which looks for the simplest case that breaks a rule.
 
-    uvx --with hypothesis==6.179.0 pytest -q measure_to_try.py          prints for each rule that fails the smallest case, as waits=[...]
+    uvx --with hypothesis==6.179.0 pytest@9.2.0 -q measure_to_try.py          prints for each rule that fails the smallest case, as waits=[...]
     python3 measure_to_try.py                                  prints how the candidates order cases beside the measures in use
 
 Copy this file and put your own measure in; it runs as it is. The example is invented. A helpline promises that nobody waits

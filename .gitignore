@@ -2,3 +2,4 @@ __pycache__/
 eval_runs/
 *.before-edits
 skills/*/examples/*/runs/
+tools/work/

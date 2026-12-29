@@ -69,7 +69,7 @@ The score multiplies three ratings from 1 to 5. From the answer (a real run, sho
 **Trying a measure.** The example has a helpline that promises no wait beyond 20 minutes, and asks how badly a day broke the promise. Hypothesis looks for the simplest day on which the measure goes the wrong way:
 
 ```
-$ uvx --with hypothesis==6.179.0 pytest -q templates/measure_to_try.py
+$ uvx --with hypothesis==6.179.0 pytest@9.2.0 -q templates/measure_to_try.py
 E       assert 2.0 <= 1.5
 E       Failing test case: test_one_late_caller_served_sooner_must_not_raise_it(
 E           waits=[21, 22], ...
@@ -80,7 +80,7 @@ E           waits=[21, 22], ...
 
 ## What it needs
 
-Nothing for the text. Trying a measure needs Python and [Hypothesis](https://hypothesis.readthedocs.io) (MPL-2.0) with pytest: `uvx --with hypothesis==6.179.0 pytest ...` fetches both without installing them for good.
+Nothing for the text. Trying a measure needs Python and [Hypothesis](https://hypothesis.readthedocs.io) (MPL-2.0) with pytest: `uvx --with hypothesis==6.179.0 pytest@9.2.0 ...` fetches both without installing them for good.
 
 ## Where it comes from, and how far it was tried
 

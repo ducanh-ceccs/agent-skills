@@ -26,7 +26,7 @@ The old result is a record of what the code did. It is not proof that this was r
 
 Compare every table that somebody uses, row by row, and not the total: a lost branch and a day counted for the first time can cancel almost to nothing. Then the columns nobody looked at so far, if the new results are to feed other work.
 
-One input is not enough. The file at hand may hold no blank in its first row, no tie, no empty group, no leap day. Make a few small ones that do. Where old and new can both be called as functions, the library Hypothesis searches for the smallest input on which they part (`uvx --with hypothesis==6.179.0 --with pandas pytest -q test_same.py`):
+One input is not enough. The file at hand may hold no blank in its first row, no tie, no empty group, no leap day. Make a few small ones that do. Where old and new can both be called as functions, the library Hypothesis searches for the smallest input on which they part (`uvx --with hypothesis==6.179.0 --with pandas pytest@9.2.0 -q test_same.py`):
 
 ```python
 from hypothesis import given, settings, strategies as st

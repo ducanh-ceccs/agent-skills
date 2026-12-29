@@ -50,7 +50,7 @@ Take the tests that can say something about your measure. A measure of a texture
 | What else it could be | Does it order the cases as something trivial would, such as size, count or level? | the number of callers |
 | Something outside it | Does it go with what it should foretell or reflect, and that was not used to build it? | callers who complain or hang up |
 
-Copy `templates/measure_to_try.py`, which holds this case as rules for the library [Hypothesis](https://hypothesis.readthedocs.io), and put your functions in it. `uvx --with hypothesis==6.179.0 pytest -q measure_to_try.py` does the first three rows (it fetches the library the first time, so ask before): it searches two thousand cases for each rule and shrinks what it finds to the simplest one. `python3 measure_to_try.py` does the next three. For the first of three candidates it says:
+Copy `templates/measure_to_try.py`, which holds this case as rules for the library [Hypothesis](https://hypothesis.readthedocs.io), and put your functions in it. `uvx --with hypothesis==6.179.0 pytest@9.2.0 -q measure_to_try.py` does the first three rows (it fetches the library the first time, so ask before): it searches two thousand cases for each rule and shrinks what it finds to the simplest one. `python3 measure_to_try.py` does the next three. For the first of three candidates it says:
 
 ```
 E       assert 2.0 <= 1.5
