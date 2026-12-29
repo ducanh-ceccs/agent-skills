@@ -24,7 +24,7 @@
 | `uncertainty-and-units` | K-Dense-AI/scientific-agent-skills, MIT | `check-a-model`, `study-design` | on occasion | converting units, values that carry an error budget. Its list of plausible sizes is about cells and fluids | by hand |
 | `nature-writing` | Yuan1z0825/nature-skills, Apache-2.0 | `research-manuscript` | on occasion | one file of it: cover letter, highlights, declarations | the journal's guide |
 | `nature-data` | Yuan1z0825/nature-skills, Apache-2.0 | `trace-a-difference`, `research-manuscript` | on occasion | the statement on data, the choice of an archive | the statement by hand |
-| `docx` | anthropics/skills, Apache-2.0 | `revise-existing-text` | on occasion | real tracked changes in a Word file | a table of changes |
+| `docx` | anthropics/skills, Apache-2.0 | `revise-existing-text` | on occasion | real tracked changes in a Word file. Needs `lxml` and `defusedxml` for Python, and `docx` from npm for new files | a table of changes |
 | `pptx` | anthropics/skills, Apache-2.0 | `research-slides` | on occasion | making and changing the .pptx file. Wants a picture on every slide; our page wins there | the storyline as text |
 | `humanizer` | blader/humanizer, MIT | `research-report` | on occasion | a last pass over an English text. Its own text allows it to add facts and to reorder: forbid both | rereading |
 | `viet-nhu-nguoi` | anhnx000/viet-nhu-nguoi, MIT | `research-report` | on occasion | the same for Vietnamese; keeps facts by its own rule, and `check_facts.py old new` finds a lost number, "không" or "có thể". May offer to save a voice in your instruction file | rereading |

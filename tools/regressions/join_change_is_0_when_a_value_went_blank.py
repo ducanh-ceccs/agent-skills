@@ -10,5 +10,6 @@ def join(old, new):
     return out + err
 
 out = join("site,year,v\nA,2020,40\nB,2020,60\n", "site,year,v\nA,2020,40\nB,2020,\n")
-row = dict(zip(out.splitlines()[-2].split(), out.splitlines()[-1].split()[1:]))
+head = next(i for i, x in enumerate(out.splitlines()) if x.split()[:1] == ["column"])      # an older numpy adds a warning below
+row = dict(zip(out.splitlines()[head].split(), out.splitlines()[head + 1].split()[1:]))
 verdict(float(row["went_blank"]) == 60 and row["blank_one_side"] == "1" and row["most_at"] == "None", "60 went blank, at one place, and no change where both have a number", out)
