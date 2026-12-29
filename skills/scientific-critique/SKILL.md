@@ -9,6 +9,8 @@ A useful critique often comes down to one question that the work could only answ
 
 What follows is what usually helps, with the reason. A quick "does this look right?" needs one good look and a sentence. `references/examples.md` has worked cases, for when you want to see one carried through. Paths here start at the folder of this file.
 
+**Asked to go through all of a report, a manuscript or a plan,** open `references/going-through-a-whole-piece.md` first. There one decisive question is not enough, because the person will rely on the parts you say nothing about.
+
 ## Know what you should be seeing
 
 Before reading the explanation, picture what the result ought to look like if it were right, and write it down in a line. You need no special knowledge for most of it:
@@ -23,8 +25,9 @@ Before reading the explanation, picture what the result ought to look like if it
 Then look for the place that does not fit, in the data themselves and in their smallest unit, since an average hides most of these. For a table with a series per shop, patient or year, put all series side by side and draw all of them. By hand one looks at a few and the average.
 
 ```python
-import pandas as pd
+import itertools, pandas as pd
 d = pd.read_csv("table.csv")
+d["date"] = pd.to_datetime(d["date"])                                                    # text would be sorted as text; stops at 13/01/2025: add dayfirst=True
 w = d.pivot(index="date", columns="shop", values="sold")                                 # one column for each series
 held = w.apply(lambda s: s.groupby((s != s.shift()).cumsum()).transform("size").max())   # the longest stretch of one value
 print(pd.DataFrame({"blank": w.isna().sum(), "zero": (w == 0).sum(), "longest_same": held, "distinct": w.nunique(), "min": w.min(), "median": w.median(), "max": w.max()}))
@@ -34,7 +37,7 @@ for name in w:
     for i in range(len(v) - 9):
         if len(set(v[i:i + 10])) > 5:
             seen.setdefault(tuple(v[i:i + 10]), []).append((name, w.index[i]))
-print({(p[0][0], p[1][0]): p[0][1] for p in reversed(seen.values()) if len(p) > 1})      # which two, and where it begins
+print({(a[0], b[0]): str(a[1]) for p in reversed(seen.values()) for a, b in itertools.combinations(p, 2)})      # which two, and where it begins
 c = w.corr().stack()
 print("multiples:", [p for p in c[c > 0.99999].index if p[0] < p[1]])
 w.plot(subplots=True, figsize=(12, w.shape[1]), lw=0.8)[0].figure.savefig("series.png", dpi=70)

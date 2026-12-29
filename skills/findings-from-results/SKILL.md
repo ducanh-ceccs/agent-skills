@@ -9,11 +9,20 @@ A result is what came out of the run. A finding is what someone else can now kno
 
 What follows is what usually helps, with the reason. Where a line would make this finding less true or less useful, set the line aside.
 
-Match the depth to the request. A short question about one number deserves a direct answer, not the whole path. `references/examples.md` has short worked cases from several fields. `examples/canteens/from_table_to_findings.md` carries one invented study from the table to the text that goes out, with its data and six candidate sentences of which two survive. Paths here start at the folder of this file.
+Match the depth to the request. A short question about one number deserves a direct answer, not the whole path. Some requests have a page of their own; open it before you write:
+
+| The request | Open |
+|---|---|
+| have a look at new results, or many charts and no insight | `references/exploring.md` |
+| a new run, a corrected input or another version: what still stands? | `references/after-a-rerun.md` |
+| "no difference", "unchanged", a small gap between two runs or two plans | `references/no-difference.md` |
+| short worked cases; one study from its table to the text that goes out | `references/examples.md`; `examples/canteens/from_table_to_findings.md` |
+
+Paths start at the folder of this file.
 
 ## Look before you judge
 
-A sentence written after one look at one table comes too early. If nobody has explored the results yet, do that first: where, when and for how long before how much, in the parts and not only in the total, and backwards from the moments when it happened. Let each answer suggest the next question, and move your cut-offs to see whether the pattern stays. `references/exploring.md` shows how, and is worth reading when the request is to have a look, or when many charts have brought no insight. Before you say that something never changes, go through everything that has been run, since the case that goes the other way is often the instructive one. The feature you can least explain comes before the sentence that rests on it.
+A sentence written after one look at one table comes too early. If nobody has explored the results yet, do that first: where, when and for how long before how much, in the parts and not only in the total, and backwards from the moments when it happened. Let each answer suggest the next question, and move your cut-offs to see whether the pattern stays. `references/exploring.md` shows how. Before you say that something never changes, go through everything that has been run, since the case that goes the other way is often the instructive one. The feature you can least explain comes before the sentence that rests on it.
 
 Looking needs no hypothesis. Say that it was seen while looking around, in how many other ways you cut the data, and what those showed.
 
@@ -84,13 +93,9 @@ Failing to find a difference is not finding that there is none.
 
 Most rows are adapted from Light0305/Light-Science, `light-analysis` (MIT, (c) 2026 Light0305).
 
-The table is for results with chance in them: samples, random draws, noisy measurements. The interval itself, and the test that suits your data, are the business of a statistics tool (the skill `statistical-analysis`, if you have it; for "no difference" ask it for an equivalence test). When you have every case there is, or a model that gives the same answer each time, such an interval has little to say. Give the size of the difference, hold it against a size that matters, and say how far it moves under other settings one could defend. Hold it also against what the calculation itself leaves open: a model that optimises stops within a tolerance, and two plans of equal cost can look very different on a map. `references/what-the-calculation-leaves-open.md` says how to size each kind of numerical error before a small difference is read as real, and has a tally of planned against actual runs. A sentence that compares two numbers does not need a test for that reason alone.
-
-A run that failed, is still going or has not been looked at fits no row of the table. Call it not assessed, and do not count it among the cases without an effect.
+The table is for results with chance in them. The interval and the test are the business of a statistics tool (the skill `statistical-analysis`, if you have it; for "no difference" ask it for an equivalence test). A run that failed, is still going or has not been looked at fits no row: call it not assessed, and do not count it among the cases without an effect. When the model gives the same answer each time, give the size of the difference and hold it against a size that matters and against what the calculation itself leaves open. `references/no-difference.md` says how, and what to do when one effect is significant and another is not.
 
 Where many people plan as if an effect were there, its absence can be the most useful thing you found. Then say first how large an effect you would have seen.
-
-One effect being significant and another not does not show that they differ; compare them directly. Count independent units, not rows: repeated measurements, shared random draws and neighbouring cells do not add evidence the way new cases do. Say what the interval covers, since an interval over random draws says nothing about other years, sites or model structures. A sentence that only describes what was run needs no test.
 
 ## Does it hold?
 
@@ -138,16 +143,7 @@ When you start from someone else's list or draft, know what became of every item
 
 Work from the team's own list where there is one. When you see something new, offer it beside the list as a proposal with its basis, since readers take every line of the list for agreed.
 
-## When the results are replaced
-
-A new version of the model, a corrected input or another year of data raises the question which findings still stand. Go through the sentences and not through the numbers, since every number will have moved and most of that is of no interest.
-
-- Ask first whether the old method could ever have shown the sentence. A finding that rested on a comparison that cannot carry it was not established before either, and repeating the comparison on new data confirms nothing.
-- Then look at what the new results already say. The old test need not be run again in the same form. If another analysis or a sound argument on the new version supports the sentence, it is supported, and "not checked" is the wrong label for it. Ask for a run only when what exists cannot decide and the answer matters.
-- For each sentence say which it is: stands; stands under a narrower condition; only its size, place or time moved; turned round; cannot be decided from what there is. "No longer true" by itself leaves the reader asking what fell.
-- Do not set out to save the old list. Where the new results say something else, that may be the better finding.
-
-Write each sentence as a line of code that is true or false (`s['new'] < s['old']`), and run the list on the old and on the new table. Then no sentence is forgotten.
+When a new version of the model, a corrected input or another year replaces the results, go through the sentences and not through the numbers, since every number will have moved. For each say whether it stands, stands under a narrower condition, moved only in size, place or time, turned round, or cannot be decided from what there is. `references/after-a-rerun.md` has the rest.
 
 ## Beside earlier work, and what follows
 

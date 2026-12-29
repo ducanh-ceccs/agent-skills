@@ -7,7 +7,7 @@ description: Turn a correction, comment, meeting or repeated mistake into the ri
 
 Somebody corrected something, and they would like not to have to do it again. That fails in two directions. One is to repair the spot and wait for the next remark. The other is to turn the remark into a law: the wording of the repair is copied everywhere, one more rule is written down, and some weeks later the work has a new fault that nobody can explain.
 
-A wrong digit is corrected, and that is the end of it. What follows is for the remarks that hold more. Paths such as `references/...` start at the folder that holds this file. `references/examples.md` has worked cases, and `references/from-guidance-to-work.md` is for direction that was given in a meeting.
+A wrong digit is corrected, and that is the end of it. What follows is for the remarks that hold more. Paths such as `references/...` start at the folder that holds this file. `references/examples.md` has worked cases, and `references/from-guidance-to-work.md` is for direction that was given in a meeting. **When a lesson is to be kept, or somebody wants to see whether they were understood,** open `references/check-understanding.md`: it shows them something they can judge quickly.
 
 ## What does it cure?
 

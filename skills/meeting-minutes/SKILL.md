@@ -11,6 +11,8 @@ What follows is what usually helps, with the reason. A small or informal meeting
 
 Paths such as `references/...` and `scripts/...` start at the folder that holds this file. Run a script as `python3 <that folder>/scripts/<name>.py`.
 
+**From the transcript or recording of a long meeting, or when much hangs on the minutes,** open `references/long-recordings.md` before you read the transcript. What gets lost is seldom the headline; it is the request made in passing in the middle.
+
 ## Whose form
 
 Sections, order, colours and whether names appear are the team's business. Take them from the project's instructions, or from the last few minutes as they were sent, which may differ from how they were drafted. `references/team-profile.md` holds the conventions of one particular team; use it only when the user or the project points to it, and then it wins over this page. For another team, `templates/team-profile.md` shows what to look for and where, and is worth filling when you will write for them again. With nothing to go by, choose a simple form and say so.

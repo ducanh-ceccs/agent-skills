@@ -107,7 +107,7 @@ Then say which part is theirs and which is your inference, because "the authors 
 
 With several papers, let the length follow their use. The closest one may need a paragraph and the next one a line saying when it would help.
 
-What you read will be needed again, by you or by someone else, months later. `references/notes-and-review-record.md` is about the note kept on one paper and the record kept around a review: how far each paper was read and for what, a study table filled only from papers that were opened, what was searched, and what could not be obtained. `templates/reading-note.md` is a form for the note.
+What you read will be needed again, by you or by someone else, months later. `references/notes-and-review-record.md` is about the note kept on one paper and the record kept around a review: how far each paper was read and for what, a study table filled only from papers that were opened, what was searched, and what could not be obtained. `templates/reading-note.md` is a form for the note. When the note or table is written, `uv run scripts/check_against.py note.md paper.pdf` looks up its numbers and quotations on the pages it names.
 
 ## Before you finish
 

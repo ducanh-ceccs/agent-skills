@@ -49,7 +49,7 @@ From the answer (a real run, shortened and translated). It came with pictures of
 > Page 6: stops **without** a bench rose by 2 % as well.
 > Page 7: the difference is one percentage point, and it is not certain that it is there. *"The interval runs from -1 to 3 points, so that a stop with a bench may as well have lost riders against the others."*
 
-## The script
+## The two scripts
 
 `scripts/pdf_passage.py` finds a passage in any PDF with a text layer and draws its page with the passage marked. This runs as it stands from this folder, on an invented paper in `assets/`:
 
@@ -62,13 +62,16 @@ picture: shots/petrov_2016_p7.png
 
 The passage is broken in the middle of a word and has a footnote number in it. An ordinary search finds neither half.
 
-For a table of studies, `references/notes-and-review-record.md` has twenty lines that hold each number and quotation against the page its cell names:
+`scripts/check_against.py` holds the numbers and quotations of a table, a reading note or a draft against the pages they name:
 
 ```
-Petrov 2016 | 24 not on p. 3 but on no page
-Petrov 2016 | 3 % not on p. 4 7 9 but on [1, 6]
-Petrov 2016 | not in the paper: benches raise ridership strongly
+$ uv run scripts/check_against.py assets/table_with_faults.md assets/petrov_2016.pdf
+line 3: 24  NOWHERE   | 40 stops, 24 months (
+line 3: 3 %  NOT ON p. 4, but on 1, 6   | boardings up 3 % with a bench (
+line 3: 'benches raise ridership strongly'  NOWHERE   | ); (
 ```
+
+It also names a number that is only a rounding, a quotation that begins inside a word ("effective" where the paper has "ineffective") or lost the "not" in front of it, and what stands nowhere.
 
 ## The rest of the folder
 
@@ -92,7 +95,7 @@ The method was drawn from the corrections one researcher gave to an assistant ov
 
 - `pdf_passage.py`: 160 sentences taken from the LaTeX sources of four published papers were all found in their PDFs, and none of 48 sentences with one word changed. Of 137 pieces of ten words drawn at random from 12 real papers and reports it found 135, 130 of them on the right page. All ten small PDFs with a known difficulty came out right (columns, page number and footnote between two pages, two ways of writing a Vietnamese tone mark).
 - Until 28 December 2026 two scripts of 877 lines did this. On the same input they found 156 and 157 of the 160 sentences, 99 of the 137 pieces, and one of them failed on a sentence that runs into the next column.
-- The lines for the study table find the same faults as an earlier script of 333 lines on the sample. That script had been run on one real table of 11 rows: 63 of 72 numbers and quotations stood on the page named and 9 did not. Opened by hand, five of the nine came from a row made with the journal print while the file at hand was the authors' manuscript.
+- `check_against.py` on 44 real reading notes with 7,026 numbers, in which 305 digits on lines that name a page had been changed: it noticed 208. The script of 887 lines that did this until 28 December 2026 noticed 118, and the twenty lines that took its place for a day 114. On the untouched notes it asks to look at 854 numbers, many of them computed or converted by the writer. It misses a third because a wrong short number often stands on the same page too. For one text a session does better by reading: two sessions with the paper found ten of ten slips where the program found seven. So it is for many notes, or for a long table.
 - The assistant opened the skill by itself in the exercise above, used the script and looked at the pictures. That is one run. Whether the reading itself gets better with the skill has not been shown: in earlier blind comparisons on small invented cases answers with and without it were close.
 
 Not tried: papers in right-to-left scripts, and tables of several hundred studies.

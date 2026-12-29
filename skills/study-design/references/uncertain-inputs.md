@@ -19,6 +19,7 @@ The craft is from the field of sensitivity analysis (Saltelli et al. 2019, https
 
    ```python
    # pip install SALib   (1.6 was tried)
+   import numpy as np
    from SALib.sample import morris as draw
    from SALib.analyze import morris
    problem = {"num_vars": 4, "names": ["pump price", "pipe life", "leak share", "power price"],

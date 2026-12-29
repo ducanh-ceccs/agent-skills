@@ -7,9 +7,18 @@ description: Decide how to answer a research question, that is what to compare, 
 
 A design is good when you can say, for each choice, what the question needs it for. It goes wrong in two directions. One is too much: more runs, more detail, more criteria and more procedure than the question can use. The other is too little: taking what the code already does, what is easy to get or a value from somewhere else, and losing on the way the one property the question depends on.
 
-What follows is what usually helps, with the reason. Small and reversible choices need little of it. `references/examples.md` has worked cases, for when you want to see one carried through.
+What follows is what usually helps, with the reason. Small and reversible choices need little of it. Some requests have a page of their own, which goes further than this one. Open it before you answer:
 
-Paths such as `scripts/...`, `references/...` and `templates/...` start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
+| The request is about | Open |
+|---|---|
+| a new metric, index or score, or whether one can be trusted | `references/a-measure-of-your-own.md` |
+| which value to use, a table of assumptions, a borrowed coefficient | `references/choosing-a-value.md` |
+| many uncertain inputs, "what matters most?", how sure the result is | `references/uncertain-inputs.md` |
+| how much detail or realism, a cheap model against an expensive one, "it is already coded" | `references/how-much-detail.md` |
+| an analysis that is to answer a question of the study | `templates/design-note.md`, filled in `references/design-note-filled.md` |
+| seeing a design carried through | `references/examples.md` |
+
+Paths start at the folder that holds this file, not at the folder you are working in.
 
 ## From the question to what a method must do
 
@@ -69,13 +78,7 @@ A total can tell more about the baseline than about the thing added to it, thoug
 
 **When no measure in use fits, you can make one.** It has to earn three things: a scientific reason why it stands for what you mean, the need for it beside the measures in use, and a check that suits it. The check matters because a new measure usually fails in a way its inventor does not see: it gets better when things get worse, it follows the size of the case, or it repeats the old one under a new name. An established measure has had years of other people finding such faults. So do that work yourself, before the measure carries a claim:
 
-- Know those in use well enough to say, for a few tiny cases, which one each would put higher and why. Often the established one was only taken over the wrong hours or cases, or two of them side by side do the job.
-- Show the need: what the question requires that the measures in use do not give. A pair of cases that are plainly different and that they call equal is often the shortest way to show it. A property they lack, a decision they would send the wrong way or a quantity they mix with another do as well.
-- Describe it with your field taken out, and search for that. It often exists elsewhere under another name, with its faults known.
-- Write down what must raise it, what must lower it and what must leave it alone, before the formula. These wishes can exclude each other. Then choose which one to give up, by what the figure is for, and say so.
-- Try to make it fail, by the ways that suit it. Where a simple case has a known answer, use it. Where none has, there are the wishes above tried on many cases, a derivation from theory, your own settings moved, the established measure beside it, the judgement of people who know the cases, and the dull things it might be following instead, such as size or count. The rule that you put in place of a faulty measure needs the same tests. Ranking by gravity first cures one fault of a danger score and brings its own, which show when it is applied to the cases at hand. Last, hold it against something outside it, since a measure can behave perfectly and measure something else.
-
-`references/a-measure-of-your-own.md` goes through these with one case and its numbers, and says where the tests come from. `templates/measure_to_try.py` is a complete example to copy: `uvx --with hypothesis pytest -q measure_to_try.py` lets the library Hypothesis search thousands of cases, rare corners included, for the simplest one on which the measure goes the wrong way, which is easy to miss by thinking alone; `python3 measure_to_try.py` then sets it beside the measures in use. It fetches the library the first time, so ask before. Without it, try the rules on random cases in a short loop and say that rare corners were not searched. The same tests serve for an index or ratio that somebody else made up.
+So know the ones in use well enough to say which of a few tiny cases each would put higher; show a pair of cases that are plainly different and that they call equal; look for the idea in other fields with your subject taken out, since it often exists under another name; write down what must raise the measure, what must lower it and what must leave it alone before you write the formula; and then try to make it fail. `references/a-measure-of-your-own.md` goes through this with one case and its numbers. `templates/measure_to_try.py` is a complete example to copy: `uvx --with hypothesis==6.179.0 pytest -q measure_to_try.py` searches thousands of cases for the simplest one on which the measure goes the wrong way (it fetches a library the first time, so ask before), and `python3 measure_to_try.py` sets it beside the measures in use. The same tests serve for an index or ratio that somebody else made up.
 
 ## Values, and data you do not have
 
@@ -86,8 +89,6 @@ A total can tell more about the baseline than about the thing added to it, thoug
 - Missing inputs are normal, and a simple assumption, stated, will usually do when the conclusion does not rest on it. When people, samples or periods are missing, ask first why, since those that are missing often differ from those that are there. The worst damage comes from gaps that fill themselves, such as a blank read as zero. When values are borrowed, say which conclusions rest on them.
 - Half of one published procedure joined to half of another is a new method, whatever name it carries. The same holds for sets of values.
 - Some values, steps and thresholds you set yourself, often without noticing. Go down the set-up and ask of each number who chose it. Those with the answer "I did" belong in the text, because nobody can question what they do not know about.
-
-When the task itself is to find a value, to borrow one or to check a table of them, `references/choosing-a-value.md` goes further.
 
 ## What to run
 
@@ -121,22 +122,8 @@ A strict rule made to cure one fault often brings on the opposite one. "Publishe
 
 These questions are for you. In the reply, give the design in a few sentences first: what is compared with what, on which cases, measured how, and what each outcome would mean. Then the doubts that matter. What is sound, what is affordable and what is permitted are three questions, and a reader who has to decide needs to see which of them you have answered.
 
-## Simple enough
+## Simple enough, and for a reason
 
-When a design feels tangled, name the one thing you are worried about and look for the simplest approach that deals with it.
+When a design feels tangled, name the one thing you are worried about and look for the simplest approach that deals with it. A simple version will do when a rough estimate of its error is small beside the difference you are looking for, or when the part is not what the question is about. It needs more when the error runs one way and falls on the very thing you measure, or when the property left out is the one being asked about. That a more realistic version exists is no reason to switch to it, and "good enough" is none until you have said for what. `references/how-much-detail.md` goes on from here.
 
-| A simple version will do when | It needs more when |
-|---|---|
-| a rough estimate of its error is small beside the difference you are looking for | the error runs one way and falls on the very thing you measure |
-| the part is not what the question is about | the simple version behaves as the real thing never would, in the place you are looking |
-| the detail would need data nobody has, and guesses across its plausible range hardly move the answer | the property left out is the one being asked about |
-
-That a more realistic version exists is no reason to switch to it, and "good enough" is none until you have said for what. When your own estimate shows that a part is small, draw a consequence from it, and do not let the percentage draw it for you. A ranking of two close options can turn on half a percent, while ten percent of a total nobody uses can rest. Ask what the question turns on, how the part compares with the uncertainty of the result, whether it always pushes the same way, and what it means for those it falls on. Then recommend leaving it out, bounding it or modelling it, and say which of these decided. "It would be correct in principle" is no reason by itself, and neither is "it is only two percent".
-
-When a cheap model and an expensive one stand side by side, the expensive one earns its place with what the cheap one cannot show. Then ask what that result moves with. A figure that follows one input nearly one to one is that input read back, and the part worth telling is how the model turns the one into the other. Where both give the same, the expensive one has checked the cheap one, and the claim stands on more.
-
-## Reasons that only sound like reasons
-
-It is already coded. We used it last time. It was approved. The lead mentioned it. These say how you got here and leave open whether it is right. Their opposites, "we do not do that", "it was not planned" or "nobody has used such a measure", are no reason for rejecting something either. The last one is a reason to look closer: ask what the people who measure this for a living would object to, and find out whether they are right.
-
-A precedent is different. It is evidence when its purpose and conditions are close to yours. You do not need one in order to propose something. Look at how others met the same need, and say where your case differs. The mistake that is hard to notice is to start from what is running and then collect papers that support it. A useful order for presenting a choice is: what is required, what the options are, which one and why, and only at the end what already exists. Cost is a real reason of its own kind. Between two sound options take the cheaper one, and say that this was why. For a supporting step outside your own field, a published procedure taken whole spares you from arguing for a design of your own. It does not spare you from checking that it was meant for this use, that its assumptions hold for your data, and that your implementation reproduces a case with a known answer.
+"It is already coded", "we used it last time", "the lead mentioned it" say how you got here and leave open whether it is right. "Nobody has used such a measure" is no reason against it either. A precedent is evidence when its purpose and conditions are close to yours, and you do not need one in order to propose something. The mistake that is hard to notice is to start from what is running and then collect papers that support it.

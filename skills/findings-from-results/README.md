@@ -63,7 +63,8 @@ From the answer (a real run, shortened):
 |---|---|
 | `SKILL.md` | the method, read by the assistant |
 | `references/exploring.md` | how to look at results before there is a sentence, with seven short cases |
-| `references/what-the-calculation-leaves-open.md` | how small a difference between two computed results can be before it means nothing, and a tally of planned against finished runs |
+| `references/no-difference.md` | "no difference" and small differences: with chance in the data and without, how small a difference between two computed results can be before it means nothing, a tally of planned against finished runs |
+| `references/after-a-rerun.md` | which findings still stand when a new run, a corrected input or another version has replaced the results |
 | `references/examples.md` | short cases from education, medicine, biology, transport and others |
 | `examples/canteens/` | one invented study from the table to the final text: `setup.md`, `results.csv`, `from_table_to_findings.md`, `findings.md`. `make_data.py` writes the table, `draw_figure.py` the figure above (needs matplotlib) |
 | `evals/` | four cases with data (two in Vietnamese) and a description of a good answer |

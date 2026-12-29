@@ -58,6 +58,7 @@ The titles alone read smoothly in the new order, which is why such things are fo
 | `references/examples.md` | Short cases: the answer that comes first to mind, what it would do, what was better |
 | `references/team-profile.md` | One team's conventions, kept apart from the advice. Replace it with yours |
 | `references/for-a-class.md` | What changes when the talk is a lesson |
+| `references/the-spoken-part.md` | A script or speaker notes, and what to do when the deck is longer than the time |
 | `scripts/decks.py` | `uv run scripts/decks.py talk.pptx`: titles in show order with word counts. With two decks: what moved, went, came or was reworded, which numbers and pictures changed and where the old number still stands, which sentences point to another slide |
 
 It changes nothing. When 3,400 became 3,900 on one slide, it shows both and names every other slide and note that still says 3,400. Words inside pictures, colours and positions are not seen.

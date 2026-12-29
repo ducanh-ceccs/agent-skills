@@ -26,14 +26,16 @@ If something already sums up the day, such as a running log or session summaries
 Where there is no such summary and the work was done with Claude Code or Codex, a few lines lay out the day:
 
 ```bash
-python3 scripts/said.py today --answers > day.md                                    # what the author asked, in every session, and the last words that came back
+day=$(date +%F)                                                                     # or the first of the days that were skipped
+python3 scripts/said.py "$day" --answers > day.md                                   # what the author asked, in every session, and the last words that came back
 for r in ~/work/*/; do                                                              # commits of all branches, and what is changed and not committed
-    git -C "$r" log --all --no-merges --since="$(date +%F) 00:00" --date=format:%H:%M --format="$(basename "$r") %ad %h %s"
+    [ -e "$r/.git" ] || { echo "$r is no repository of its own"; continue; }
+    git -C "$r" log --exclude=refs/stash --all --no-merges --since="$day 00:00" --date=format:'%F %H:%M' --format="$(basename "$r") %ad %an: %h %s"      # written when, by whom: a rebase brings old work, a fetch that of others
     git -C "$r" status --short | sed "s|^|$(basename "$r") not committed: |"
-done >> day.md 2> /dev/null
+done >> day.md 2>&1                                                                 # a repository that git refuses to read says so here
 ```
 
-For days that were skipped, give the first of them in place of `today`. The clock time in `--since` matters: with the date alone git starts at the present time of that day and drops the commits of the morning. Looking session by session, the late one and the commit made by hand are the ones that get missed. The sheet is a map and not the update: open the session or the file behind every result you report, since what an assistant said at the end of a turn may be wrong or overtaken. It holds private messages, so it stays with you.
+The clock time in `--since` matters: with the date alone git starts at the present time of that day and drops the commits of the morning. Looking session by session, the late one and the commit made by hand are the ones that get missed. The sheet is a map and not the update: open the session or the file behind every result you report, since what an assistant said at the end of a turn may be wrong or overtaken. It holds private messages, so it stays with you.
 
 Whichever way, note four things:
 

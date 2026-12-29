@@ -45,6 +45,7 @@ The commands on this page start in the folder of the skill. It opens by itself w
 | `references/gallery.md`, `assets/gallery/` | ten pictures: most draw one dataset twice, with what the first view hid, what the second shows and what it loses; one sets a layout that helps beside one that harms, one shows two figures that belong together. At the end a plan for one figure, filled in |
 | `assets/gallery/make_gallery.py` | the code of these pictures, one function each. `python3 make_gallery.py --out DIR ferry` draws one |
 | `references/examples.md` | cases of judgement: a good explanation for a wrong picture, an odd place that is right, a complaint and what it asks for |
+| `references/in-a-paper-or-report.md` | the caption, a figure that has to agree with its text, one modelled on somebody else's, one from R or only a PDF |
 | `references/uncertainty-and-diagrams.md` | which spread to show for which question; diagrams |
 | `scripts/figure_check.py` | what did the drawing do to the data? |
 | `evals/` | four exercises (`delivery-costs` and `three-fertilisers` in Vietnamese), with a list in English of what a good answer does |
@@ -64,7 +65,7 @@ drawing.png: 2 to look at, 1 to answer
   ASK   zero    panel 2: 3 of 20 values of line 1 are exactly 0 and the next smallest is 1.28. None, or not measured?
 ```
 
-LOOK is something hidden or changed without a word. ASK may well be intended. NOTE is a fact, such as "read 1,419 rows; drawn 40 points". The exit status is 1 when there is a LOOK, and 2 when the script failed. `--help` lists every check and what the program cannot see: whether the figure answers its question, whether the numbers are right, rows dropped before plotting (unless they leave a gap), pictures already coloured, 3D panels and other plotting libraries.
+LOOK is something hidden or changed without a word. ASK may well be intended. NOTE is a fact, such as "read 1,419 rows; drawn 40 points". Every save is looked at. A figure saved again under the same name counts as it was left, and the status (1 when there is a LOOK, 2 when the script failed or a figure could not be read) speaks of the files as they are at the end. Until 29 December 2026 a second save was passed over when the figure had as many parts as before, so an axis that cut the data after the first save went unseen; an outside review found it. `--help` lists every check and what the program cannot see: whether the figure answers its question, whether the numbers are right, rows dropped before plotting (unless they leave a gap), pictures already coloured, 3D panels and other plotting libraries.
 
 ## Needs
 

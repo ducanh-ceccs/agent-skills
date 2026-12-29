@@ -30,7 +30,7 @@ Copy or link this folder alone to `~/.claude/skills/carry-work-through` (Claude 
 `scripts/state_hook.py` runs when a session starts, is resumed or cleared, and after a context summary. It looks for pages named `work_state*.md` in the folder. A new session gets one line for each unfinished piece of work (which page, how far, when last changed) and no page whole, since nobody knows yet what the session will be about. A session that goes on after a summary gets the page it has worked on itself, whole and held against the files, and nothing about the others; if it has worked on none, nothing. It takes that from the session's own record. Without a page it says nothing, and when a large folder on a slow disk could not be searched to the end it says that. The only thing it writes is a list of the pages it has seen, in `~/.cache/carry-work-through/`. The plugin `long-work` brings it along. With linked folders, add it to `~/.claude/settings.json`, and for Codex the same block to `~/.codex/hooks.json`, where it has to be trusted once under `/hooks`:
 
 ```json
-{"hooks": {"SessionStart": [{"matcher": "startup|resume|clear|compact", "hooks": [
+{"hooks": {"SessionStart": [{"matcher": "startup|resume|clear|compact|fork", "hooks": [
   {"type": "command", "command": "python3 \"$HOME/.claude/skills/carry-work-through/scripts/state_hook.py\"", "timeout": 10}]}]}}
 ```
 

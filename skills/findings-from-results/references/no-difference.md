@@ -1,6 +1,18 @@
-# What the calculation leaves open
+# No difference, and small differences
 
-For when you are about to read a small difference between two simulation or optimisation results as real, or to write that two cases come out the same. A computed number has a floor below which differences mean nothing, and the floor has several sources that are sized in different ways. Open this before the sentence is written. A large difference needs only a glance at the tally at the end.
+For when somebody writes "no difference", "unchanged" or "similar", or is about to read a small gap between two groups, two runs or two plans as real. A large difference needs only a glance at the tally at the end.
+
+## With chance in it: samples, draws, noisy measurements
+
+The table in `SKILL.md` says which sentence an interval allows. Three more things decide whether the interval is the right one.
+
+- One effect being significant and another not does not show that they differ; compare them directly.
+- Count independent units, not rows: repeated measurements, shared random draws and neighbouring cells do not add evidence the way new cases do.
+- A sentence that compares two numbers does not need a test for that reason alone, and a sentence that only describes what was run needs none.
+
+## Without chance: every case there is, or a model that gives the same answer each time
+
+An interval has little to say here. Give the size of the difference, hold it against a size that matters, and say how far it moves under other settings one could defend. Hold it also against what the calculation itself leaves open: a model that optimises stops within a tolerance, and two plans of equal cost can look very different on a map. A computed number has a floor below which differences mean nothing, and the floor has several sources that are sized in different ways.
 
 ## Kinds of numerical error, and how to size each
 

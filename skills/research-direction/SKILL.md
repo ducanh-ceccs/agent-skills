@@ -9,6 +9,8 @@ A direction is a question that somebody needs answered, with some idea of what a
 
 What follows is what usually helps, with the reason. It is a way to think and has no fixed order. `references/examples.md` has worked cases from several fields, for when you want to see one carried through.
 
+**Asked whether an idea is new, or about to say that nobody has studied something,** open `references/checking-earlier-work.md` first. Memory of the literature is no search.
+
 ## Start from what is not understood
 
 Ask whether someone who has never seen your results would want the answer. If nobody would, the question only serves the results. Where the idea came from does not matter: an oddity in your own data can pass this test, for instance when it goes against something people believe.

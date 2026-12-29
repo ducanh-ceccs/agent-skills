@@ -113,16 +113,18 @@ Rewriting everything is the expensive way, and it loses things. Begin with use.
 Each note looks fine by itself, so reading does not give you what follows. From inside the folder:
 
 ```bash
+python3 <skill folder>/scripts/same_cell.py .                                                      # one quantity with two values: tables with the same row and column and another number
 lychee --offline --include-fragments --root-dir / --no-progress './**/*.md'                        # links to files and headings that are not there
-npx jscpd . -f markdown --min-tokens 25 --min-lines 1 --max-size 2mb --max-lines 50000 --no-gitignore   # passages that stand in two notes
-for f in $(find . -name '*.md'); do n=$(basename "$f")
-    grep -rqF --include='*.md' --exclude="$n" "$n" . || echo "nothing leads to $f"
+npx jscpd@5.4.4 . -f markdown --min-tokens 25 --min-lines 1 --max-size 2mb --max-lines 50000 --no-gitignore   # passages that stand in two notes
+find . -name '*.md' | while IFS= read -r f; do n=$(basename "$f")
+    grep -rhoE --include='*.md' --exclude="$n" '[[:alnum:]_.-][[:alnum:]_. %-]*\.md' . | sed 's/%20/ /g' | grep -qxF "$n" || echo "nothing leads to $f"
+    [ "$(find . -name "$n" | wc -l)" = 1 ] || echo "$n stands in several folders: see which of them a link means"
     s=$(grep -ioEm1 '(last )?updated:? *[0-9].*' "$f") && echo "$f says \"$s\", last changed $(git log -1 --format=%cs -- "$f")"
-    head -n 8 "$f" | grep -qiE 'replaced by|superseded|closed|no longer valid' && grep -rnF --include='*.md' "$n" . | sed 's/^/points to a closed note: /'
+    head -n 8 "$f" | grep -qiE 'replaced\W{0,4}by|superseded|closed|no longer valid' && grep -rnF --include='*.md' "$n" . | sed 's/^/points to a closed note: /'
 done
 ```
 
-`lychee` is one file from its [release page](https://github.com/lycheeverse/lychee/releases) and by far the most complete of these; without `--offline` it calls every web address in the notes. `jscpd` needs Node. If neither is there, take each link target and ask with `ls` whether it exists. All but the first line give candidates, and about four in ten needed nothing on two real folders. A contents list that gives line numbers goes wrong with the next edit; use links to headings, which `lychee` can check. What no command finds is the same quantity with two values: search the folder for the name of each quantity that matters, and read the hits side by side. None of this says what is true.
+`lychee` is one file from its [release page](https://github.com/lycheeverse/lychee/releases) and by far the most complete of these; without `--offline` it calls every web address in the notes. `jscpd` needs Node. If neither is there, take each link target and ask with `ls` whether it exists. All but the first line give candidates, and about four in ten needed nothing on two real folders. A contents list that gives line numbers goes wrong with the next edit; use links to headings, which `lychee` can check. Two values for one quantity do the most harm, since each note looks right. `same_cell.py` finds them in tables; two years, two versions or two definitions are no contradiction, and then the notes should say so. In prose no command finds them: search the folder for the name of each quantity that matters, and read the hits side by side. None of this says what is true.
 
 ## Let a stranger try it
 

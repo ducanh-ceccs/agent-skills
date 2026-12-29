@@ -18,9 +18,10 @@ What comes with this file, each named again where it helps:
 - `references/examples.md`, short cases of advice and deck changes that went wrong, and what was better
 - `scripts/decks.py`, for .pptx: the titles in order, or what changed between two versions
 - `references/team-profile.md`, the conventions of one team, to be replaced with yours
-- `references/for-a-class.md`, when the talk is a lesson
+- `references/for-a-class.md`, when the talk is a lesson: open it before the storyline
+- `references/the-spoken-part.md`, when a script or speaker notes are wanted, or the deck is longer than the time
 
-These paths start at the folder that holds this file, not at the folder you are working in. Run the script as `uv run <that folder>/scripts/decks.py`, which fetches the library python-pptx the first time, or with `python3` when that is installed.
+These paths start at the folder that holds this file. Run the script as `uv run <that folder>/scripts/decks.py`, which fetches the library python-pptx the first time, or with `python3` when that is installed.
 
 This page decides what the talk says. For the file itself open the skill that handles it: `pptx` for .pptx (build, edit, check that it opens), and for a single figure `scientific-figures` or a plotting skill. For a talk in LaTeX Beamer, `econ-slides` (also outside economics) has better tools than the two scripts here. Where the fixed frame of another skill, such as a set order of sections or a last slide of a certain kind, differs from what this room needs, the room decides.
 
@@ -129,13 +130,7 @@ General modesty, such as "preliminary" or "to be interpreted with care", can go.
 
 ## The spoken part
 
-Write speech. One main point for each slide, what the picture does not say by itself, one number and the rest rounded. It should not reread the slide, answer objections nobody raised, or mention who asked for what. If the presenter also has to learn how a figure was made, put that under the spoken text as a separate part. When a slide changes, its text changes with it.
-
-The script puts words into the presenter's mouth, so every "we" in it has to be true of them. If the notes say the lead talked with outside experts, the presenter did not.
-
-When the deck is longer than the time, mark which slides will be shown and which go first if time runs out, so that the main result and its limits are not what gets rushed. In the notes of each slide goes the one question it is likely to raise, with its answer. A full script and a list of answers do not show whether the presenter can explain the work. Asking them does.
-
-A script that sounds natural from one slide to the next is the best sign that the story holds.
+Write speech: one main point for each slide, what the picture does not say by itself, one number and the rest rounded. Every "we" in it has to be true of the presenter. When a slide changes, its text changes with it. For a script or notes, open `references/the-spoken-part.md` first.
 
 ## Before you hand it over
 

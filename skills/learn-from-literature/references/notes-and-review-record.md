@@ -97,33 +97,8 @@ What makes this note useful in a year is in four places. It says that a part was
 - Is there one note for this paper, with its corrections in view?
 - For a review: could they repeat the search, and do they know which papers are missing and why?
 
-## Hold a study table against its papers
+## Hold a table or a note against its papers
 
-For a table in the form of `templates/study-table.md`, with the PDFs in one folder:
+`uv run scripts/check_against.py studies.md pdfs/petrov_2016.pdf` looks up every number and quotation on the page that its cell or sentence names, in the page number of the file as well as in the printed one. It lists what stands on another page, is only a rounding, begins inside a word, lost the "not" in front of it, or stands nowhere. It does the same for a reading note, and for many notes in a loop. For a table of several studies, call it once for each paper and look at the rows of that paper.
 
-```python
-import re, sys                                                 # python3 check_table.py studies.md pdfs/
-sys.path.insert(0, "scripts")                                  # the folder of pdf_passage.py
-from pdf_passage import load, plain
-
-for line in open(sys.argv[1], encoding="utf-8"):
-    cells = [c.strip() for c in line.strip().strip("|").split("|")]
-    pdf = next((c for c in cells if c.endswith(".pdf")), None)
-    if not pdf:
-        continue
-    doc, text, at = load(f"{sys.argv[2]}/{pdf}")
-    page = {p.number + 1: p.get_text() for p in doc}
-    has = lambda n, number: re.search(r"(?<![\d.,])" + re.escape(number).replace(r"\ ", r"\s?") + r"(?!\d|[.,]\d)", page.get(n, ""))
-    for cell in cells[3:-1]:                                   # without study, file, how far read, and the last column, which is ours
-        pages = [n for a, b in re.findall(r"\bp\. (\d+)(?:-(\d+))?", cell) for n in range(int(a), int(b or a) + 1)]
-        said = re.sub(r"\([^)]*\)", "", cell)
-        if said.strip() and not re.search(r"\((p\. |Table|Fig|abstract)|no such part", cell):
-            print(cells[0], "| no place:", cell[:60])
-        for quote, number in re.findall(r'"([^"]{8,})"|(\d[\d.,]*\d(?:\s%)?|\d(?:\s%)?)', said):
-            if pages and number and not any(has(n, number) for n in pages):
-                print(cells[0], "|", number, "not on p.", *pages, "but on", [n for n in page if has(n, number)] or "no page")
-            if quote and plain(quote) not in text:
-                print(cells[0], "| not in the paper:", quote)
-```
-
-It needs PyMuPDF (`uv run --with pymupdf python check_table.py ...`). Read each line it prints on the page: a number that is there may still be the number of something else, and one that is not may stand in a figure. When a whole row fails, ask whether the file is another version of the paper than the one the row was made from.
+Name a page in each cell ("p. 212"). A cell with only "Table 2" is looked for in the whole paper, and a short number stands almost anywhere there. Read each line it prints on the page: a number that is there may still be the number of something else, and one that is not may stand in a figure. When a whole row fails, ask whether the file is another version of the paper than the one the row was made from. It misses about a third of single wrong digits, because the wrong number often stands on the same page too, so it does not replace opening the page for a number that matters.

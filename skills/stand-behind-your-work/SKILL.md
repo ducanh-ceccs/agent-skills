@@ -100,8 +100,8 @@ Take the wording from what they said in the rehearsal, and the order from them t
 Count the spoken words of each step (the lines that begin with `>`) and hold them against its minutes:
 
 ```bash
-awk '/^#/ {h = $0} /^>/ {gsub(/\[[^]]*\]/, ""); n[h] += NF - 1; t += NF - 1; if (!(h in k)) {k[h]; o[++m] = h}}
-     END {for (i = 1; i <= m; i++) printf "%4d words %4.1f to %.1f min  %s\n", n[o[i]], n[o[i]] / 150, n[o[i]] / 110, o[i]; printf "%4d words %4.1f to %.1f min  all\n", t, t / 150, t / 110}' sheet.md
+awk '/^#/ {h = NR; name[h] = $0} /^#|^[[:space:]]*$/ {q = 0} sub(/^>+ ?/, "") {q = 1} q {gsub(/\[[^]]*\]/, ""); n[h] += NF; t += NF; if (!(h in k)) {k[h]; o[++m] = h}}
+     END {for (i = 1; i <= m; i++) printf "%4d words %4.1f to %.1f min  %s\n", n[o[i]], n[o[i]] / 150, n[o[i]] / 110, name[o[i]]; printf "%4d words %4.1f to %.1f min  all\n", t, t / 150, t / 110}' sheet.md
 ```
 
 110 to 150 words a minute is usual in English; two recorded meetings in Vietnamese gave 150 to 210. Figures take longer than they look: "1,250" is about six words. Better than a usual range is their own speed: one step said aloud with a clock. Reading aloud also finds the sentence that made sense only on paper. For a defence, three passes do different jobs: alone with a clock; before somebody new to the matter, who interrupts where they get lost and at the end says what they took away; and questions only. Fix one clock time by which the main result has to be reached, and which step goes if it is not.

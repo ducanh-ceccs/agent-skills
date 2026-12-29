@@ -59,10 +59,11 @@ points to a closed note: ./README.md:15: ... plan_2025.md ...
 |---|---|
 | `SKILL.md` | the judgement, about four pages |
 | `templates/entries.md` | forms for a finding, a decision, a trap and a closed note, each filled in |
+| `scripts/same_cell.py` | one quantity with two values: table cells with the same row and column and another number in another note |
 | `references/examples.md`, `evals/` | five worked cases; one exercise (in Vietnamese) |
 | `assets/textile-store/` | the example folder, before and after |
 
-Nothing is needed for the judgement. For a folder with many links get [`lychee`](https://github.com/lycheeverse/lychee) (Apache-2.0, one file of 8 MB, since 2020); [`jscpd`](https://github.com/kucherenko/jscpd) (MIT, needs Node) finds passages that stand twice. Notes have to be Markdown.
+Nothing is needed for the judgement and for `same_cell.py` (Python 3.9). For a folder with many links get [`lychee`](https://github.com/lycheeverse/lychee) (Apache-2.0, one file of 8 MB, since 2020); [`jscpd`](https://github.com/kucherenko/jscpd) (MIT, needs Node) finds passages that stand twice. Notes have to be Markdown.
 
 ## Where it comes from
 
@@ -70,7 +71,7 @@ The core is the experience of one researcher and an assistant with several hundr
 
 ## How far it was tested
 
-- **A script that went.** Until 28 December 2026 a script of 604 lines looked for seven kinds of fault. On 2,246 real notes `lychee` took 3 seconds and it 41, and `lychee` had found 43 dead links that it missed. Of its other findings on two real folders, 5 of 8 closed notes, 10 of 18 shared passages and 3 of 3 differing values were worth acting on. In real work it was never called. What went with it: contents lists with wrong line numbers (17 in those notes), and table cells with the same row and column and two values.
+- **A script that went.** Until 28 December 2026 a script of 604 lines looked for seven kinds of fault. On 2,246 real notes `lychee` took 3 seconds and it 41, and `lychee` had found 43 dead links that it missed. Of its other findings on two real folders, 5 of 8 closed notes, 10 of 18 shared passages and 3 of 3 differing values were worth acting on. In real work it was never called. What went with it: contents lists with wrong line numbers (17 in those notes). Its look for table cells with two values came back a day later as `same_cell.py`, 80 lines: in 138 real documents of one project it found 55 such cells in 0.3 seconds, where the old check had found 11. Four were opened, and each was one quantity with two values. No outside program was found that does this, and no session reads 138 documents for it.
 - **The skill in one invented case over two sessions**, once with and once without. The first session had to put a day's notes into a messy folder, the second had only the folder. Both arms kept all the facts, and both second sessions answered 8 of 8 questions. The difference was one point of 12: without the skill the correction was added under the old, wrong paragraph; with it the page was rewritten. The model did most of this unaided.
 - **Not tried:** large folders over weeks, several people writing at once, smaller models, Codex. Those are the cases it was made for, so the evidence for them is experience and not a trial.
 

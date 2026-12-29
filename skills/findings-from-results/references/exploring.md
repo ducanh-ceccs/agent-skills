@@ -23,7 +23,11 @@ When the question is how much, the size is the answer, and the shape tells you w
 ```python
 import itertools, numpy as np, pandas as pd
 d = pd.read_csv("results.csv")
-w = d.pivot_table(index=["school", "year", "week", "day", "week_kind"], columns="rule", values="without").dropna().reset_index()
+who = ["school", "year", "week", "day", "week_kind"]
+d[who] = d[who].astype(object).fillna("(blank)")
+t = d.set_index([*who, "rule"])["without"].unstack()     # stops when two rows are the same case
+w = t.dropna().reset_index()
+print(len(w), "pairs;", len(t) - len(w), "cases without a partner left out")
 x = (w["sign-up"] - w["last week"]).to_numpy()          # one pair for each school and day
 ways = ["school", "year", "day", "week_kind"]
 cuts = {" + ".join(c): w[list(c)].astype(str).agg(" ".join, axis=1) for n in (1, 2) for c in itertools.combinations(ways, n)}
@@ -44,7 +48,7 @@ There the limit is 3.2, and Mondays (15.2) and the weeks after a trip (13.2, the
 
 A threshold, a season, a region, a "top 20" are choices, and the result may be about the choice. Cut where two explanations would show different things, and at the grain at which the thing happens. If it comes in days, a year hides it. Four seasons can hide that one town has its peak in September and another in October.
 
-Then shift the cut and look at three things: what changes, what stays, and whether the group you picked contains the event you are studying at all. The twenty busiest hours need not include a single hour in which someone was turned away. A loop of two lines tries five cuts (`for n in (5, 20, 100, 500): t = d.nlargest(n, "calls"); print(n, said(t), (t.late > 0).sum())`, with `said` from `SKILL.md`), so there is no reason to stop at the first number that came to mind. A limit set by law or by the field needs its source and no sweep. Once you know whether the result hangs on the cut, move on, since the perfect threshold is seldom the question.
+Then shift the cut and look at three things: what changes, what stays, and whether the group you picked contains the event you are studying at all. The twenty busiest hours need not include a single hour in which someone was turned away. A loop of two lines tries five cuts (`for n in (5, 20, 100, 500): t = d.nlargest(n, "calls"); print(n, said(t), (t.late > 0).sum())`, with `said` from the last section of this page), so there is no reason to stop at the first number that came to mind. A limit set by law or by the field needs its source and no sweep. Once you know whether the result hangs on the cut, move on, since the perfect threshold is seldom the question.
 
 ## Go back from where it happened
 
@@ -178,13 +182,13 @@ The sentence says something about a table: more under the new rule than under th
 ```python
 import pandas as pd
 d = pd.read_csv("results.csv")
-def said(t, what="late"):                                         # the comparison that the sentence makes: new against old
-    s = t.groupby("rule")[what].sum()
-    return f"{s['new']:.4g} against {s['old']:.4g}"
-print("all", said(d), "| of all calls", said(d.assign(late=d.late / d.calls.sum())))
+def said(t, what="late", per=None):                               # the comparison that the sentence makes: new against old
+    s = t.groupby("rule")[what].sum() / (t.groupby("rule")[per].sum() if per else 1)
+    return " against ".join(f"{s[r]:.4g}" if r in s else "nothing" for r in ("new", "old"))
+print("all", said(d), "| for each call", said(d, per="calls"))
 for by in ["season", "year", "site"]:
-    for v, t in d.groupby(by):
-        print(by, v, "alone:", said(t), "| without it:", said(d[d[by] != v]))
+    for v, t in d.groupby(by, dropna=False):
+        print(by, v, "alone:", said(t), "| without it:", said(d.drop(t.index)))
 for n in (5, 10, 20):
     t = d[d.calls >= n]
     print("calls >=", n, said(t), "| rows with the event:", (t.late > 0).sum(), "of", (d.late > 0).sum())

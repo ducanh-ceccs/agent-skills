@@ -33,16 +33,7 @@ Copy or link this folder to `~/.claude/skills/research-report` (Claude Code) or 
 | `references/tables.md` | tables that people filter, compare or decide from |
 | `evals/air-sensors/` | an exercise (in Vietnamese), with a list in English of what a good answer does |
 
-`SKILL.md` has twenty lines of Python that look up every quotation and number of a draft in its sources (Word, Excel, CSV, PDF, Markdown). On the job described above (`references/worked-report/rebuilt.md` against `summary.txt` and `reading.md`):
-
-```
-7 number NOT FOUND 150 | The present rule expects today to be like yesterday. ...
-36 number NOT FOUND 120 | On the two holidays about 120 fewer lunches were eaten than on a usual Wednesday ...
-36 number NOT FOUND 90 | ...
-40 quotation NOT FOUND Was one of these four days a public holiday? ...
-```
-
-All three numbers were worked out by the writer, 150 as a rounding of two values and the other two as differences from a usual day in `trial.csv`. The last line is a sentence of the writer's own in quotation marks. The point is that somebody looks. The lines compare characters. They cannot tell whether a number belongs to its sentence.
+To look up the numbers and quotations of a long report in its sources, `SKILL.md` points to `check_against.py` of the skill `learn-from-literature`. It compares characters and cannot tell whether a number belongs to its sentence, so for a few pages opening the sources is quicker and finds more. Twenty lines of Python that stood here for a day are gone: they took 12.5 for 125, said nothing about a report they could not read, and in three trials no session used them.
 
 ## What it needs
 

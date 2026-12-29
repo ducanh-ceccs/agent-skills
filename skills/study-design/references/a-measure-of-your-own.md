@@ -50,7 +50,7 @@ Take the tests that can say something about your measure. A measure of a texture
 | What else it could be | Does it order the cases as something trivial would, such as size, count or level? | the number of callers |
 | Something outside it | Does it go with what it should foretell or reflect, and that was not used to build it? | callers who complain or hang up |
 
-Copy `templates/measure_to_try.py`, which holds this case as rules for the library [Hypothesis](https://hypothesis.readthedocs.io), and put your functions in it. `uvx --with hypothesis pytest -q measure_to_try.py` does the first three rows (it fetches the library the first time, so ask before): it searches two thousand cases for each rule and shrinks what it finds to the simplest one. `python3 measure_to_try.py` does the next three. For the first of three candidates it says:
+Copy `templates/measure_to_try.py`, which holds this case as rules for the library [Hypothesis](https://hypothesis.readthedocs.io), and put your functions in it. `uvx --with hypothesis==6.179.0 pytest -q measure_to_try.py` does the first three rows (it fetches the library the first time, so ask before): it searches two thousand cases for each rule and shrinks what it finds to the simplest one. `python3 measure_to_try.py` does the next three. For the first of three candidates it says:
 
 ```
 E       assert 2.0 <= 1.5
@@ -63,6 +63,8 @@ E           waits=[21, 22], ...
 *Rare corners.* Random cases of your own making seldom reach a day on which everybody waits equally long, or one with more than ten late callers. In a trial with faults hidden in such corners a loop over random cases missed two of them however long it ran, and Hypothesis, which searches for them, had both every time. It can only do so when the case is described in its own terms (`st.lists(st.integers(0, 60), ...)`), so do not feed it days from a random generator. Without the library, say that rare corners were not searched.
 
 *The choice.* One helpline, before and after a new rota, with about as many calls: take the excess minutes of the day, and print the number of calls beside it. To compare a small helpline with a large one it would be the wrong choice; there take the excess per caller and count only those who asked for a person. Neither says whether one caller 24 minutes late is worse than 24 callers one minute late. Both call that equal, and this has to be said, since many readers would not agree.
+
+The rule that you put in place of a faulty measure needs the same tests. Ranking by gravity first cures one fault of a danger score and brings its own, which show when it is applied to the cases at hand.
 
 The last row of the table carries more than the others and is the one most often left out. A measure can behave perfectly and measure something else. In one well-known case a score for who needs care was built from what care had cost, and so it ranked people partly by how easily they had got care. When you have nothing outside to hold it against, say so, and use the name of the formula ("minutes beyond the promise") and not the name of the hope ("caller distress").
 

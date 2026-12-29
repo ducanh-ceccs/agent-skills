@@ -42,8 +42,9 @@ Other tools for neighbouring faults: LaTeX itself reports undefined references, 
 | `SKILL.md` | what each part of a paper has to do, questions to ask at each phrase, signs of a draft that talks to itself, what goes into the supplement |
 | `references/worked-section/` | the short paper described above |
 | `references/before-and-after.md` | ten single passages, each with its reasons |
+| `references/what-goes-where.md` | main text or supplement, shortening, a pile of sensitivity tests, what goes with a submission |
 
-Nothing has to be installed. `latexpand` (part of TeX Live) or `markitdown` (`uvx 'markitdown[docx]' paper.docx`) make one plain file of a paper.
+Nothing has to be installed. `latexpand` (part of TeX Live) or `markitdown` (`uvx 'markitdown[docx]==0.1.10' paper.docx`) make one plain file of a paper.
 
 ## When something else fits better
 

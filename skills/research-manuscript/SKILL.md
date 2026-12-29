@@ -9,10 +9,11 @@ A manuscript is read by people who do not know the project and owe it nothing. A
 
 Both have one cure. Somebody has to stop at each phrase as a stranger would and ask what it is there for. Most of this page is about where to stop and what to do with the answer. The journal's instructions, the decisions of the authors and the rules in the user's own environment take precedence. For a single paragraph, use the part that concerns it.
 
-Paths such as `scripts/...` and `references/...` start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
+Paths start at the folder that holds this file, not at the folder you are working in.
 
-| To see | Open |
+| For | Open first |
 |---|---|
+| a text that has to get shorter, the supplement, a pile of sensitivity tests, or what goes with a submission (highlights, cover letter, the statement on data) | `references/what-goes-where.md` |
 | a whole short paper rebuilt, with its data, its sources and the reasons for each change | `references/worked-section/notes.md`, then `draft.md` and `rebuilt.md` beside it |
 | one passage of a kind (a results paragraph, a gap that was none, fourteen sensitivity tests, a measure of your own, text trimmed to nothing) | `references/before-and-after.md` |
 
@@ -98,13 +99,7 @@ What it does not look at: whether each figure was drawn from the same run as the
 
 ## What goes where
 
-The main text holds what the conclusion rests on and what speaks against it. The supplement holds what someone needs to check or repeat the work, and does not retell the paper. For a model that means what differs from the default, what varies between cases and what is held fixed, in words and not in variable names. How the settings were found, checked and filtered stays in the project's own files.
-
-Highlights, cover letter, the statement on data and code, the roles of the authors and the statement on the use of AI: the journal's guide says which of them exist and how long they are. For how to write each, open the file `submission-package.md` among the references of the skill `nature-writing`, if you have it, and nothing else of that skill.
-
-When the text has to get shorter, look first at the long passages that were added along the way, and at how the data were processed, which can move to the supplement and leave one sentence behind. The equations and the explanation the conclusion rests on stay.
-
-Sensitivity tests are the usual place where a paper grows. For any single one the question is what it does to the reading: whether the reader would understand the conclusion the same way without it. When there are many results to place, read `core/main-text-discipline.md` of the skill `nature-shared`, if you have it, before you sort them. It has the kinds of result with a place for each and the checks against a text that grows with every revision; use its questions, and leave out the records it asks you to hand over. Say what moves, the ranking or the size, because that matters differently to someone choosing a region and to someone pricing one project. Tests that change one step and tests that change the baseline answer different doubts, so do not mix them in one list. A check of the model itself tells the reader how far to trust the results and says nothing about the world, so a few lines beside the assumptions usually do. It is a result of its own when the method is the question, or when others face the same choice and would decide differently for knowing it.
+The main text holds what the conclusion rests on and what speaks against it. The supplement holds what someone needs to check or repeat the work, and does not retell the paper. For a sensitivity test, ask whether the reader would understand the conclusion the same way without it. `references/what-goes-where.md` has the rest, for shortening and for a submission too.
 
 ## Working on it with others
 

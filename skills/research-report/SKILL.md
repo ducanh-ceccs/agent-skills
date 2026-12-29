@@ -88,7 +88,7 @@ Let sections differ in length with what they carry. A set of sections with the s
 
 ## One piece of work, several documents
 
-The same work may feed a short update, a report, minutes and a paper. Let each do its own job. A comment on one is evidence about that reader and that purpose, so ask whether its reason holds for the others before you apply it there. "Shorter, only the two main topics" said of a daily note is no wish to cut the document in which the other topics are kept. Facts and degrees of certainty have to agree across all of them: when a conclusion changes in one, look for the places where the others repeat it.
+The same work may feed a short update, a report, minutes and a paper. Let each do its own job. A comment on one is evidence about that reader and that purpose, so ask whether its reason holds for the others before you apply it there. "Shorter, only the two main topics" said of a daily note is no wish to cut the document in which the other topics are kept. Facts and degrees of certainty have to agree across all of them: when a conclusion changes in one, look for the places where the others repeat it. Let each say from which state of the report it was made. Which of them leads and what has to follow stands on the page `several-versions.md` of the skill `revise-existing-text`, if you have it.
 
 ## Go back to the sources once the draft exists
 
@@ -100,26 +100,7 @@ When you rebuild a document, its earlier version is one of the sources. Note wha
 
 The usual check runs the other way, from the draft to the sources, to see whether each number and claim is right. It is needed as well, and it cannot find what is absent.
 
-The mechanical part of it is short enough to write down here. It takes Markdown, text, Word, Excel, PDF and CSV; `markitdown` turns them into text (`uvx 'markitdown[all]'` when it is not installed):
-
-```python
-import re, subprocess, sys, unicodedata                            # python3 in_sources.py report.docx results.xlsx notes.md paper.pdf
-def text(f): return open(f, encoding="utf-8").read() if f.endswith((".md", ".txt", ".csv", ".tex")) else subprocess.run(["markitdown", f], capture_output=True, text=True).stdout
-def plain(s): return re.sub(r"(?<!\d)[.,]|[.,](?!\d)|[^\w.,]|_", "", unicodedata.normalize("NFKC", s).lower())
-NUMBER = r"\d[\d.,]*\d|\d"
-sources = {f: text(f) for f in sys.argv[2:]}
-flat = {f: plain(t) for f, t in sources.items()}
-def ways(n): return {n.replace(",", ""), n.replace(".", "").replace(",", ".")}             # 1,234.5 or 1.234,5
-numbers = {w for t in sources.values() for n in re.findall(NUMBER, t) for w in ways(n)}
-for i, line in enumerate(text(sys.argv[1]).splitlines(), 1):
-    for q in re.findall(r'["\u201c\u00ab]([^"\u201d\u00bb]{20,})["\u201d\u00bb]', line):
-        print(i, "quotation", next((f for f in flat if plain(q) in flat[f]), "NOT FOUND"), q[:80])
-    for n in re.findall(NUMBER, line):
-        if not ways(n) & numbers:
-            print(i, "number NOT FOUND", n, "|", line.strip()[:80])
-```
-
-A number listed as not found is either computed by you, in which case say from what, or wrong. The reverse proves little: small numbers and years stand almost anywhere, and a number that is there may be the wrong one for its sentence, so read the ones that matter in place.
+For a text of a few pages, open each source and look the numbers up: that is quick, and it also shows whether the number belongs to the sentence. For a long report, or many notes, the program `check_against.py` of the skill `learn-from-literature`, if you have it, does the mechanical part: `uv run .../check_against.py report.md results.csv paper.pdf` lists the numbers and quotations that stand in no source, stand on another page than the one named, are only a rounding, or lost a "not" at the front. Word and Excel files go through `markitdown` first (`uvx 'markitdown[all]==0.1.10' results.xlsx > results.md`); look whether text came out at all. A number it does not find was computed by you, in which case say from what, or is wrong. The reverse proves little, since small numbers and years stand almost anywhere.
 
 Where a decision rests on the text, give it and the raw files, and nothing else, to a reader who did not write it: a fresh session or a sub-agent. Ask of each number that carries a claim: from which file and cell is it, is it a mean or the best case, do the compared cases share their settings, is the stated difference what the two values give, does the caption fit, does the wording reach further than the cases that were run? A program finds none of these. (After `paper-claim-audit` in ARIS, which sends the text to a second provider; here it stays on the machine.)
 
@@ -143,11 +124,11 @@ A public version is not a thinner one. Taking out the working history leaves the
 What reading skips in a Markdown file, two programs and a search find:
 
 ```bash
-npx markdownlint-cli2 --config rules.markdownlint-cli2.jsonc report.md      # rows with a missing cell, headings that jump or repeat
+npx markdownlint-cli2@0.25.0 --config rules.markdownlint-cli2.jsonc :report.md     # rows with a missing cell, headings that jump or repeat
 lychee --offline --include-fragments report.md                              # links to files and headings that are not there
-grep -nE 'TBD|TODO|XXX|\?\?\?|lorem ipsum|citation needed' report.md         # what was left behind; add your own unwanted words
+grep -niE 'TBD|TODO|XXX|\?\?\?|lorem ipsum|citation needed' report.md         # what was left behind; add your own unwanted words
 ```
 
-`rules.markdownlint-cli2.jsonc` holds `{"config": {"default": false, "MD001": true, "MD024": true, "MD051": true, "MD056": true}}`, without which it also judges line length and spacing. `lychee` is one file from its [release page](https://github.com/lycheeverse/lychee/releases). Neither is a reason to install anything for one report: without them, render the file and look at its tables and links.
+`rules.markdownlint-cli2.jsonc` holds `{"config": {"default": false, "MD001": true, "MD024": true, "MD051": true, "MD056": true}}`, without which it also judges line length and spacing. Keep the colon before the name: without it, a name with a typing error or with round brackets gives "0 issues in 0 files". `lychee` is one file from its [release page](https://github.com/lycheeverse/lychee/releases). Neither is a reason to install anything for one report: without them, render the file and look at its tables and links.
 
 These questions are for you. In your reply, say which checks you ran and what they returned, and mention what the reader of the report would not see and the person who asked should know: a conclusion you left out, a step that is yours, something you could not check.

@@ -87,8 +87,8 @@ The sender has to stand behind every sentence and answer the question that comes
 Reading your own draft, you no longer see a path that opens only on your disk, or a code the reader has never used. Two searches do, when the message carries files or numbers:
 
 ```bash
-grep -nE '(^|[^[:alnum:]])(/(home|mnt|srv|tmp|Users)/|[A-Z]:\\|file://|localhost)' message.md                     # opens only for you
-names() { grep -ohE '[[:alnum:]._-]*[0-9][[:alnum:]._-]*' "$@" | sort -u; }
+grep -nE '(^|[^[:alnum:]])(~/|/(home|mnt|srv|tmp|Users|data|scratch|media|opt|root|Volumes)/|[A-Z]:[\\/]|\\\\[[:alnum:]]|file://|localhost)' message.md                     # opens only for you
+names() { grep -ohE '[[:alnum:].,_-]*[0-9][[:alnum:].,_-]*' "$@" | sed 's/[.,]*$//' | sort -u; }
 comm -23 <(names message.md) <(names their_mail.txt last_week.txt)                                             # codes and numbers they have not had from you or used themselves
 ```
 
