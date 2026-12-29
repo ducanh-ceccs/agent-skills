@@ -2,6 +2,7 @@
 from _take import *  # noqa: F403
 
 import datetime
+import os
 d = folder()
 W = d / "work"
 W.mkdir()
@@ -20,7 +21,7 @@ git(d / "up", "commit", "-qm", "base", GIT_AUTHOR_DATE="2020-01-01T10:00", GIT_C
 git(W, "clone", "-q", str(d / "up"), "mine")
 
 (W / "mine/a").write_text("2")
-silent = sheet(GIT_TEST_ASSUME_DIFFERENT_OWNER="1")
+silent = sheet(GIT_TEST_ASSUME_DIFFERENT_OWNER="1", GIT_CONFIG_SYSTEM=os.devnull, GIT_CONFIG_GLOBAL=os.devnull)      # some machines trust every folder
 git(W, "init", "-q")
 (W / "photos").mkdir()
 twice = [l for l in sheet().splitlines() if l.startswith("photos ")]
