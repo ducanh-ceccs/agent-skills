@@ -11,7 +11,7 @@ or, inside your own code, before saving:   from figure_check import report; repo
   cut      points outside the axes; bars whose foot or top is cut off; error bars, bands and step histograms that run off
   gap      missing values, single values that vanish between two gaps, a line drawn straight across missing steps
   zero     exact zeros far below everything else (none, or not measured?); values a log axis has no place for
-  scale    panels with the same label and different ranges
+  scale    panels with the same label whose ranges differ by more than a quarter
   gate     colours some readers cannot tell apart, letter size, text on text, labels on data, pies, 3D, two scales in one frame: from
            figure-gate (MIT, `pip install figure-gate`), when it is installed in the same Python
 
@@ -176,7 +176,7 @@ def check_colour(ax, where):
             said = extend in ("both", "max" if side == "top" else "min")
             yield Finding("NOTE" if said else "LOOK", "colour", where,
                           f"the scale ends at {num(limit)} and the data go to {num(reach)}: {share(k, good.size)} values get the "
-                          f"{side} colour" + (", and the pointed end of the colour bar says so" if said else ", and nothing on the figure says so"))
+                          f"{side} colour" + (", and the pointed end of the colour bar says so" if said else ", and the colour bar has no pointed end to say so"))
         blank = n - good.size
         if blank:
             bad = np.array(art.cmap(np.ma.masked_all(1))[0])
@@ -257,7 +257,7 @@ def check_lines(ax, where):
         joined = ln.get_linestyle() not in ("None", "none", "", " ")
         ok = np.isfinite(x) & np.isfinite(y)
         k = int((~ok).sum())
-        if k and ok.any() and k < x.size * 0.6:   # more than that is a pen being lifted, as in outlines and whiskers
+        if k and ok.any() and (k < x.size * 0.6 or not str(ln.get_label()).startswith("_")):   # more than that in a line without a name is a pen being lifted, as in outlines and whiskers
             alone = ok & ~np.r_[False, ok[:-1]] & ~np.r_[ok[1:], False]
             if alone.any() and joined and not marked:
                 yield Finding("LOOK", "gap", where, f"{name}: {some(int(alone.sum()), 'value')} with nothing on either side cannot be "

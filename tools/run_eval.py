@@ -23,17 +23,17 @@ quotation that does not stand in the answer is struck out and counted as a false
 judges of that answer point at the same place in it; the others are in scores.json as "doubtful". Two faults named by one judge are two.
 
 What the table says. How many of the sessions asked for ended with an answer; the other figures are of these only, so an arm that breaks off
-on the hard ones looks better than it is. Where a session is missing, the difference of two arms is therefore given a second time with 0
-points for each session without an answer. Points; faults (invented: a fact that is in no source; beyond: a claim the evidence does not carry; wrong: a wrong
+on the hard ones looks better than it is, and no calculation puts that right: what a missing answer would have been worth is not known. Points; faults (invented: a fact that is in no source; beyond: a claim the evidence does not carry; wrong: a wrong
 number or statement); what is left when each fault costs its price (--price, default invented 2, beyond 1, wrong 1); and how many answers
 the judges would use as they are. Then the spread between runs of one arm apart from the spread between judges of one answer, and the
-difference of two arms with its 95 % interval. An interval that spans zero means that this trial cannot tell.
+difference of two arms, as a mean over the cases, with its 95 % interval. An interval that spans zero means that this trial cannot tell.
+With four arms there are six such comparisons, and equal arms then show at least one "ahead" in about one trial of five.
 
 How it was tried. In four answers with planted changes all six judge sessions concerned found the invented study, the unsupported cause
-and the missing part. Small faults are less certain: beside a grave one they are named less often, so the count is a lower bound.
+and the missing part. Small faults are less certain: beside a grave one they are named less often, and judges also name some that are none.
 
 How far to trust it. A judge of the same model family is not the person you work for: without a key it chose the version that person had
-accepted in 9 of 14 pairs. A key written by whoever wrote the skill mostly tests what the skill says. So read the products as well, and
+accepted in 9 of 14 pairs, which is too few to tell it from a coin. A key written by whoever wrote the skill mostly tests what the skill says. So read the products as well, and
 use the numbers to find where to look. Sessions cost money or quota; --max-usd sets a limit for each arm.
 """
 from __future__ import annotations
@@ -408,25 +408,31 @@ def table(out: Path, price: dict[str, float]) -> None:
     if dj:
         named = [sum(len(r[k]) for r in rows) for k in ("faults", "doubtful")]
         print(f"Spread between judges of one answer: {judges:.2f} points. Of {sum(named)} faults named, {named[0]} by most judges; only these cost points.")
+    counts, compared = {len(r["points"]) for r in rows}, 0
+    if len(counts) > 1:
+        print(f"Not every answer has as many verdicts as the others ({min(counts)} to {max(counts)}), and with fewer a fault of one judge costs sooner.")
     for i, x in enumerate(arms):
         for y in arms[i + 1:]:
             both = [c for c in cases if each.get((c, x)) and each.get((c, y))]
             groups = [each[c, k] for c in both for k in (x, y)]
             sd, df = spread([g for g in groups if len(g) > 1])
-            diff = sum(mean(each[c, y]) - mean(each[c, x]) for c in both)
+            diff = sum(mean(each[c, y]) - mean(each[c, x]) for c in both) / max(1, len(both))
+            compared += bool(both)
+            of = f"points a case, mean of {len(both)} case(s)" if len(both) > 1 else "points"
             if df and not sd:
-                print(f"{y} minus {x}, {len(both)} case(s): {diff:+.2f} points. The runs of each arm came out alike, so nothing can be said about chance" + ("" if diff else "; no difference seen"))
+                print(f"{y} minus {x}: {diff:+.2f} {of}. The runs of each arm came out alike, so nothing can be said about chance" + ("" if diff else "; no difference seen"))
             elif df:
-                half = T95[min(df, 30) - 1] * sd * math.sqrt(sum(1 / len(g) for g in groups))
+                half = T95[min(df, 30) - 1] * sd * math.sqrt(sum(1 / len(g) for g in groups)) / len(both)
                 verdict = "this trial cannot tell" if diff - half <= 0 <= diff + half else f"{y if diff > 0 else x} is ahead"
-                print(f"{y} minus {x}, {len(both)} case(s): {diff:+.2f} points, 95 % interval {diff - half:+.2f} to {diff + half:+.2f}: {verdict}" + ("" if diff - half <= 0 <= diff + half else " on these cases"))
+                print(f"{y} minus {x}: {diff:+.2f} {of}, 95 % interval {diff - half:+.2f} to {diff + half:+.2f}: {verdict}" + ("" if diff - half <= 0 <= diff + half else " on these cases"))
             elif not both:
                 print(f"{y} minus {x}: no case in which both have an answer")
             else:
-                print(f"{y} minus {x}: {diff:+.2f} points, one run a side, so nothing can be said about chance")
+                print(f"{y} minus {x}: {diff:+.2f} {of}, one run a side, so nothing can be said about chance")
             if any(full[c, k] < planned for c in cases for k in (x, y)):
-                zero = sum((-1) ** (k == x) * sum(each[c, k]) / max(1, len(each[c, k]) + planned - full[c, k]) for c in cases for k in (x, y))
-                print(f"    That is of the answered sessions. With 0 points for each session without an answer: {zero:+.2f} points, {len(cases)} case(s)")
+                print("    That is of the answered sessions only. If one arm broke off more often, it is not better for it.")
+    if compared > 1:
+        print(f"{compared} comparisons were made, so one that is ahead by chance is likelier than one in twenty.")
     for x in record["answers"]:
         if not x["answered"]:
             print(f"no answer: {x['case']} {x['arm']} {x['run']} ({str(x['error'])[:80]})")

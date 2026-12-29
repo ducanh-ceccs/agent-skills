@@ -101,13 +101,14 @@ def main(args):
             print(f"{row} / {column}: " + ", ".join(f"{t} ({f}:{line})" for f, line, t in places))
         if len(group) > 3:
             print(f"    and {len(group) - 3} more cells in the same files")
-    print(f"{len(files)} files, {len(found)} named cells with a number, {len(clashes)} with different numbers in {len(pairs)} sets of files")
+    shared = sum(len(p) > 1 for p in found.values())
+    print(f"{len(files)} files, {len(found)} named cells with a number, {shared} of them in more than one file, {len(clashes)} of those with different numbers in {len(pairs)} sets of files" + ("" if shared else ". So nothing was compared"))
     if twice:
         (row, column), places = twice[0]
         print(f"not compared: {len(twice)} cells whose names stand twice in one file with two values, such as {row} / {column} ({places[0][0]}:{places[0][1]} and {places[1][1]}). Two tables of two things, or a slip?")
     if years:
         print(f"not compared: {years} cells in rows that are named by a number, such as a year")
-    return int(bool(clashes))
+    return int(bool(clashes)) if shared else 2
 
 
 if __name__ == "__main__":

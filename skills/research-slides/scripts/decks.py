@@ -15,9 +15,13 @@ import hashlib
 import re
 import sys
 
-from pptx import Presentation
-from pptx.oxml.ns import qn
-from pptx.util import Emu
+try:
+    from pptx import Presentation
+    from pptx.oxml.ns import qn
+    from pptx.util import Emu
+except ImportError:
+    print("NOTHING WAS LOOKED AT: python-pptx is not here. `uv run` instead of python3 fetches it, or: pip install python-pptx", file=sys.stderr)
+    raise SystemExit(2)
 
 MC, MATH = "{http://schemas.openxmlformats.org/markup-compatibility/2006}Choice", "{http://schemas.openxmlformats.org/officeDocument/2006/math}t"
 
@@ -106,7 +110,7 @@ def compare(a, b):
         if x["pictures"] != y["pictures"]:
             what.append("another picture")
         if x["text"] != y["text"] and not what:
-            what.append("words")
+            what.append("words, or the sign or the place of a number")
         if x["notes"] != y["notes"]:
             what.append("notes changed")
         elif what and x["notes"]:
@@ -114,7 +118,7 @@ def compare(a, b):
         if what:
             print(f"CHANGED  {i:3} -> {j:3}  {y['title']}\n" + "\n".join(f"                    {w}" for w in what))
     if len(pair) == len(a) == len(b) and all(x["text"] == y["text"] and x["notes"] == y["notes"] and x["pictures"] == y["pictures"] and x["n"] == y["n"] for x, y in zip(a, b)):
-        print("The same words, numbers, pictures and notes on every slide. Layout was not compared.")
+        print("The same words, numbers, pictures and notes on every slide. Not compared: layout, diagrams, and the x values of scatter charts.")
     for s in b:
         for m in re.finditer(r"(?i)[^.\n]*\b(?:(?:next|previous|last) slide|slide \d+|slide (?:sau|trước))\b[^.\n]*", s["text"] + "\n" + s["notes"]):
             if s["shown"]:

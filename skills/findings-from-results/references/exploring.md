@@ -29,6 +29,8 @@ t = d.set_index([*who, "rule"])["without"].unstack()     # stops when two rows a
 w = t.dropna().reset_index()
 print(len(w), "pairs;", len(t) - len(w), "cases without a partner left out")
 x = (w["sign-up"] - w["last week"]).to_numpy()          # one pair for each school and day
+print("mean change", round(x.mean(), 2))
+x = x - x.mean()                                        # what all share is not a place; without this line the largest groups come first
 ways = ["school", "year", "day", "week_kind"]
 cuts = {" + ".join(c): w[list(c)].astype(str).agg(" ".join, axis=1) for n in (1, 2) for c in itertools.combinations(ways, n)}
 
@@ -42,7 +44,7 @@ found, limit = scan(x), np.quantile(by_lot, 0.95)
 print(round(limit, 1), found[found["strength"] > limit].head(8), sep="\n")
 ```
 
-There the limit is 3.2, and Mondays (15.2) and the weeks after a trip (13.2, the other way round) stand far above it. The scan treats the pairs as independent, which neighbouring days are only roughly, so it gives leads and no proof.
+There the limit is 3.2, and Mondays (15.2) and the weeks after a trip (13.2, the other way round) stand far above it. The scan treats the pairs as independent, which neighbouring days are only roughly, so it gives leads and no proof. It looks for places where the change differs from the mean change; whether there is a change at all is another question.
 
 ## The cut is yours
 
@@ -182,10 +184,12 @@ The sentence says something about a table: more under the new rule than under th
 ```python
 import pandas as pd
 d = pd.read_csv("results.csv")
-def said(t, what="late", per=None):                               # the comparison that the sentence makes: new against old
+print(d.groupby("rule")[["late", "calls"]].agg(["size", "count"]))    # rows, and rows with a number
+d = d.dropna(subset=["late", "calls"])                            # a sum counts a blank as zero
+def said(t, what="late", per="calls"):                            # the comparison that the sentence makes: new against old; per=None for totals
     s = t.groupby("rule")[what].sum() / (t.groupby("rule")[per].sum() if per else 1)
     return " against ".join(f"{s[r]:.4g}" if r in s else "nothing" for r in ("new", "old"))
-print("all", said(d), "| for each call", said(d, per="calls"))
+print("all", said(d), "| totals", said(d, per=None))
 for by in ["season", "year", "site"]:
     for v, t in d.groupby(by, dropna=False):
         print(by, v, "alone:", said(t), "| without it:", said(d.drop(t.index)))
@@ -194,4 +198,4 @@ for n in (5, 10, 20):
     print("calls >=", n, said(t), "| rows with the event:", (t.late > 0).sum(), "of", (d.late > 0).sum())
 ```
 
-Read which choice breaks it. A break that comes from the measuring is about your counting, one that comes from the place or the time is about the world. When the total holds and the parts do not, the total hides a move, and that is often the finding. Look also whether the rows a cut-off picks contain the event at all. The loop tries only what you name and cannot tell whether a choice is defensible, so naming the choice most able to break the sentence remains your part.
+Totals compare only when both rules ran on the same rows, so the loop compares shares. Read which choice breaks it. A break that comes from the measuring is about your counting, one that comes from the place or the time is about the world. When the total holds and the parts do not, the total hides a move, and that is often the finding. Look also whether the rows a cut-off picks contain the event at all. The loop tries only what you name and cannot tell whether a choice is defensible, so naming the choice most able to break the sentence remains your part.

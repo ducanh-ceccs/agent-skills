@@ -342,7 +342,7 @@ def report(s: State) -> int:
     for p in (p for p in parts if p["state"] == "open"):
         lack = [f"part {j} ({'does not hold' if s.parts[j]['state'] == 'done' else s.parts[j]['state']})" for j in p["rests"] if s.parts[j]["state"] != "done" or s.doubts(j, memo)]
         made = {x for q in parts for x in q["out"]}
-        lack += [f"input not there: {i}" for i in p["in"] if not s.print_of(i) and not any(s.same(i, o) for o in made)]
+        lack += [f"input not there, or empty: {i}" for i in p["in"] if not s.print_of(i) and not any(s.same(i, o) for o in made)]
         (blocked if lack else ready).append((p, lack))
     named = lambda word: [p for p in parts if p["state"] == word]
     print(f"{s.title}: {len(parts)} parts, {len(held)} hold, {len(doubt)} marked done but in doubt, {len(doing)} in hand, "
@@ -408,8 +408,8 @@ def done(s: State, i: str, checked: str) -> int:
         raise Fault(f"there is no part {i}; the parts are {', '.join(s.parts)}")
     p, memo = s.parts[i], {}
     stop = [] if p["out"] else ["no evidence is named: add `- evidence:` with the file that shows it"]
-    stop += [f"evidence missing or empty: {x}" for x in p["out"] if not s.print_of(x)]
-    stop += [f"input not there: {x}" for x in p["in"] if not s.print_of(x)]
+    stop += [f"evidence missing or empty (if empty is the result, write 'none found' into it): {x}" for x in p["out"] if not s.print_of(x)]
+    stop += [f"input not there, or empty (if empty is right, write a line into it that says so): {x}" for x in p["in"] if not s.print_of(x)]
     stop += [f"rests on part {j}, which " + ("does not hold: " + "; ".join(s.doubts(j, memo)) if s.parts[j]["state"] == "done" else f"is {s.parts[j]['state']}")
              for j in p["rests"] if s.parts[j]["state"] != "done" or s.doubts(j, memo)]
     if stop:

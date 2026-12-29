@@ -44,7 +44,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert len(run("2021-05-01", "budget|map")[1].splitlines()) == 2
     assert run("2021-05-02") == (1, "")
     code, out = run("2021-05-01", "--answers")
-    assert "seed swap for May\n    -> Here is a plan." in out and "Leave out the map\n    -> (no answer)" in out, out
+    assert "seed swap for May\n    -> Here is a plan." in out and "Leave out the map\n    -> (nothing said before the next message)" in out, out
     code, out = run("3f2a91c0")
     assert code == 0 and "ASSISTANT\nHere is a plan." in out and 'ends with: a tool call without a result: Write {"path": "list.md"}' in out and "tulip-9931x" not in out, out
     assert run("nothere")[0] == 1

@@ -10,14 +10,18 @@
 
 Line ends, hyphens, columns, ligatures, quotes, capitals, accents and what stands between two pages make no difference.
 It compares letters, digits, minus and < >. No hit is no proof of absence: a scan has no text, and a formula or table can come out in another order.
-Status 0 when every passage stands there in one piece, 1 when one was not found or has something in its middle, begins or ends inside a word, or has other signs.
+Status 0 when every passage stands there in one piece, 1 when one was not found or has something in its middle, begins or ends inside a word, or has other signs, 2 when nothing was looked at.
 """
 import re
 import sys
 import unicodedata
 from pathlib import Path
 
-import pymupdf
+try:
+    import pymupdf
+except ImportError:
+    print("NOTHING WAS LOOKED AT: PyMuPDF is not here. `uv run` instead of python3 fetches it, or: pip install pymupdf", file=sys.stderr)
+    raise SystemExit(2)
 
 
 def plain(s):

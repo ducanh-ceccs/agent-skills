@@ -122,7 +122,7 @@ def main(args):
                     reply = len(out)
                     out.append([local(when), sid(f)[:8 if starts[sid(f)[:8]] == 1 else 13], text, ""])
     for when, session, text, said in sorted(out):
-        print(f"{when}  {session}  " + (f"{text}\n    -> {said[-600:] or '(no answer)'}\n" if answers else " ".join(text.split())[:200]))
+        print(f"{when}  {session}  " + (f"{text}\n    -> {said[-600:] or '(nothing said before the next message)'}\n" if answers else " ".join(text.split())[:200]))
     return int(not out)
 
 

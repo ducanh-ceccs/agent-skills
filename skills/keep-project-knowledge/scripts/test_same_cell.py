@@ -18,7 +18,7 @@ def test_two_values(tmp_path):
     (tmp_path / "fleet.md").write_text(TABLE.format(5))
     (tmp_path / "survey.md").write_text("Text.\n\n" + TABLE.format("~3").replace("1,240", "1240").replace("0.50", "0,5"))
     code, out = run(tmp_path)
-    assert code == 1 and "mill lane / buses:" in out and "survey.md:6" in out and "harbour" not in out and "riders" not in out and "1 with different" in out, out
+    assert code == 1 and "mill lane / buses:" in out and "survey.md:6" in out and "harbour" not in out and "riders" not in out and "1 of those with different" in out, out
 
 
 def test_shares(tmp_path):
@@ -34,6 +34,8 @@ def test_what_is_no_clash(tmp_path):
     (tmp_path / "archive" / "plan.md").write_text(TABLE.format(9))
     (tmp_path / "years.md").write_text("| Year | Buses |\n|---|---|\n| 2030 | 4 |\n")
     (tmp_path / "years2.md").write_text("| Year | Buses |\n|---|---|\n| 2030 | 5 |\n```\n| Depot | Buses |\n|---|---|\n| Harbour | 8 |\n```\n")
+    assert run(tmp_path)[0] == 2                              # no cell stands in two files, so nothing was compared
+    (tmp_path / "copy.md").write_text(TABLE.format(5))
     assert run(tmp_path)[0] == 0
 
 

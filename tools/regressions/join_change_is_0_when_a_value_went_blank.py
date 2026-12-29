@@ -1,4 +1,4 @@
-"""trace-a-difference/SKILL.md: 60 becomes blank, the total falls from 100 to 40, and the table says change 0, largest at the other site."""
+"""trace-a-difference/SKILL.md: 60 becomes blank, the total falls from 100 to 40, and the table says change 0 and nothing of the blank."""
 from _take import *  # noqa: F403
 
 def join(old, new):
@@ -10,4 +10,5 @@ def join(old, new):
     return out + err
 
 out = join("site,year,v\nA,2020,40\nB,2020,60\n", "site,year,v\nA,2020,40\nB,2020,\n")
-verdict("-60" in out and "(B, 2020)" in out, "change -60, most at (B, 2020)", out)
+row = dict(zip(out.splitlines()[-2].split(), out.splitlines()[-1].split()[1:]))
+verdict(float(row["went_blank"]) == 60 and row["blank_one_side"] == "1" and row["most_at"] == "None", "60 went blank, at one place, and no change where both have a number", out)

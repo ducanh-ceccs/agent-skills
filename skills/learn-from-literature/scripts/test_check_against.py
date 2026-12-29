@@ -40,7 +40,7 @@ def test_what_stands_there_is_silent(folder):
 
 
 FAULTS = [
-    ("Late in 36 of 46 weeks (p. 311).", "36  ROUNDED from 35.8"),
+    ("Late in 36 of 46 weeks (p. 311).", "36  NOWHERE; 35.8 would round to it"),
     ("Late by 14.2 minutes (p. 311).", "14.2  NOWHERE"),
     ("Water fell to 35.8 litres (p. 311).", "35.8  NOT ON p. 311, but on 312"),
     ("p. 311: water fell to 35.8 litres.", "35.8  NOT ON p. 311, but on 312"),

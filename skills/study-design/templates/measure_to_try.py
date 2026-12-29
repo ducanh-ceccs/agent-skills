@@ -57,7 +57,7 @@ def test_two_equal_helplines_count_as_one(waits):
     assert abs(MEASURE(waits * 2) - MEASURE(waits)) < 1e-9
 
 
-# Beside the measures in use, a nuisance it must not merely repeat, and your own settings: how alike do they order the cases?
+# Beside the measures in use, a nuisance it must not merely repeat, and your own settings: how alike do they order the cases? Two that have nothing to do with each other agree in about 50 %.
 if __name__ == "__main__":
     import random
     rng = random.Random(1)

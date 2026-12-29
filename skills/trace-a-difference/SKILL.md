@@ -25,16 +25,17 @@ rows = []
 for c in a.columns.intersection(b.columns):
     x, y = a.loc[both, c], b.loc[both, c]
     differ = (x != y) & ~(x.isna() & y.isna())
-    if differ.any() and pd.api.types.is_numeric_dtype(x) and pd.api.types.is_numeric_dtype(y):
-        d = y.fillna(0) - x.fillna(0)                                     # a blank moves the total as a zero does
-        rows.append(dict(column=c, changed=differ.sum(), up=(d > 0).sum(), down=(d < 0).sum(), old=x.sum(), change=d.sum(), zero_one_side=((x == 0) ^ (y == 0)).sum(),
-                         blank_one_side=(x.isna() ^ y.isna()).sum(), middle_ratio=(y / x)[differ].median(), most_at=d.abs().idxmax()))
+    number = [pd.api.types.is_numeric_dtype(v) for v in (x, y)]
+    if differ.any() and all(number):
+        d = y - x                                                         # only where both have a number; a blank is not a fall to zero
+        rows.append(dict(column=c, changed=differ.sum(), up=(d > 0).sum(), down=(d < 0).sum(), old=x.sum(), change=d.sum(), went_blank=x[y.isna()].sum(), was_blank=y[x.isna()].sum(),
+                         blank_one_side=(x.isna() ^ y.isna()).sum(), zero_one_side=((x == 0) ^ (y == 0)).sum(), middle_ratio=(y / x)[differ].median(), most_at=d.abs().idxmax() if d.abs().max() > 0 else None))
     elif differ.any():
-        rows.append(dict(column=c, changed=differ.sum()))
+        rows.append(dict(column=c, changed=differ.sum() if number[0] == number[1] else "text on one side, numbers on the other"))
 print(pd.DataFrame(rows).to_string())
 ```
 
-Read it for: cases that only one side has (their sum is part of the gap in the total), values that are zero or blank on one side only, a middle ratio far from 1, and where the change is largest. For the column that matters, split the change by a group: `(b.loc[both, c].fillna(0) - a.loc[both, c].fillna(0)).groupby("site").sum().sort_values()`. When months or years stand as columns, bring both tables into the long form first (`melt`). The join cannot know whether two columns mean the same thing.
+Read it for: cases that only one side has (their sum is part of the gap in the total), values that are zero or blank on one side only, a middle ratio far from 1, and where the change is largest. For an amount that adds up, the total moves by `change`, plus what `was_blank`, minus what `went_blank`; for a mean, a rate or a price the sums mean nothing, so look at `up`, `down` and `most_at`. For the column that matters, split the change by a group: `(b.loc[both, c] - a.loc[both, c]).groupby("site").sum().sort_values()`, with `.fillna(0)` on both sides only when a blank there means none. When months or years stand as columns, bring both tables into the long form first (`melt`). The join cannot know whether two columns mean the same thing.
 
 For large tables, parquet or a tolerance for each column, `datacompy` does the first part and writes a report: `uvx datacompy@1.3.0 compare --left old.csv --right new.csv --on site,year --rel-tol 1e-9` (it fetches a large package the first time, so ask before). Look at "Any duplicates on match values", because it pairs repeated keys in the order of the rows.
 
@@ -114,16 +115,7 @@ Run both from the same folder, since the file beside the result names its inputs
 
 When stages are rerun often, use Snakemake or DVC: `snakemake -n` names everything that follows from a changed input, with the reason. It does not notice a result that was edited by hand, which a checksum does. In Julia, DrWatson's `produce_or_load(f, params, dir; tag=true)` stores the commit in the result, but it looks at the parameters only and returns the old result when an input file has changed.
 
-To see which files a program really read, and not only those you know of (Linux, any language):
-
-```bash
-strace -f -qq -e trace=openat,open -e status=successful -o reads.txt python3 plot.py
-sed -nE 's/.*open(at)?\((AT_FDCWD, )?"([^"]+)", (O_[A-Z]+).*/\4 \3/p' reads.txt | sort -u | while read -r m f; do
-    f=$(printf %b "${f//\\/\\0}"); [ -d "$f" ] && continue                       # strace writes é as \303\251
-    case $(realpath -m "$f") in /usr/*|/lib*|/etc/*|/proc/*|/sys/*|/dev/*|*/lib/python*|*/site-packages/*|*/__pycache__/*|*.so|*.so.*|/opt/*|*/pyvenv.cfg) ;; *) echo "$m $f";; esac; done      # leave out what belongs to the system
-```
-
-Put what it lists under O_RDONLY into the checksum file. An input that nobody declared is the one no other tool here notices.
+An input that nobody declared, such as a settings file in the home folder, is noticed only by watching which files the program opens (Linux: `strace -f -y -e trace=openat -o reads.txt python3 plot.py`, then search `reads.txt` for your own folders).
 
 To pack results for someone else, ask what they will do with them: look a number up, redraw a figure, rerun, or change something and run again. Then try it as they would, in an empty folder without your settings. Say what cannot be rebuilt and why, and look for keys, personal data and private paths before it leaves. If it holds data of others or becomes public, with its history, that same page says whose licence covers which file and what can go out in place of a file that may not.
 

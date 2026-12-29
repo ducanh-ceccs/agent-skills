@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # One batch on one machine. Copy this file beside jobs.txt (one job name a line), fill in the block, then:
-#   ./batch.sh try       the first job alone: does it work, how long does it take?
+#   ./batch.sh try       the first job alone: does it work, how long does it take (a little longer than later: it is watched)?
 #   ./batch.sh start     all others, AT_ONCE at a time; it outlives the terminal and the chat session
 #   ./batch.sh status    done, running, failed, died, waiting, out of date; the rate; the smallest results
 #   ./batch.sh places 6  from now on six at once, or two: takes effect as jobs end
 #   ./batch.sh stop      nothing new starts, what runs finishes
-#   ./batch.sh one NAME  this job, here and now: what another launcher (GNU parallel, pueue, Slurm, Snakemake) should call
+#   ./batch.sh one NAME  this job, here and now: what another launcher (GNU parallel, pueue, Snakemake) should call
 # Start again after a crash, a stop, a failure or a change of the inputs with the same command: what is finished and still made from
 # the present inputs is skipped, living jobs are left alone, the rest is made again (an older result goes to old/).
 # Needs bash, flock, timeout and GNU xargs, which every Linux has (macOS: brew install bash flock coreutils findutils).
@@ -48,7 +48,7 @@ one() {
     echo runs >&9
     echo "== start $(date '+%F %T') on $(hostname) $(git log -1 --format='commit %h' 2> /dev/null)" >> "logs/$1.log"
     if sums=$(files "$1" sums 2>&1); then
-        rm -f "$part"                         # what a broken run left behind is not the result of this one
+        rm -rf "$part"                        # what a broken run left behind is not the result of this one
         if [ -e "out/$1.csv" ]; then          # nor is a result made from other inputs
             mkdir -p old && mv "out/$1.csv" "old/$1.$(date -r "out/$1.csv" '+%Y%m%d-%H%M%S').csv"
             sums=$(files "$1" sums 2>&1)
@@ -59,6 +59,7 @@ one() {
         s=$?
         quick=$(files "$1" quick 2>&1)        # before the sums: a change while they are taken is then seen later
         if [ $s != 0 ]; then end="status $s"                                    # 124: over the limit, 137: killed
+        elif [ -d "$part" ]; then end="status 0 but it wrote a folder: one job writes one file, so pack several, tar -cf \"\$2\" ..."
         elif [ ! -s "$part" ]; then end="status 0 but it wrote nothing"
         elif [ "$sums" != "$(files "$1" sums 2>&1)" ]; then end="status 0 but an input changed while it ran"
         else end="done"; fi
@@ -100,7 +101,7 @@ state() {
     elif grep -qvxE ' *[0-9]+ done' <<< "$each" && [ -z "$(launchers)" ]; then echo "No launcher lives here: what is not done starts with ./batch.sh start, or when another launcher calls it"; fi
     find out/ -name '*.csv' -printf '%f\n' | sed 's/\.csv$//' | grep -vxFf jobs.txt | sort | awk '{n++; if (n <= 5) s = s " " $0} END {if (n) print n " results of jobs that are not in jobs.txt, take them away before you read out/*.csv:" s}'
     most=$(cat logs/*.log 2> /dev/null | sed -n 's/^memory_\([0-9]*\)_kB.*/\1/p' | sort -n | tail -n 1)
-    echo "finished in the last hour: $(find out/ -name '*.csv' -mmin -60 | wc -l).${most:+ Most memory of one process: $((most / 1024)) MB.} Smallest results, are they whole?"
+    echo "finished in the last hour: $(find out/ -name '*.csv' -mmin -60 | wc -l)$(find out/ -name '*.csv' -mmin -60 -printf ', the first at %TH:%TM\n' | sort | head -n 1).${most:+ Most memory of one process: $((most / 1024)) MB.} Smallest results, are they whole?"
     find out/ -name '*.csv' -printf '%s %f\n' | sort -n | awk '{s[NR] = $1; f[NR] = $2} END {m = s[int((NR + 1) / 2)] / 2
         for (i = 1; i <= NR && (i <= 3 || s[i] < m); i++) printf "%10s  %s%s\n", s[i], f[i], s[i] < m ? "   less than half the usual size" : ""}'
 }

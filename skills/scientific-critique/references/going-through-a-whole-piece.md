@@ -73,3 +73,29 @@ Open the places that were changed and everything that refers to them: the summar
 ## Where this comes from
 
 The two lists, the pieces with a note after each, and one list in the order of the text come from checks of real manuscripts that had to be asked for several times. Three ideas are from openly published guidance, in our own words: finding the assumptions without which a conclusion falls is the "Key Assumptions Check" in *A Tradecraft Primer* (US Government, 2009, pages 7 to 9), which also warns that caveats get lost over time. Judging only what could matter for the conclusion, keeping "no information" apart as an answer of its own, and saying which way an error pushes only when there is a reason come from chapter 8 of the *Cochrane Handbook for Systematic Reviews of Interventions*.
+
+## Every series of a table side by side
+
+By hand one looks at a few series and the average, and the fault sits in another one.
+
+```python
+import itertools, pandas as pd
+d = pd.read_csv("table.csv")
+d["date"] = pd.to_datetime(d["date"])                                                    # text would be sorted as text; stops at 13/01/2025: add dayfirst=True
+w = d.pivot(index="date", columns="shop", values="sold")                                 # one column for each series
+print(len(w), "dates with a row, of", (w.index.max() - w.index.min()).days + 1, "days")     # a day that no shop has shows nowhere else
+held = w.apply(lambda s: s.groupby((s != s.shift()).cumsum()).transform("size").max())   # the longest stretch of one value
+print(pd.DataFrame({"blank": w.isna().sum(), "zero": (w == 0).sum(), "longest_same": held, "distinct": w.nunique(), "min": w.min(), "median": w.median(), "max": w.max()}))
+seen = {}                                                                                # ten values in a row that come twice, in one series or in two
+for name in w:
+    v = w[name].tolist()
+    for i in range(len(v) - 9):
+        if len(set(v[i:i + 10])) > 5:
+            seen.setdefault(tuple(v[i:i + 10]), []).append((name, w.index[i]))
+print({(a[0], b[0]): str(a[1]) for p in reversed(seen.values()) for a, b in itertools.combinations(p, 2)})      # which two, and where it begins
+c = w.corr(min_periods=30).stack()                                                       # two series that share two days always agree
+print("multiples:", [p for p in c[c > 0.99999].index if p[0] < p[1]])
+w.plot(subplots=True, figsize=(12, w.shape[1]), lw=0.8)[0].figure.savefig("series.png", dpi=70)
+```
+
+The table shows what is blank, zero, held or copied. The picture shows a step, a drift and what never comes back; with hundreds of series, draw those that stand out in the table and a dozen others. `pivot` stops when a shop has two rows for one date, which is worth knowing too. None of it knows what the numbers mean: a wrong unit or denominator passes unseen, and a full tank is flat for a good reason.

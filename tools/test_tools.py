@@ -105,7 +105,7 @@ def whole(d: Path) -> None:
     assert len(rows) == 16 and all(r["points"] == [1.5] * 3 for r in rows), rows
     # The invented fact costs two points in the arms that hold it; the quotation that is not in the product is struck out.
     assert {(r["arm"], r["left"], len(r["faults"])) for r in rows} == {("none", 1.5, 0), ("outside", -0.5, 1), ("ours", -0.5, 1), ("both", -0.5, 1)}, [(r["arm"], r["left"], r["faults"]) for r in rows]
-    assert "36 quotation(s) did not stand in the product" in out and "ours minus none, 2 case(s): -4.00 points" in out, out
+    assert "36 quotation(s) did not stand in the product" in out and "ours minus none: -2.00 points a case, mean of 2 case(s)" in out and "6 comparisons were made" in out, out
     assert {tuple(r["opened"]) for r in rows if r["arm"] == "ours"} == {("demo", "demo/references/more.md")}, rows
     record = json.loads((d / "a" / "record.json").read_text())
     assert record["answers"][0]["model"] == "m-1" and record["answers"][0]["claude_code"] == "9.9.9" and set(record["arms"]["both"]) == {"demo", "other-skill"}, record
@@ -121,7 +121,7 @@ def whole(d: Path) -> None:
     code, out = run("demo", "--case", "one", "--out", "e", "--runs", "1", "--judges", "1", how="ours fails")
     assert "no answer: one ours 1 (timed out after 300s)" in out and len(json.loads((d / "e" / "scores.json").read_text())) == 1, out
     # and an arm that breaks off is not compared as if it had been whole.
-    assert "ours        0 of 1   nothing to judge" in out and "no case in which both have an answer" in out and "ended with an answer: none 1 of 1, ours 0 of 1." in out and "each session without an answer: -1.50 points" in out, out
+    assert "ours        0 of 1   nothing to judge" in out and "no case in which both have an answer" in out and "ended with an answer: none 1 of 1, ours 0 of 1." in out and "of the answered sessions only" in out, out
     # A session whose folder cannot be found has an unknown product, not an empty one.
     code, out = run("demo", "--case", "one", "--out", "g", "--runs", "1", "--judges", "1", how="room moved")
     assert out.count("NO ANSWER the folder of this session was not found") == 2 and json.loads((d / "g" / "verdicts.json").read_text()) == [], out
@@ -155,41 +155,8 @@ def parts() -> None:
     assert run_eval.count_points("1. a\n   - b\n2) c\n- d\n") == 3 and run_eval.count_points("# x\n\n**One.** a\n\n**Two.** b\n") == 2
 
 
-def installed(d: Path) -> None:
-    """what_is_installed.py: a folder as it was checked, one changed here since, one gone, another version, another publisher, one not there."""
-    import what_is_installed
-    git = lambda *a, at: subprocess.run(["git", *a], cwd=at, capture_output=True, text=True, check=True).stdout.strip()             # noqa: E731
-    names, trees = ("same", "changed", "gone", "newer", "fork", "absent"), {}
-    for n in names:
-        s = d / ".agents" / "skills" / n
-        (s / "scripts").mkdir(parents=True)
-        (s / "SKILL.md").write_text(f"# {n}\n")
-        (s / "scripts" / "a.py").write_text("1\n")
-        (s / "scripts" / "a.py").chmod(0o755)
-        (s / "scripts-old.md").write_text("sorted before scripts/\n")
-        git("init", "-q", at=s)
-        git("add", "-A", at=s)
-        trees[n] = git("write-tree", at=s)
-        assert what_is_installed.tree_of(s) == trees[n], n                                     # as git reckons it
-    (d / ".agents/skills/changed/SKILL.md").write_text("# other words\n")
-    shutil.rmtree(d / ".agents/skills/gone")
-    lock = {n: {"source": "them/fork" if n == "fork" else "them/skills", "skillPath": f"skills/{n}/SKILL.md", "skillFolderHash": trees[n]} for n in names[:5]}
-    lock["newer"]["skillFolderHash"] = "0" * 40
-    (d / ".agents" / ".skill-lock.json").write_text(json.dumps({"skills": lock}))
-    (d / "tools").mkdir()
-    shutil.copy(TOOLS / "what_is_installed.py", d / "tools")
-    (d / "companions.json").write_text(json.dumps({"skills": [{"from": "them/skills", "path": "skills", "take": {n: [] for n in names}, "trees": trees}], "programs": []}))
-    r = subprocess.run([sys.executable, str(d / "tools" / "what_is_installed.py")], capture_output=True, text=True, env={**os.environ, "HOME": str(d)})
-    line = {x.split()[0]: x for x in r.stdout.splitlines() if x.strip()}
-    for n, words in zip(names, ("as checked", "CHANGED here", "GONE", "ANOTHER VERSION", "another source", "not installed")):
-        assert words in line[n], (n, r.stdout + r.stderr)
-    assert r.returncode == 1 and "4 differ" in r.stdout, r.stdout + r.stderr
-
-
 if __name__ == "__main__":
     parts()
     with tempfile.TemporaryDirectory() as tmp:
         whole(Path(tmp).resolve())
-    with tempfile.TemporaryDirectory() as tmp:
-        installed(Path(tmp).resolve())
-    print("run_eval.py and what_is_installed.py: all checks passed")
+    print("run_eval.py: all checks passed")

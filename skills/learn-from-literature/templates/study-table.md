@@ -10,7 +10,7 @@ How to fill it:
 - A cell gets a place in the paper with it, `(p. 4)` or `(Table 2)`, when it is written and by whoever had the page open. A place added later is a guess.
 - "Read" says how far: full, methods and results, abstract. It limits what the row can carry.
 - An empty cell is information. Three kinds of nothing are worth telling apart: `no such part`, `not reported (p. 3-7 read)`, and empty for not looked at.
-- The lines at the end of `references/notes-and-review-record.md` find cells without a place, and look every number and quotation up on the page that the cell names.
+- `scripts/check_against.py` looks every number and quotation up on the page that the cell names. It does not notice a cell that names none.
 
 How to read it once five or six rows stand: go down one column, not along the rows. Where the entries differ, ask whether the question, the system or only habit differs. Where a whole column agrees, ask whether the studies share a data set or a first author before you call it agreement.
 
