@@ -67,4 +67,81 @@ with tempfile.TemporaryDirectory() as tmp:
     most = max(sum(b[1] <= a[1] < b[2] for b in runs) for a in runs)
     assert most <= 4, (most, runs)                                                  # with the jobs that outlived their launcher
     assert not twice and len([r for r in runs if r[0] in ("j1", "j2", "j5", "j6", "j8")]) == 5, runs      # nothing beside itself, nothing done again
+
+# What a result was made from. Each of these was once counted as done, or would be without a word.
+JOB = """import json, os, sys
+import helper
+name, out = sys.argv[1], sys.argv[3]
+json.load(open("settings.json"))
+if os.path.exists("half-" + name):                       # writes something, then fails
+    open(out, "w").write("HALF"); sys.exit("lost the connection")
+if os.path.exists("nothing-" + name):                    # ends well and writes nothing
+    sys.exit(0)
+text = open(f"in/{name}.txt").read()
+if os.path.exists("moving-" + name):                     # the input is replaced while it is being read
+    open(f"in/{name}.txt", "w").write("Z")
+open(out, "w").write(text)
+"""
+with tempfile.TemporaryDirectory() as tmp:
+    d = Path(tmp)
+    text = Path(__file__).with_name("batch.sh").read_text().replace("    echo sim.py\n", '    echo sim.py; echo "in/$1.txt"\n')
+    assert "in/$1.txt" in text
+    (d / "batch.sh").write_text(text)
+    (d / "sim.py").write_text(JOB)
+    (d / "helper.py").write_text("")
+    (d / "settings.json").write_text("{}")
+    (d / "in").mkdir()
+    for j in "abcd":
+        (d / "in" / f"{j}.txt").write_text(j)
+    (d / "jobs.txt").write_text("a\nb\nc\nd\n")
+
+    def sh(*what, status=0):
+        r = subprocess.run(["bash", "batch.sh", *what], cwd=d, capture_output=True, text=True)
+        assert status is None or r.returncode == status, (what, r)
+        return r.stdout + r.stderr
+
+    def line(j):
+        return next((" ".join(l.split()[1:]) for l in sh("status").splitlines() if l.split()[1:3][-1:] == [j]), "done")
+
+    def result(j):
+        f = d / "out" / f"{j}.csv"
+        return f.read_text() if f.exists() else None
+
+    out = sh("try")
+    if shutil.which("strace"):
+        assert "does not name: " + str((d / "settings.json").resolve()) in out and "helper.py" in out and "in/a.txt" not in out, out
+    (d / "in" / "a.txt").write_text("A")                 # another input under the same name
+    assert line("a").startswith("old a changed since it was made: in/a.txt"), sh("status")
+    sh("one", "a")
+    assert result("a") == "A" and [f.read_text() for f in (d / "old").iterdir()] == ["a"] and line("a") == "done"
+    os.utime(d / "in" / "a.txt")                         # touched and not changed: nothing to do again
+    ran = (d / "logs" / "a.log").read_text().count("== start")
+    sh("one", "a")
+    assert (d / "logs" / "a.log").read_text().count("== start") == ran
+    (d / "batch.sh").write_text(text.replace('--out "$2" ', '--out "$2" --fine '))      # another command
+    assert line("a").startswith("old a") and "--fine" in line("a"), line("a")
+    (d / "batch.sh").write_text(text)
+    with open(d / "out" / "a.csv", "a") as f:            # a result altered or cut after it was finished
+        f.write("x")
+    assert line("a") == "old a changed since it was made: out/a.csv", line("a")
+
+    (d / "half-b").touch()                               # fails and leaves half a file; the next run ends well without writing
+    sh("one", "b", status=1)
+    assert "lost the connection" in line("b") and result("b") is None
+    (d / "half-b").unlink()
+    (d / "nothing-b").touch()
+    sh("one", "b", status=1)
+    assert result("b") is None and "wrote nothing" in line("b"), line("b")
+    (d / "moving-c").touch()
+    sh("one", "c", status=1)
+    assert result("c") is None and "changed while it ran" in line("c"), line("c")
+    (d / "in" / "d.txt").unlink()
+    sh("one", "d", status=1)
+    assert "there is no in/d.txt" in line("d"), line("d")
+    (d / "out" / "d.csv").write_text("from an earlier way of running")
+    sh("one", "d", status=1)
+    assert line("d").startswith("unknown d") and result("d").startswith("from"), line("d")
+    for text, said in (("a\nb\na\n", "a"), ("a\nb c\n", "2:b c"), ("a\r\nb\r\n", "1:a"), ("a\nb", "no end of line"), ("", "empty")):
+        (d / "jobs.txt").write_bytes(text.encode())
+        assert said in sh("status", status=2), text
 print("batch.sh: all checks passed")

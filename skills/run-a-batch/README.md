@@ -11,7 +11,7 @@ is missing" again, some of those jobs may still be alive, and two copies now wri
 
 GNU parallel and its kin keep a job log, but write a line only when a job ends. We tried it: seven jobs, three at a time, parallel killed in the
 middle and started again with `--resume`. Three jobs that were still alive were started a second time. A lock around each job prevents that. `templates/batch.sh` has it, together with a time limit and a result that
-is there whole or not at all.
+is there whole or not at all. And when an input has changed since, the result is out of date although it exists; it is then made again.
 
 ## When to use it, and when not
 
@@ -29,7 +29,7 @@ Copy or link this folder alone to `~/.claude/skills/run-a-batch` or `~/.codex/sk
 
 ```bash
 cp ~/.claude/skills/run-a-batch/templates/batch.sh .       # beside jobs.txt, one name per line
-nano batch.sh                                              # the block at the top: how many at once, a time limit, and in job() what one job does
+nano batch.sh                                              # the block at the top: how many at once, a time limit, and in job() what one job does, in made_from() what it reads
 ./batch.sh try                                             # one job, alone
 ./batch.sh start                                           # all the others; again after a crash
 ./batch.sh status
@@ -51,7 +51,7 @@ finished in the last hour: 5. Smallest results, are they whole?
 
 | Part | What it does |
 |---|---|
-| `templates/batch.sh` | the whole batch on one machine, 60 lines of bash: try, start, status, places, stop, start again. Never two copies of a job at once, a whole result or none, a time limit, never more at once than you said, also after a crash. `test_batch.py` beside it breaks a small batch and looks what is left |
+| `templates/batch.sh` | the whole batch on one machine, 110 lines of bash: try, start, status, places, stop, start again, and `one` for other launchers. Never two copies of a job at once, a whole result or none, a result made again when an input, a setting or the command changed, a time limit, never more at once than you said, also after a crash. `test_batch.py` beside it breaks small batches and looks what is left |
 | `references/launchers.md` | the same under GNU parallel, Slurm, several machines |
 | `references/examples.md` | five worked cases: the honest estimate, the empty results, the idle machine, the morning after a crash, the slow search |
 | `SKILL.md` | the judgement around it: memory, shared machines, dead or alive, why slow, what to tell the person |
@@ -63,9 +63,11 @@ Needs bash, `flock`, `timeout` and GNU `xargs`, which every Linux has. On a Mac 
 
 ## How far it was tested
 
-`templates/test_batch.py` runs eight short jobs, three at once: one fails, one hangs, one is killed, and the launcher is killed with signal 9 while three jobs run and started again beside them. No job ran twice at the same time or was done again, never more ran at once than allowed, no cut result got its real name, and each failure had its cause in the status. Five seconds.
+`templates/test_batch.py` runs eight short jobs, three at once: one fails, one hangs, one is killed, and the launcher is killed with signal 9 while three jobs run and started again beside them. No job ran twice at the same time or was done again, never more ran at once than allowed, no cut result got its real name, and each failure had its cause in the status.
 
-Until 28 December 2026 this folder held a wrapper, a status program and a launcher, about 960 lines. In the same trial they and the 60 lines ended alike, and in four days of real use they were not called. What went with them: peak memory and processor time for each job, a result that is cut after it was finished, the checksum of the code each job read, an estimate of the end, records of batches on other machines.
+A second part changes things behind the back of a finished batch. A changed input, another command, a result altered by hand: each is shown as out of date with the name of the file and made again. A file that was only touched is not. A job that failed and left half a file, and then ended well without writing, has no result. An input replaced while a job reads it makes the job fail. The first version of `batch.sh` (28 December 2026) got the first and the fourth of these wrong and called the batch done; an outside review found it.
+
+Until 28 December 2026 this folder held a wrapper, a status program and a launcher, about 960 lines. In the same trial they and the 60 lines ended alike, and in four days of real use they were not called. What went with them and has not come back: processor time, an estimate of the end, records of batches on other machines.
 
 In model sessions on a new case (24 jobs, one failing, one that hangs, one that ends well with a cut file) the assistant took the older template, named the three with their causes and left nothing running. Without the skill it gave the same answer, with a launcher of 81 lines written for the occasion. On a batch of a few minutes, then, the gain is a launcher that has been tested by breaking it, and not a better answer.
 
@@ -76,8 +78,8 @@ Beside programs of others, on the same input (28 December 2026): with the launch
 ## Make it yours
 
 What a team agrees on, such as machine names, how much of a shared machine one may take, or where results are copied to, belongs in your
-own notes or in a file beside the batch, and not in this folder. If you already have a queue you trust, keep it and take only
-the function `one`.
+own notes or in a file beside the batch, and not in this folder. If you already have a queue you trust, keep it and let it
+call `./batch.sh one NAME`.
 
 The cases behind it come from months of simulation batches on shared machines.
 

@@ -13,34 +13,23 @@ Paths such as `templates/...` and `references/...` start at the folder that hold
 
 ## Start it so that it can be watched
 
-Whether a batch can be watched is decided at launch, and is hard to add once sixty jobs are running. `templates/batch.sh` does it for one machine, 60 lines with what every Linux has: copy it beside a list of job names, fill in the block at the top (what one job does, how many at once, a time limit), then
+Whether a batch can be watched is decided at launch, and is hard to add once sixty jobs are running. `templates/batch.sh` does it for one machine with what every Linux has. Copy it beside a list of job names and fill in the block at the top: what one job does, which files it reads, how many at once, a time limit. Then
 
 ```bash
-./batch.sh try       # the first job, alone: does it work, how long does it take?
+./batch.sh try       # the first job, alone: does it work, how long, how much memory, does it read a file you did not name?
 ./batch.sh start     # the rest; it outlives the terminal and the chat session
-./batch.sh status    # done, running, failed and why, died, waiting; the rate; the smallest results
+./batch.sh status    # done, running, failed and why, died, waiting, out of date; the rate; the smallest results
 ./batch.sh places 6  # from now on six at once, or two
 ./batch.sh stop      # nothing new starts; start again later with the same command
 ```
 
-What makes it safe to start again after a crash is in one function, and it is worth having under any launcher (GNU parallel, pueue, Snakemake):
+Two things about a result are easy to get wrong, and a file that is there says nothing about either. **Is it whole?** A job that fails leaves half a file, and the next attempt may end well without writing. **Is it made from what is there now?** After an input or the program has changed, "exists already, skip" hands you the old answer. The template removes leftovers before a job, gives a result its name only when it is whole, writes beside it (`from/`) the command and the checksums of everything it was made from, and makes it again when one of them differs; the older one goes to `old/`. It knows only the files that `made_from` names, so name the settings, the shared table and your own modules too. `try` lists what the job opened and you did not name, where `strace` is installed.
 
-```bash
-mkdir -p out logs locks
-one() {
-    exec 9> "locks/$1"; flock -w 2 9 || exit 0           # a job that lives holds its lock, also when its launcher is gone
-    [ -s "out/$1.csv" ] && exit 0                        # done already
-    timeout 40m python3 sim.py "$1" --out "out/.$1.part" >> "logs/$1.log" 2>&1; s=$?
-    [ $s = 0 ] && mv "out/.$1.part" "out/$1.csv"         # the real name only for a whole result
-    echo "== end $(date '+%F %T') status $s" >> "logs/$1.log"
-}
-```
+Under another launcher (GNU parallel, pueue, Slurm, Snakemake) let that call `./batch.sh one NAME` for each job. A launcher alone does not keep a living job from being started twice: after GNU parallel was killed and started again with `--resume`, it ran three living jobs a second time, and so did pueue, rush and Snakemake. A program that can end well with a cut file needs a check of the result inside the job, such as a count of the rows.
 
-A launcher alone does not give that lock: after GNU parallel was killed and started again with `--resume`, it ran three living jobs a second time, and so did pueue, rush and Snakemake. Keep `-w 2`: with `-n`, a job was skipped without a word whenever something looked at its lock in that instant. A program that can end well with a cut file needs a check of the result inside the job, such as a count of the rows.
+One queue for several batches and sessions is the business of [pueue](https://github.com/Nukesor/pueue) (one program and its daemon, no root needed): `pueue parallel 4`, `pueue add -- ./batch.sh one scan07`, `pueue status`, `pueue log`, `pueue restart --all-failed`. After its daemon was killed it called living jobs killed, so give it `./batch.sh one scan07`.
 
-One queue for several batches and sessions is the business of [pueue](https://github.com/Nukesor/pueue) (one program and its daemon, no root needed): `pueue parallel 4`, `pueue add -- ./one.sh scan07`, `pueue status`, `pueue log`, `pueue restart --all-failed`. After its daemon was killed it called living jobs killed, so put the function above into `one.sh`.
-
-For the trial job of a program that starts several processes, `uvx --from con-duct con-duct run -p logs/try_ -- COMMAND` measures the memory of all of them together; for a single process `/usr/bin/time -v` does.
+For the trial job of a program that starts several processes, `uvx --from con-duct con-duct run -p logs/try_ -- COMMAND` measures the memory of all of them together; what `batch.sh` writes into the log is that of the largest single process.
 
 **Try one job first, on each kind of machine, and open what it wrote.** It gives time and memory as measured numbers and catches the fault that would kill every job in the same way: a path that does not exist over there, a missing package, an input that was linked and not copied. If jobs differ much in size, try a large one, since the small ones say nothing about memory.
 
@@ -48,7 +37,7 @@ For the trial job of a program that starts several processes, `uvx --from con-du
 
 **Say the size before launching:** how many jobs, how long each, how many at once, when it should end. If the number has grown far beyond what the person expects, they should hear it now and not find out from the wait. Ask also what they will want to look at afterwards, and save that. Running sixty jobs again because one column was not kept is the dearest kind of rerun.
 
-**Freeze what the jobs read.** If you or somebody else goes on working in the folder, half the results come from one version of the code and half from another, and nothing fails. Run from a copy or a commit (`git worktree add ../batch-code HEAD`), and write the commit into the log.
+**Freeze what the jobs read.** If you or somebody else goes on working in the folder, half the results come from one version of the code and half from another, and nothing fails. Run from a copy or a commit (`git worktree add ../batch-code HEAD`). The log of each job names the commit, and an input that changes while a job reads it makes that job fail.
 
 **Order the list by what you would want if it stopped halfway.** First the jobs that could overturn the plan or are most likely to break.
 
@@ -66,7 +55,7 @@ Processes you do not recognise may belong to somebody else, or to you in another
 
 Read it now, from what the batch leaves behind. Yesterday's note, your memory of having launched it and a message from another session describe a moment that has passed.
 
-`./batch.sh status` sorts every job into done, running, failed, died and waiting, with the last words of the failed ones, and shows the smallest results and how many ended in the last hour. For a batch that was started in another way, the same comes from what it left:
+`./batch.sh status` sorts every job into done, running, failed, died, waiting and old (made from something that has changed since, with the name of the file), with the last words of the failed ones, and shows the smallest results and how many ended in the last hour. For a batch that was started in another way, the same comes from what it left:
 
 ```bash
 while read -r j; do [ -s "out/$j.csv" ] && echo "done $j" || echo "open $j  $(date -r "logs/$j.log" '+%F %T' 2> /dev/null)  $(tail -n 1 "logs/$j.log" 2> /dev/null | cut -c 1-80)"; done < jobs.txt | sort | less

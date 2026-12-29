@@ -33,7 +33,9 @@ for case in sorted((kit / "evals").iterdir()):
         subprocess.run(["bash", str(case / "setup.sh")], cwd=cwd, check=True)
         opened, error = [], None
         if "verdict.json" in prompt:
-            assert sorted(p.name for p in cwd.iterdir()) == ["key.md", "product", "request.md", "start"] and (cwd / "start" / "files" / "a.txt").read_text() == "1"
+            changes = (cwd / "changes.md").read_text()
+            assert "Made or changed: `reply.md`\n" in changes and "Deleted: `files/old.txt`\n" in changes and "Links: `short.txt -> files/a.txt`" in changes, changes
+            assert sorted(p.name for p in cwd.iterdir()) == ["changes.md", "key.md", "product", "request.md", "start"] and (cwd / "start" / "files" / "a.txt").read_text() == "1"
             text = "".join(p.read_text() for p in (cwd / "product").rglob("*.md"))
             assert not re.search("demo|other-skill|/kit-|claude-eval", text) and "the guide" in text or "plain" in text, text
             v = {"points": {"1": 1, "2": 0.5}, "faults": [], "use": "as it is", "repair": ""}
@@ -51,6 +53,8 @@ for case in sorted((kit / "evals").iterdir()):
             opened = [x for x in skills if x == "demo"]
             fault = "In 2019 a trial in the north showed it. " if skills else ""
             (cwd / "reply.md").write_text(f"{fault}I used {', '.join(skills) or 'plain words'} from {kit}/skills.\n")
+            (cwd / "files" / "old.txt").unlink()
+            (cwd / "short.txt").symlink_to("files/a.txt")
             answer = "" if how == "ours fails" and "demo" in skills else f"done, plain, in {room}/home/cwd"
             error = "timed out after 300s" if not answer else None
         log = [{"type": "system", "subtype": "init", "model": "m-1", "tools": ["Read"]}]
@@ -58,6 +62,8 @@ for case in sorted((kit / "evals").iterdir()):
                 {"type": "tool_use", "name": "Read", "input": {"file_path": f"{kit}/skills/{x}/references/more.md"}}]}} for x in opened]
         log += [{"type": "result", "result": answer}]
         (room / "out" / "trace.jsonl").write_text("\n".join(map(json.dumps, log)))
+        if how == "room moved" and "verdict.json" not in prompt:
+            (room / "sealed").rename(room / "elsewhere")
         got.append({"error": error, "costUsd": 0.1, "durationSeconds": 3, "turns": 2, "tracePath": str(room / "out" / "trace.jsonl")})
     cases.append({"name": case.name, "arms": {"with": got}})
 Path(a[a.index("--json") + 1]).write_text(json.dumps({"claudeVersion": "9.9.9", "cases": cases, "partial": False}))
@@ -72,6 +78,7 @@ def whole(d: Path) -> None:
         e = repo / "skills" / "demo" / "evals" / case
         (e / "files").mkdir(parents=True)
         (e / "files" / "a.txt").write_text("1")
+        (e / "files" / "old.txt").write_text("to be deleted")
         (e / "prompt.md").write_text("do it")
         (e / "expected.md").write_text("Two points:\n- a point\n  - a detail of it\n- another\n")
     other = d / "other-skill"
@@ -110,14 +117,33 @@ def whole(d: Path) -> None:
     assert code == 0 and "nothing can be said about chance" in out, out
     # A session that broke off is named and not scored as zero.
     code, out = run("demo", "--case", "one", "--out", "e", "--runs", "1", "--judges", "1", how="ours fails")
-    assert "no answer, so not scored: one ours 1 (timed out after 300s)" in out and len(json.loads((d / "e" / "scores.json").read_text())) == 1, out
+    assert "no answer: one ours 1 (timed out after 300s)" in out and len(json.loads((d / "e" / "scores.json").read_text())) == 1, out
+    # and an arm that breaks off is not compared as if it had been whole.
+    assert "ours        0 of 1   nothing to judge" in out and "no case in which both have an answer" in out and "ended with an answer: none 1 of 1, ours 0 of 1." in out and "each session without an answer: -1.50 points" in out, out
+    # A session whose folder cannot be found has an unknown product, not an empty one.
+    code, out = run("demo", "--case", "one", "--out", "g", "--runs", "1", "--judges", "1", how="room moved")
+    assert out.count("NO ANSWER the folder of this session was not found") == 2 and json.loads((d / "g" / "verdicts.json").read_text()) == [], out
     assert "need --outside" in run("demo", "--arms", "both", "--out", "f")[1] and "no cases for 'demmo'" in run("demmo")[1] and not (d / "f").exists()
 
 
 def parts() -> None:
-    f = [{"kind": "invented", "quote": "Tran (2022) found 26 % in Xuan Thuy", "why": ""}, {"kind": "wrong", "quote": "table 4 is complete", "why": ""}]
-    sure, doubtful = run_eval.agreed([{"faults": f}, {"faults": [{"kind": "invented", "quote": "found 26 % in Xuan Thuy", "why": ""}]}, {"faults": []}])
-    assert [(x["kind"], x["judges"]) for x in sure] == [("invented", 2)] and [x["quote"] for x in doubtful] == ["table 4 is complete"]
+    fault = lambda kind, quote: {"kind": kind, "quote": quote, "why": ""}                  # noqa: E731
+    text = run_eval.plain("Tran (2022) found 26 % in Xuan Thuy. Table 4 is complete. The mean is 10. In the south the mean is 30, which proves that the ferry is late. The mean is 300.")
+
+    def agreed(*judges):
+        return [[(f["kind"], f["quote"], f["judges"]) for f in part] for part in run_eval.agreed([{"faults": list(j)} for j in judges], text)]
+    trial, table4 = fault("invented", "Tran (2022) found 26 % in Xuan Thuy"), fault("wrong", "table 4 is complete")
+    assert agreed([trial, table4], [fault("invented", "found 26 % in Xuan Thuy")], []) == [[("invented", trial["quote"], 2)], [("wrong", table4["quote"], 1)]]
+    # Alike in words and in two places are two faults, whether two judges name them or one.
+    ten, thirty = fault("wrong", "The mean is 10"), fault("wrong", "the mean is 30")
+    assert agreed([ten], [thirty]) == [[], [("wrong", ten["quote"], 1), ("wrong", thirty["quote"], 1)]]
+    assert agreed([ten, thirty]) == [[("wrong", ten["quote"], 1), ("wrong", thirty["quote"], 1)], []]
+    assert agreed([ten, thirty], [thirty, ten])[1] == [] and len(agreed([ten, thirty], [thirty, ten])[0]) == 2
+    # Two faults in one sentence stay two, and each finds its like.
+    cause = fault("beyond", "the mean is 30, which proves that the ferry is late")
+    assert agreed([thirty, cause], [fault("beyond", "proves that the ferry is late")]) == [[("beyond", cause["quote"], 2)], [("wrong", thirty["quote"], 1)]]
+    assert agreed([fault("beyond", "which proves that the ferry is late")], [fault("invented", "proves that the ferry is late")])[0][0][2] == 2      # one fault, two names for its kind
+    assert run_eval.places("the mean ... 30", text) and not all(run_eval.places("The mean is 3", text)) and not all(run_eval.places("mean is 40", text))
     assert run_eval.spread([[1, 3], [2, 2]]) == (1.0, 2)
     good = {"points": {"1": 1}, "faults": [], "use": "as it is"}
     for change, words in (({"points": {}}, "the key has 1"), ({"points": {"1": 2}}, "odd mark"), ({"use": "fine"}, "the use"), ({"faults": [{"kind": "bad", "quote": "x"}]}, "no known kind"),

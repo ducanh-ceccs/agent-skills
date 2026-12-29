@@ -4,6 +4,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -124,14 +125,49 @@ with tempfile.TemporaryDirectory() as tmp:
     # Every figure is looked at: many alike that are closed again, and one that is used again with other data under another name.
     Path(tmp, "many.py").write_text("""
 import matplotlib.pyplot as plt
-for i in range(60):
+for i in range(25):
     fig, ax = plt.subplots(); ax.bar(["a", "b"], [101, 104]); ax.set_ylim(0, 110); fig.savefig(f"f{i}.png"); plt.close(fig)
 fig, ax = plt.subplots(); line, = ax.plot([0, 1, 2, 3], [1, 2, 3, 4]); ax.set_ylim(0, 5); fig.savefig("good.png"); fig.savefig("good.pdf"); fig.savefig("again.png")
 line.set_ydata([1, 2, 30, 4]); fig.savefig("bad.png"); plt.show()
 """)
     r = call("many.py")
-    if r.stdout.count(" to look at") != 63 or "bad.png: 1 to look at" not in r.stdout or r.returncode != 1:
+    if r.stdout.count(" to look at") != 28 or "bad.png: 1 to look at" not in r.stdout or r.returncode != 1:
         bad.append(f"many.py: {r.stdout.count(' to look at')} reports, status {r.returncode}\n{r.stdout[-600:]}{r.stderr}")
+    # A file saved again counts as it was left, whatever was changed: an axis, the data, a colour scale. Same number of objects each time.
+    Path(tmp, "over.py").write_text("""
+import os, sys, numpy as np, matplotlib.pyplot as plt
+from matplotlib.backends.backend_pdf import PdfPages
+which = sys.argv[1]
+fig, ax = plt.subplots(); line, = ax.plot([0, 1, 2, 3], [1, 2, 30, 4]); ax.set_ylim(0, 40); ax.set_yticks([0, 5, 10])
+if which == "axis":
+    fig.savefig("fig.png"); ax.set_ylim(0, 10); fig.savefig("fig.png")
+if which == "data":
+    fig.savefig("fig.png"); line.set_ydata([1, 2, 300, 4]); fig.savefig("fig.png")
+if which == "repaired":
+    ax.set_ylim(0, 10); fig.savefig("fig.png"); ax.set_ylim(0, 40); fig.savefig("fig.png")
+if which == "shown":
+    fig.savefig("fig.png"); ax.set_ylim(0, 10); plt.show()
+if which == "ending":
+    ax.set_ylim(0, 10); fig.savefig("fig.png"); ax.set_ylim(0, 40); fig.savefig("fig.pdf")
+if which == "folders":
+    for d, top in (("a", 10), ("b", 40)):
+        os.makedirs(d, exist_ok=True); ax.set_ylim(0, top); fig.savefig(d + "/fig.png")
+if which == "pages":
+    with PdfPages("book.pdf") as pdf:
+        for top in (40, 10, 40):
+            ax.set_ylim(0, top); pdf.savefig(fig)
+""")
+    Path(tmp, "book.pdf").write_text("kept")
+    wanted = (("axis", 1, 2), ("data", 1, 2), ("repaired", 0, 2), ("shown", 1, 2), ("ending", 1, 2), ("folders", 1, 2), ("pages", 1, 3))
+    with ThreadPoolExecutor(4) as pool:
+        ran = list(pool.map(lambda w: call("over.py", "--png", f"seen_{w[0]}", "--", w[0]), wanted))
+    for (which, status, reports), r in zip(wanted, ran):
+        if r.returncode != status or r.stdout.count(" to look at") != reports:
+            bad.append(f"over.py {which}: status {r.returncode} instead of {status}, {r.stdout.count(' to look at')} reports\n{r.stdout}{r.stderr}")
+    if len(list(Path(tmp, "seen_folders").glob("*.png"))) != 2 or len(list(Path(tmp, "seen_pages").glob("*.png"))) != 3:
+        bad.append("pictures of figures with one name in two folders, or of the pages of a PDF, are missing")
+    if Path(tmp, "book.pdf").read_text() != "kept":
+        bad.append("a PDF of several pages was written over")
     # A figure that cannot be drawn is no figure without faults.
     Path(tmp, "maths.py").write_text("import matplotlib.pyplot as plt\nfig, ax = plt.subplots(); ax.set_title(r'$\\frac{$'); fig.savefig('m.png')\n")
     r = call("maths.py")

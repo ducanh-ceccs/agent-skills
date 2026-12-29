@@ -24,11 +24,13 @@ It sees only what is in the figure: rows dropped before plotting show up at most
 right. So look at the picture as well: names that overlap, a band nobody explains and an odd shape are seen there at once.
 
 The script runs as it always does, except that its figures are not saved. Other files it writes are written, so run only a script you
-wrote or read. Needs matplotlib and numpy. Status 0: no LOOK. 1: at least one. 2: the script failed or drew nothing.
+wrote or read. Needs matplotlib and numpy. Status, by how each file was left at the end, 0: no LOOK. 1: at least one. 2: the script failed
+or drew nothing, or a figure could not be read.
 """
 from __future__ import annotations
 
 import argparse
+import io
 import logging
 import os
 import re
@@ -357,12 +359,6 @@ def check_scales(fig, name):
                           f"{num(tops[0][2])} in {tops[0][0]} and for {num(tops[-1][1])} to {num(tops[-1][2])} in {tops[-1][0]}")
 
 
-# ---------------------------------------------------------------- marks and bands
-
-
-# ---------------------------------------------------------------- text
-
-
 # ---------------------------------------------------------------- the whole
 
 def check(fig, width_mm=None) -> list:
@@ -432,30 +428,49 @@ def run(script, args, width_mm=None, png=None) -> int:
     logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
     import matplotlib.pyplot as plt
     from matplotlib.figure import Figure
-    save, seen, looks, unread = Figure.savefig, weakref.WeakKeyDictionary(), 0, 0
+    from matplotlib.backends.backend_pdf import PdfPages
+    save, nameless = Figure.savefig, 0
+    left, last = {}, weakref.WeakKeyDictionary()    # what the last look at each file, and at each figure, found; None when it could not be read
+    said, pictures = {}, {}                         # by path without its ending: the remarks printed last, and the picture
 
-    def look(fig, title, saved=True, **k):
-        nonlocal looks, unread
-        parts, stem, last = len(fig.findobj()), title.rsplit(".", 1)[0], seen.get(fig)
-        if last and last[0] == parts and (last[1] == stem or not saved):
-            return                                  # saved again in another format, or shown after it was saved
-        seen[fig] = parts, stem
+    def look(fig, path, **k):
+        """Every save is looked at, so a file saved again counts as it was left. The same remarks about the same file are not printed twice."""
+        stem, title = os.path.splitext(os.path.abspath(path))[0], os.path.basename(path)
         try:
-            looks += show(check(fig, width_mm), title)
+            found = check(fig, width_mm)
+            if stem not in said or said[stem] != found:
+                show(found, title + (", saved again" if stem in said else ""))
+            said[stem] = found
         except Exception as e:                      # a figure this program cannot read must not stop the script
-            unread += 1
+            found = None
             print(f"{title}: could not be read ({type(e).__name__}: {e})")
+        left[os.path.abspath(path)] = last[fig] = found
         if png:
+            name = os.path.basename(stem)
+            while pictures.setdefault(name, stem) != stem:                        # another file of this name in another folder
+                name += "_"
             os.makedirs(png, exist_ok=True)
-            save(fig, os.path.join(png, f"{stem}.png"), dpi=min(fig.dpi, 150), **k)
+            save(fig, os.path.join(png, f"{name}.png"), dpi=min(fig.dpi, 150), **k)
 
     def savefig(fig, fname, *a, **k):
-        look(fig, os.path.basename(str(fname)) if isinstance(fname, (str, os.PathLike)) else "figure", bbox_inches=k.get("bbox_inches"))
+        nonlocal nameless
+        if not isinstance(fname, (str, os.PathLike)):                             # a page of a PDF, a buffer: each time a figure of its own
+            nameless += 1
+            fname = f"figure without a file name {nameless}"
+        look(fig, os.fspath(fname), bbox_inches=k.get("bbox_inches"))
 
     def shown(*a, **k):
         for n in plt.get_fignums():
-            look(plt.figure(n), f"figure {n}", saved=False)
+            fig = plt.figure(n)
+            try:
+                same = fig in last and last[fig] == check(fig, width_mm)          # shown as it was saved
+            except Exception:
+                same = last.get(fig, 0) is None
+            if not same:
+                look(fig, f"figure {n}")
 
+    pages = PdfPages.__init__
+    PdfPages.__init__ = lambda self, filename, *a, **k: pages(self, io.BytesIO(), *a, **k)      # older versions empty the file when they open it
     png = os.path.abspath(png) if png else None
     Figure.savefig, plt.show = savefig, shown
     sys.argv = [script, *args]
@@ -467,14 +482,14 @@ def run(script, args, width_mm=None, png=None) -> int:
         failed = "" if e.code in (0, None) else f"it ended with status {e.code}"
     except Exception as e:
         failed = f"{type(e).__name__}: {e}"
-    if not seen:
+    if not left:
         shown()
     if failed:
         print(f"The script stopped before its end, so later figures were not seen. {failed}")
-    elif not seen:
+    elif not left:
         print("The script drew no matplotlib figure.")
     print("Not checked: whether the figure answers its question, and whether the numbers are right. Look at the picture.")
-    return 2 if failed or unread or not seen else int(bool(looks))
+    return 2 if failed or not left or None in left.values() else int(any(f.level == "LOOK" for found in left.values() for f in found))
 
 
 def main() -> int:

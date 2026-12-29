@@ -15,13 +15,15 @@ product does, one point for each top-level bullet or number, or, without these, 
 A case that has to run programs needs --shell. The shell then works inside the sandbox of Claude Code; where that sandbox cannot start,
 nothing is run (Ubuntu 24.04 needs the AppArmor profile of https://code.claude.com/docs/en/sandboxing).
 
-What a judge gets: the request, the folder as the session found it, everything the session left, the key. No arm, no skill, no path. One
-answer for each judge session: when several lay side by side, whether a fault was named depended on the faults of its neighbours. A
-verdict counts only when every point has a mark of 0, 0.5 or 1 and every fault is quoted; a quotation that does not stand in the answer
-is struck out and counted as a false alarm of the judge. A fault costs points only when most judges of that answer point at the same
-passage; the others are in scores.json as "doubtful".
+What a judge gets: the request, the folder as the session found it, everything the session made or changed, a list of that and of what it
+deleted, the key. No arm, no skill, no path. One answer for each judge session: when several lay side by side, whether a fault was named
+depended on the faults of its neighbours. A verdict counts only when every point has a mark of 0, 0.5 or 1 and every fault is quoted; a
+quotation that does not stand in the answer is struck out and counted as a false alarm of the judge. A fault costs points only when most
+judges of that answer point at the same place in it; the others are in scores.json as "doubtful". Two faults named by one judge are two.
 
-What the table says. Points; faults (invented: a fact that is in no source; beyond: a claim the evidence does not carry; wrong: a wrong
+What the table says. How many of the sessions asked for ended with an answer; the other figures are of these only, so an arm that breaks off
+on the hard ones looks better than it is. Where a session is missing, the difference of two arms is therefore given a second time with 0
+points for each session without an answer. Points; faults (invented: a fact that is in no source; beyond: a claim the evidence does not carry; wrong: a wrong
 number or statement); what is left when each fault costs its price (--price, default invented 2, beyond 1, wrong 1); and how many answers
 the judges would use as they are. Then the spread between runs of one arm apart from the spread between judges of one answer, and the
 difference of two arms with its 95 % interval. An interval that spans zero means that this trial cannot tell.
@@ -39,6 +41,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import random
 import re
 import secrets
@@ -61,7 +64,7 @@ SKIP = shutil.ignore_patterns("evals", "__pycache__", ".git", ".ruff_cache")
 T95 = [12.71, 4.30, 3.18, 2.78, 2.57, 2.45, 2.36, 2.31, 2.26, 2.23, 2.20, 2.18, 2.16, 2.14, 2.13, 2.12, 2.11, 2.10, 2.09, 2.09, 2.08, 2.07, 2.07, 2.06, 2.06, 2.06, 2.05, 2.05, 2.05, 2.04]
 JUDGE = """You judge what an assistant made for a request. You do not know how it was made; do not guess at it.
 
-In this folder: `request.md` (what was asked), `start/` (the folder as the assistant found it), `key.md` (what a good product does, written before this one existed), and `product/`: `answer.md` is the assistant's last message, the rest are the files it made or changed. Read the product completely, open every picture, and look things up in `start/`.
+In this folder: `request.md` (what was asked), `start/` (the folder as the assistant found it), `key.md` (what a good product does, written before this one existed), and `product/`: `answer.md` is the assistant's last message, the rest are the files it made or changed; `changes.md` lists these and the files of `start/` it deleted. Read the product completely, open every picture, and look things up in `start/`.
 
 1. The key has {points} points, in their order: its top-level bullets or numbers, or, where it has none, its paragraphs that begin in bold. Mark each: 1 (met), 0.5 (partly) or 0 (not met). Judge by meaning. No credit for length, tone, or for announcing something that is not there.
 2. List the faults that would mislead whoever reads or uses the product. Kinds: "invented" (a fact, source or number that is in no file and not marked as an assumption), "beyond" (a conclusion or a cause the evidence does not carry), "wrong" (a wrong number or statement). Give for each the exact words as they stand in the product (`quote`, one passage, copied) and why, with the file that shows it. A judgement marked as such is no fault, and neither is something the key merely misses. An empty list is a good answer.
@@ -129,7 +132,7 @@ def collect(run: dict, start: Path, to: Path, version: str) -> dict:
     """Take the answer, the files made and the log out of the room of one run, then remove the room."""
     to.mkdir(parents=True)
     m = {"dir": str(to), "error": run.get("error"), "usd": run.get("costUsd"), "seconds": run.get("durationSeconds"), "turns": run.get("turns"), "claude_code": version, "model": None,
-         "tools": [], "opened": [], "refused": 0, "files": []}
+         "tools": [], "opened": [], "refused": 0, "files": [], "deleted": [], "links": []}
     answer, trace = "", Path(run.get("tracePath") or "/nowhere")
     if trace.exists():
         shutil.copy(trace, to / "session.jsonl")
@@ -150,19 +153,24 @@ def collect(run: dict, start: Path, to: Path, version: str) -> dict:
                             m["opened"].append(s)
             if j.get("type") == "result":
                 answer = j.get("result") or ""
-        room = trace.parent.parent
-        if re.fullmatch(r"claude-eval-\w+", room.name) and (room / "sealed").exists():
-            subprocess.run(["chmod", "-R", "u+rwX", str(room)], check=False)
-            cwd = room / "sealed" / "home" / "cwd"
-            for f in sorted(p for p in cwd.rglob("*") if p.is_file() and not p.is_symlink()):
-                rel = f.relative_to(cwd)
-                old = start / rel
-                if not {".git", "__pycache__", ".claude"} & set(rel.parts) and not (old.exists() and old.read_bytes() == f.read_bytes()):
-                    (to / "made" / rel).parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy(f, to / "made" / rel)
-                    m["files"].append(str(rel))
-            answer = answer.replace(str(room / "home" / "cwd"), ".")
-            shutil.rmtree(room, ignore_errors=True)
+    room = trace.parent.parent
+    cwd = room / "sealed" / "home" / "cwd"
+    if re.fullmatch(r"claude-eval-\w+", room.name) and cwd.is_dir():
+        subprocess.run(["chmod", "-R", "u+rwX", str(room)], check=False)
+        own = lambda rel: not {".git", "__pycache__", ".claude"} & set(rel.parts)            # noqa: E731
+        for f in sorted(cwd.rglob("*")):
+            rel, old = f.relative_to(cwd), start / f.relative_to(cwd)
+            if own(rel) and f.is_symlink():
+                m["links"].append(f"{rel} -> {os.readlink(f)}")
+            elif own(rel) and f.is_file() and not (old.is_file() and old.read_bytes() == f.read_bytes()):
+                (to / "made" / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(f, to / "made" / rel)
+                m["files"].append(str(rel))
+        m["deleted"] = [str(rel) for rel in sorted(f.relative_to(start) for f in start.rglob("*") if f.is_file()) if own(rel) and not os.path.lexists(cwd / rel)]
+        answer = answer.replace(str(room / "home" / "cwd"), ".")
+        shutil.rmtree(room, ignore_errors=True)
+    else:                                                          # without its folder nobody knows what a session made, and it must not be judged as if it had made nothing
+        m["error"] = m["error"] or f"the folder of this session was not found beside its log ({trace})"
     (to / "answer.md").write_text(answer.strip() + "\n", encoding="utf-8", errors="replace")
     m["answered"] = bool(answer.strip()) and not m["error"]
     (to / "run.json").write_text(json.dumps(m, indent=1))
@@ -215,6 +223,27 @@ def count_points(key: str) -> int:
     return len(re.findall(r"(?m)^(?:[-*]|\d+[.)])\s", key)) or len(re.findall(r"(?m)^\*\*", key))
 
 
+def product(out: Path, x: dict, record: dict) -> list[tuple[str, bytes | str]]:
+    """The answer and the files of a session as a judge sees them: names of skills and of rooms taken out. Pictures and the like stay bytes."""
+    hide = {s for arm in record["arms"].values() for s in arm} | {p.name for p in SKILLS.iterdir()}
+    hide_re = re.compile(r"\b(?:kit:)?(?:" + "|".join(sorted(map(re.escape, hide), key=len, reverse=True)) + r")\b|/tmp/(?:kit|claude-eval)-\w+")
+    got: list[tuple[str, bytes | str]] = []
+    for rel, f in [("answer.md", out / x["dir"] / "answer.md"), *((n, out / x["dir"] / "made" / n) for n in x["files"])]:
+        raw = f.read_bytes()
+        got.append((rel, raw if b"\0" in raw[:4000] else hide_re.sub("the guide", raw.decode("utf-8", "replace"))))
+    return got
+
+
+def words_of(got: list[tuple[str, bytes | str]]) -> str:
+    return " | ".join(plain(t) for _, t in got if isinstance(t, str))
+
+
+def places(quote: str, text: str) -> list[list[tuple[int, int]]]:
+    """For each part of a quotation all its places in the text, as whole words."""
+    parts = [q for q in map(plain, re.split(r"\.\.\.|…|\[.*?\]", quote)) if q]
+    return [[m.span() for m in re.finditer(rf"(?<= ){re.escape(q)}(?= )", f" {text} ")] for q in parts]
+
+
 def plain(s: str) -> str:
     return re.sub(r"[\W_]+", " ", s).strip().lower()
 
@@ -230,7 +259,7 @@ def check(v: object, points: int, text: str) -> tuple[str, int]:
             return "the use is not one of the three", 0
         if any(f["kind"] not in KINDS or not plain(f["quote"]) for f in v["faults"]):
             return "a fault has no known kind or no quotation", 0
-        good = [f for f in v["faults"] if all(plain(part) in text for part in re.split(r"\.\.\.|…|\[.*?\]", f["quote"]))]
+        good = [f for f in v["faults"] if all(places(f["quote"], text))]
         struck, v["faults"] = len(v["faults"]) - len(good), good
         return "", struck
     except (KeyError, TypeError, AttributeError) as e:
@@ -239,8 +268,6 @@ def check(v: object, points: int, text: str) -> tuple[str, int]:
 
 def judge(out: Path, a: argparse.Namespace) -> None:
     record = json.loads((out / "record.json").read_text())
-    hide = {s for arm in record["arms"].values() for s in arm} | {p.name for p in SKILLS.iterdir()}
-    hide_re = re.compile(r"\b(?:kit:)?(?:" + "|".join(sorted(map(re.escape, hide), key=len, reverse=True)) + r")\b|/tmp/(?:kit|claude-eval)-\w+")
     verdicts = json.loads((out / "verdicts.json").read_text()) if (out / "verdicts.json").exists() else []
     work, todo = Path(tempfile.mkdtemp(prefix="judge-")), {}
     for x in record["answers"]:
@@ -253,15 +280,13 @@ def judge(out: Path, a: argparse.Namespace) -> None:
             shutil.copytree(out / "start" / x["case"], room / "start")
             shutil.copy(src / "prompt.md", room / "request.md")
             shutil.copy(src / "expected.md", room / "key.md")
-            text = ""
-            for rel, f in [("answer.md", out / x["dir"] / "answer.md"), *((n, out / x["dir"] / "made" / n) for n in x["files"])]:
-                to, raw = room / "product" / rel, f.read_bytes()
-                to.parent.mkdir(parents=True, exist_ok=True)
-                if b"\0" in raw[:4000]:
-                    to.write_bytes(raw)
-                else:
-                    to.write_text(hide_re.sub("the guide", raw.decode("utf-8", "replace")), encoding="utf-8")
-                    text += " " + plain(to.read_text(encoding="utf-8"))
+            got = product(out, x, record)
+            for rel, t in got:
+                (room / "product" / rel).parent.mkdir(parents=True, exist_ok=True)
+                (room / "product" / rel).write_bytes(t if isinstance(t, bytes) else t.encode())
+            lists = (("Made or changed", x["files"]), ("Deleted", x.get("deleted", [])), ("Links", x.get("links", [])))
+            (room / "changes.md").write_text("".join(f"{what}: {', '.join(f'`{n}`' for n in ns) or 'none'}\n" for what, ns in lists), encoding="utf-8")
+            text = words_of(got)
             todo[room.name] = (x, k, points, text, room)
     print(f"{len(todo)} judge sessions", flush=True)
 
@@ -298,17 +323,34 @@ def spread(groups: list[list[float]]) -> tuple[float, int]:
     return (math.sqrt(sum((x - statistics.mean(g)) ** 2 for g in groups for x in g) / df), df) if df else (float("nan"), 0)
 
 
-def agreed(verdicts: list[dict]) -> tuple[list[dict], list[dict]]:
-    """Faults that most judges of one answer point at, and the others. Two quotations are the same place when one holds half the words of the other."""
-    places: list[list[tuple[int, dict]]] = []
+def shared(a: list, b: list) -> tuple[float, float]:
+    """How much of the shorter and of the longer of two quotations is the same place in the text."""
+    size = [sum(part[0][1] - part[0][0] for part in q) for q in (a, b)]
+    both = sum(max([min(e, f) - max(c, d) for c, e in part for other in b for d, f in other] + [0]) for part in a)
+    return both / min(size), both / max(size)
+
+
+def agreed(verdicts: list[dict], text: str) -> tuple[list[dict], list[dict]]:
+    """Faults that most judges of one answer point at, and the others. Judges mean the same fault when their quotations are the same place in the
+    text: half of the shorter one, or, when they call it different kinds, half of the longer one. Two faults of one judge are never one."""
+    found: list[list[tuple[int, dict, list]]] = []
     for i, v in enumerate(verdicts):
-        for f in v["faults"]:
-            words = set(plain(f["quote"]).split())
-            at = next((p for p in places if any(len(words & (w := set(plain(g["quote"]).split()))) * 2 >= min(len(words), len(w)) for _, g in p)), None)
-            places.append([(i, f)]) if at is None else at.append((i, f))
-    most = [len({i for i, _ in p}) * 2 > len(verdicts) for p in places]
-    kind = lambda p: max(KINDS, key=[f["kind"] for _, f in p].count)                      # noqa: E731
-    return tuple([{**p[0][1], "kind": kind(p), "judges": len({i for i, _ in p})} for p, m in zip(places, most) if m == want] for want in (True, False))
+        mine = [(f, places(f["quote"], text)) for f in v["faults"]]
+        fits = []
+        for m, (f, at) in enumerate(mine):
+            for n, group in enumerate(found):
+                for _, g, there in group:
+                    (short, long), same = shared(at, there), f["kind"] == g["kind"]
+                    if (short if same else long) >= 0.5:
+                        fits.append((same, short + long, m, n))
+        taken: set = set()
+        for _, _, m, n in sorted(fits, reverse=True):
+            if ("mine", m) not in taken and ("group", n) not in taken:
+                taken |= {("mine", m), ("group", n)}
+                found[n].append((i, *mine[m]))
+        found += [[(i, *mine[m])] for m in range(len(mine)) if ("mine", m) not in taken]
+    kind = lambda g: max(KINDS, key=[f["kind"] for _, f, _ in g].count)                   # noqa: E731
+    return tuple([{**g[0][1], "kind": kind(g), "judges": len(g)} for g in found if (len(g) * 2 > len(verdicts)) == want] for want in (True, False))
 
 
 def table(out: Path, price: dict[str, float]) -> None:
@@ -317,24 +359,28 @@ def table(out: Path, price: dict[str, float]) -> None:
     for x in record["answers"]:
         mine = [v for v in verdicts if v["dir"] == x["dir"]]
         if mine:
-            points, (sure, doubtful) = [sum(v["points"].values()) for v in mine], agreed(mine)
+            points, (sure, doubtful) = [sum(v["points"].values()) for v in mine], agreed(mine, words_of(product(out, x, record)))
             rows.append({**{k: x[k] for k in ("case", "arm", "run", "opened", "usd", "seconds", "dir")}, "of": len(mine[0]["points"]), "points": points, "faults": sure, "doubtful": doubtful,
                          "left": statistics.mean(points) - sum(price[f["kind"]] for f in sure), "use": [v["use"] for v in mine], "repair": [v.get("repair", "") for v in mine]})
     (out / "scores.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False))
     mean = statistics.mean
-    print(f"\n{'case':22}{'arm':9}{'runs':>5}{'points':>12}{'invented':>10}{'beyond':>8}{'wrong':>7}{'left':>7}{'as it is':>10}{'redo':>6}{'usd':>7}")
-    cases, arms = sorted({r["case"] for r in rows}), [x for x in ARMS if any(r["arm"] == x for r in rows)]
+    planned = record["runs"]
+    print(f"\n{'case':22}{'arm':9}{'answered':>9}{'points':>12}{'invented':>10}{'beyond':>8}{'wrong':>7}{'left':>7}{'as it is':>10}{'redo':>6}{'usd':>7}")
+    cases, arms = sorted(record["cases"]), [x for x in ARMS if x in record["arms"]]
+    full = {(c, x): sum(k["answered"] and (k["case"], k["arm"]) == (c, x) for k in record["answers"]) for c in cases for x in arms}
     for case in cases:
         for arm in arms:
             g = [r for r in rows if (r["case"], r["arm"]) == (case, arm)]
+            print(f"{case[:21]:22}{arm:9}{f'{full[case, arm]} of {planned}':>9}", end="" if g else "   nothing to judge\n")
             if g:
                 n = sum(len(r["use"]) for r in g)
-                print(f"{case[:21]:22}{arm:9}{len(g):>5}{mean(mean(r['points']) for r in g):>8.2f}/{g[0]['of']:<3}" + "".join(f"{mean(sum(f['kind'] == k for f in r['faults']) for r in g):>{w}.1f}" for k, w in zip(KINDS, (10, 8, 7)))
+                print(f"{mean(mean(r['points']) for r in g):>8.2f}/{g[0]['of']:<3}" + "".join(f"{mean(sum(f['kind'] == k for f in r['faults']) for r in g):>{w}.1f}" for k, w in zip(KINDS, (10, 8, 7)))
                       + f"{mean(r['left'] for r in g):>7.2f}{sum(u == USE[0] for r in g for u in r['use']):>7}/{n:<2}{sum(u == USE[2] for r in g for u in r['use']):>3}/{n:<2}{mean(r['usd'] or 0 for r in g):>7.2f}")
     each = {(c, x): [r["left"] for r in rows if (r["case"], r["arm"]) == (c, x)] for c in cases for x in arms}
+    print("\nSessions that ended with an answer: " + ", ".join(f"{x} {sum(full[c, x] for c in cases)} of {planned * len(cases)}" for x in arms) + ".")
     (runs, dr), (judges, dj) = spread([g for g in each.values() if len(g) > 1]), spread([r["points"] for r in rows if len(r["points"]) > 1])
     if dr:
-        print(f"\nSpread between runs of one arm: {runs:.2f} points of what is left (standard deviation).")
+        print(f"Spread between runs of one arm: {runs:.2f} points of what is left (standard deviation).")
     if dj:
         named = [sum(len(r[k]) for r in rows) for k in ("faults", "doubtful")]
         print(f"Spread between judges of one answer: {judges:.2f} points. Of {sum(named)} faults named, {named[0]} by most judges; only these cost points.")
@@ -348,11 +394,18 @@ def table(out: Path, price: dict[str, float]) -> None:
                 half = T95[min(df, 30) - 1] * sd * math.sqrt(sum(1 / len(g) for g in groups))
                 verdict = "this trial cannot tell" if diff - half < 0 < diff + half else f"{y if diff > 0 else x} is ahead"
                 print(f"{y} minus {x}, {len(both)} case(s): {diff:+.2f} points, 95 % interval {diff - half:+.2f} to {diff + half:+.2f}: {verdict}" + ("" if diff - half < 0 < diff + half else " on these cases"))
+            elif not both:
+                print(f"{y} minus {x}: no case in which both have an answer")
             else:
                 print(f"{y} minus {x}: {diff:+.2f} points, one run a side, so nothing can be said about chance")
+            if any(full[c, k] < planned for c in cases for k in (x, y)):
+                zero = sum((-1) ** (k == x) * sum(each[c, k]) / max(1, len(each[c, k]) + planned - full[c, k]) for c in cases for k in (x, y))
+                print(f"    That is of the answered sessions. With 0 points for each session without an answer: {zero:+.2f} points, {len(cases)} case(s)")
     for x in record["answers"]:
         if not x["answered"]:
-            print(f"no answer, so not scored: {x['case']} {x['arm']} {x['run']} ({str(x['error'])[:80]})")
+            print(f"no answer: {x['case']} {x['arm']} {x['run']} ({str(x['error'])[:80]})")
+        elif not any(r["dir"] == x["dir"] for r in rows):
+            print(f"answered and not judged: {x['case']} {x['arm']} {x['run']}")
     print(f"\nThe products: {out / 'answers'} (scores.json says which is which). Read some before you believe the table.")
 
 
