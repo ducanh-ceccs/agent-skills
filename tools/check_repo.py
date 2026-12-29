@@ -23,6 +23,7 @@ import json
 import os
 import re
 import shutil
+import site
 import subprocess
 import sys
 import tempfile
@@ -43,11 +44,13 @@ def run_test(job: tuple[str, Path, Path]) -> str:
     name, test, cwd = job
     try:
         # with an empty home folder, as on a machine where nothing has been set up yet
-        r = subprocess.run([sys.executable, "-B", str(test)], capture_output=True, text=True, cwd=cwd, timeout=300, env={**os.environ, "HOME": str(cwd)})
+        r = subprocess.run([sys.executable, "-B", str(test)], capture_output=True, text=True, cwd=cwd, timeout=300, env={**os.environ, "HOME": str(cwd), "PYTHONUSERBASE": site.getuserbase()})
     except subprocess.TimeoutExpired:
         return f"{name}: {test.name}: no end after 300 seconds"
-    if r.returncode or not re.search("all checks passed|skipped", r.stdout):
+    if r.returncode or not re.search("all checks passed|^PASS|skipped", r.stdout):
         return f"{name}: {test.name} failed in a folder of its own\n{(r.stdout + r.stderr)[-600:]}"
+    if "all checks passed" not in r.stdout and not r.stdout.startswith("PASS"):
+        return f"SKIPPED {name}: {test.name} did not test anything: {r.stdout.strip()[-200:]}"
     return ""
 
 
@@ -63,6 +66,8 @@ def look(name: str, d: Path, names: list[str]) -> tuple[list[str], list[str]]:
         bad.append(f"{name}: the name in the frontmatter is not the folder name")
     elif len(fields["description"]) > LIMIT:
         bad.append(f"{name}: the description has {len(fields['description'])} characters, more than {LIMIT}")
+    if m and re.search(r"^description:\s*([>|].*)?$|^description:.*\n\s+\S", m.group(1), re.M):
+        bad.append(f"{name}: the description has to stand on one line, or its length is not seen")
     if ": " in fields.get("description", "") and fields["description"][:1] not in "\"'":
         bad.append(f"{name}: the description holds a colon and a space, which strict YAML readers refuse")
     if len(text) > KEPT:
@@ -75,11 +80,12 @@ def look(name: str, d: Path, names: list[str]) -> tuple[list[str], list[str]]:
     for p in sorted(set(PATH.findall(front))):
         if not (d / p).exists() and not re.search(re.escape(p) + r"[\w-]*[<{*]", front):
             bad.append(f"{name}: SKILL.md or README.md names {p}, which does not exist")
-    prose = "\n".join(f.read_text(encoding="utf-8", errors="ignore") for f in d.rglob("*") if f.suffix in (".md", ".py", ".sh") and "evals" not in f.parts)
+    says = {f: f.read_text(encoding="utf-8", errors="ignore") for f in d.rglob("*") if f.suffix in (".md", ".py", ".sh") and "evals" not in f.parts}
     for f in sorted(d.rglob("*")):
         rel = f.relative_to(d)
         if f.is_dir() or rel.parts[0] not in PARTS or f.name.startswith("test_"):
             continue
+        prose = "\n".join(t for g, t in says.items() if g != f)      # a file that names itself is not named
         if f.name not in prose and not (len(rel.parts) > 2 and f"{rel.parent.name}/" in prose):
             bad.append(f"{name}: {rel} is named nowhere")
         if rel.parts[0] == "scripts" and f.name not in text:
@@ -88,9 +94,29 @@ def look(name: str, d: Path, names: list[str]) -> tuple[list[str], list[str]]:
         if f.suffix in (".md", ".py", ".sh") and "evals" not in f.parts and "\u2014" in f.read_text(encoding="utf-8"):
             bad.append(f"{name}: {f.relative_to(d)}: long dash")
     for other in names:
-        if other != name and re.search(rf"(?:\.\./|skills/){other}/(?:scripts|references|templates|assets)/", text):
-            bad.append(f"{name}: SKILL.md needs a file of {other}, so it cannot be installed alone")
+        if other != name and re.search(rf"(?:\.\./|skills/){other}/(?:scripts|references|templates|assets)/", "\n".join(says.values())):
+            bad.append(f"{name}: it needs a file of {other}, so it cannot be installed alone")
     return bad, notes
+
+
+def pins(d: dict) -> list[str]:
+    """A call that fetches a program by itself names the version that companions.json says was tried, so that no session runs one that nobody here has seen."""
+    checked, out = {c.get("package", c["name"]).lower(): c.get("version") for c in d["programs"]}, []
+    for f in [REPO / "README.md", *(REPO / "docs").glob("*.md"), *(x for x in (REPO / "skills").rglob("*") if x.suffix in (".md", ".py", ".sh") and "evals" not in x.parts)]:
+        text = f.read_text(encoding="utf-8")
+        calls = re.findall(r"\b(?:uvx|npx|uv run)(?: -y| --from| --with)* '?([A-Za-z][\w.-]*)(?![\w.-]*/)(?:\[\w+\])?(?:(?:==|@)([\d.]+\d))?", text)
+        calls += [m for line in re.findall(r"(?m)^# dependencies = \[(.*)\]", text) for m in re.findall(r'"([\w.-]+)(?:==([\d.]+\d))?"', line)]
+        for name, version in calls:
+            if name.lower() in checked and version != checked[name.lower()]:
+                out.append(f"{f.relative_to(REPO)}: {name} is called {'in version ' + version if version else 'without a version'}, companions.json says {checked[name.lower()]} was tried")
+            elif name.lower() not in checked and not name.endswith((".py", ".sh")) and name not in ("scripts", "templates", "fetches", "that", "python"):
+                out.append(f"{f.relative_to(REPO)}: {name} is fetched and is not in companions.json")
+    for s in d["skills"]:
+        if set(s["trees"]) != set(s["take"]):
+            out.append(f"companions.json: trees and take differ for {s['from']}")
+        if s["from"] in (REPO / "README.md").read_text(encoding="utf-8") and f"npx skills@" in (REPO / "README.md").read_text(encoding="utf-8") and s["plugin"].startswith("companions-") and f"{s['from']}#{s['commit']}" not in (REPO / "README.md").read_text(encoding="utf-8"):
+            out.append(f"README.md installs {s['from']} at another commit than companions.json")
+    return out
 
 
 def outside() -> list[str]:
@@ -103,12 +129,13 @@ def outside() -> list[str]:
         for u in users:
             if u not in ours:
                 out.append(f"companions.json: {name} is for {u}, which is no skill here")
-            elif not re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", text[u]):
+            elif not re.search(rf"(?i)(?<![\w-]){re.escape(name)}(?![\w-])", text[u]):
                 out.append(f"companions.json says that {u} calls {name}, and neither its SKILL.md nor its references name it")
     for n in ours:
         for said in re.findall(r"\bskills? `([a-z0-9-]+)`", text[n]):
             if said not in ours and said not in calls:
                 out.append(f"{n} names the skill {said}, which is not in companions.json")
+    out += pins(d)
     shop = {p["name"]: p for p in json.loads((REPO / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))["plugins"]}
     for s in d["skills"]:
         if s["plugin"].startswith("companions-"):
@@ -125,7 +152,7 @@ def main() -> int:
         print(f"no such skill: {', '.join(unknown)}", file=sys.stderr)
         return 2
     chosen = sys.argv[1:] or names
-    bad: list[str] = []
+    bad: list[str] = [f"{p.name}: a folder without SKILL.md" for p in sorted(SKILLS.iterdir()) if p.is_dir() and p.name not in names]
     notes: list[str] = []
     with tempfile.TemporaryDirectory() as tmp:
         jobs = []
@@ -139,9 +166,12 @@ def main() -> int:
             notes += n
             jobs += [(name, t, elsewhere) for t in sorted(alone.rglob("test_*.py"))]
         if chosen == names:
-            jobs.append(("tools", REPO / "tools" / "test_tools.py", Path(tmp)))
+            jobs += [("tools", f, Path(tmp)) for f in [REPO / "tools" / "test_tools.py", *sorted((REPO / "tools" / "regressions").glob("[a-z]*.py"))]]
         with ThreadPoolExecutor(6) as pool:
-            bad += [r for r in pool.map(run_test, jobs) if r]
+            said = [r for r in pool.map(run_test, jobs) if r]
+        bad += [r for r in said if not r.startswith("SKIPPED")]
+        skipped = [r for r in said if r.startswith("SKIPPED")]
+        notes += skipped
     copies: dict[str, list[Path]] = defaultdict(list)
     for f in SKILLS.glob("*/scripts/*.py"):
         copies[f.name].append(f)
@@ -158,7 +188,7 @@ def main() -> int:
         print("note    " + line)
     for line in bad:
         print("NOT OK  " + line)
-    print(f"{len(chosen)} skills, each copied alone; {len(jobs)} test files run there; {len(bad)} problems")
+    print(f"{len(chosen)} skills, each copied alone; {len(jobs) - len(skipped)} test files run there, {len(skipped)} skipped; {len(bad)} problems")
     return int(bool(bad))
 
 

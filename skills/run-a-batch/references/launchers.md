@@ -11,7 +11,7 @@
 ## xargs
 
 ```bash
-setsid nohup xargs -a jobs.txt -P 4 -I{} ./batch.sh one {} > batch.log 2>&1 < /dev/null &
+setsid nohup xargs -d '\n' -a jobs.txt -P 4 -I{} ./batch.sh one {} > batch.log 2>&1 < /dev/null &
 ```
 
 `setsid` and `nohup` let it outlive the terminal. `< /dev/null` matters as much: a background program that reads from the

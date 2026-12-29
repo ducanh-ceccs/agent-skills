@@ -107,13 +107,13 @@ def used(record: str, top: Path, found: list[Path]) -> list[Path]:
 def look(page: Path) -> tuple[str, str, str]:
     """Title, a few words on where it stands, and what the check says ('' for a page without parts the script can read)."""
     try:
-        s = ws.State(page)
-    except (ws.Fault, OSError):
+        s, out = ws.State(page), io.StringIO()
+        with contextlib.redirect_stdout(out):
+            doubt = ws.report(s)
+    except (ws.Fault, OSError) as e:
+        why = "" if "no part found" in str(e) else f"The script could not check this page: {e}"
         head = re.search(r"^#\s+(.+)", page.read_text(encoding="utf-8", errors="replace"), re.M)
-        return (re.sub(r"^work state:\s*", "", ws.plain(head.group(1)), flags=re.I) if head else page.stem), "", ""
-    out = io.StringIO()
-    with contextlib.redirect_stdout(out):
-        doubt = ws.report(s)
+        return (re.sub(r"^work state:\s*", "", ws.plain(head.group(1)), flags=re.I) if head else page.stem), why, why
     left = sum(p["state"] not in ("done", "dropped") for p in s.parts.values())
     return s.title, (f"{left} of {len(s.parts)} parts not finished" if left else "all parts finished") + (", some marked done need another look" if doubt else ""), out.getvalue()
 
@@ -131,6 +131,8 @@ def whole(page: Path, others: list[Path], top: Path) -> str:
     body = page.read_text(encoding="utf-8", errors="replace").strip()
     tail = f"\n\nHeld against the files just now:\n{check.strip()}" if check else ""
     also = "\n\nThis session also used: " + ", ".join(name_of(f, top) for f in others[:4]) if others else ""
+    if len(tail) > MOST - 2500:
+        tail = tail[:MOST - 2600] + "\n[the list goes on; run work_state.py check]"
     room = MOST - len(tail) - len(also) - 900
     if len(body) > room:
         body = body[:max(room, 1500)] + "\n[the page goes on; read it]"
@@ -170,7 +172,7 @@ def main() -> int:
         if (top / ".no_work_state_hook").exists():
             return 0
         found, searched = pages(top)
-        if told.get("source") in ("resume", "compact") and told.get("transcript_path"):
+        if told.get("source") in ("resume", "compact", "fork") and told.get("transcript_path"):
             mine = used(told["transcript_path"], top, found)
             say = whole(mine[0], mine[1:], top) if mine else ""
         else:

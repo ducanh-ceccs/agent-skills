@@ -124,25 +124,29 @@ def spoken(lines: list[str]) -> list[tuple[int, str, float, float]]:
 
 
 def unplaced(notes: str, pattern: str) -> list[tuple[int, str]]:
-    """Items under headings that match, without a place. Rows of a table count as items, its head does not."""
-    wanted, level, out = re.compile(pattern, re.I), 0, []
+    """Items under headings that match, without a place. Rows of a table and paragraphs count as items, the head of a table does not."""
+    wanted, level, out, hit, bullet = re.compile(pattern, re.I), 0, [], False, r"\s*(?:[-*+]|\d+[.)]|\|)\s*(.*)"
     rows = notes.split("\n")
     for i, row in enumerate(rows):
         head = re.match(r"(#+)\s+(.*)", row) or re.match(r"()\s*\*\*(.+?)\*\*[:.]?\s*$", row)
         if head:
             depth = len(head.group(1)) or 7
             if wanted.search(head.group(2)):
-                level = depth
+                level, hit = depth, True
             elif depth <= level:
                 level = 0
             continue
-        item = re.match(r"\s*(?:[-*+]|\d+[.)]|\|)\s*(.*)", row)
-        if level and item and len(WORD.findall(item.group(1))) >= 3 and not (LINE.search(row) or TIME.search(row) or LIST.search(row)):
+        item = re.match(bullet, row) or (i == 0 or not rows[i - 1].strip() or rows[i - 1][:1] == "#") and re.match(r"(.*)", row)
+        end = next((j for j in range(i + 1, len(rows)) if not rows[j].strip() or rows[j][:1] == "#" or re.match(bullet, rows[j])), len(rows))
+        whole = " ".join(rows[i:end])      # an item can run over several lines
+        if level and item and len(WORD.findall(item.group(1))) >= 3 and not (LINE.search(whole) or TIME.search(whole) or LIST.search(whole)):
             if row.lstrip().startswith("|") and i + 1 < len(rows) and re.fullmatch(r"\s*\|[\s|:-]+\|?\s*", rows[i + 1]):
                 continue
-            nested = i + 1 < len(rows) and re.match(r"\s*", rows[i + 1]).end() > re.match(r"\s*", row).end()
+            nested = i + 1 < len(rows) and re.match(bullet, rows[i + 1]) and re.match(r"\s*", rows[i + 1]).end() > re.match(r"\s*", row).end()
             if not nested:   # a line that only opens a sub-list is not asked for a place
                 out.append((i + 1, item.group(1).strip()))
+    if not hit:
+        raise ValueError(f"--need: no heading of the notes matches {pattern!r}")
     return out
 
 
@@ -182,6 +186,11 @@ def main() -> int:
             print("transcript_gaps.py: no line of the transcript opens with a time; use line numbers as places", file=sys.stderr)
             return 2
         near = 45 if a.near is None else a.near
+        starts = [(p[0], p[2]) for p in pieces if p[2] >= 0]
+        for (_, before), (row, now) in zip(starts, starts[1:]):
+            if now < before - 60:
+                print(f"note: at line {row} the clock goes back from {clock(before)} to {clock(now)}. If a second recording begins there, a time names two places; check each recording alone")
+                break
         places, end, seen_at = time_places(notes), max(until for *_, until in pieces), []
         for lo, hi in places:
             if hi < lo or lo > end + 600:

@@ -64,6 +64,8 @@ for case in sorted((kit / "evals").iterdir()):
         (room / "out" / "trace.jsonl").write_text("\n".join(map(json.dumps, log)))
         if how == "room moved" and "verdict.json" not in prompt:
             (room / "sealed").rename(room / "elsewhere")
+        if (room / "sealed").exists():
+            (room / "sealed").chmod(0)
         got.append({"error": error, "costUsd": 0.1, "durationSeconds": 3, "turns": 2, "tracePath": str(room / "out" / "trace.jsonl")})
     cases.append({"name": case.name, "arms": {"with": got}})
 Path(a[a.index("--json") + 1]).write_text(json.dumps({"claudeVersion": "9.9.9", "cases": cases, "partial": False}))
@@ -153,8 +155,23 @@ def parts() -> None:
     assert run_eval.count_points("1. a\n   - b\n2) c\n- d\n") == 3 and run_eval.count_points("# x\n\n**One.** a\n\n**Two.** b\n") == 2
 
 
+def installed(d: Path) -> None:
+    """what_is_installed.py: the same tree is as checked, another one is named, and neither is an error of ours."""
+    skill = next(s for s in json.loads((TOOLS.parent / "companions.json").read_text())["skills"] if s["plugin"] == "companions-nature")
+    names = list(skill["take"])
+    (d / ".agents").mkdir()
+    lock = {n: {"source": skill["from"], "skillFolderHash": skill["trees"][n]} for n in names[:2]}
+    lock[names[1]]["skillFolderHash"] = "0" * 40
+    (d / ".agents" / ".skill-lock.json").write_text(json.dumps({"skills": lock}))
+    r = subprocess.run([sys.executable, str(TOOLS / "what_is_installed.py")], capture_output=True, text=True, env={**os.environ, "HOME": str(d)})
+    line = {x.split()[0]: x for x in r.stdout.splitlines() if x.strip()}
+    assert r.returncode == 1 and "as checked" in line[names[0]] and "ANOTHER VERSION" in line[names[1]] and "not installed" in line[names[2]], r.stdout + r.stderr
+
+
 if __name__ == "__main__":
     parts()
     with tempfile.TemporaryDirectory() as tmp:
         whole(Path(tmp).resolve())
-    print("run_eval.py: all checks passed")
+    with tempfile.TemporaryDirectory() as tmp:
+        installed(Path(tmp).resolve())
+    print("run_eval.py and what_is_installed.py: all checks passed")

@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory() as tmp:
 
     def run(*args):
         r = subprocess.run([sys.executable, str(TOOL), *args], capture_output=True, text=True, env={**os.environ, "HOME": tmp, "TZ": "UTC"})
-        return r.returncode, r.stdout + r.stderr
+        return r.returncode, r.stdout
 
     code, out = run("2021-05-01")
     said = [l.split("  ", 2)[2] for l in out.splitlines()]

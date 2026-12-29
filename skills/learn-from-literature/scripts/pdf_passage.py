@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # /// script
-# dependencies = ["pymupdf"]
+# dependencies = ["pymupdf==2.3"]
 # ///
 """Find a passage in a PDF, say on which page it stands, and draw that page with the passage marked.
 
@@ -9,8 +9,8 @@
     python3 pdf_passage.py ...                                                        when PyMuPDF is installed
 
 Line ends, hyphens, columns, ligatures, quotes, capitals, accents and what stands between two pages make no difference.
-It compares letters. No hit is no proof of absence: a scan has no text, and a formula or table can come out in another order.
-Status 0 when every passage stands there in one piece, 1 when one was not found or has something in its middle.
+It compares letters, digits, minus and < >. No hit is no proof of absence: a scan has no text, and a formula or table can come out in another order.
+Status 0 when every passage stands there in one piece, 1 when one was not found or has something in its middle, begins or ends inside a word, or has other signs.
 """
 import re
 import sys
@@ -21,9 +21,15 @@ import pymupdf
 
 
 def plain(s):
-    """Letters and digits only; a point stays between two digits, so that 1.5 is not 15."""
+    """Letters and digits only; a point or comma stays between two digits, so that 1.5 and 1,5 are not 15, but 1,500 is 1500."""
     s = unicodedata.normalize("NFKD", unicodedata.normalize("NFKC", s).lower())
-    return re.sub(r"(?<!\d)\.|\.(?!\d)|[^\w.]|_", "", "".join(c for c in s if not unicodedata.combining(c)))
+    s = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", s)
+    return re.sub(r"(?<!\d)[.,]|[.,](?!\d)|[^\w.,]|_", "", "".join(c for c in s if not unicodedata.combining(c)))
+
+
+def signs(s):
+    """What `plain` drops and what can turn a statement round: minus, smaller, larger."""
+    return re.findall(r"[<>\u2264\u2265\u00b1]|(?<![\w.,)])-(?=\d)", re.sub("[\u2212\u2013]", "-", s))
 
 
 def load(pdf):
@@ -38,19 +44,26 @@ def load(pdf):
 
 
 def find(text, at, phrase):
-    """The words of the passage in one or two parts: a page number, footnote or running head can stand in the middle."""
+    """Where the passage stands in the letters, as (from, to), in one or two parts: a page number, footnote or running head can stand in the middle."""
     q = plain(phrase)
-    i = text.find(q)
-    if q and i >= 0:
-        return [at[i:i + len(q)]]
+    hits = [m.start() for m in re.finditer(f"(?={re.escape(q)})", text)] if q else []
+    if hits:
+        i = next((i for i in hits if not torn(text, at, i, i + len(q))), hits[0])      # rather "effective" than the end of "ineffective"
+        return [(i, i + len(q))]
     for cut in range(len(q) - 8, 7, -1):
         a = text.find(q[:cut])
         while a >= 0:
             b = text.find(q[cut:], a + cut, a + cut + 1500)
             if b >= 0:
-                return [at[a:a + cut], at[b:b + len(q) - cut]]
+                return [(a, a + cut), (b, b + len(q) - cut)]
             a = text.find(q[:cut], a + 1)
     return []
+
+
+def torn(text, at, i, j):
+    """Words of which the passage holds only a part. A footnote number that hangs on the last word does not count."""
+    out = [at[i][1][4]] if i and at[i - 1] == at[i] else []
+    return out + ([at[j][1][4]] if j < len(at) and at[j - 1] == at[j] and not (text[j].isdigit() and text[j - 1].isalpha()) else [])
 
 
 def main(args):
@@ -64,17 +77,23 @@ def main(args):
         print("no text, needs OCR first: pages", *empty)
     missing = 0
     for phrase in args[1:]:
-        parts = find(text, at, phrase)
+        spans = find(text, at, phrase)
+        parts = [at[i:j] for i, j in spans]
         pages = sorted({p for part in parts for p, _ in part})
         printed = [doc[p].get_label() for p in pages]
         between = ""
-        if len(parts) == 2:                                  # what the phrase leaves out: a footnote, or a "not"
-            a, b = parts[0][-1][1], parts[1][0][1]
-            words = [w for p in range(pages[0], pages[-1] + 1) for w in doc[p].get_text("words")]
-            between = " ".join(w[4] for w in words[words.index(a) + 1:words.index(b)])
-        missing += not pages or bool(between)
+        if len(parts) == 2:                                  # what the phrase leaves out: a footnote, or a "not", also inside a word ("cannot")
+            between = " ".join(w[4] for _, w in dict.fromkeys(at[spans[0][1]:spans[1][0]]))
+        part_of = torn(text, at, spans[0][0], spans[-1][1]) if spans else []
+        there = []
+        if parts:
+            all_words = [(p, w) for p in range(pages[0], pages[-1] + 1) for w in doc[p].get_text("words")]
+            there = signs(" ".join(w[4] for _, w in all_words[all_words.index(parts[0][0]):all_words.index(parts[-1][-1]) + 1]))
+        other = bool(parts) and not between and there != signs(phrase)
+        missing += not pages or bool(between or part_of or other)
         print(f'"{phrase[:70]}"', "-> page", ", ".join(str(p + 1) for p in pages) + (f" (printed {', '.join(printed)})" if any(printed) else "") if pages else "NOT FOUND",
-              f'NOT IN ONE PIECE, between its parts stands: "{between[:200]}"' if between else "")
+              f'NOT IN ONE PIECE, between its parts stands: "{between[:200]}"' if between else "",
+              f"BEGINS OR ENDS INSIDE A WORD: {', '.join(part_of)}" if part_of else "", f"OTHER SIGNS in the paper: {' '.join(there) or 'none'}" if other else "")
         if parts:
             words = [w for w in doc[pages[0]].get_text("words")]
             k = words.index(parts[0][0][1])

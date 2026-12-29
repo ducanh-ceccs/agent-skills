@@ -1,6 +1,6 @@
 """Try a measure before you trust it, with Hypothesis (pip install hypothesis pytest), which looks for the simplest case that breaks a rule.
 
-    uvx --with hypothesis pytest -q measure_to_try.py          prints for each rule that fails the smallest case, as waits=[...]
+    uvx --with hypothesis==6.179.0 pytest -q measure_to_try.py          prints for each rule that fails the smallest case, as waits=[...]
     python3 measure_to_try.py                                  prints how the candidates order cases beside the measures in use
 
 Copy this file and put your own measure in; it runs as it is. The example is invented. A helpline promises that nobody waits
@@ -67,4 +67,4 @@ if __name__ == "__main__":
     for name, other in beside.items():
         pairs = [(a, b) for a, b in zip(days, days[1:]) if MEASURE(a) != MEASURE(b) and other(a) != other(b)]
         apart = [(a, b) for a, b in pairs if (MEASURE(a) > MEASURE(b)) != (other(a) > other(b))]
-        print(f"{name}: same order in {1 - len(apart) / len(pairs):.0%} of pairs", "; look at " + " and ".join(map(str, min(apart, key=lambda p: len(p[0] + p[1])))) if apart else "")
+        print(f"{name}: same order in {1 - len(apart) / len(pairs):.0%} of the {len(pairs)} pairs that both tell apart, of {len(days) - 1}" if pairs else f"{name}: no pair that both tell apart", "; look at " + " and ".join(map(str, min(apart, key=lambda p: len(p[0] + p[1])))) if apart else "")

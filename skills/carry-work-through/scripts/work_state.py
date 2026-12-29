@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import difflib
 import fnmatch
 import glob
 import hashlib
@@ -47,6 +48,7 @@ except ImportError:      # Windows
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "templates" / "work_state.md"
 STATUS = ("open", "doing", "done", "waiting", "dropped")
+READ = ("status", "inputs", "needs", "done when", "evidence", "checked", "seen", "note")
 BIG = 50_000_000
 
 
@@ -108,7 +110,7 @@ class State:
         self.prints: dict[str, str] = {}
         self.sections: dict[str, list[str]] = {}
         self.parts: dict[str, dict] = {}
-        section, part, key, comment = "", None, "", False
+        section, part, key, comment, listed = "", None, "", False, False
         for n, line in enumerate(self.lines):
             line = line.lstrip("\ufeff").rstrip()
             if comment:
@@ -119,7 +121,7 @@ class State:
             if "<!--" in line:
                 line, comment = line.split("<!--", 1)[0], True
             if not line.strip():
-                key = ""
+                continue                                      # a list may stand below an empty line, as Markdown allows
             elif line.startswith("# ") and not self.sections:
                 self.title = re.sub(r"^work state:\s*", "", plain(line[2:]), flags=re.I) or path.name
             elif m := re.match(r"##\s+(.+)", line):
@@ -134,15 +136,25 @@ class State:
                 part, key = dict(id=m.group(1), title=plain(m.group(2) or ""), line=n, last=n, at={}), ""
                 self.parts[m.group(1)] = part
             elif part is not None and (m := re.match(r"\s*[-*]\s*\**([a-z ]+?)\**\s*:\**\s*(.*)", line, re.I)):
-                key = m.group(1).strip().lower()
+                key, listed = m.group(1).strip().lower(), False
+                near = difflib.get_close_matches(key, READ[:5], 1, 0.75)
+                if near and key not in READ:
+                    raise Fault(f"line {n + 1}: '{key}:' is not read; did you mean '{near[0]}:'?")
+                if key in part["at"]:
+                    raise Fault(f"line {n + 1}: part {part['id']} has two lines '{key}:', and only one can count")
                 part[key], part["at"][key], part["last"] = m.group(2).strip(), [n], n
-            elif part is not None and key and re.match(r"\s+\S", line):      # the value goes on, as text or as a list below it
-                more = re.match(r"\s+([-*]\s+)?(.*)", line)
+            elif part is not None and key and (re.match(r"\s+\S", line) or re.match(r"[-*]\s", line) and (listed or not part[key])):      # the value goes on, as text or as a list below it
+                more = re.match(r"\s*([-*]\s+)?(.*)", line)
+                listed = listed or not line[0].isspace()
                 part[key] = (part[key] + (", " if more.group(1) and part[key] else " ") + more.group(2)).strip()
                 part["at"][key].append(n)
                 part["last"] = n
             elif section and section != "parts" and line.strip():
+                if re.match(r"\s*[-*]\s*\**status\**\s*:", line, re.I):
+                    raise Fault(f"line {n + 1}: a part stands under '{section}'; only those under '## Parts' are read")
                 self.sections[section].append(line.rstrip())
+        if comment:
+            raise Fault("a comment '<!--' is never closed, so what stands after it is not read")
         if not self.parts:
             raise Fault("no part found; a part is a heading '### 1 Title' under '## Parts'")
         for p in self.parts.values():
@@ -156,12 +168,12 @@ class State:
                 if x.lower() not in ("none", "nothing", "-") and x not in self.parts:
                     raise Fault(f"part {p['id']} needs '{x}', and there is no such part")
             p["rests"] = [x for x in named if x in self.parts]
+        self.root = root.resolve() if root else self.find_root()
         for p in self.parts.values():
             for q in self.parts.values():
                 if p is not q and q["id"] not in p["rests"] and any(self.same(i, o) for i in p["in"] for o in q["out"]):
                     p["rests"].append(q["id"])
         self.order()
-        self.root = root.resolve() if root else self.find_root()
 
     def find_root(self) -> Path:
         """The folder of the state file, or the one above it (or the present one) in which more of the named files are found."""
@@ -178,10 +190,9 @@ class State:
                 break
         return best
 
-    @staticmethod
-    def same(a: str, b: str) -> bool:
-        a, b = os.path.normpath(a), os.path.normpath(b)
-        return a == b or fnmatch.fnmatch(a, b) or fnmatch.fnmatch(b, a) or a.startswith(b + os.sep) or b.startswith(a + os.sep)
+    def same(self, a: str, b: str) -> bool:
+        a, b = (os.path.normpath(os.path.join(self.root, os.path.expanduser(x))) for x in (a, b))
+        return a == b or any(fnmatch.fnmatch(x, y) or fnmatch.fnmatch(x, y.replace("**" + os.sep, "")) for x, y in ((a, b), (b, a))) or a.startswith(b + os.sep) or b.startswith(a + os.sep)
 
     def order(self) -> None:
         mark: dict[str, int] = {}
@@ -212,7 +223,7 @@ class State:
             if (top / rest).is_file():
                 found = iter([top / rest])
             elif (top / rest).is_dir():
-                found = (f for f in (top / rest).rglob("*") if f.is_file())
+                found = below(top / rest)
             elif glob.has_magic(str(rest)):
                 hidden = any(x.startswith(".") and x != ".." for x in rest.parts)
                 found = (f for f in top.glob(str(rest / "*" if rest.name == "**" else rest)) if f.is_file()
@@ -298,6 +309,17 @@ class State:
         return len(found)
 
 
+def below(folder: Path):
+    """Every file under a folder, also under folders that are links; a link that leads in a circle is entered once."""
+    entered = set()
+    for d, inner, names in os.walk(folder, followlinks=True):
+        if (real := os.path.realpath(d)) in entered:
+            inner.clear()
+            continue
+        entered.add(real)
+        yield from (f for f in (Path(d) / x for x in names) if f.is_file())
+
+
 def newest(files: list[Path]) -> str:
     f = max(files, key=lambda x: x.stat().st_mtime)
     return f"{f.name}, {time.strftime('%d %b %H:%M', time.localtime(f.stat().st_mtime))}"
@@ -361,6 +383,8 @@ def report(s: State) -> int:
             for p in named(word):
                 rest = s.resting_on(p["id"])
                 print(label(p) + (f": {p['note']}" if p.get("note") else "") + (f" ({rest} rest on it)" if rest and word == "waiting" else ""))
+    if not any(k.startswith("holds for every part") for k in s.sections):
+        print("\nNo section 'Holds for every part': no wish can be held against the parts.")
     thin = [p["id"] for p in parts if p["state"] not in ("dropped", "waiting") and (not p.get("done when") or not p["out"])]
     if thin:
         print(f"\nNo `done when` or no `evidence` written for part {', '.join(thin)}: nothing can show that it is finished.")
@@ -413,6 +437,16 @@ def done(s: State, i: str, checked: str) -> int:
         now.lines[q["last"] + 1:q["last"] + 1] = new
         put(s.path, "\n".join(x for x in now.lines if x is not None))
     print(f"Part {i} {p['title']}: done, looked at: {checked}")
+    if s.root != s.path.resolve().parent:
+        print(f"Paths start at {s.root}")
+    late = max((f for x in p["in"] for f in s.files(x)), key=lambda f: f.stat().st_mtime, default=None)
+    for x in p["out"]:
+        found = s.files(x)
+        if hollow := [f.name for f in found if not f.stat().st_size]:
+            print(f"LOOK AGAIN: {len(hollow)} of {len(found)} files of {x} are empty: {', '.join(hollow[:5])}")
+        first = min(found, key=lambda f: f.stat().st_mtime)
+        if late and first.stat().st_mtime < late.stat().st_mtime:
+            print(f"LOOK AGAIN: {newest([first])}, is older than the input {newest([late])}. Was it made from it?")
     if s.wishes:
         print("Recorded as held against: " + "; ".join(s.wishes))
     fresh = State(s.path, s.root)

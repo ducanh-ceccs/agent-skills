@@ -13,7 +13,8 @@ A case is a folder with prompt.md (the request), files/ (what the assistant find
 product does, one point for each top-level bullet or number, or, without these, for each paragraph that begins in bold). The request does not name the skill, so a run also shows whether it opens.
 
 A case that has to run programs needs --shell. The shell then works inside the sandbox of Claude Code; where that sandbox cannot start,
-nothing is run (Ubuntu 24.04 needs the AppArmor profile of https://code.claude.com/docs/en/sandboxing).
+nothing is run. Ubuntu 24.04 needs the AppArmor profile of https://code.claude.com/docs/en/sandbox-troubleshooting; on a machine that others
+use too, give it to a copy of bwrap that only you may run, and put the folder of that copy first in PATH.
 
 What a judge gets: the request, the folder as the session found it, everything the session made or changed, a list of that and of what it
 deleted, the key. No arm, no skill, no path. One answer for each judge session: when several lay side by side, whether a fault was named
@@ -155,8 +156,10 @@ def collect(run: dict, start: Path, to: Path, version: str) -> dict:
                 answer = j.get("result") or ""
     room = trace.parent.parent
     cwd = room / "sealed" / "home" / "cwd"
-    if re.fullmatch(r"claude-eval-\w+", room.name) and cwd.is_dir():
+    ours = bool(re.fullmatch(r"claude-eval-\w+", room.name)) and room.is_dir()
+    if ours:                                                       # the program locks a room when the session ends
         subprocess.run(["chmod", "-R", "u+rwX", str(room)], check=False)
+    if ours and cwd.is_dir():
         own = lambda rel: not {".git", "__pycache__", ".claude"} & set(rel.parts)            # noqa: E731
         for f in sorted(cwd.rglob("*")):
             rel, old = f.relative_to(cwd), start / f.relative_to(cwd)

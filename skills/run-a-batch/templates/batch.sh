@@ -80,7 +80,8 @@ state() {
     done < jobs.txt | sort | uniq -c
     most=$(cat logs/*.log 2> /dev/null | sed -n 's/^memory_\([0-9]*\)_kB.*/\1/p' | sort -n | tail -n 1)
     echo "finished in the last hour: $(find out -name '*.csv' -mmin -60 | wc -l).${most:+ Most memory of one process: $((most / 1024)) MB.} Smallest results, are they whole?"
-    find out -name '*.csv' -printf '%10s  %f\n' | sort -n | head -n 3
+    find out -name '*.csv' -printf '%s %f\n' | sort -n | awk '{s[NR] = $1; f[NR] = $2} END {m = s[int((NR + 1) / 2)] / 2
+        for (i = 1; i <= NR && (i <= 3 || s[i] < m); i++) printf "%10s  %s%s\n", s[i], f[i], s[i] < m ? "   less than half the usual size" : ""}'
 }
 
 case "${1:-}" in try | one | start | status | places | stop) ;; *) sed -n 2,11p "$0"; exit ;; esac

@@ -29,7 +29,7 @@ Under another launcher (GNU parallel, pueue, Slurm, Snakemake) let that call `./
 
 One queue for several batches and sessions is the business of [pueue](https://github.com/Nukesor/pueue) (one program and its daemon, no root needed): `pueue parallel 4`, `pueue add -- ./batch.sh one scan07`, `pueue status`, `pueue log`, `pueue restart --all-failed`. After its daemon was killed it called living jobs killed, so give it `./batch.sh one scan07`.
 
-For the trial job of a program that starts several processes, `uvx --from con-duct con-duct run -p logs/try_ -- COMMAND` measures the memory of all of them together; what `batch.sh` writes into the log is that of the largest single process.
+For the trial job of a program that starts several processes, `uvx con-duct@0.23.0 run -p logs/try_ -- COMMAND` measures the memory of all of them together; what `batch.sh` writes into the log is that of the largest single process.
 
 **Try one job first, on each kind of machine, and open what it wrote.** It gives time and memory as measured numbers and catches the fault that would kill every job in the same way: a path that does not exist over there, a missing package, an input that was linked and not copied. If jobs differ much in size, try a large one, since the small ones say nothing about memory.
 
@@ -58,9 +58,9 @@ Read it now, from what the batch leaves behind. Yesterday's note, your memory of
 `./batch.sh status` sorts every job into done, running, failed, died, waiting and old (made from something that has changed since, with the name of the file), with the last words of the failed ones, and shows the smallest results and how many ended in the last hour. For a batch that was started in another way, the same comes from what it left:
 
 ```bash
-while read -r j; do [ -s "out/$j.csv" ] && echo "done $j" || echo "open $j  $(date -r "logs/$j.log" '+%F %T' 2> /dev/null)  $(tail -n 1 "logs/$j.log" 2> /dev/null | cut -c 1-80)"; done < jobs.txt | sort | less
+while read -r j || [ -n "$j" ]; do [ -s "out/$j.csv" ] && echo "done $j" || echo "open $j  $(date -r "logs/$j.log" '+%F %T' 2> /dev/null)  $(tail -n 1 "logs/$j.log" 2> /dev/null | cut -c 1-80)"; done < jobs.txt | sort | less
 wc -c out/* | sort -n | head                              # results far smaller than the others
-find out -mmin -60 | wc -l                                # how many in the last hour
+find out -type f ! -name '.*' -mmin -60 | wc -l           # how many in the last hour
 ```
 
 If a scheduler, a queue or a workflow tool runs the batch, ask that first and use these lines for what it does not tell: a result that is too short, a job that is quiet for too long.
@@ -88,11 +88,11 @@ If the end is later than the person needs, say at once what would change it, wit
 
 ## Watching
 
-Let one watch run from the start and speak on three occasions: something failed, nothing has moved for longer than it should, it has ended. A watch that sends a message every few jobs is soon ignored. A line of progress that people can look at when they like (done, failed, time left) is a different thing and welcome. A watch that looks for error messages only misses a job that has gone silent. This one ends at the first new failure or when all is done, which wakes an assistant that started it in the background, and prints where things stand:
+Let one watch run from the start and speak on three occasions: something failed, nothing has moved for longer than it should, it has ended. A watch that sends a message every few jobs is soon ignored. A line of progress that people can look at when they like (done, failed, time left) is a different thing and welcome. A watch that looks for error messages only misses a job that has gone silent. This one ends at the first new failure or when nothing runs any more, all done or not, which wakes an assistant that started it in the background, and prints where things stand:
 
 ```bash
 ./batch.sh status | grep -E 'failed|died' > known; while sleep 300; do ./batch.sh status > now; date > watch.alive
-    grep -E 'failed|died' now | cmp -s - known || break; grep -qE 'running|waiting' now || break; done; cat now
+    grep -E 'failed|died' now | cmp -s - known || break; grep -q running now || { sleep 9; ./batch.sh status > now; grep -q running now || break; }; done; cat now
 ```
 
 The watch is a program too, and dies on the first surprise, such as a file that does not exist yet. Then its silence looks like health. So it needs a sign of life of its own, here the time in `watch.alive`.

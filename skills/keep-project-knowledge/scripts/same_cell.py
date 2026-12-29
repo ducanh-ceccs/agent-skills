@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""One quantity with two values: table cells of Markdown notes that share row and column names and hold different numbers.
+
+    python3 same_cell.py notes/ [more folders or files]
+
+Prints each such cell with all its values and places, newest file first. They are places to open and no verdict: two notes may
+speak of two years, two versions or two definitions, and then the notes should say so. Folders named archive, old or history are
+left out. Prose is not read ("nine buses" here and "7 buses" there): search for the name of the quantity.
+Status 0 nothing found, 1 something found.
+"""
+import re
+import sys
+import unicodedata
+from collections import defaultdict
+from pathlib import Path
+
+NUMBER = re.compile(r"[~≈<>±]?\s*[-+\u2212]?(\d+(?:[.,]\d+)*)\s*([^\d\s|]{0,8})(?:\s*\([^)]*\))?")
+OLD = {"archive", "old", "history"}
+
+
+def name(cell):
+    return re.sub(r"\s+", " ", re.sub(r"\[([^\]]*)\]\([^)]*\)|[*_`]", r"\1", unicodedata.normalize("NFC", cell))).strip().casefold()
+
+
+def cells(line):
+    return [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().removeprefix("|").removesuffix("|"))]
+
+
+def tables(path):
+    """(line, row name, column name, number as written) for every cell that is one number."""
+    lines, head, fenced = path.read_text(encoding="utf-8", errors="replace").splitlines(), None, False
+    for i, line in enumerate(lines):
+        fenced ^= line.lstrip().startswith("```")
+        if fenced or "|" not in line:
+            head = None
+        elif i + 1 < len(lines) and re.fullmatch(r"[\s|:-]*-[\s|:-]*", lines[i + 1]) and "|" in lines[i + 1]:
+            head = [name(c) for c in cells(line)]
+        elif head and not re.fullmatch(r"[\s|:-]+", line):
+            row = cells(line)
+            for column, cell in zip(head[1:], row[1:]):
+                m = NUMBER.fullmatch(re.sub(r"[*_`]", "", cell).strip())
+                if m and name(row[0]) and column and not re.fullmatch(r"[\d.,\s]+", name(row[0])):
+                    yield i + 1, name(row[0]), column, m[1] + m[2]
+
+
+def value(text):
+    """1,240 and 1240 are one number, and so are 0,5 and 0.50."""
+    digits = re.match(r"[\d.,]*\d", text)[0]
+    digits = re.sub(r"[.,](?=\d{3}(?:\D|$))", "", digits) if not digits.startswith("0") else digits
+    try:
+        return float(digits.replace(",", "."))
+    except ValueError:
+        return digits
+
+
+def values(texts):
+    """The different numbers among them. 46 % is 0.46, and 46 where the sign stands in the heading."""
+    share = any("%" in t for t in texts)
+    return {round(v / 100, 9) if share and isinstance(v, float) and ("%" in t or v > 1) else v for t in texts for v in [value(t)]}
+
+
+def main(args):
+    if not args:
+        raise SystemExit(__doc__)
+    files = {f for a in map(Path, args) for f in (a.rglob("*.md") if a.is_dir() else [a]) if not OLD & {p.casefold() for p in f.parts[:-1]}}
+    found = defaultdict(list)
+    for f in sorted(files, key=lambda f: -f.stat().st_mtime):
+        seen = defaultdict(list)
+        for line, row, column, text in tables(f):
+            seen[row, column].append((f, line, text))
+        for key, places in seen.items():
+            if len(values([t for _, _, t in places])) == 1:             # twice in one file with two values: two tables of two things
+                found[key].append(places[0])
+    clashes = {k: p for k, p in found.items() if len(values([t for _, _, t in p])) > 1}
+    pairs = defaultdict(list)                                  # two tables that differ in thirty cells are one thing to look at
+    for key, places in clashes.items():
+        pairs[tuple(f for f, _, _ in places)].append((key, places))
+    for group in pairs.values():
+        for (row, column), places in group[:3]:
+            print(f"{row} / {column}: " + ", ".join(f"{t} ({f}:{line})" for f, line, t in places))
+        if len(group) > 3:
+            print(f"    and {len(group) - 3} more cells in the same files")
+    print(f"{len(files)} files, {len(found)} named cells with a number, {len(clashes)} with different numbers in {len(pairs)} sets of files")
+    return int(bool(clashes))
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # /// script
-# dependencies = ["python-pptx"]
+# dependencies = ["python-pptx==1.0.2"]
 # ///
 """The titles of a .pptx deck in order, or what changed between two versions of it.
 
@@ -11,11 +11,15 @@
 Slides are matched by their words and pictures, so one rewritten from top to bottom shows as gone and new. An exported deck often has no title placeholders: then the title is the largest text near the top, marked "?".
 Not seen: words inside pictures, colours, positions. Look at the rendered slides for those.
 """
+import hashlib
 import re
 import sys
 
 from pptx import Presentation
+from pptx.oxml.ns import qn
 from pptx.util import Emu
+
+MC, MATH = "{http://schemas.openxmlformats.org/markup-compatibility/2006}Choice", "{http://schemas.openxmlformats.org/officeDocument/2006/math}t"
 
 
 def boxes(shapes):
@@ -28,19 +32,24 @@ def boxes(shapes):
         elif getattr(s, "has_table", False) and s.has_table:
             yield s.top, 0, " | ".join(" ".join(c.text.split()) for r in s.table.rows for c in r.cells)
         elif getattr(s, "has_chart", False) and s.has_chart:
-            yield s.top, 0, "chart: " + " ".join(f"{x.name} {list(x.values)}" for p in s.chart.plots for x in p.series)
+            yield s.top, 0, "chart: " + " ".join(f"{x.name} {list(p.categories)} {list(x.values)}" for p in s.chart.plots for x in p.series)
+        elif s._element.tag == qn("p:graphicFrame"):
+            yield s.top or Emu(0), 0, "[a diagram or object that this program cannot read]"
 
 
 def slides(path):
     deck, out = Presentation(path), []
     for n, s in enumerate(deck.slides, 1):
         b = list(boxes(s.shapes))
+        for box in s._element.iter(MC):                          # a box with an equation: python-pptx passes over all of it
+            text = " ".join("".join(t.text or "" for t in box.iter(qn("a:t"), MATH)).split())
+            b += [(Emu(deck.slide_height), 0, text)] if text else []
         top = [x for x in b if x[0] < deck.slide_height * 0.3 and len(x[2]) > 3]
         t = s.shapes.title
         title = " ".join(t.text_frame.text.split()) if t is not None and t.text_frame.text.strip() else "? " + max(top, key=lambda x: x[1])[2] if top else "(no title)"
         out.append(dict(n=n, shown=s._element.get("show") != "0", title=title[:110], text="\n".join(x[2] for x in b),
                         notes=" ".join(s.notes_slide.notes_text_frame.text.split()) if s.has_notes_slide and s.notes_slide.notes_text_frame else "",
-                        pictures=sorted(x.image.sha1 for x in s.shapes if x.shape_type == 13 and hasattr(x, "image"))))
+                        pictures=sorted(hashlib.sha1(s.part.related_part(x.get(qn("r:embed"))).blob).hexdigest() for x in s._element.iter(qn("a:blip")) if x.get(qn("r:embed")))))
     return out
 
 
@@ -90,6 +99,10 @@ def compare(a, b):
             if len(re.sub(r"\D", "", n)) > 2:
                 where = [f"{s['n']} {part}" for s in b if s["shown"] for part in ("text", "notes") if n in numbers(s[part])]
                 what += [f"{n} still stands on {', '.join(where)}"] if where else []
+            else:                                              # too short to look for alone, so only as a percentage
+                share = rf"(?<![\d.,]){re.escape(n)}\s?%"
+                where = [f"{s['n']} {part}" for s in b if s["shown"] for part in ("text", "notes") if re.search(share, s[part])] if re.search(share, x["text"]) else []
+                what += [f"{n} % still stands on {', '.join(where)}"] if where else [f"{n} was not looked for on other slides, it is too short"]
         if x["pictures"] != y["pictures"]:
             what.append("another picture")
         if x["text"] != y["text"] and not what:
@@ -100,8 +113,8 @@ def compare(a, b):
             what.append("NOTES AS BEFORE")
         if what:
             print(f"CHANGED  {i:3} -> {j:3}  {y['title']}\n" + "\n".join(f"                    {w}" for w in what))
-    if len(pair) == len(a) == len(b) and all(x["text"] == y["text"] and x["notes"] == y["notes"] and x["n"] == y["n"] for x, y in zip(a, b)):
-        print("The same words, numbers and notes on every slide. Pictures and layout were not compared.")
+    if len(pair) == len(a) == len(b) and all(x["text"] == y["text"] and x["notes"] == y["notes"] and x["pictures"] == y["pictures"] and x["n"] == y["n"] for x, y in zip(a, b)):
+        print("The same words, numbers, pictures and notes on every slide. Layout was not compared.")
     for s in b:
         for m in re.finditer(r"(?i)[^.\n]*\b(?:(?:next|previous|last) slide|slide \d+|slide (?:sau|trước))\b[^.\n]*", s["text"] + "\n" + s["notes"]):
             if s["shown"]:

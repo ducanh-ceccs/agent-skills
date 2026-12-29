@@ -141,6 +141,13 @@ with tempfile.TemporaryDirectory() as tmp:
     (d / "out" / "d.csv").write_text("from an earlier way of running")
     sh("one", "d", status=1)
     assert line("d").startswith("unknown d") and result("d").startswith("from"), line("d")
+    (d / "moving-c").unlink()                            # one result that is much shorter than the others
+    (d / "nothing-b").unlink()
+    (d / "out" / "d.csv").unlink()
+    for j, n in zip("abcd", (40, 9, 40, 40)):
+        (d / "in" / f"{j}.txt").write_text(j * n)
+        sh("one", j)
+    assert re.search(r" 9 +b.csv +less than half", sh("status")) and sh("status").count("less than half") == 1, sh("status")
     for text, said in (("a\nb\na\n", "a"), ("a\nb c\n", "2:b c"), ("a\r\nb\r\n", "1:a"), ("a\nb", "no end of line"), ("", "empty")):
         (d / "jobs.txt").write_bytes(text.encode())
         assert said in sh("status", status=2), text
