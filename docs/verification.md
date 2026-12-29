@@ -8,11 +8,17 @@ A skill can fail in three ways: it does not open when it should, it opens and do
 
 `python3 tools/check_repo.py` copies every skill folder alone into an empty directory and checks it there, from another working folder: the frontmatter, the length of the description, that every path named in `SKILL.md` or `README.md` exists, that no file is left over, that no other skill is needed, and that every test passes. The tests run with an empty home folder, so that they cannot lean on what happens to be on one machine. The programs in `tools/regressions/` run with it, one for each quiet fault that was found (below). A test that was skipped is counted as skipped and not as passed. The same check runs on GitHub at every push, on Python 3.9 and 3.13, and every Monday with the newest libraries. Its first run failed, on a real fault: a script could not read a file given by its path on a machine without any session folder.
 
-The three plugins were installed, updated and removed from a copy on one machine, in Claude Code and in Codex, each into an empty configuration. From GitHub itself only one was installed, in Claude Code. In each case the skills of the installed part were on offer and the others were not.
+**On a new machine,** 29 December 2026, each in an empty home folder and from GitHub: all 22 skills, one skill, the eight of others, everything from `skills-lock.json`; an older commit, back to the newest, removal; the same as plugins in Claude Code 2.1.358 and Codex 0.180. All of that works. What a reader has to know was found on the way and stands in the README: the installer stops at a rating "critical" and then installs nothing of that command; it passes over a wrong name without an error; with `-y` it overwrites a skill you have changed; a short commit number is refused; Codex does not follow the dependencies of a plugin.
+
+Then three fresh sessions got the front page and a request, and nothing else (Sonnet 5.6, about 80 seconds and 0.20 USD each). One that writes papers in Word installed three of our skills and `docx`, and left the other nineteen out. One with a `statistical-power` that its owner had changed left it alone, to the byte. One without Node.js used the plugin for Claude Code and links for Codex. It also noticed that the version the README gave as an example did not exist yet.
 
 ## 2. The scripts
 
 **A green check is no proof.** On 29 December 2026 an outside review of the repository, with every test passing, showed that three programs ended well with a wrong answer: `batch.sh` handed out the result of an old input as finished, and the leftover of a failed job as a whole result; `figure_check.py` did not look at a file saved a second time; `run_eval.py` took two different faults for one. Each was repeated here first, seen to fail in the old version, repaired, and given a test. Then a session that had not written the programs went through all others and through every block of code in the texts, looking for this one kind of fault: it runs, ends well, and the answer is wrong without a sign. It found 57, 29 of them in blocks meant for copying, which nothing had tested. All are repaired or gone with their block. A third session then attacked the repairs themselves and found 47 more in them, among them a batch that counted a result as whole although the first of two steps had failed, a comparison of two equal arms that named a winner in 20 % of 8,000 simulated trials, and a hook that could show a session the page of somebody else's work. 94 of these faults stay as tests in `tools/regressions/`, each seen to fail in the old state first. Whoever writes a repair sees the case they had in mind, so expect more of this kind. Not tried: a full disk, a changed clock, locks on a network drive. The gravest: `pdf_passage.py` accepted "effective" where the paper says "ineffective"; the guard against stale results in `trace-a-difference` always reported success; `work_state.py` marked a part as done from a result older than its input; a look at all series showed the first eight and hid the ninth.
+
+**What a program says can go further than what it measured.** A fourth look on 29 December asked only that. A loop that tests a sentence counted a blank as zero and so made up an effect (0.137 against 0.198, where the measured rows give 0.200 against 0.198). The comparison of two tables showed three temperatures that nobody had measured as the three largest falls. A scan "for the place where the change sits" named the largest group when the change was the same everywhere. `same_cell.py` reported "0 with different numbers" for notes that share no cell, `check_against.py` found 12,500 in a source with 12.5, `figure_check.py` was silent about a line of which nothing can be seen. All are repaired, mostly in what they print, and `tools/regressions/more_than_was_measured.py` holds nine of them.
+
+**And the texts were wrong in places.** Three sessions that had not written them read all 22 skills with their pages as methodologists from other fields, and opened sources for what they doubted: 62 findings, each looked up here before it was changed. The advice against leakage in a forecast let today's unfinished count in. A model reply gave a margin of error for people who had chosen to reply. A model paper claimed in its title what its text said it could not show. "Can be told from noise" stood for "will be seen", which needs an effect about 1.4 times as large. A ban on averaging measured and filled years rested on a reason that is about extremes. Most of these had been added in writing by an assistant; what came from the person's own corrections held up, except where one setting had been made general.
 
 **What is left, and how it was tried.** Nine programs, each with a test beside it, and a short hook of `carry-work-through`, described there.
 
@@ -30,29 +36,7 @@ The three plugins were installed, updated and removed from a copy on one machine
 
 What stays true: programs see characters and numbers, not sense. The real material came mostly from one project and two languages.
 
-**What went on 28 December 2026.** There had been 28 scripts (one of them in two skills), 13,700 lines and 5,400 of tests. Each had been tested and read by reviewers who had not written it (182 faults repaired), and none had been asked whether it was needed. So their calls were counted in the session records of the first four days, leaving out every session that built or tested the skills: 7 had been called at all (22 calls in 7 sessions) and 21 never, among them the script of a skill that had been opened in four sessions. Four days are a short time, so a missing call alone removed nothing. Then each was run beside an outside program, a few lines written for the purpose, or a fresh reader, on the same input.
-
-| Went | What stands in its place | On the same input |
-|---|---|---|
-| `gap.py`, 728 lines | a join of 20 lines in pandas; datacompy | two versions of a public table, 23,232 shared rows: the same 65 changed columns, in 1.6 and 2.0 against 8.9 seconds. You have to name the key |
-| `stamp.py`, 483 | `sha256sum`, two lines of shell | the same answers for a touched input, a changed input, a changed script, a result edited by hand |
-| `model_checks.py`, 666; `odd_places.py`, 578 | 10 to 18 lines of pandas and one picture; pandera for rules | ten of ten planted faults in 17 series; the balance fails at the same 616 steps |
-| `claim_holds.py`, 538 | a loop of a dozen lines | the same figures for every part of the sample study |
-| `try_measure.py`, 296 | Hypothesis, with the template rewritten for it | finds the same broken wish, and two rare faults that the script missed in five of five tries |
-| `pdf_find.py`, 497; `pdf_show.py`, 380 | `pdf_passage.py`, 100 lines on PyMuPDF | 160 sentences: 160 against 156 and 157. 137 pieces of real papers: 135 against 99 |
-| `study_table.py`, 333 | twenty lines on top of `pdf_passage.py`; since 29 December `check_against.py` | the same three faults in the sample paper. The lines took a printed page number for the page of the file, so every right cell of a journal article would have been called wrong |
-| `consistency.py`, 862 | a fresh reader with one question | eleven slips planted in a published paper: 10 named by each of two models, for 0.30 and 0.65 USD, against 7. The eleventh was no contradiction |
-| `in_source.py`, 887 | twenty lines with markitdown; since 29 December `check_against.py`, 190 lines | a real report against two sources: the same 13 open items. The twenty lines took 12.5 for 125 and are gone |
-| `prose_check.py`, 264 | markdownlint-cli2, lychee, grep | six of seven planted leftovers; not a heading that comes back at another level |
-| `kept_facts.py`, 490 | `git diff --word-diff`; the six lines that counted beside it are gone too | four real pairs of versions: every number really gone or new, with pieces of dates and codes beside them. The script called 48 numbers gone on one pair that still stood there |
-| `apply_edits.py`, 241 | the edit tools of the assistants | not run beside each other |
-| `deck_outline.py`, 453; `compare_decks.py`, 403 | `decks.py`, 120 lines on python-pptx | see above. slidediff, called until then, printed 193,000 characters on the real pair |
-| `run_job.py`, 327; `batch_status.py`, 513; `launch.sh`, 119 | `batch.sh`, then 63 lines, now 137 | the same end after the same kills. No estimate of the end. Memory, the commit and the checksums of what a result was made from came back on 29 December |
-| `sessions.py`, 673, twice; `gather_day.py`, 374 | `said.py`, 110 lines, and `git log` | see above |
-| `check_notes.py`, 604 | lychee, jscpd, a loop with grep | 2,246 real notes: lychee 3 seconds, the script 41; lychee had found 43 dead links that it missed. Contents lists with wrong line numbers are no longer looked for; table values that differ are, by `same_cell.py` |
-| `check_message.py`, 147 | two searches | the same path and code in the sample. Of five real calls three found nothing |
-| `talk_time.py`, 199 | two lines of awk | the same words for each step, except that numbers count as one word |
-| `blind_test.py`, 299 | the five steps in words | not run beside each other. It had been used once, for the test in section 5 |
+**What went on 28 December 2026.** There had been 28 scripts, 13,700 lines. In four days of real work 7 had been called and 21 never. Each was run beside an outside program, a few lines written for the purpose, or a fresh reader, on the same input: for 17 the others did as well or better, eight became small programs, one was cut to half, two stayed. The page before that date and the table of what replaced what are in the history of this file (commit `f4af9bf`).
 
 **Was anything lost?** A session that had not taken part compared the state before and after by what can be done, on cases it planted before it knew how the new way works (29 December 2026, 26 sessions of a strong model). Those with the present skills found every planted fault, and so did those without any skill; the one miss came from a session that used an old program. Sessions rewrote the blocks of code or passed them over, and used the small programs as they are. So the old programs stay away. Three abilities came back because nobody gets them by reading: knowing that a batch result is out of date or cut short, one quantity with two values across many notes, and numbers held against the page they name in many notes.
 
@@ -141,6 +125,25 @@ One sentence did harm and was changed: see the [README of the skill](../skills/c
 
 **Two pages on data of others and on one content in several versions, 29 December 2026.** Eight invented cases, keys written before the texts, one blind mark for each answer. Sonnet 5.6: 59.5 of 65 points without a skill, 60 with the page named. Haiku 5.5 on four of the cases, three runs each: 57 % without a skill, 75 % with the skills as they were, 78 % when told to read the page. So any of our texts helps the smaller model there, the new pages add nothing that this trial can show, and pages and cases come from the same experience, which favours the pages. They are kept because they hold facts that are easy to get wrong (whose licence covers what) and that a person will look up.
 
+**Five small cases on the places that had been wrong, 29 December 2026.** Keys written before any answer; four arms: nothing, the eight skills of others with `humanizer`, our 22 as they were in the morning with the sixteen of others, and as they are now with eight. Sonnet 5.6, four runs each, two blind marks by Opus 5.6 (they differ by 0.01 on average). Our skills were named in the request.
+
+| Share of the points | nothing | others | ours, morning | ours, now |
+|---|---|---|---|---|
+| a discussion with seven references, four of them faulty | 0.82 | 0.81 | 0.78 | 0.83 |
+| how many households, for an estimate and for "no worse" | 0.95 | 0.95 | 0.91 | 0.93 |
+| a forecast that sees the present day | 0.85 | 0.80 | 1.00 | 1.00 |
+| "are forty answers enough?" | 0.88 | 0.85 | 0.89 | 0.90 |
+| a report that sounds like a machine | 1.00 | 1.00 | 1.00 | 1.00 |
+| cost of a run, USD | 0.06 | 0.08 | 0.13 | 0.13 |
+
+- **A strong model does these alone.** It saw through the wrong sentences of the morning as well: none of its answers followed them.
+- **One thing came only from our text:** the larger model set the error of the forecast beside a simple rule in 8 of 8 answers with `check-a-model`, and in 1 of 8 without. The smaller one did so in 5 of 6 with it and in 4 of 6 without.
+- **Nobody saw the author too many** in the list of the fourth reference, in 28 answers, and `bibtex-check` does not see it either. The text says so now.
+- **A named program is not thereby used.** No session of the larger model ran `bibtex-check`; all asked Crossref with lines of their own and found the same three faults. The smaller model ran it in 2 of 3.
+- **Without a network** (the same request, three runs in each of three arms) all nine answers named the same three entries as suspicious from the entries alone, and said that nothing had been held against an index. So a missing tool was noticed with our skills and without them.
+- **Harm, on the smaller model.** Asked to make a report sound less like a machine, Haiku 5.5 with `research-report` added reasons and recommendations that were not there: that point was met to 0.25 with the text of the morning (10 answers), 0.70 without any skill (10), 0.50 after a sentence was added against it (7). For that request alone `humanizer` does the job, and ours is not needed.
+- **Codex 0.180,** one session each with the present texts: the references (three of four faults, as above) and the report came out well. The third could not read its files, because the sandbox of Codex does not start on that machine.
+
 **Long work over several sessions.** `carry-work-through`, an invented year-end with ten parts over three sessions that share only the files, the first one cut off in the middle, an input replaced before the third. Scored by a script. Two runs each.
 
 | | without | with |
@@ -225,7 +228,7 @@ Taking ten specialised sentences out of a full instruction file, with the skills
 
 - Work that really lasts for days, several people in one folder, the effect over months. Whether real recipients, listeners or readers were better served.
 - Models other than the ones named, and smaller ones.
-- Most skills in Codex beyond the three tasks above.
+- Most skills in Codex beyond the six tasks above.
 - The text as it stands after the last corrections: small changes were made after several of the trials reported here.
 - `research-report` in any comparison, and `research-direction` beyond the first part of the long trial.
 

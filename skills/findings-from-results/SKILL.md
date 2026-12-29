@@ -143,6 +143,8 @@ When you start from someone else's list or draft, know what became of every item
 
 Work from the team's own list where there is one. When you see something new, offer it beside the list as a proposal with its basis, since readers take every line of the list for agreed.
 
+After a rerun or a corrected input go through the sentences and not through the numbers, since every number will have moved: which stand, which only under a narrower condition, which turned round, which cannot be decided? `references/after-a-rerun.md` has the rest.
+
 ## Beside earlier work, and what follows
 
 Say how the finding relates to earlier work: same direction, different, or the same under new conditions, with the setting each source studied. "First" and "new" are claims about everything you have not read, so they need a search behind them. Novelty is one kind of value; a careful replication, a boundary condition or a well-measured size is another.
