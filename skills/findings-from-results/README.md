@@ -75,13 +75,13 @@ From the answer (a real run, shortened):
 `references/exploring.md` has a loop of a dozen lines that makes the comparison of a sentence again in each part of the data, without each part, and under other cut-offs. On the canteens, for "sign-up leaves as many pupils without a meal as last week's count":
 
 ```
-all            8743 against 8819
-day Mon alone: 7773 against 1634 | without it: 970 against 7185
-day Fri alone: 243 against 1688 | without it: 8500 against 7131
+all 0.03119 against 0.03146 | totals 8743 against 8819
+day Fri alone: 0.004437 against 0.03082 | without it: 0.03768 against 0.03161
+day Mon alone: 0.1416 against 0.02977 | without it: 0.004302 against 0.03187
 ...
 ```
 
-The total holds and no day does.
+The figures are shares of the pupils who ate. The total holds and no day does.
 
 ## Where it comes from, and how far it was tested
 

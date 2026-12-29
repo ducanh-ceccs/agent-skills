@@ -87,7 +87,7 @@ Mostly from the corrections one researcher gave to an assistant while planning m
 
 - **With and without the skill,** two runs each on the playground case: 7.0 and 7.0 of 8 points against 5.5 and 6.5. The scorer counted one misleading statement in each answer with it and none in those without. Both kinds chose the same three items. Two runs cannot tell this from chance.
 - **On two real tasks,** answers with and without it were about as far apart as two runs of the same kind.
-- **Its hand-over works:** `statistical-power` was opened in 5 of 5 sessions with this skill beside it, and in 1 of 4 without.
+- **Its hand-over works at times:** `statistical-power` was opened in 5 of 5 sessions of one case, against 1 of 4 without this skill, and in none of four of another, where the assistant simulated the design itself.
 - **The filled-in design note took "can be told from noise" for "will be seen"** until 29 December 2026. An outside reading found that.
 - **Not tried:** studies with people or animals, for which the tools named above are made.
 

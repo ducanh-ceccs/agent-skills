@@ -101,7 +101,7 @@ state() {
     elif grep -qvxE ' *[0-9]+ done' <<< "$each" && [ -z "$(launchers)" ]; then echo "No launcher lives here: what is not done starts with ./batch.sh start, or when another launcher calls it"; fi
     find out/ -name '*.csv' -printf '%f\n' | sed 's/\.csv$//' | grep -vxFf jobs.txt | sort | awk '{n++; if (n <= 5) s = s " " $0} END {if (n) print n " results of jobs that are not in jobs.txt, take them away before you read out/*.csv:" s}'
     most=$(cat logs/*.log 2> /dev/null | sed -n 's/^memory_\([0-9]*\)_kB.*/\1/p' | sort -n | tail -n 1)
-    echo "finished in the last hour: $(find out/ -name '*.csv' -mmin -60 | wc -l)$(find out/ -name '*.csv' -mmin -60 -printf ', the first at %TH:%TM\n' | sort | head -n 1).${most:+ Most memory of one process: $((most / 1024)) MB.} Smallest results, are they whole?"
+    echo "finished in the last hour: $(find out/ -name '*.csv' -mmin -60 | wc -l)$(find out/ -name '*.csv' -mmin -60 -printf '%T@ , the first at %TH:%TM\n' | sort -n | head -n 1 | cut -d ' ' -f 2-).${most:+ Most memory of one process: $((most / 1024)) MB.} Smallest results, are they whole?"
     find out/ -name '*.csv' -printf '%s %f\n' | sort -n | awk '{s[NR] = $1; f[NR] = $2} END {m = s[int((NR + 1) / 2)] / 2
         for (i = 1; i <= NR && (i <= 3 || s[i] < m); i++) printf "%10s  %s%s\n", s[i], f[i], s[i] < m ? "   less than half the usual size" : ""}'
 }

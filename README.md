@@ -91,7 +91,7 @@ npx skills@1.12.2 add Yuan1z0825/nature-skills#ac2fb6a7c7c537ce9e06688393b1fe8b2
     -s nature-figure -s nature-paper-xray -s nature-response -s nature-shared
 ```
 
-The installer shows what security scanners say about each and stops at the rating "critical" until you confirm. On 29 December 2026 `paper-lookup` had it, and then **nothing of that command is installed.** [Why, and what we saw](docs/companions.md#what-the-installer-says-about-them). If you accept it, add `-y`; otherwise leave `-s paper-lookup` out.
+The installer shows what security scanners say about each and stops at the rating "critical" until you confirm. On 29 December 2026 `paper-lookup` had it, and then **nothing of that command is installed.** [Why, and what we saw](docs/companions.md#what-the-installer-says-about-them). If you accept it, add `-y`; otherwise leave `-s paper-lookup` out. When it cannot fetch the ratings (too many requests in an hour, or telemetry switched off), it installs without stopping, so a run without a warning is no clean bill.
 
 ### As plugins: Claude Code or Codex, no Node.js
 
@@ -110,16 +110,16 @@ A skill is then called `research-thinking:study-design`. In Claude Code the part
 | | installer | Claude Code plugin | Codex plugin |
 |---|---|---|---|
 | Is it there? | `npx skills@1.12.2 ls -g`, also for skills that were copied or linked by hand | `claude plugin list` | `codex plugin list` |
-| Is there a newer one? | `npx skills@1.12.2 check -g` | the update says so | |
-| Update | `npx skills@1.12.2 update -g` | `claude plugin marketplace update research-work-skills`, then `claude plugin update research-thinking@research-work-skills` | `codex plugin marketplace upgrade`, then `codex plugin add` again |
-| A certain version | `add ducanh-ceccs/agent-skills#v1.1.0 ...` | `claude plugin marketplace add ducanh-ceccs/agent-skills#v1.1.0`, then install | `codex plugin marketplace add ducanh-ceccs/agent-skills --ref v1.1.0`, then add |
-| Remove | `npx skills@1.12.2 remove study-design -g` | `claude plugin uninstall research-everything@research-work-skills --prune` | `codex plugin remove research-thinking@research-work-skills` |
+| Is there a newer one? | `npx skills@1.12.2 check -g`, only for what was installed without a commit | the update says so | |
+| Update | `npx skills@1.12.2 update -g` | `claude plugin marketplace update research-work-skills`, then `claude plugin update research-thinking@research-work-skills`, once for each part you have; `research-everything` does not bring the others along | `codex plugin marketplace upgrade`, then `codex plugin add` again for each part |
+| A certain version | `add ducanh-ceccs/agent-skills#v1.1.0 ...` | `claude plugin marketplace remove research-work-skills` when you have it already, which removes its plugins too; then `claude plugin marketplace add ducanh-ceccs/agent-skills#v1.1.0`, then install | `codex plugin marketplace remove research-work-skills`, then `codex plugin marketplace add ducanh-ceccs/agent-skills --ref v1.1.0`, then add |
+| Remove | `npx skills@1.12.2 remove study-design -g` | `claude plugin uninstall research-everything@research-work-skills --prune -y` | `codex plugin remove research-thinking@research-work-skills` |
 
 A version is a tag of this repository or a commit in its full 40 characters. What was installed at a commit stays there: `update` moves only what was installed without one, and nobody here has read what it then brings. So the commands for skills of others name a commit, and those for ours do not.
 
 ### When something is in the way
 
-- **You have one of the skills already,** from its publisher or changed by you. Keep yours and leave its `-s` out. Ours call it by its name, and any version will do. With `-y` the installer overwrites what is there, your changes included.
+- **You have one of the skills already,** from its publisher or changed by you. Keep yours and leave its `-s` out. Ours call it by its name, and any version will do. With `-y`, **and always when an assistant runs the command,** the installer overwrites what is there without asking, your changes included. So copy a changed skill away first, also before `-s '*'`.
 - **You have another tool for the same job.** Keep it. A text here says "the skill X, if you have it" and what is wanted from it, so the assistant can ask the one you have.
 - **A name in the list is wrong or has been renamed.** The installer passes over it without an error, so look at the list it prints.
 - **A repository or commit is gone.** The installer says so and installs nothing. Ours work without; tell us in an issue.
@@ -144,7 +144,7 @@ To adapt a skill to another team, change these places first:
 A skill is chosen by its description, and both tools may hide it.
 
 - **Codex** lists skills by name only since version 0.176. To show descriptions again, set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` and restart. `codex debug prompt-input x` prints what the model gets to see, without calling it. The Codex manual now names `~/.agents/skills` as the folder for skills; version 0.180 reads both.
-- **Claude Code** gives the whole list about 1 % of the context. When many skills are installed, those used least keep only their name. Switch off skills you do not use, or raise `skillListingBudgetFraction` in `~/.claude/settings.json`. `/context` shows the size of the list after trimming, and a start with `--debug` logs a warning when something was cut.
+- **Claude Code** gives the whole list about 1 % of the context, 2,000 tokens of 200,000. When many skills are installed, those used least keep only their name. Our 22 take about 1,800 tokens and the eight of others 1,200, so all together are too many for that size. Install the group you work with, switch off skills you do not use, or set `"skillListingBudgetFraction": 0.02` in `~/.claude/settings.json`. `/context` shows the size of the list after trimming, and a start with `--debug` logs a warning when something was cut.
 
 Naming the skill in the request works in either case. How much of each description survives depends on how many skills are installed; in Codex, `max_context_tokens = 10000` under `[skills]` in `config.toml` makes room for more.
 
@@ -152,8 +152,8 @@ Naming the skill in the request works in either case. How much of each descripti
 
 In short, with the numbers in [docs/verification.md](docs/verification.md) and in each skill's README:
 
-- **Do they improve the work?** On single, clear requests, not measurably: a strong model does those alone, and sessions with our skills cost about twice as much. What showed was in long work over several sessions, where wishes said once were kept (a published skill did as well), and in steps that nobody asks for and that are then left out, such as holding a forecast against a simple rule (8 of 8 answers with, 1 of 8 without). What ours add is the judgement one team wants applied.
-- **Did they ever do harm?** Yes, and each time the text was changed: replies that got longer than asked, figures with too much in them, a small model that added reasons to a report it should only have reworded.
+- **Do they improve the work?** On single, clear requests, not measurably: a strong model does those alone, and sessions with our skills cost about twice as much. What showed was in long work over several sessions, where wishes said once were kept (a published skill did as well), and in steps that nobody asks for and that are then left out, such as holding a forecast against a simple rule (a large model 8 of 8 answers with, 1 of 8 without; a small one 5 of 6 and 4 of 6). What ours add is the judgement one team wants applied.
+- **Did they ever do harm?** Yes. Replies that got longer than asked and figures with too much in them are repaired. A small model that should only reword a report adds reasons to it, less than before the text was changed and still more than without the skill; for that request use `humanizer`.
 - **Do they open when they should?** In 19 of 21 short everyday requests that named no skill. `carry-work-through` does not on long jobs, until one line in your instruction file names it. Naming the skill always works.
 - **Do they get along with the skills of others?** A skill made for the whole request opens by itself, and ours stay closed beside it. For a step inside a larger job ours name the other one. A strong model often does that step by itself all the same.
 - **Are the texts right?** Three outside readings on 29 December 2026 found 62 places that were wrong, too wide or in the wrong spot, some of them in the worked examples. They are corrected. Expect more of the kind, and tell us.

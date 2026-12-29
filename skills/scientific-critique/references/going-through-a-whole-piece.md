@@ -83,7 +83,8 @@ import itertools, pandas as pd
 d = pd.read_csv("table.csv")
 d["date"] = pd.to_datetime(d["date"])                                                    # text would be sorted as text; stops at 13/01/2025: add dayfirst=True
 w = d.pivot(index="date", columns="shop", values="sold")                                 # one column for each series
-print(len(w), "dates with a row, of", (w.index.max() - w.index.min()).days + 1, "days")     # a day that no shop has shows nowhere else
+if hasattr(w.index, "year"):                                                             # a day that no shop has shows nowhere else
+    print(len(w), "dates with a row, of", (w.index.max() - w.index.min()).days + 1, "days")
 held = w.apply(lambda s: s.groupby((s != s.shift()).cumsum()).transform("size").max())   # the longest stretch of one value
 print(pd.DataFrame({"blank": w.isna().sum(), "zero": (w == 0).sum(), "longest_same": held, "distinct": w.nunique(), "min": w.min(), "median": w.median(), "max": w.max()}))
 seen = {}                                                                                # ten values in a row that come twice, in one series or in two
@@ -93,7 +94,7 @@ for name in w:
         if len(set(v[i:i + 10])) > 5:
             seen.setdefault(tuple(v[i:i + 10]), []).append((name, w.index[i]))
 print({(a[0], b[0]): str(a[1]) for p in reversed(seen.values()) for a, b in itertools.combinations(p, 2)})      # which two, and where it begins
-c = w.corr(min_periods=30).stack()                                                       # two series that share two days always agree
+c = w.corr(min_periods=min(30, max(5, len(w) // 2))).stack()                             # two series that share two days always agree, so such pairs are left out
 print("multiples:", [p for p in c[c > 0.99999].index if p[0] < p[1]])
 w.plot(subplots=True, figsize=(12, w.shape[1]), lw=0.8)[0].figure.savefig("series.png", dpi=70)
 ```

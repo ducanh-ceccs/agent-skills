@@ -45,11 +45,11 @@ npx skills@1.12.2 add hanlulong/econ-slides-skill#d7ca46962205951e0801802cd8a322
 npx skills@1.12.2 add NoNightWatch/EZ-PhD-Mock-Viva#ed4e3d962ba7d9bc3d97f8e8d05cd73085dce4f8 -g -a claude-code -a codex
 ```
 
-**All of them for one project,** at exactly these versions, so that everybody who works in it has the same: copy `skills-lock.json` into the folder of the project (if it has none of its own yet) and run `npx skills@1.12.2 install`. `npx skills@1.12.2 check` then says which are missing, changed here, or have a newer version.
+**All of them for one project,** at exactly these versions, so that everybody who works in it has the same: copy `skills-lock.json` into the folder of the project (if it has none of its own yet) and run `npx skills@1.12.2 install`. `npx skills@1.12.2 check` then names those that are missing or were changed here. It does not say that a publisher has gone on, because all are installed at a commit; `git ls-remote https://github.com/blader/humanizer HEAD` shows the newest one there.
 
 ### What the installer says about them
 
-Before it installs, `skills` shows what three scanners of the site skills.sh found, and it stops at the rating "critical" until you confirm. A session that runs the command for you is stopped there too, **and then nothing of the whole command is installed.** On 29 December 2026 this concerned:
+Before it installs, `skills` shows what three scanners of the site skills.sh found, and it stops at the rating "critical" until you confirm. A session that runs the command for you is stopped there too, **and then nothing of the whole command is installed.** When the ratings cannot be fetched (too many requests in an hour, or telemetry switched off), it installs without stopping. On 29 December 2026 this concerned:
 
 | Skill | Rated critical because | What we saw at the commit named above |
 |---|---|---|
@@ -71,9 +71,9 @@ The ratings change from week to week, and a rating is no reading. Look at the sk
 | Program | Version | Called by | For what | How it comes | Licence; how it was tried |
 |---|---|---|---|---|---|
 | figure-gate | 0.10.0 | `scientific-figures` | colour-blind safety, contrast, chart form; called by `figure_check.py` | `pip install figure-gate==0.10.0` | MIT; ran on 250 figures |
-| bibtex-updater | 1.12.0 | `research-manuscript` | holds title, authors, year and DOI of each reference against Crossref and others (its command is `bibtex-check`) | fetched by `uvx`, the full command stands in the skill | MIT; of five references with four planted faults it named the four, of seven with four it missed an author too many. Sends the entries to public indexes; ends with status 5 when one of them did not answer |
+| bibtex-updater | 1.12.0 | `research-manuscript` | holds title, authors, year and DOI of each reference against Crossref and others (its command is `bibtex-check`) | fetched by `uvx`, the full command stands in the skill | MIT; of five references with four planted faults it named the four, of seven with four it missed an author too many. Sends the entries to public indexes; ends with status 5 when one of them did not answer, and can then take minutes |
 | bibtexparser | 1.4.3 | `research-manuscript` | bibtex-updater 1.12.0 does not start with version 2 of it | fetched with it | MIT; see above |
-| academic-writing-skills | 1878310b5fa51afabdcd1757154852a4f3e8b8cd | `revise-existing-text` | one program of it, `audit_revision_coherence.py`: sentences nobody touched that an edit made wrong | `git clone` at this commit | MIT; ran on invented and on published revisions. On one invented pair the stale number stood only in its list to reread |
+| academic-writing-skills | 1878310b5fa51afabdcd1757154852a4f3e8b8cd | `revise-existing-text` | one program of it, `audit_revision_coherence.py`: sentences nobody touched that an edit made wrong | `git clone` of WenyuChiou/academic-writing-skills at this commit | MIT; ran on invented and on published revisions. On one invented pair the stale number stood only in its list to reread |
 | SALib | 1.6.0 | `study-design` | screening and variance shares for many uncertain inputs | `pip install SALib==1.6.0` | MIT; ran on the example |
 | hypothesis | 6.179.0 | `study-design`, `check-a-model` | rare corners in which a new measure goes wrong | fetched by the command, `uvx --with hypothesis==6.179.0 pytest@9.2.0` | MPL-2.0; found two rare faults in ten of ten tries; the template is written for it |
 | pandera | 0.37.1 | `check-a-model` | rules for input tables of a Python model | `pip install pandera==0.37.1` | MIT; ran on the example |

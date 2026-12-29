@@ -25,7 +25,7 @@ rows = []
 for c in a.columns.intersection(b.columns):
     x, y = a.loc[both, c], b.loc[both, c]
     differ = (x != y) & ~(x.isna() & y.isna())
-    number = [pd.api.types.is_numeric_dtype(v) for v in (x, y)]
+    number = [pd.api.types.is_numeric_dtype(v) and v.dtype != bool for v in (x, y)]
     if differ.any() and all(number):
         d = y - x                                                         # only where both have a number; a blank is not a fall to zero
         rows.append(dict(column=c, changed=differ.sum(), up=(d > 0).sum(), down=(d < 0).sum(), old=x.sum(), change=d.sum(), went_blank=x[y.isna()].sum(), was_blank=y[x.isna()].sum(),

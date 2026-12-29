@@ -20,6 +20,10 @@ for what, file, old, new in [
         ("a skill called and not listed", "skills/study-design/SKILL.md", "the skill `statistical-power`", "the skill `statistical-might`"),
         ("a skill listed and not called", "skills/stand-behind-your-work/SKILL.md", "`thesis-viva`", "another"),
         ("a program cloned at its newest state", "skills/revise-existing-text/SKILL.md", 'checkout -q 1878310b5fa51afabdcd1757154852a4f3e8b8cd', "log -1"),
+        ("the same program from another owner", "skills/revise-existing-text/SKILL.md", "github.com/WenyuChiou/", "github.com/somebody-else/"),
+        ("another version for pip", "skills/scientific-figures/SKILL.md", "figure-gate==0.10.0", "figure-gate==0.9.0"),
+        ("a skill of ours gone from a group", "README.md", " -s daily-report", ""),
+        ("another publisher in the table", "docs/companions.md", "| `humanizer` | blader/humanizer", "| `humanizer` | someone/humanizer"),
         ("a page of a skill that keeps silent about what it calls", "skills/findings-from-results/README.md", "`statistical-analysis`", "a test")]:
     f = d / file
     text = f.read_text()
@@ -28,4 +32,4 @@ for what, file, old, new in [
     if not problems():
         passed.append(what)
     f.write_text(text)
-verdict(not passed, "ten ways to disagree are named, and the repository agrees with itself", "; ".join(passed))
+verdict(not passed, "fourteen ways to disagree are named, and the repository agrees with itself", "; ".join(passed))

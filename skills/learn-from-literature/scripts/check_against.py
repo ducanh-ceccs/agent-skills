@@ -62,6 +62,7 @@ def plain(s):
 
 def marks(text):
     """The decimal marks a text shows by numbers that can be read in one way only, such as 12.5 or 0,85; both when it shows none or both."""
+    text = PLACES.sub(" ", re.sub(r"\[[\d,;\s\u2013-]+\]", " ", text))              # [12,13] and "section 3.2" are no decimals
     seen = {m[1] for m in re.finditer(r"(?<![\d.,])(?:0|\d+)([.,])(?:\d{1,2}|\d{4,})(?![\d.,]*\d)", text)} | {"." for _ in re.finditer(r"\d,\d{3}\.\d", text)} | {"," for _ in re.finditer(r"\d\.\d{3},\d", text)}
     return seen or {".", ","}
 

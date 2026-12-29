@@ -54,12 +54,27 @@ rows = [(x, s, n) for i, x in enumerate(days) for s, n in (("A", 5 + i * 7 % 11)
 _, _, out = script(block("scientific-critique/references/going-through-a-whole-piece.md", "ten values in a row"), {"table.csv": "date,shop,sold\n" + "".join(",".join(map(str, r)) + "\n" for r in rows)})
 told("multiples from two days", "multiples: []" in out and "26 dates with a row, of 28 days" in out, out)
 
+# the same lines on 24 weeks that have a number and no date: they run, and a multiple is named
+text = block("scientific-critique/references/going-through-a-whole-piece.md", "ten values in a row").replace('d["date"] = pd.to_datetime(d["date"])', "")
+rows = [(i, s, v) for i in range(1, 25) for s, v in (("A", 5 + i * 7 % 11), ("B", (5 + i * 7 % 11) * 1.2))]
+_, code, out = script(text, {"table.csv": "date,shop,sold\n" + "".join(",".join(map(str, r)) + "\n" for r in rows)})
+told("a multiple in a short table", code == 0 and "('A', 'B')" in out, out)
+
+# trace-a-difference: a column of yes and no is counted and not subtracted
+_, code, out = script(block("trace-a-difference/SKILL.md", "intersection"), {"old.csv": "site,year,open\nA,1,True\nB,1,True\n", "new.csv": "site,year,open\nA,1,True\nB,1,False\n"})
+told("a column of yes and no", code == 0 and "open" in out, out)
+
 # learn-from-literature: 12.5 is not 12,500, and a page is not checked in a source that has none
 d = folder()
 (d / "s.md").write_text("Rain was 12.5 mm. The slope was 3.25.\n")
 (d / "t.md").write_text("We asked 12,500 people. Rain was 12.5 mm (p. 212).\n")
 code, out, _ = run([PY, str(SKILLS / "learn-from-literature/scripts/check_against.py"), "t.md", "s.md"], d)
 told("12,500 found as 12.5", code == 1 and "12,500  NOWHERE" in out and "without pages" in out, out)
+
+(d / "s.md").write_text("We interviewed 1,250 people [12,13]. Of 3,400 forms 85 came back.\n")
+(d / "t.md").write_text("They asked 1,250 people; 85 % of 3,400 forms, 12.5 % of them late, see section 3.2.\n")
+_, out, _ = run([PY, str(SKILLS / "learn-from-literature/scripts/check_against.py"), "t.md", "s.md"], d)
+told("a citation taken for a decimal", ": 1,250 " not in out and ": 3,400 " not in out, out)
 
 # keep-project-knowledge: nothing in common is not "no difference"
 d = folder()
@@ -74,4 +89,4 @@ d = folder()
 code, out, err = run([PY, str(SKILLS / "scientific-figures/scripts/figure_check.py"), "p.py"], d)
 told("an invisible line", code == 1 and "cannot be seen" in out, out + err)
 
-verdict(not wrong, "nine programs and blocks say no more than they looked at", " | ".join(wrong))
+verdict(not wrong, "the programs and blocks say no more than they looked at", " | ".join(wrong))

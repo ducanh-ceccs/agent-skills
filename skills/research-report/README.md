@@ -60,6 +60,7 @@ To look up the numbers and quotations of a long report in its sources, `SKILL.md
 From the corrections one researcher and their lead made to reports written with AI over about nine months, compared with published writing skills. Those had the check of numbers and the style of sentences. What was missing, and is the centre here, is building the argument from many sources, making the case for a change, and noticing what got lost.
 
 - **Whether it makes reports better has not been measured.** An early pilot on one small clean case, two runs a side, found no difference.
+- **It is the wrong skill for rewording alone.** Asked to make a report sound less like a machine, a small model with it added reasons and recommendations more often than without it. Use `humanizer` or `viet-nhu-nguoi` for that.
 - **The worked report** promised more than its 84 days could show until 29 December 2026. An outside reading found that, and it was put right.
 - **Not tried:** languages other than English and Vietnamese, scanned sources.
 

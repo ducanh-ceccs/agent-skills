@@ -138,6 +138,8 @@ def outside() -> list[str]:
             out.append(f"{n} names the skill {said}, which is not in skills-lock.json")
     if set(skills) != set(lock):
         out.append(f"docs/companions.md and skills-lock.json differ on {sorted(set(skills) ^ set(lock))}")
+    out += [f"docs/companions.md has {n} from {r[1].split(',')[0]}, skills-lock.json from {lock[n]['source']}" for n, r in skills.items() if n in lock and r[1].split(",")[0] != lock[n]["source"]]
+    out += [f"skills-lock.json: {n} has two commits" for n, s in lock.items() if s["ref"] != s["commit"]]
     for name, row in [*skills.items(), *programs.items()]:
         there = {n for n in ours if (re.search(rf"`{name}[`/]", text[n]) if name in skills else re.search(rf"(?i)(?<![\w-]){re.escape(name)}(?![\w-])", text[n]))}
         users = set(re.findall(r"`([a-z-]+)`", row[2])) & ours
@@ -156,15 +158,20 @@ def outside() -> list[str]:
                 out.append(f"{f}: {name} is fetched and is not in docs/companions.md")
             elif version != programs[name][1]:
                 out.append(f"{f}: {name} is called {'in version ' + version if version else 'without a version'}, docs/companions.md says {programs[name][1]} was tried")
-        for name in re.findall(r"git clone [^\n]*?github\.com/[\w.-]+/([\w.-]+)", t):
-            if name.lower() in programs and not re.search(rf"git clone [^\n]*/{re.escape(name)}\b[^\n]*checkout[^\n]*{programs[name.lower()][1]}", t):
-                out.append(f"{f}: {name} is cloned at another commit than docs/companions.md says was tried")
+        for owner, name in re.findall(r"git clone [^\n]*?github\.com/([\w.-]+)/([\w.-]+)", t):
+            if name.lower() in programs and not (f"{owner}/{name}" in page and re.search(rf"git clone [^\n]*/{re.escape(name)}\b[^\n]*checkout[^\n]*{programs[name.lower()][1]}", t)):
+                out.append(f"{f}: {owner}/{name} is cloned from another place or commit than docs/companions.md says was tried")
+        for name, version in re.findall(r"pip install [^\n`]*?\b([A-Za-z][\w.-]*)==([\d.]+\d)", t):
+            if version != programs.get(name.lower(), [name, version])[1]:
+                out.append(f"{f}: pip installs {name} {version}, docs/companions.md says {programs[name.lower()][1]} was tried")
     # which skills are installed, from where, at which commit
     told: dict[str, set[str]] = defaultdict(set)
+    groups = []
     for f, t in says.items():
         for source, commit, rest in re.findall(r"skills@[\d.]+ add ([\w.-]+/[\w.-]+)(?:#(\w+))?((?:\\\n|[^\n`])*)", t):
             if source == "ducanh-ceccs/agent-skills":
                 out += [f"{f}: installs {n}, which is no skill here" for n in re.findall(r"-s ([\w-]+)", rest) if n not in ours]
+                groups += [sorted(re.findall(r"-s ([\w-]+)", rest))] if f == "README.md" and rest.count("-s ") > 1 else []
                 continue
             theirs = {n for n, s in lock.items() if s["source"] == source}
             names = set(re.findall(r"-s ([\w-]+)", rest)) or theirs
@@ -175,6 +182,8 @@ def outside() -> list[str]:
     parts = [s.split("/")[-1] for p in shop.values() if p["source"] == "./" for s in p["skills"]]
     if sorted(parts) != sorted(ours):
         out.append(f"marketplace.json: a skill of ours is in no plugin or in two: {sorted(set(parts) ^ ours) or sorted({n for n in parts if parts.count(n) > 1})}")
+    if sorted(groups) != sorted(sorted(s.split("/")[-1] for s in p["skills"]) for p in shop.values() if p["source"] == "./"):
+        out.append("README.md and marketplace.json put our skills into different groups")
     in_plugins = set()
     for p in shop.values():
         if isinstance(p["source"], dict):
