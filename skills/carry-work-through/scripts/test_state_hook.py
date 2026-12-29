@@ -41,23 +41,75 @@ class Hook(unittest.TestCase):
     def tearDown(self):
         self.t.cleanup()
 
-    def say(self, stdin=None, **env):
-        r = subprocess.run([sys.executable, HOOK], input=json.dumps({"cwd": str(self.d)}) if stdin is None else stdin, capture_output=True, text=True,
-                           env={**os.environ, **env}, cwd=self.d)
+    def say(self, stdin=None, source="startup", record=None, **env):
+        told = {"cwd": str(self.d), "source": source} | ({"transcript_path": str(record)} if record else {})
+        r = subprocess.run([sys.executable, HOOK], input=json.dumps(told) if stdin is None else stdin, capture_output=True, text=True,
+                           env={**os.environ, "XDG_CACHE_HOME": self.t.name + "/cache", **env}, cwd=self.d)
         self.assertEqual((r.returncode, r.stderr), (0, ""))
         return r.stdout
+
+    def record(self, *calls):
+        """What Claude Code keeps of a session: it was shown every page by this hook, and used those in `calls` (tool, words)."""
+        f = Path(self.t.name) / "record.jsonl"
+        shown = {"type": "attachment", "attachment": {"stdout": "tool_use " + " ".join(map(str, self.d.rglob("work_state*.md")))}}
+        used = [{"type": "assistant", "cwd": str(self.d), "message": {"content": [{"type": "tool_use", "name": n, "input": {"command": w}}]}} for n, w in calls]
+        f.write_text("\n".join(map(json.dumps, [shown, *used, shown])) + "\n{cut")
+        return f
 
     def test_silent_without_a_page(self):
         self.assertEqual(self.say(), "")
 
-    def test_one_page_comes_whole_and_is_held_against_the_files(self):
+    def test_a_new_session_gets_a_line_and_not_the_page(self):
+        (self.d / "work_state.md").write_text(PAGE)
+        said = self.say()
+        self.assertIn("work_state.md", said)
+        self.assertIn("choir trip; 1 of 1 parts not finished", said)
+        self.assertNotIn("no health remarks", said)
+
+    def test_a_session_that_goes_on_gets_its_own_page_whole_and_held_against_the_files(self):
+        for n in ("a", "b", "c"):
+            (self.d / n).mkdir()
+            (self.d / n / "work_state.md").write_text(PAGE.replace("choir trip", f"trip {n}").replace("in/signup", f"{self.d}/in/signup").replace("out/list", f"{self.d}/out/list"))
+        subprocess.run([sys.executable, WORK, "done", self.d / "b/work_state.md", "1", "--checked", "one row"], check=True, capture_output=True)
+        record = self.record(("Bash", "cd b && python3 work_state.py done b/work_state.md 1"), ("Read", str(self.d / "a/work_state.md")))
+        for source in ("compact", "resume"):
+            said = self.say(source=source, record=record)
+            self.assertIn("# Work state: trip b", said)                    # the one it wrote, not the one it looked into later
+            self.assertIn("also used: a/work_state.md", said)
+            self.assertNotIn("c/work_state.md", said)
+            self.assertNotIn("input changed", said)
+        (self.d / "in/signup.csv").write_text("a\nb\n")
+        said = self.say(source="compact", record=record)
+        self.assertIn("no health remarks", said)
+        self.assertIn("input changed since: ", said)
+
+    def test_a_session_about_something_else_is_left_alone(self):
+        (self.d / "work_state.md").write_text(PAGE)
+        self.assertEqual(self.say(source="compact", record=self.record(("Bash", "ls"))), "")
+
+    def test_the_record_of_codex(self):
+        (self.d / "work_state.md").write_text(PAGE)
+        f = Path(self.t.name) / "rollout.jsonl"
+        f.write_text(json.dumps({"type": "response_item", "payload": {"type": "function_call", "name": "shell", "arguments": json.dumps({"command": ["bash", "-lc", "sed -n 1,9p work_state.md"]})}}) + "\n")
+        self.assertIn("no health remarks", self.say(source="resume", record=f))
+
+    def test_a_search_that_ran_out_of_time_says_so_and_a_page_once_seen_is_not_lost(self):
+        (self.d / "far/away").mkdir(parents=True)
+        self.assertIn("stopped after 0 s", self.say(WORK_STATE_SECONDS="0"))
+        (self.d / "far/away/work_state.md").write_text(PAGE)
+        self.assertIn("choir trip", self.say())
+        said = self.say(WORK_STATE_SECONDS="0")
+        self.assertIn("choir trip", said)
+        self.assertIn("there may be more", said)
+        (self.d / "far/away/work_state.md").unlink()
+        self.assertEqual(self.say(), "")
+
+    def test_finished_work_is_not_listed(self):
         (self.d / "work_state.md").write_text(PAGE)
         subprocess.run([sys.executable, WORK, "done", self.d / "work_state.md", "1", "--checked", "one row"], check=True, capture_output=True)
-        self.assertNotIn("input changed", self.say())
-        (self.d / "in/signup.csv").write_text("a\nb\n")
-        said = self.say()
-        self.assertIn("no health remarks", said)
-        self.assertIn("input changed since: in/signup.csv", said)
+        self.assertEqual(self.say(), "")
+        (self.d / "work_state_b.md").write_text(PAGE)
+        self.assertIn("Not listed: 1 with all parts finished", self.say())
 
     def test_a_page_in_free_form_is_shown_too(self):
         (self.d / "deep/er").mkdir(parents=True)
@@ -65,7 +117,7 @@ class Hook(unittest.TestCase):
         said = self.say()
         self.assertIn("Trạng thái: bài nói", said)
         self.assertIn("deep/er/work_state_talk.md", said)
-        self.assertNotIn("Held against", said)
+        self.assertNotIn("not finished", said)
 
     def test_several_pages_are_listed_and_none_is_chosen(self):
         for n in ("a", "b"):
@@ -84,7 +136,7 @@ class Hook(unittest.TestCase):
 
     def test_a_long_page_is_cut_below_the_limit(self):
         (self.d / "work_state.md").write_text(PAGE + "\n## Set aside\n" + "- a line of ordinary length that says nothing\n" * 900)
-        said = self.say()
+        said = self.say(source="compact", record=self.record(("Edit", str(self.d / "work_state.md"))))
         self.assertLess(len(said), 7100)
         self.assertIn("no health remarks", said)
         self.assertIn("the page goes on", said)
@@ -108,7 +160,7 @@ class Hook(unittest.TestCase):
         (self.d / "work_state.md").write_bytes(b"\xff\xfe\x00 not text")
         self.assertIn("work_state.md", self.say(stdin="no json"))
 
-    def test_it_writes_nothing(self):
+    def test_it_writes_nothing_into_the_folder(self):
         (self.d / "work_state.md").write_text(PAGE)
         before = {p: p.stat().st_mtime_ns for p in self.d.rglob("*")}
         self.say()

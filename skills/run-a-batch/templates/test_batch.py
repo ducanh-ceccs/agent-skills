@@ -19,13 +19,13 @@ if name == "j3" and not os.path.exists("repaired"): sys.exit("cannot read the in
 with open(out, "w") as f:
     for i in range(10):
         print(i, file=f, flush=True)
-        time.sleep(9 if name == "j4" and not os.path.exists("repaired") else 0.1)
+        time.sleep(0.05 if os.path.exists("repaired") else 12 if name == "j4" else 0.5 if name == "j7" else 0.3)
 open("ended.txt", "a").write(f"{name} {os.getpid()} {time.time()}\\n")
 '''
 
 with tempfile.TemporaryDirectory() as tmp:
     d = Path(tmp)
-    text = Path(__file__).with_name("batch.sh").read_text().replace("AT_ONCE=4 ", "AT_ONCE=3 ").replace("LIMIT=40m", "LIMIT=3s ")
+    text = Path(__file__).with_name("batch.sh").read_text().replace("AT_ONCE=4 ", "AT_ONCE=3 ").replace("LIMIT=40m", "LIMIT=8s ")
     (d / "batch.sh").write_text(text)
     (d / "sim.py").write_text(SIM)
     (d / "jobs.txt").write_text("".join(f"j{i}\n" for i in range(1, 9)))
@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory() as tmp:
     def living():
         return [l.split()[2] for l in sh("status").splitlines() if " running " in l]
 
-    def until(done, seconds=25):
+    def until(done, seconds=60):
         end = time.time() + seconds
         while not done() and time.time() < end:
             time.sleep(0.1)
@@ -50,7 +50,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert len(living()) >= 2, sh("status")
     sh("start")                                                                     # and a second one starts beside them
     sh("places", "4")
-    until(lambda: "j7" in living())
+    until(lambda: "j7 " in (d / "ran.txt").read_text())
     pid = [l.split()[1] for l in (d / "ran.txt").read_text().splitlines() if l.startswith("j7 ")][-1]
     os.kill(int(pid), signal.SIGKILL)                                               # one job is killed
     until(lambda: not living() and "waiting" not in sh("status"))

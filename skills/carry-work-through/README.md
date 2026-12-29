@@ -27,7 +27,7 @@ Copy or link this folder alone to `~/.claude/skills/carry-work-through` (Claude 
 
 ### The start hook
 
-`scripts/state_hook.py` runs when a session starts, is resumed or cleared, and after a context summary. It looks for pages named `work_state*.md` in the folder and puts them before the assistant: one page whole and held against the files, several as a list with a line for each. Without a page it says nothing. It writes nothing. The plugin `long-work` brings it along. With linked folders, add it to `~/.claude/settings.json`, and for Codex the same block to `~/.codex/hooks.json`, where it has to be trusted once under `/hooks`:
+`scripts/state_hook.py` runs when a session starts, is resumed or cleared, and after a context summary. It looks for pages named `work_state*.md` in the folder. A new session gets one line for each unfinished piece of work (which page, how far, when last changed) and no page whole, since nobody knows yet what the session will be about. A session that goes on after a summary gets the page it has worked on itself, whole and held against the files, and nothing about the others; if it has worked on none, nothing. It takes that from the session's own record. Without a page it says nothing, and when a large folder on a slow disk could not be searched to the end it says that. The only thing it writes is a list of the pages it has seen, in `~/.cache/carry-work-through/`. The plugin `long-work` brings it along. With linked folders, add it to `~/.claude/settings.json`, and for Codex the same block to `~/.codex/hooks.json`, where it has to be trusted once under `/hooks`:
 
 ```json
 {"hooks": {"SessionStart": [{"matcher": "startup|resume|clear|compact", "hooks": [
@@ -118,7 +118,7 @@ An earlier, easier case over three sessions gave 40 of 40 parts right with and w
 
 A longer trial, five parts over six sessions with other skills beside this one, showed where the page matters and where the skill alone does not help. In the third session the person said in passing how a later talk should open and in which language a paper should be. One run had the page since the second session; the wishes went onto it, and both were met two sessions later. The other run with the skill had opened it three times and never written a page. There, and in both runs without the skill, the opening and the language were lost.
 
-With a small model (Haiku 5.5) the hook got a late wish onto the page in 4 of 4 tries against 0 of 4, and did not raise the score. All these folders are small enough to be read whole.
+With a small model (Haiku 5.5) the hook got a late wish onto the page in 4 of 4 tries against 0 of 4, and did not raise the score. Until 29 December 2026 it put a single page before every new session whole. With one line in its place (640 characters against 4,500) the wish reached the page in 4 of 4 tries again, the skill was opened in 4 of 4 against 0 of 4, and a small unrelated job was done without touching the page in both forms. On a project with eight pages by several sessions it names the right one after a summary (looked at on five real sessions); its first version stopped searching after 1.5 seconds there without a word. All these folders are small enough to be read whole.
 
 Never tried: work that really lasts for days, several sessions on the same page at once, weaker models, Codex.
 
