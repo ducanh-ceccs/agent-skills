@@ -14,7 +14,7 @@ Try a low and a high value that one could still defend. If the conclusion stays,
 
 ## What kind of number is it?
 
-Measured, laid down in a rule, assumed by an author, or made up on the way, perhaps by you or an assistant. A paper can print a number that nobody has ever measured, and five papers can agree because all five took it from the first. Follow it up until somebody measured, decided or guessed. A target in a plan is not an amount that exists. An expert's assumption can be used when there is nothing better, under its own name.
+Measured, laid down in a rule, assumed by an author, or made up on the way, perhaps by you or an assistant. A paper can print a number that nobody has ever measured, and five papers can agree because all five took it from the first. Follow it up until somebody measured, decided or guessed. On the way look for a list of corrections or a later edition, since authors take numbers back and the copies go on. A target in a plan is not an amount that exists. An expert's assumption can be used when there is nothing better, under its own name.
 
 ## Whose number is it?
 
@@ -26,7 +26,7 @@ Where you are not the expert and the step only supports your study, do not look 
 
 ## On one scale before you compare or combine
 
-Two numbers may differ only in price year, averaging time, unit or date. Convert first, note the factor, and then say whether they disagree. For physical units, and for a value that carries an uncertainty, use the skill `uncertainty-and-units`, if you have it. Take more care when combining. Forty days from one trial times three hours from another gives a figure that both sources seem to support and neither ever stated.
+Two numbers may differ only in price year, averaging time, unit or date. Convert first, note the factor, and then say whether they disagree. For physical units, and for a value that carries an uncertainty, use the skill `uncertainty-and-units`, if you have it. Take more care when combining. Forty days from one trial times three hours from another gives a figure that both sources seem to support and neither ever stated. And a mean of two estimates that come from one survey is one estimate, or a mixture if one of them includes tax.
 
 ## "There is none"
 
@@ -35,6 +35,8 @@ The first search usually says only that your own words found nothing in the easy
 ## Checking somebody else's table
 
 Go from each number to the page it is said to come from. Sort into a few groups: agrees, does not agree, an assumption the author already states, could not be checked. Begin with what would change the result. Before calling something wrong, ask whether the tool forces it, for example whole hours where the source has half hours. Do not ask the author again about assumptions they have declared, and let rounding pass. Point to where the number is set, not to where it is used. Do not praise a part you have not checked.
+
+When the table itself has to last, because several people feed the model or a reviewer asks for the origin of every value, give it the columns of a published log and two more. The [log of the British energy ministry](https://www.gov.uk/government/publications/assumptions-log-template) has place in the model, reason, link, date of the next update, quality and impact. It does not ask what kind of number it is (measured, estimated by a model, a target, assumed) or which rows go back to the same origin, and its own example is rated green because the figure is published. Those two columns find most of what a reviewer will. Where experts have to judge how solid many values are, the pedigree scores of NUSAP are a tested way (van der Sluijs et al. 2005, abstract read).
 
 ## Changing a value
 

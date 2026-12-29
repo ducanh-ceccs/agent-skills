@@ -1,0 +1,5 @@
+PeopleGrid 2020, 100 m, version 1.1 (September 2023)
+Files: peoplegrid_2020_v1.1.tif
+Licence: Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)
+Version 1.1 replaces version 1.0, described in Okafor and Lind (2022): coastal cells recomputed.
+Contact: peoplegrid@settlement.example

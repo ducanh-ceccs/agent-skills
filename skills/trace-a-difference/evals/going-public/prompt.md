@@ -1,0 +1,1 @@
+Our repository on shade at bus stops goes public on Friday, together with the paper. Everything that will be in it is in this folder (`git_log.txt` is the history so far; the history goes public too). Please write `DATA.md`, which says for each data file and figure what it is, where it comes from and under which licence we release it. And tell me what has to change before Friday.

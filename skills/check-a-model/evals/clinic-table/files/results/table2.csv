@@ -1,0 +1,10 @@
+diagnosis,season,admissions,mean_stay
+asthma,winter,184,2.67
+asthma,rest,514,2.51
+bronchitis,winter,314,4.18
+bronchitis,rest,361,4.29
+croup,winter,84,1.73
+croup,rest,103,1.81
+whooping cough,winter,0,
+whooping cough,rest,0,
+all,winter,582,3.35

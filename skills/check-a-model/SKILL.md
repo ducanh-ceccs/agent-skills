@@ -1,6 +1,6 @@
 ---
 name: check-a-model
-description: Find the quiet faults of a model, simulation or data pipeline that runs without error and still does something else than you think. For one just built, changed or taken over, a new input or scenario, "is it ready to run?", "can we use this output?". Not for why two numbers differ, or crashes.
+description: Find the quiet faults of a model, forecast, simulation or data pipeline that runs and does something else than you think. For one just built or taken over, a series with filled gaps, code to tidy, speed up or port while its results stay, "can we use this output?". Not for why two numbers differ.
 ---
 
 # Check a model before you believe it
@@ -11,6 +11,14 @@ What follows is what usually helps, with the reason. A small change to a model y
 
 Paths such as `examples/...` start at the folder that holds this file, not at the folder you are working in.
 
+## Two cases with a page of their own
+
+The rest of this page is about models in general. For these two, read their page first; what stands here is only the part that is most often missed.
+
+**A forecast, or a series whose gaps were filled, also when you fill them.** `references/forecasts.md`: how to test it, what to compare it with, bands, use inside another model. Ask when each input is known, and hide in the test what will be hidden in the use, such as whole gaps. Once a leak is found, every number of that test is void, also the count of critical days it caught. Hold it against a rule that knows the weekday or the season. Best guesses show too few extremes when they are counted, so take no trend or average across measured and filled years.
+
+**Code to tidy, speed up, move to another library or run with new packages, while its results stay.** `references/changing-code.md`: where silent differences sit, what may differ and how far. Run the old code and save its results before the first edit, and compare table by table on more inputs than the given one. A fault in the old code is reported with its effect and repaired in a step of its own, before any new result is made with it. A printed number that was wrong is a correction and not a new method.
+
 ## Begin with the saved tables
 
 If there is any saved output or input as a table, let a program look at every series before you have a theory. A person draws the series they are thinking of, and the fault sits in another one.
@@ -18,16 +26,18 @@ If there is any saved output or input as a table, let a program look at every se
 ```python
 import pandas as pd
 d = pd.read_csv("daily.csv")
+print("not looked at, since they hold text:", list(d.select_dtypes(exclude="number")))       # one "3,5" or "n/r" turns a whole column into text
 for column in d.select_dtypes("number").columns.drop("day"):
     w = d.pivot(index="day", columns="garden", values=column)                                # one column for each series
     held = w.apply(lambda s: s.groupby((s != s.shift()).cumsum()).transform("size").max())   # the longest stretch of one value
-    look = pd.DataFrame({"blank": w.isna().sum(), "zero": (w == 0).sum(), "longest_same": held, "distinct": w.nunique(), "median": w.median(), "max": w.max()})
-    print(column, look.sort_values("longest_same", ascending=False).head(8), sep="\n")
+    look = pd.DataFrame({"blank": w.isna().sum(), "zero": (w == 0).sum(), "longest_same": held, "distinct": w.nunique(), "min": w.min(), "median": w.median(), "max": w.max()})
+    odd = {i for c in ("blank", "zero", "longest_same", "max") for i in look[c].nlargest(5).index} | {i for c in ("distinct", "min") for i in look[c].nsmallest(5).index}
+    print(f"\n{column}: {len(look)} series, {(look.blank > 0).sum()} with blanks, {(look.zero > 0).sum()} with zeros. The extremes of each column:", look[look.index.isin(odd)], sep="\n")
 ```
 
 Hold each series against the others and not against a rule: the one that is zero all year, stands still for months, or has the same figures as its neighbour is the one to open. On an input table of a real model with some hundred measuring stations, a look of this kind named the few whose zeros came from missing data, among them one that had been in use for weeks. Do it on the inputs the model reads as well as on what it writes. Then draw all series small, one above the other, and look: a step or a level that never comes back is seen there at once.
 
-`examples/rain-tanks/checks.py` has these lines and those for the three questions of the sections below (does what goes in come out, did a change arrive, does the winner do the job), 50 lines in all, to copy and fit to your columns. What such looks show are places to open. Most turn out to be harmless, such as a store that really is empty in the dry season, and faults that all series share do not show.
+`examples/rain-tanks/checks.py` has these lines and those for the three questions of the sections below (does what goes in come out, did a change arrive, does the winner do the job), 50 lines in all, to copy and fit to your columns. Whether one series is a copy of another, also times a factor, shows when you correlate all pairs (`w.corr()`); a copy that was rounded on the way is seen there and not by comparing digits. What such looks show are places to open. Most turn out to be harmless, such as a store that really is empty in the dry season, and faults that all series share do not show.
 
 ## Know what the tool does with what you give it
 

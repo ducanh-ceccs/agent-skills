@@ -1,0 +1,1 @@
+The forecast for our three walk-in clinics is ready, everything is in `files/`. From Monday we want to book the agency nurse with it, and from February decide with it on which days the doctor is on call. The test looks very good. Can we use it like that? Please write your answer to me in `answer.md`, half a page to a page. I run the clinics and do not program.

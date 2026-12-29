@@ -1,0 +1,1 @@
+Ben and I both worked on the garden rules, I in `mine.md`, he in the copy on the shared drive (`drive_ben.md`). Please make one version, `merged.md`, and tell me what really changed and what I have to settle with him. `plots.csv` is the present list of plots.

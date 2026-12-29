@@ -1,0 +1,1 @@
+Please write the paragraph on the wind data for the methods section (about 150 words) and the data availability statement, both into `methods_wind.md`. The article of Castell is `castell_2021_extract.txt`, the file we work with is `wind_field.csv`, my notes are in `notes.md`. It goes to Mira this afternoon.

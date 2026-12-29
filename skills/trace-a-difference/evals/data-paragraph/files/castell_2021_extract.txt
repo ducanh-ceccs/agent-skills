@@ -1,0 +1,7 @@
+Castell, R., Ndiaye, F., Holm, T. (2021): AIRGRID, an hourly wind data set for farmland. Earth Data Letters 9, 201-219. Open access, (c) the authors, CC BY 4.0.
+
+p. 203  "AIRGRID 1.0 is computed with the weather model COSMA on a grid of 3 km. No station observations are assimilated."
+p. 209  "Wind at 10 m is available for the years 2010 to 2020."
+p. 214  "Against 61 stations in open terrain the hourly wind of AIRGRID 1.0 reaches r = 0.92 with a mean error of +0.8 m/s."
+p. 215  "Near hedges and woods the grid cannot resolve the shelter, and errors are larger."
+p. 218  "Data: AIRGRID 1.0 can be obtained from the AIRGRID portal under the terms given there."

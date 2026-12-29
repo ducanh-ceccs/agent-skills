@@ -1,6 +1,6 @@
 ---
 name: revise-existing-text
-description: Correct, tighten or update a text whose argument stands, and know how far to go. For proofreading, an accepted paper, proofs, a co-author's draft, applying comments, new numbers in old sentences, or seeing what a revision changed. Not for a new text or rebuilding an argument.
+description: Correct, tighten or update a text whose argument stands, and know how far to go. For proofreading, an accepted paper, proofs, a co-author's draft, applying comments, new numbers in old sentences, one content in several files or languages, what a revision changed. Not for new texts or a new argument.
 ---
 
 # Revise an existing text
@@ -12,6 +12,8 @@ It goes wrong in two ways. One is to improve everything: forty sentences read be
 What follows is what usually helps, with the reason. A typo needs none of it. Rules in the user's own environment about permission, tracked changes and publishing take precedence. `references/examples.md` has weak and better versions, for when you want to see one carried through.
 
 Paths such as `scripts/...` and `references/...` start at the folder that holds this file, not at the folder you are working in. Run a script as `python3 <that folder>/scripts/<name>.py`.
+
+**If the same content stands in more than one place,** such as a report and its slides, a summary, two languages, two people's copies, or a text that is already out, open `references/several-versions.md` first, also when only one of them was named in the request. The one you were told to follow may itself be behind its source.
 
 ## Find out what you were invited to do
 
@@ -65,7 +67,7 @@ Results are computed again, and the text has to follow. The author has settled t
 
 What needs your attention is the word next to the number. "A slight increase" was written for 4 % and now stands beside 19 %. "The largest share" may belong to another town. "All four", "twice", "remained below", an order of names, a figure mentioned for what it no longer shows: these do not change by themselves, and the sentence with the right number and the old word is the hardest error to see. Where the meaning did change, say so to the owner before the wording, since a conclusion further on may rest on it.
 
-`git diff --no-index --word-diff -U0 before.md after.md` shows each new number in its sentence, so read the words around it: slightly, most, twice, largest, below. The abstract, the conclusion, captions and any second document that repeats the number need the same update.
+`git diff --no-index --word-diff -U0 before.md after.md` shows each new number in its sentence, so read the words around it: slightly, most, twice, largest, below. The abstract, the conclusion, captions and any second document that repeats the number need the same update. When the content also stands in slides, a summary, another language or somebody else's copy, open `references/several-versions.md`: which of them leads, what has to follow besides the number, how to join two copies that both went on, and what to do about a version that is already out.
 
 ## Show it so that the owner can decide
 
@@ -86,25 +88,18 @@ For a single comment, be able to say what is being asked, what is wrong if anyth
 - Would the author still recognise their own argument and arrangement?
 - Did you say plainly what is wrong, also where the author is senior?
 
-Two looks do what rereading does badly:
+Two looks at the differences do what rereading does badly:
 
 ```bash
-git diff --no-index --word-diff -U0 before.md after.md                      # every changed word in its sentence; Word files first through markitdown
+git diff --no-index --word-diff -U0 before.md after.md                              # every changed word in its sentence; Word files first through markitdown
+git diff --no-index --word-diff=porcelain -U0 before.md after.md | grep '^-[^-]'    # only what is gone
 ```
 
-```python
-import re, sys                                                              # python3 gone.py before.md after.md
-from collections import Counter
-WATCH = r"\d[\d.,]*\d\s?%?|\d\s?%?|\[@[^\]]+\]|\\cite\w*\{[^}]+\}|\b(?:not|no|never|without|cannot|\w+n't|may|might|could|likely|suggests?|shows?|only|all|most|always|some|about|caused?|không|chưa|có thể|chỉ|mọi|khoảng|gây ra)\b"
-old, new = (Counter(m.strip().lower() for m in re.findall(WATCH, open(f, encoding="utf-8").read(), re.I)) for f in sys.argv[1:3])
-print("gone:", dict((old - new).most_common()), "\nnew: ", dict((new - old).most_common()))
-```
-
-The first shows what you changed. The second counts, over the whole text, the numbers, citations, "not" and words of strength that are gone or new; a sentence that only moved does not show, and a "not" that disappeared does, however well the new sentence reads. Look up each entry in the first. The last seven words are Vietnamese; put those of your language there. A clean result does not show that the meaning survived.
+Go through the second list for each "not", "may", "only", "about", number and citation that is gone, and find where it went: a "not" disappears easily, however well the new sentence reads. A paragraph that moved shows as gone and new. A clean result does not show that the meaning survived.
 
 Many replacements at once go wrong in two quiet ways: one matches nothing, and one also hits a place nobody looked at. The edit tools of Claude Code and Codex refuse both, one edit at a time. In a script of your own, count first and write only when every old text stands there exactly as often as expected (`assert all(text.count(old) == n for old, new, n in edits)`).
 
-For a LaTeX paper in several files, run `latexpand main.tex > whole.tex` on both versions first.
+For a LaTeX paper in several files, run `latexpand main.tex > whole.tex` on both versions first; it leaves `\subfile` as it stands, so look for that word in `whole.tex`.
 
 Neither looks at the sentences you did not touch, and there an old number or a "for this reason" whose reason was cut stays behind. A program from another project does (`academic-writing-skills`, MIT; fetch it once with `git clone --depth 1 https://github.com/WenyuChiou/academic-writing-skills ~/.local/share/research-companions/academic-writing-skills`):
 

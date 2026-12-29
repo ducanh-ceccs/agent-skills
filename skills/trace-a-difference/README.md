@@ -15,6 +15,7 @@ through what was said from the old version and says for each statement whether i
 - "Why did this change?", "what is different in v2?", "the total does not add up", "I cannot reproduce it."
 - "Where is this number from?", "may we use it for that?"
 - An input was repaired: what was made from it, and who has already seen it?
+- Data that others made: is this the version the article describes, will anyone get the same file later, may it go into a public repository?
 
 A model that nobody has looked into yet, or a scenario that should have an effect and shows none: `check-a-model`. Why two
 scenarios that were meant to differ do so: `findings-from-results`. A program that crashes: a debugger.
@@ -42,6 +43,8 @@ It also has two lines of shell that write down with `sha256sum` what a result wa
 **`references/examples.md`** has thirteen short cases from different fields: a better version with worse numbers, two results equal that should
 not be, a small gap that is not harmless, a decision nobody took.
 
+**`references/data-from-outside.md`** is a page on datasets of others: which version you hold, how the numbers came to be, keeping the file so that it can be had again, whose licence covers the article, the data and the file you made from them, what goes public with a repository, and a block to fill in for each dataset. It names the tool for each step (pooch, DVC or DataLad for fetching, `reuse` for missing licences, the skill `nature-data` for the statement in a paper) and is no legal advice.
+
 The join needs pandas. For tables of many millions of rows use polars or duckdb. For pipelines that run often, Make,
 Snakemake or DVC keep track better than checksum files do.
 
@@ -53,6 +56,9 @@ Snakemake or DVC keep track better than checksum files do.
   decimal commas and units, and recognised months as columns; you now have to look at the header and say these things. The second followed a chain of
   stamps to its end. In real work neither was called.
 - In an earlier trial an assistant (Codex) read the skill and then compared the two tables with code of its own. It named the causes all the same.
+
+- `references/data-from-outside.md`, on three invented cases (a repository that goes public, a paragraph on data whose version the article does not describe, a script that fetches from a portal), judged blind against keys written before the page. Sonnet 5.6 met 20.5 of 24 points without the skill and 22 with it, one run each, which tells nothing. Haiku 5.5 met 65 % without, 87 % when told to read the page (three runs each). On two of the cases the skill as it was before brought 80 % and the page 86 %, a difference that chance can make. What only the page moved: a map may carry another licence than its table, the fetched file has to be kept, a correction that nobody described is named as such. Haiku also filled the form with things nobody had recorded; a sentence against that was added and did not cure it.
+- Left to themselves, 16 Sonnet sessions on eight requests of both kinds opened none of the skills, and Haiku, with the skill named, opened the page in 2 of 32. Name the page if you want it used.
 
 Not tried: comparing model fields on grids, databases, more than two versions at once.
 

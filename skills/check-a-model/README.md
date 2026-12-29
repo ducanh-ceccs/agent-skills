@@ -19,6 +19,8 @@ be used, and for what.
 - A model was just built, changed or taken over from somebody.
 - A new input or scenario was added, and nobody has shown that it arrived.
 - The first results look fine and a large batch is planned.
+- A forecast has a good score, or the gaps of a record were filled, and somebody wants to decide with it.
+- A script behind published numbers is to be tidied, made faster, moved to another library or run with new packages.
 
 Two numbers that should agree and do not: `trace-a-difference`. Choosing the method, the comparison or the values:
 `study-design`. Is a claim in a text believable: `scientific-critique`. Checking a survey file against a fixed list of
@@ -36,7 +38,9 @@ by itself when a request fits, or call it with `/check-a-model` in Claude Code a
 |---|---|
 | `SKILL.md` | the judgement: what to look at, in which order, what a finding means, when to stop |
 | `examples/rain-tanks/` | a small model that runs, with eight quiet faults; `WALK.md` shows how each comes out, `checks.py` the looks that bring it out, `model_repaired.py` the repairs |
-| `references/examples.md`, `evals/` | worked cases from other fields; two exercises (in Vietnamese) |
+| `references/forecasts.md` | forecasts, filled gaps and corrected series: a test as hard as the use, an honest opponent, what a good mean error conceals, bands, filled values inside another model |
+| `references/changing-code.md` | changing code whose results must stay: what to save first, what may differ and how far, where silent differences sit, what to do when the old code was wrong |
+| `references/examples.md`, `evals/` | worked cases from other fields; two exercises in Vietnamese, four in English |
 
 `examples/rain-tanks/checks.py` is 50 lines of pandas to copy from, one part for each question:
 
@@ -70,6 +74,15 @@ For rules you can write down beforehand (never blank, never negative, a name fro
   that script in its first step. Without it, the assistant wrote five scripts of its own. Both found the same faults, one of
   which the author of the case had not known about. So on small tables with a direct question a strong model does this alone, and
   a benefit of the skill was not shown. Larger inputs where nobody has asked yet were tried with the script only.
+
+- The two pages on forecasts and on changing code, on 29 December 2026: six invented cases, 138 sessions, 82 of them marked blind by one
+  judge each. **No gain was shown.** The larger model (Sonnet 5.6) reached 0.89 to 1.00 of the points without any skill. The smaller one (Haiku 5.5)
+  reached 0.82 with no skill open, 0.86 with this skill as it was, 0.88 with the two paragraphs on its main page and 0.84 when it was told to
+  read the page; the differences are smaller than those between two runs. In all 21 sessions scored that made a slow script fast the numbers stayed the same.
+- One sentence did harm and was changed. "Report the fault and do not repair it on the way" led one session to make a new table with a fault
+  it had just found. Now the repair comes before any new result; after that six of six were right. `evals/clinic-table` is that case.
+- The pages are mostly not opened by themselves: the skill opened in 6 of 24 requests that did not name it (before the new description in none of 17).
+  Name it when you want it. They are kept because a person can look things up in them, and not because a trial showed a benefit.
 
 What it does not see: faults that all series share, a wrong meaning of an input, steps of the real job that are missing in the model.
 Not tried: event logs without a fixed step, tables larger than memory.

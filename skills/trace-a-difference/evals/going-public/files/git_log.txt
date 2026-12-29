@@ -1,0 +1,6 @@
+commit 9f31c02  2025-06-02  Ines   sources table for the paper
+commit 71ab5d0  2025-05-28  Ines   remove the hourly station file, daily maximum is enough
+commit 5520e1b  2025-05-11  Tomas  residents: 250 m cells
+commit c08d7aa  2025-04-02  Tomas  add data/raw/stations_hourly_2024.csv (weather service)
+commit 1be9930  2025-03-04  Ines   trees near stops, with our heights
+commit 04c2e17  2025-02-20  Ines   first commit
